@@ -7,12 +7,17 @@ import remarkGfm from "remark-gfm";
 import { DocLink, SrcTag, Verified } from "@/components/bits";
 import ClonerSandbox from "@/components/ClonerSandbox";
 import Icon from "@/components/Icon";
+import Kbd from "@/components/Kbd";
+import LatheSandbox from "@/components/LatheSandbox";
 import MaterialSandbox from "@/components/MaterialSandbox";
+import NavSandbox from "@/components/NavSandbox";
 import NoiseSandbox from "@/components/NoiseSandbox";
 import LessonActions from "@/components/LessonActions";
 import Callout from "@/components/mdx/Callout";
 import Engine from "@/components/mdx/Engine";
 import { Option, Question, Quiz } from "@/components/mdx/Quiz";
+import SubdivSandbox from "@/components/SubdivSandbox";
+import TreeSandbox from "@/components/TreeSandbox";
 import { getLessons, modules, readLesson } from "@/lib/content";
 import { SOURCES, fold, splitKey } from "@/lib/app";
 import { sectionOf } from "@/lib/lesson-sections";
@@ -33,7 +38,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
     components: {
       h2: ({ children }: { children?: ReactNode }) => { const s = slug(String(children)), sec = sectionOf(s); return <h2 id={s} className="lesson-h2">{sec && <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${TONE[sec.tone]}`}><Icon name={sec.icon} size={20} /></span>}<span className="min-w-0">{children}</span></h2>; },
       table: ({ children }: { children?: ReactNode }) => <div className="overflow-x-auto"><table>{children}</table></div>,
-      Callout, Engine, ClonerSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
+      Callout, Engine, Kbd, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
     },
   });
   return (

@@ -1,0 +1,71 @@
+---
+title: "Dựng hình polygon: Polygon Pen, Bevel, Subdivision Surface"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Biến một khối hộp thành món đồ có hình dáng riêng, với cạnh bo đẹp và bề mặt mịn, mà vẫn dễ sửa.
+
+## Xem
+
+Subdivision Surface chia nhỏ rồi làm tròn chiếc khung thô. Thêm **vòng cạnh** gần mép thì góc sắc lại. Đây là điều quan trọng nhất khi dựng hình mịn.
+
+<SubdivSandbox />
+
+## Hiểu
+
+Một mô hình polygon gồm ba thứ: **điểm**, **cạnh** nối các điểm, và **mặt** nằm giữa các cạnh. Bạn chọn làm việc với loại nào bằng ba chế độ Points, Edges, Polygons. Bấm <Kbd>Enter</Kbd> để chuyển chế độ.
+
+**Vật có sẵn còn là công thức.** Cube hay Sphere mới tạo chưa có điểm nào để kéo. Bấm <Kbd>C</Kbd> (Make Editable) để biến nó thành polygon thật. Đây là đường một chiều: sau đó không còn ô nhập kích thước nữa, chỉ có Undo mới quay lại được. Vì vậy, chỉnh kích thước và số segment **trước khi** bấm C.
+
+**Ba công cụ đủ dùng cho phần lớn món đồ:**
+
+| Công cụ | Phím | Làm gì |
+| --- | --- | --- |
+| **Extrude** | <Kbd>D</Kbd> | Đẩy mặt đang chọn ra hoặc vào |
+| **Bevel** | <Kbd>M</Kbd> rồi <Kbd>S</Kbd> | Vát, bo cạnh |
+| **Loop/Path Cut** | <Kbd>K</Kbd> rồi <Kbd>L</Kbd> | Thêm một vòng cạnh chạy quanh vật |
+
+**Polygon Pen** (<Kbd>M</Kbd> rồi <Kbd>E</Kbd>) gộp nhiều việc: vẽ mặt mới, kéo điểm, hàn điểm. Giữ <Kbd>Ctrl</Kbd> và kéo một cạnh để mọc thêm một mặt từ cạnh đó.
+
+<Callout type="tip" title="Ưu tiên mặt bốn cạnh">
+Subdivision Surface chia mặt bốn cạnh rất đều. Mặt tam giác dễ làm bề mặt gợn. Nếu bắt buộc phải có, giấu chúng ở chỗ phẳng hoặc khuất.
+</Callout>
+
+## Làm thử
+
+Dựng một chiếc gối, rồi biến nó thành hộp nhựa bo góc.
+
+1. Tạo **Cube** 200 × 60 × 200 cm. Đặt Segments 4 × 1 × 4. Bấm <Kbd>C</Kbd>.
+2. Giữ <Kbd>Alt</Kbd> và tạo **Subdivision Surface**. Khối thành chiếc gối mềm.
+3. Bấm <Kbd>Q</Kbd> để tắt, bật Subdivision Surface và so sánh.
+4. Chọn lại Cube, bấm <Kbd>K</Kbd> rồi <Kbd>L</Kbd>. Cắt một vòng cạnh sát mép trên và một vòng sát mép dưới. Mép gối sắc lại.
+5. Chuyển sang chế độ Polygons, chọn các mặt giữa ở phía trên. Bấm <Kbd>I</Kbd> để thu một viền vào trong, rồi <Kbd>D</Kbd> để ấn xuống.
+6. Muốn sắc cạnh mà không thêm lưới: chọn cạnh, giữ phím chấm <Kbd>.</Kbd> và kéo chuột để tăng trọng số.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="keys" answer="C">
+Bấm phím biến Cube thành polygon để kéo được từng điểm.
+</Question>
+<Question kind="choice" answer="b">
+Mô hình trong Subdivision Surface bị tròn quá, mất hết góc. Cách nào giữ góc sắc mà vẫn mịn?
+<Option id="a">Tăng số lần chia nhỏ của Subdivision Surface</Option>
+<Option id="b">Thêm vòng cạnh sát góc, hoặc tăng trọng số cạnh</Option>
+<Option id="c">Đổi các mặt bốn cạnh thành tam giác</Option>
+</Question>
+<Question kind="choice" answer="c">
+Khi nào nên đặt kích thước và số segment cho Cube?
+<Option id="a">Sau khi đặt nó vào Subdivision Surface</Option>
+<Option id="b">Lúc nào cũng được, vì Attribute Manager luôn có ô kích thước</Option>
+<Option id="c">Trước khi bấm Make Editable</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang Polygon Pen liệt kê đủ tổ hợp phím cho từng chế độ. Trang mở ở tab mới, bằng tiếng Anh.

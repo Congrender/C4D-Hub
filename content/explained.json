@@ -300,7 +300,12 @@
    "Dựng nhân vật, xe, sản phẩm có bề mặt cong.",
    "Cần làm chuyển động: chỉ điều khiển ít điểm trên lưới thô."
   ],
-  "params": [],
+  "params": [
+   [
+    "Type",
+    "Thuật toán làm mịn. Catmull-Clark là lựa chọn phổ biến và nên dùng khi xuất sang phần mềm khác."
+   ]
+  ],
   "pitfalls": [
    [
     "Cạnh nào cũng bị bo tròn",
@@ -312,10 +317,13 @@
    ]
   ],
   "related": [
-   "c4d-bend-object"
+   "c4d-polygon-pen",
+   "c4d-bevel-tool"
   ],
   "pair": "",
-  "lessons": []
+  "lessons": [
+   "L1.4"
+  ]
  },
  {
   "id": "c4d-bend-object",
@@ -327,12 +335,24 @@
   ],
   "params": [
    [
-    "Size",
-    "Kích thước hộp uốn. Chỉnh cho vừa vùng cần biến dạng."
+    "Fit to Parent",
+    "Tự khớp hộp uốn theo vật cha. Bấm sau khi chọn Alignment."
+   ],
+   [
+    "Mode",
+    "Limited uốn trong hộp và dời phần còn lại cho liền. Within Box giữ nguyên phần ngoài hộp. Unlimited uốn tất cả."
+   ],
+   [
+    "Strength",
+    "Độ uốn. Kéo tay nắm trên khung nhìn cũng đổi giá trị này."
    ],
    [
     "Origin",
-    "Chỗ bắt đầu uốn: ở một đầu hộp hoặc ở giữa."
+    "Chỗ bắt đầu uốn: Bottom, Center C-Shape, Center S-Shape hoặc Top."
+   ],
+   [
+    "Keep Length",
+    "Giữ nguyên chiều dài vật khi uốn."
    ]
   ],
   "pitfalls": [
@@ -346,10 +366,13 @@
    ]
   ],
   "related": [
+   "c4d-twist-object",
    "c4d-subdivision-surface"
   ],
   "pair": "",
-  "lessons": []
+  "lessons": [
+   "L1.5"
+  ]
  },
  {
   "id": "rs-portal-light",
@@ -492,6 +515,215 @@
   "pair": "",
   "lessons": [
    "L2.3"
+  ]
+ },
+ {
+  "id": "c4d-extrude-object",
+  "name": "Extrude Object",
+  "what": "Đẩy một spline cho có chiều dày, kèm nắp hai đầu và bo cạnh.",
+  "when": [
+   "Chữ nổi, logo, bảng hiệu.",
+   "Hình có mặt cắt giống nhau từ trước ra sau."
+  ],
+  "params": [
+   [
+    "Direction",
+    "Hướng đẩy. Auto tự tìm hướng vuông góc với spline."
+   ],
+   [
+    "Offset",
+    "Chiều dày. Số âm thì đẩy theo hướng ngược lại."
+   ],
+   [
+    "Subdivision",
+    "Số lần chia dọc theo chiều dày. Cần tăng nếu định uốn sau đó."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lỗ bên trong bị lấp kín",
+    "Hai spline phải thuộc cùng một đối tượng. Gom chúng bằng Connect."
+   ]
+  ],
+  "related": [
+   "c4d-lathe-object",
+   "c4d-sweep-object",
+   "c4d-loft-object"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.3"
+  ]
+ },
+ {
+  "id": "c4d-lathe-object",
+  "name": "Lathe Object",
+  "what": "Xoay một biên dạng quanh trục Y để tạo vật tròn đều.",
+  "when": [
+   "Ly, bình, chai, bánh xe, chân đèn."
+  ],
+  "params": [
+   [
+    "Angle",
+    "Góc xoay. 360° là một vòng khép kín."
+   ],
+   [
+    "Subdivision",
+    "Số lần chia quanh trục. Cao hơn thì tròn hơn."
+   ],
+   [
+    "Movement",
+    "Độ dịch dọc trục khi xoay. Khác 0 thì thành hình xoắn ốc, như ren vít."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hình bị phình hoặc thủng ở giữa",
+    "Biên dạng nên nằm trong mặt phẳng XY, về một phía của trục Y."
+   ]
+  ],
+  "related": [
+   "c4d-extrude-object",
+   "c4d-sweep-object"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.3"
+  ]
+ },
+ {
+  "id": "c4d-sweep-object",
+  "name": "Sweep Object",
+  "what": "Kéo một tiết diện chạy dọc theo một đường đi.",
+  "when": [
+   "Dây cáp, ống, dây thừng, phào chỉ, khung tranh."
+  ],
+  "params": [
+   [
+    "Banking",
+    "Cho tiết diện tự xoay theo đường đi 3D. Hợp với đường đi tự do, kém chính xác khi cần đặt đúng góc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ra hình dẹt hoặc méo",
+    "Tiết diện phải nằm trên đường đi trong cây, và nằm trong mặt phẳng XY của chính nó."
+   ]
+  ],
+  "related": [
+   "c4d-extrude-object",
+   "c4d-loft-object"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.3"
+  ]
+ },
+ {
+  "id": "c4d-loft-object",
+  "name": "Loft Object",
+  "what": "Phủ một lớp da qua nhiều tiết diện xếp lần lượt.",
+  "when": [
+   "Thân tàu, thân máy bay, phễu, chai có thân đổi dáng."
+  ],
+  "params": [],
+  "pitfalls": [
+   [
+    "Bề mặt bị xoắn hoặc tự cắt nhau",
+    "Loft nối các spline theo thứ tự trong cây. Sắp lại đúng thứ tự từ đầu này sang đầu kia."
+   ]
+  ],
+  "related": [
+   "c4d-sweep-object",
+   "c4d-lathe-object"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.3"
+  ]
+ },
+ {
+  "id": "c4d-twist-object",
+  "name": "Twist Object",
+  "what": "Xoắn vật quanh trục Y, có tay nắm kéo trên khung nhìn.",
+  "when": [
+   "Mũi khoan, cột xoắn, kẹo xoắn."
+  ],
+  "params": [],
+  "pitfalls": [
+   [
+    "Bề mặt gãy khúc khi xoắn nhiều",
+    "Càng xoắn nhiều càng cần nhiều phân đoạn. Tăng số segment của vật gốc."
+   ]
+  ],
+  "related": [
+   "c4d-bend-object"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.5"
+  ]
+ },
+ {
+  "id": "c4d-polygon-pen",
+  "name": "Polygon Pen",
+  "what": "Công cụ đa năng để vẽ, kéo, hàn, cắt và đùn polygon ngay trên khung nhìn.",
+  "when": [
+   "Dựng hình tự do.",
+   "Vẽ lại lưới gọn trên một mô hình có sẵn (retopology)."
+  ],
+  "params": [
+   [
+    "Auto Weld",
+    "Bật sẵn. Tự hút và hàn điểm, cạnh khi kéo lại gần nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Điểm mới rơi vào chỗ lạ trong không gian",
+    "Ở khung phối cảnh, điểm vẽ vào chỗ trống nằm trên mặt phẳng vuông góc với hướng nhìn. Vẽ ở khung Front, Top hoặc bật Snap."
+   ]
+  ],
+  "related": [
+   "c4d-bevel-tool",
+   "c4d-subdivision-surface"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-bevel-tool",
+  "name": "Bevel Tool",
+  "what": "Vát hoặc bo tròn điểm, cạnh, mặt đang chọn.",
+  "when": [
+   "Bo nhẹ mép để bắt sáng, vì ngoài đời không có cạnh nào sắc tuyệt đối.",
+   "Vát cạnh lớn để tạo dáng."
+  ],
+  "params": [
+   [
+    "Offset",
+    "Độ rộng của phần vát."
+   ],
+   [
+    "Depth",
+    "Độ phồng hoặc lõm của phần bo."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo nhưng vật không đổi",
+    "Công cụ chỉ chạy trên polygon. Bấm C để chuyển vật cơ bản thành polygon trước."
+   ]
+  ],
+  "related": [
+   "c4d-polygon-pen",
+   "c4d-subdivision-surface"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.4"
   ]
  }
 ]

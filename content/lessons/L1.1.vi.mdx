@@ -1,0 +1,67 @@
+---
+title: "Giao diện và điều hướng khung nhìn"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Biết tìm gì ở đâu trên màn hình Cinema 4D, và đi vòng quanh một vật mà không bị lạc.
+
+## Xem
+
+Tập ngay ở đây trước khi mở phần mềm. Bấm vào khung, rồi làm đủ bốn việc.
+
+<NavSandbox />
+
+## Hiểu
+
+Bạn sẽ làm việc với ba khung nhiều hơn cả:
+
+| Khung | Ở đâu | Dùng để |
+| --- | --- | --- |
+| **Viewport** | Giữa màn hình | Nhìn và thao tác trực tiếp với vật |
+| **Object Manager** | Trên, bên phải | Danh sách mọi vật trong cảnh, và quan hệ cha con |
+| **Attribute Manager** | Dưới, bên phải | Mọi thông số của thứ bạn vừa chọn |
+
+Cách làm việc gần như luôn lặp lại: **chọn** vật, **nhìn** Attribute Manager, **đổi** một con số, **xem** Viewport.
+
+**Điều hướng không làm vật di chuyển.** Bạn đang đi quanh nó, như người quay phim đi quanh diễn viên. Lạc mất vật thì chọn nó trong Object Manager, đưa chuột vào Viewport và bấm <Kbd>S</Kbd>.
+
+**Tâm xoay là chỗ bạn bấm chuột.** Bấm lên vật rồi mới kéo, khung nhìn sẽ xoay quanh đúng điểm đó. Cinema 4D hiện dấu cộng vàng để đánh dấu.
+
+<Callout type="tip" title="Không nhớ lệnh nằm ở menu nào?">
+Bấm <Kbd>Shift</Kbd> + <Kbd>C</Kbd> để mở Commander, rồi gõ vài chữ cái của tên lệnh. Từ các bài sau, bạn có thể gọi mọi thứ theo cách này.
+</Callout>
+
+## Làm thử
+
+1. Mở Cinema 4D. Giữ chuột trái vào biểu tượng khối lập phương màu xanh, kéo tới **Cube** rồi thả ra.
+2. Đi một vòng quanh khối: xoay, dời, tiến lại gần.
+3. Thêm một **Sphere**. Dùng công cụ Move (<Kbd>E</Kbd>) kéo nó sang bên cạnh.
+4. Chọn Cube trong Object Manager. Ở tab Object của Attribute Manager, bật **Fillet** để bo góc.
+5. Trong ô kích thước, gõ thêm `+1 m` sau số đang có rồi bấm Enter. Các ô số tính toán được luôn.
+6. Dời khung nhìn đi thật xa, rồi bấm <Kbd>S</Kbd> để quay lại với khối đang chọn.
+7. Bấm nút giữa chuột lên Viewport để chia thành bốn khung nhìn. Bấm lần nữa vào khung bạn muốn phóng to.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="keys" answer="Alt+LMB">
+Bấm vào ô rồi thực hiện thao tác xoay khung nhìn quanh vật, dùng phím Alt.
+</Question>
+<Question kind="keys" answer="S">
+Bấm phím đưa vật đang chọn về giữa khung nhìn.
+</Question>
+<Question kind="choice" answer="b">
+Bạn chọn một Sphere và muốn đổi bán kính của nó. Tìm ở đâu?
+<Option id="a">Object Manager</Option>
+<Option id="b">Attribute Manager</Option>
+<Option id="c">Menu của Viewport</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang The quick start của Maxon khá dài và có video cho từng thao tác. Trang mở ở tab mới, bằng tiếng Anh.

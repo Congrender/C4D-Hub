@@ -1,0 +1,79 @@
+---
+title: "Spline và generator: từ đường cong thành khối"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Tạo ly, ống, chữ nổi chỉ từ vài đường cong. Biết chọn Extrude, Lathe, Sweep hay Loft khi nhìn một món đồ.
+
+## Xem
+
+Bên trái là đường cong, bên phải là khối mà **Lathe** xoay ra từ nó. Kéo các chấm trắng để nặn chiếc ly. Hạ **Angle** xuống để thấy bên trong.
+
+<LatheSandbox />
+
+## Hiểu
+
+**Spline** là một đường trong không gian, mảnh tới mức không hiện khi render. Muốn thấy nó, bạn phải bỏ nó vào một generator.
+
+| Generator | Làm gì với spline | Cần mấy spline | Hợp với |
+| --- | --- | --- | --- |
+| **Extrude** | Đẩy cho có chiều dày | 1 | Chữ, logo, bảng hiệu |
+| **Lathe** | Xoay quanh trục Y | 1, là nửa biên dạng | Ly, bình, bánh xe |
+| **Sweep** | Kéo một tiết diện chạy dọc đường đi | 2, tiết diện rồi tới đường đi | Dây cáp, ống nước, khung tranh |
+| **Loft** | Phủ da qua nhiều tiết diện | Từ 2 trở lên | Thân tàu, chai có thân đổi dáng |
+
+**Mẹo chọn nhanh.** Hãy tưởng tượng cắt món đồ ra. Mọi lát cắt giống hệt nhau thì dùng Extrude. Tròn đều quanh trục thì dùng Lathe. Giống nhau nhưng chạy theo đường cong thì dùng Sweep. Lát cắt đổi dần thì dùng Loft.
+
+**Lỗ thủng tự có.** Nếu một spline kín nằm gọn trong một spline kín khác, và cả hai thuộc **cùng một đối tượng**, Extrude tự hiểu phần trong là lỗ. Hai spline rời nhau thì cần gom bằng đối tượng **Connect**.
+
+<Callout type="warning" title="Sweep ra hình lạ?">
+Kiểm tra thứ tự trước: tiết diện nằm **trên**, đường đi nằm **dưới**. Tiết diện cũng phải nằm trong mặt phẳng XY của chính nó.
+</Callout>
+
+## Làm thử
+
+**Chiếc ly bằng Lathe**
+
+1. Chuyển sang khung nhìn từ phía trước (<Kbd>F4</Kbd>). Dùng **Spline Pen** vẽ nửa biên dạng chiếc ly ở một bên trục Y.
+2. Chọn spline, giữ <Kbd>Alt</Kbd> và tạo **Lathe**. Spline tự vào trong.
+3. Về lại khung phối cảnh (<Kbd>F1</Kbd>). Kéo các điểm của spline và xem chiếc ly đổi theo.
+
+**Sợi dây bằng Sweep**
+
+4. Vẽ một đường cong tự do làm đường đi. Tạo thêm một spline **Circle** nhỏ làm tiết diện.
+5. Tạo **Sweep**. Thả đường đi vào trước, rồi thả Circle vào và để Circle nằm trên.
+
+**Chữ nổi**
+
+6. Tạo spline **Text**, gõ tên bạn, rồi cho vào **Extrude**. Ở tab Caps, thử bo cạnh.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Bạn cần dựng một ống nước uốn khúc chạy dọc bức tường. Chọn generator nào?
+<Option id="a">Extrude</Option>
+<Option id="b">Sweep</Option>
+<Option id="c">Lathe</Option>
+</Question>
+<Question kind="choice" answer="c">
+Bạn vẽ một ngôi sao bằng spline rồi render, nhưng ảnh trống trơn. Vì sao?
+<Option id="a">Ngôi sao chưa có vật liệu</Option>
+<Option id="b">Spline phải chuyển thành polygon trước</Option>
+<Option id="c">Spline không có bề mặt nên không hiện khi render</Option>
+</Question>
+<Question kind="choice" answer="a">
+Với Lathe, bạn nên vẽ phần nào của chiếc bình?
+<Option id="a">Nửa biên dạng, nằm về một phía của trục Y</Option>
+<Option id="b">Toàn bộ đường viền nhìn từ phía trước</Option>
+<Option id="c">Vòng tròn miệng bình nhìn từ trên xuống</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Mỗi generator có trang riêng với ví dụ. Trang mở ở tab mới, bằng tiếng Anh.

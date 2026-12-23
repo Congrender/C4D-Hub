@@ -16,6 +16,14 @@
    {
     "path": "c4d:html/5426.html",
     "title": "Views and Viewports"
+   },
+   {
+    "path": "c4d:html/Commander.html",
+    "title": "The Commander"
+   },
+   {
+    "path": "c4d:html/Shortcuts.html",
+    "title": "Keyboard Shortcuts"
    }
   ]
  },
@@ -32,6 +40,14 @@
    {
     "path": "c4d:html/5743.html",
     "title": "Object Manager"
+   },
+   {
+    "path": "c4d:html/ONULL.html",
+    "title": "Null"
+   },
+   {
+    "path": "c4d:html/5460.html",
+    "title": "Deformer"
    }
   ]
  },
@@ -50,6 +66,18 @@
     "title": "Spline"
    },
    {
+    "path": "c4d:html/OEXTRUDE.html",
+    "title": "Extrude Object"
+   },
+   {
+    "path": "c4d:html/OLATHE.html",
+    "title": "Lathe Object"
+   },
+   {
+    "path": "c4d:html/OSWEEP.html",
+    "title": "Sweep Object"
+   },
+   {
     "path": "c4d:html/OLOFT.html",
     "title": "Loft Object"
    }
@@ -65,6 +93,14 @@
   "minutes": 25,
   "tags": [],
   "sources": [
+   {
+    "path": "c4d:html/68782.html",
+    "title": "Component Modes"
+   },
+   {
+    "path": "c4d:html/5664.html",
+    "title": "Make Editable"
+   },
    {
     "path": "c4d:html/TOOLPOLYPEN.html",
     "title": "Polygon Pen"
@@ -90,8 +126,16 @@
   "tags": [],
   "sources": [
    {
+    "path": "c4d:html/5460.html",
+    "title": "Deformer"
+   },
+   {
     "path": "c4d:html/OBEND.html",
     "title": "Bend Object"
+   },
+   {
+    "path": "c4d:html/OTWIST.html",
+    "title": "Twist Object"
    }
   ]
  },

@@ -1,0 +1,73 @@
+---
+title: "Deformer: uốn, xoắn mà không phá lưới"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Uốn và xoắn một vật mà vẫn quay lại hình ban đầu được bất cứ lúc nào. Biết sửa hai lỗi hay gặp nhất: gãy khúc và sai thứ tự.
+
+## Xem
+
+Cái cột đang có Bend và Twist. Thử hai việc: hạ **Segments** xuống 1, rồi đổi chỗ Bend với Twist khi cả hai đều khác 0.
+
+<TreeSandbox preset="deform" />
+
+## Hiểu
+
+Deformer không sửa vật. Nó chỉ đổi cách vật **hiện ra**. Tắt dấu tích, vật trở về như cũ. Vì vậy bạn có thể uốn thử, đổi ý, hoặc làm chuyển động cho độ uốn.
+
+**Vì sao bị gãy khúc?** Deformer chỉ dời được những điểm đang có. Hãy hình dung một cây thước cứng và một sợi xích: cây thước không có khớp nên không cong được. Segments chính là số mắt xích.
+
+**Thứ tự có ý nghĩa.** Khi nhiều deformer nằm cùng một cấp, cái ở **trên** chạy trước. Xoắn rồi uốn cho kết quả khác với uốn rồi xoắn.
+
+**Hộp của deformer** cho biết vùng nào chịu tác động:
+
+| Mode của Bend | Phần nằm trong hộp | Phần nằm ngoài hộp |
+| --- | --- | --- |
+| **Limited** | Bị uốn | Dời theo cho liền mạch |
+| **Within Box** | Bị uốn | Đứng yên |
+| **Unlimited** | Bị uốn | Cũng bị uốn |
+
+<Callout type="tip" title="Bấm Fit to Parent trước tiên">
+Đặt deformer làm con của vật rồi bấm **Fit to Parent**. Hộp tự ôm khít vật. Nếu hộp nằm sai hướng, đổi **Alignment** rồi bấm lại. Khi deformer nằm trong một Null để uốn cả nhóm, nút này không có tác dụng, bạn phải chỉnh Size bằng tay.
+</Callout>
+
+## Làm thử
+
+1. Tạo **Capsule** cao khoảng 400 cm. Đặt Height Segments khoảng 30.
+2. Chọn Capsule, giữ <Kbd>Shift</Kbd> và tạo **Bend**. Bend thành con và tự khớp theo Capsule.
+3. Kéo tay nắm ở đỉnh hộp để uốn. Kéo vòng tròn để đổi hướng uốn.
+4. Đổi **Origin** lần lượt sang Bottom, Center C-Shape, Center S-Shape, Top và xem khác nhau ở đâu.
+5. Bật **Keep Length** để vật không bị dài ra khi uốn.
+6. Thêm **Twist** cạnh Bend. Đổi thứ tự hai deformer và so sánh. Với Capsule tròn, khó thấy tác dụng của Twist. Thay bằng một Cube cao để thấy rõ.
+7. Hạ Height Segments xuống 2 để tự thấy lỗi gãy khúc.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Bạn uốn một Cube cao và nó chỉ bị xiên đi, không cong. Sửa thế nào?
+<Option id="a">Tăng số segment của Cube theo chiều cao</Option>
+<Option id="b">Tăng Strength của Bend</Option>
+<Option id="c">Đặt Bend làm cha của Cube</Option>
+</Question>
+<Question kind="choice" answer="b">
+Bend và Twist cùng là con của một vật, Twist nằm trên. Điều gì xảy ra trước?
+<Option id="a">Vật bị uốn trước</Option>
+<Option id="b">Vật bị xoắn trước</Option>
+<Option id="c">Hai deformer chạy cùng lúc nên thứ tự không quan trọng</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn chỉ đoạn giữa của một ống bị uốn, còn hai đầu vẫn thẳng và liền mạch. Chọn gì?
+<Option id="a">Mode Unlimited</Option>
+<Option id="b">Mode Within Box</Option>
+<Option id="c">Mode Limited, và thu nhỏ hộp vào đoạn giữa</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang Deformer có thêm cách giới hạn vùng tác động bằng Fields, nối tiếp sang bài 1.6. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,76 @@
+---
+title: "Object Manager: cây đối tượng và thứ tự cha con"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Nhìn vào cây đối tượng và đoán được cảnh sẽ ra sao. Khoảng một nửa số lần “bấm rồi mà không thấy gì xảy ra” là do đặt sai chỗ trong cây.
+
+## Xem
+
+Cảnh này có một cái cột, một ngôi sao vẽ bằng đường nét và ba đối tượng chưa làm gì cả. Hãy sắp lại cây để hoàn thành ba việc ở cuối khung.
+
+<TreeSandbox />
+
+## Hiểu
+
+Trong Cinema 4D, vị trí trong cây chính là câu lệnh. Có hai chiều cần nhớ:
+
+| Loại | Tác động lên | Đặt ở đâu | Ví dụ |
+| --- | --- | --- | --- |
+| **Generator** (tạo ra hình) | Con của nó | Làm **cha** | Extrude, Cloner, Subdivision Surface |
+| **Deformer** (làm biến dạng) | Cha của nó, và mọi con của cha | Làm **con** | Bend, Twist |
+
+Một cách nhớ: generator là **cái khuôn**, bạn bỏ nguyên liệu vào trong. Deformer là **bàn tay**, nó bám lên vật và bẻ.
+
+**Null là chiếc hộp rỗng.** Nó không có hình dạng, chỉ để gom vật. Muốn một Bend uốn nhiều vật cùng lúc, gom chúng vào một Null rồi đặt Bend vào cùng nhóm.
+
+**Dấu tích và hai chấm nhỏ** bên phải tên vật:
+
+- Dấu tích xanh tắt hoặc bật generator và deformer. Tắt thử là cách nhanh nhất để biết thứ gì đang gây ra kết quả bạn thấy.
+- Chấm trên quyết định hiện trong Viewport, chấm dưới quyết định hiện khi render. Đỏ là ẩn, xanh là hiện, xám là theo cha.
+
+<Callout type="warning" title="Ẩn khi làm nhưng vẫn hiện khi render">
+Hai chấm độc lập với nhau. Ẩn vật ở chấm trên mà quên chấm dưới thì vật vẫn xuất hiện trong ảnh cuối.
+</Callout>
+
+## Làm thử
+
+1. Tạo một **Cube** và một **Sphere**. Dời chúng ra hai bên.
+2. Chọn cả hai trong Object Manager, bấm <Kbd>Alt</Kbd> + <Kbd>G</Kbd>. Cả hai chui vào một Null.
+3. Bấm đúp vào tên Null, đổi thành “Nhóm”. Đặt tên sớm giúp bạn đỡ khổ về sau.
+4. Di chuyển Null: cả hai vật đi theo.
+5. Kéo Sphere ra khỏi nhóm. Khi kéo, mũi tên chỉ **xuống** nghĩa là sẽ thành con, mũi tên chỉ **sang trái** nghĩa là nằm ngang hàng.
+6. Giữ <Kbd>Ctrl</Kbd> trong lúc kéo Sphere để tạo một bản sao.
+7. Bấm chấm trên của Cube hai lần cho tới khi chuyển đỏ. Cube biến mất khỏi Viewport.
+
+<Callout type="tip" title="Tạo đúng chỗ ngay từ đầu">
+Chọn một vật, giữ **Shift** rồi tạo đối tượng mới: đối tượng mới thành con. Giữ **Alt**: đối tượng mới thành cha. Vì vậy, thêm deformer thì giữ Shift, thêm generator thì giữ Alt.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Bạn tạo một Bend nằm riêng ở cấp ngoài cùng, và không vật nào bị uốn. Vì sao?
+<Option id="a">Bend cần được bật bằng dấu tích</Option>
+<Option id="b">Bend phải là cha của vật cần uốn</Option>
+<Option id="c">Bend cần nằm trong một vật cha để có thứ mà uốn</Option>
+</Question>
+<Question kind="choice" answer="a">
+Muốn làm mịn một mô hình bằng Subdivision Surface thì đặt thế nào?
+<Option id="a">Mô hình là con của Subdivision Surface</Option>
+<Option id="b">Subdivision Surface là con của mô hình</Option>
+<Option id="c">Hai đối tượng nằm ngang hàng trong một Null</Option>
+</Question>
+<Question kind="keys" answer="Alt+G">
+Bấm tổ hợp phím gom các vật đang chọn vào một nhóm.
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang Object Manager có thêm phần về layer, tag và lọc danh sách. Trang mở ở tab mới, bằng tiếng Anh.
