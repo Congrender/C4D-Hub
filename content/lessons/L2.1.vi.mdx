@@ -1,0 +1,88 @@
+---
+title: "Ánh sáng và phơi sáng"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Điều khiển riêng ba thứ hay bị lẫn vào nhau: **độ mạnh** của đèn, **độ mềm** của bóng, và **độ sáng** của cả ảnh.
+
+## Xem
+
+Kéo **Cỡ đèn** và nhìn mép bóng trên sàn. Kéo **Khoảng cách** và nhìn con số “Đèn chiếu tới vật”.
+
+<LightSandbox />
+
+## Hiểu
+
+**1. Bóng mềm hay cứng là do cỡ đèn nhìn từ vật.** Mặt trời rất to nhưng ở quá xa, nên nhìn từ mặt đất chỉ là một chấm và bóng sắc. Trời nhiều mây biến cả bầu trời thành đèn, nên bóng gần như biến mất. Muốn bóng mềm: làm đèn to ra, hoặc kéo lại gần.
+
+**2. Đèn xa gấp đôi thì yếu đi bốn lần.** Ánh sáng trải ra trên diện tích lớn hơn. Nhờ vậy, đèn đặt gần tạo chênh lệch sáng tối mạnh, còn đèn đặt xa chiếu đều cả cảnh.
+
+**3. EV là bước nhân đôi.** Tăng 1 EV là sáng gấp đôi, giảm 1 EV là còn một nửa. Đèn và máy ảnh đều dùng thang này:
+
+| Chỉnh ở | Thay đổi gì | Dùng khi |
+| --- | --- | --- |
+| **Đèn** | Chỉ phần đèn đó chiếu | Cân bằng các đèn với nhau |
+| **Phơi sáng máy ảnh** | Mọi thứ, theo cùng tỉ lệ | Tỉ lệ đèn đã đẹp, chỉ cần cả ảnh sáng hoặc tối hơn |
+
+**Quy trình gọn:** bật từng đèn một và cân tỉ lệ giữa chúng. Xong rồi mới chỉnh phơi sáng.
+
+<Callout type="warning" title="Phóng to đèn mà cảnh cháy trắng?">
+Có hai cách tính độ mạnh. Tính theo **tổng lượng sáng** thì đèn to ra mà cảnh vẫn sáng như cũ. Tính theo **diện tích** thì đèn càng to, cảnh càng sáng. Muốn chỉnh riêng độ mềm của bóng, hãy chọn cách thứ nhất.
+</Callout>
+
+## Làm thử
+
+Dựng một vật nhỏ trên mặt sàn, rồi chiếu sáng bằng ba đèn. Bắt đầu từ cảnh tối hoàn toàn.
+
+<Engine name="redshift">
+
+1. Tạo một **Area Light** của Redshift, đặt chếch 45° phía trước bên trái và cao hơn vật. Đây là đèn chính.
+2. Ở **Units**, chọn **Lumens** để đổi cỡ đèn mà không đổi độ sáng. Nếu giữ đơn vị **Image**, bật **Normalize Intensity** để có cùng tác dụng.
+3. Chỉnh độ mạnh bằng **Exposure (EV)** của đèn, từng nấc 1.0. Dễ đoán hơn gõ số vào Intensity.
+4. Thêm đèn thứ hai bên phải, to hơn, yếu hơn đèn chính khoảng 2 EV, để đỡ vùng tối.
+5. Thêm đèn thứ ba phía sau để tách viền vật khỏi nền.
+6. Cuối cùng, chỉnh **Exposure (EV)** của Redshift Camera ở tab Optical.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Mặc định Octane có sẵn môi trường trắng chiếu cả cảnh. Đổi màu **Default Environment** thành đen trong Octane Settings, thẻ Environment.
+2. Trong Live Viewer, mở menu Objects và tạo **Octane Area Light**, đặt chếch 45° phía trước bên trái. Đây là đèn chính.
+3. Trong **Octane Light Tag**, tắt **Surface Brightness** để đổi cỡ đèn mà không đổi độ sáng.
+4. Chỉnh **Power**, tính bằng watt. Mỗi lần nhân đôi là tăng 1 EV.
+5. Thêm đèn thứ hai bên phải, to hơn, Power bằng khoảng một phần tư đèn chính. Thêm đèn thứ ba phía sau để tách viền.
+6. Cuối cùng, chỉnh **Exposure** ở phần **Camera Imager**.
+
+</Engine>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Bóng dưới sản phẩm quá gắt. Cách nào làm bóng mềm hơn?
+<Option id="a">Tăng kích thước đèn</Option>
+<Option id="b">Giảm cường độ đèn</Option>
+<Option id="c">Dời đèn ra xa hơn</Option>
+</Question>
+<Question kind="choice" answer="c">
+Đèn cách vật 1 mét, bạn dời ra 3 mét. Ánh sáng tới vật còn bao nhiêu?
+<Option id="a">Một phần ba</Option>
+<Option id="b">Một phần sáu</Option>
+<Option id="c">Một phần chín</Option>
+</Question>
+<Question kind="choice" answer="b">
+Tỉ lệ giữa ba đèn đã đẹp nhưng cả ảnh hơi tối. Nên làm gì?
+<Option id="a">Tăng riêng đèn chính</Option>
+<Option id="b">Tăng phơi sáng của máy ảnh</Option>
+<Option id="c">Thêm đèn thứ tư</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

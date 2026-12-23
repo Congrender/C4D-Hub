@@ -178,12 +178,24 @@
   "tags": [],
   "sources": [
    {
-    "path": "c4d:html/7439.html",
-    "title": "MoGraph"
+    "path": "c4d:html/OMOGRAPH_CLONER-ID_MG_MOTIONGENERATOR_GROUP_EFFECTORS.html",
+    "title": "Cloner: danh sách Effectors"
    },
    {
     "path": "c4d:html/OERANDOMIZE.html",
     "title": "Randomize"
+   },
+   {
+    "path": "c4d:html/OESTEP.html",
+    "title": "Step"
+   },
+   {
+    "path": "c4d:html/OEDELAY.html",
+    "title": "Delay"
+   },
+   {
+    "path": "c4d:html/TMGWEIGHT.html",
+    "title": "MoGraph Weightmap"
    }
   ]
  },
@@ -204,6 +216,18 @@
    {
     "path": "c4d:html/10596.html",
     "title": "Timeline"
+   },
+   {
+    "path": "c4d:html/CKVALUE-ID_VKEY_PROPERTIES.html",
+    "title": "Key Properties"
+   },
+   {
+    "path": "c4d:html/10616.html",
+    "title": "Timeline: Keys"
+   },
+   {
+    "path": "c4d:html/10640.html",
+    "title": "Autokeying"
    }
   ]
  },
@@ -220,6 +244,22 @@
    {
     "path": "c4d:html/ORSCAMERA.html",
     "title": "Redshift Camera"
+   },
+   {
+    "path": "c4d:html/ORSCAMERA-RSCAMERAOBJECT_GROUP_OPTICAL.html",
+    "title": "Redshift Camera: Optical"
+   },
+   {
+    "path": "oc:Thinlens1.html",
+    "title": "Thinlens"
+   },
+   {
+    "path": "c4d:html/OSTAGE.html",
+    "title": "Stage Object"
+   },
+   {
+    "path": "c4d:html/TMORPHCAM.html",
+    "title": "Camera Morph"
    }
   ]
  },
@@ -236,6 +276,22 @@
    {
     "path": "c4d:html/UV_Editor_Overview.html",
     "title": "The UV Editor and Its Tools"
+   },
+   {
+    "path": "c4d:html/TOOLSEAMSELECTION.html",
+    "title": "Seam Selection"
+   },
+   {
+    "path": "c4d:html/TOOLUVUNWRAP.html",
+    "title": "UV Unwrap and Relax"
+   },
+   {
+    "path": "c4d:html/TOOLAUTOUNWRAP.html",
+    "title": "Automatic UV"
+   },
+   {
+    "path": "c4d:html/TOOLUVPACKING.html",
+    "title": "UV Packing"
    }
   ]
  },
@@ -250,12 +306,24 @@
   "tags": [],
   "sources": [
    {
+    "path": "rs:html/Physical+Light.html",
+    "title": "Physical Light"
+   },
+   {
     "path": "rs:html/Photographic+Exposure.html",
     "title": "Photographic Exposure"
    },
    {
+    "path": "oc:OctaneLightTagIntroduction.html",
+    "title": "Octane Light Tag Introduction"
+   },
+   {
     "path": "oc:LetThereBeLight.html",
     "title": "Let There Be Light"
+   },
+   {
+    "path": "oc:CameraImager.html",
+    "title": "Camera Imager"
    }
   ]
  },
@@ -330,8 +398,16 @@
     "title": "Color Management - OCIO ACES"
    },
    {
-    "path": "oc:ColorManagementandACES.html",
-    "title": "Color Management and ACES"
+    "path": "rs:html/Compositing+with+ACES.html",
+    "title": "Compositing with ACES"
+   },
+   {
+    "path": "oc:SimpleSavingof816-bitACESImages.html",
+    "title": "Simple Saving of 8 & 16-bit ACES Images"
+   },
+   {
+    "path": "oc:ColorManagementTab.html",
+    "title": "Color Management Tab"
    }
   ]
  },

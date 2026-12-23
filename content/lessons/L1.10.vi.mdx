@@ -1,0 +1,83 @@
+---
+title: "UV: trải bề mặt để dán texture"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Hiểu UV là gì, biết cắt seam ở đâu, và trải được một vật đơn giản để hoa văn không bị méo.
+
+## Xem
+
+Bắt đầu với **Frontal** và xoay hộp để thấy mặt bên bị kéo sọc. Chuyển sang **Seam + Unwrap**, rồi bấm vào các cạnh để cắt hộp ra.
+
+<UVSandbox />
+
+## Hiểu
+
+Texture là ảnh phẳng, còn vật thì không. **UV** là bản đồ ghi mỗi điểm trên vật lấy màu ở chỗ nào trên ảnh. U là chiều ngang, V là chiều dọc, đều chạy từ 0 đến 1.
+
+Hãy nghĩ tới hộp bánh pizza. Muốn in hình lên hộp, nhà in phải trải bìa ra phẳng, in, rồi gấp lại. Chỗ cắt bìa chính là **seam**. Mỗi mảnh bìa rời là một **đảo UV**.
+
+Bản trải tốt có ba điều:
+
+- **Không méo.** Ô vuông của ảnh kiểm tra vẫn vuông trên vật.
+- **Không chồng.** Hai mặt không dùng chung một chỗ trên ảnh, trừ khi bạn cố ý.
+- **Cùng tỉ lệ.** Ô vuông to bằng nhau ở mọi nơi, để độ nét đều.
+
+**Đặt seam ở đâu?** Ở chỗ khó thấy: mặt sau, mặt đáy, cạnh sắc, chỗ hai chất liệu gặp nhau. Cắt vừa đủ để trải phẳng. Mỗi đường cắt là một chỗ hoa văn có thể lệch.
+
+| Vật | Cách nhanh nhất |
+| --- | --- |
+| Tường, sàn | **UV Projection** kiểu phẳng |
+| Vật nhiều chi tiết, dùng hoa văn lặp | **Automatic UV** |
+| Hộp bao bì, chai có nhãn, nhân vật | Tự cắt seam, rồi **UV Unwrap and Relax** |
+
+<Callout type="warning" title="Video hướng dẫn cũ có thể không còn khớp">
+Cinema 4D 2026.3 thay toàn bộ UV Editor và các công cụ UV đi kèm. Nếu video bạn xem có giao diện BodyPaint 3D cũ, tên nút và vị trí sẽ khác. Ý tưởng về seam và đảo thì vẫn vậy.
+</Callout>
+
+## Làm thử
+
+**Trải một chiếc lon**
+
+1. Tạo **Cylinder**, bấm <Kbd>C</Kbd> để chuyển thành polygon.
+2. Đổi sang layout **UVEdit** ở góc trên bên phải. Bạn sẽ thấy khung 3D và UV Editor cùng lúc.
+3. Sang chế độ **Edges**, chọn công cụ **Seam Selection**. Chọn vòng cạnh quanh nắp trên, rồi vòng cạnh quanh đáy.
+4. Chọn thêm **một** cạnh dọc thân lon, ở phía sau. Giống như rọc nhãn giấy ra khỏi lon. Lỡ chọn nhầm thì giữ <Kbd>Ctrl</Kbd> để bỏ.
+5. Chạy **UV Unwrap and Relax**. Kết quả là ba đảo: hai hình tròn và một dải chữ nhật.
+6. Gán vật liệu có ảnh ô vuông để kiểm tra. Ô nào không vuông là chỗ đó bị méo.
+7. Nếu các đảo xếp lãng phí chỗ, chạy **UV Packing**.
+
+<Callout type="tip" title="Hoa văn không cần UV">
+Gỗ, đá, bê tông thường dùng được kiểu chiếu ba hướng (triplanar) mà không phải trải gì. Chỉ trải UV khi hoa văn cần nằm đúng chỗ, như logo hay nhãn chai, hoặc khi vật bị biến dạng.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Ảnh ô vuông trên vật bị kéo thành những sọc dài. Nguyên nhân là gì?
+<Option id="a">Ảnh có độ phân giải quá thấp</Option>
+<Option id="b">Mặt đó chiếm quá ít chỗ trên bản UV theo một chiều</Option>
+<Option id="c">Vật liệu có roughness quá cao</Option>
+</Question>
+<Question kind="choice" answer="c">
+Bạn đặt nhãn cho chai nước. Seam dọc thân chai nên nằm ở đâu?
+<Option id="a">Chính giữa mặt trước</Option>
+<Option id="b">Vòng quanh giữa thân</Option>
+<Option id="c">Phía sau, chỗ hai mép nhãn gặp nhau</Option>
+</Question>
+<Question kind="choice" answer="a">
+Bạn đã đánh dấu seam rồi chạy Automatic UV, nhưng kết quả không theo seam. Vì sao?
+<Option id="a">Automatic UV bỏ qua seam, cần dùng UV Unwrap and Relax</Option>
+<Option id="b">Seam chỉ có tác dụng khi render</Option>
+<Option id="c">Phải đổi sang Points trước khi chạy</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,81 @@
+---
+title: "MoGraph nâng thêm: kết hợp Effector, thứ tự và trọng số"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Dùng nhiều Effector trên cùng một Cloner mà vẫn đoán trước được kết quả. Biết dùng **trọng số** để một Effector điều khiển Effector khác.
+
+## Xem
+
+Ba Effector cùng tác động lên một hàng khối. Bấm mũi tên để đổi thứ tự và xem hàng khối thay đổi.
+
+<EffectorSandbox />
+
+## Hiểu
+
+**Danh sách Effectors chạy từ trên xuống.** Mỗi Effector nhận kết quả của Effector phía trên rồi sửa tiếp, giống một dây chuyền: sơn trước rồi đánh bóng khác hẳn đánh bóng trước rồi sơn.
+
+| Loại thay đổi | Ví dụ | Thứ tự có quan trọng không? |
+| --- | --- | --- |
+| **Cộng thêm** | Plain nâng lên, Random xê dịch | Gần như không |
+| **Đặt lại** | Spline đưa khối lên đường cong | Có, nó ghi đè những gì phía trên |
+| **Đổi trọng số** | Step với Weight Transform | Có, chỉ ảnh hưởng Effector phía dưới |
+| **Làm mượt theo thời gian** | Delay | Có, phải nằm dưới Effector cần làm mượt |
+
+**Trọng số là gì?** Mỗi bản sao mang một con số cho biết nó nghe lời Effector tới đâu. Trọng số 0% thì đứng yên, 100% thì làm theo hoàn toàn. Một Effector có thể không di chuyển gì cả, chỉ đặt trọng số cho Effector sau dùng.
+
+**Trọng số hay Field?** Cả hai đều trả lời câu hỏi “mạnh ở đâu”. Tài liệu của Maxon khuyên dùng **Field** trước, vì nhìn thấy được trong khung nhìn và dễ kết hợp. Trọng số vẫn tiện khi muốn tô tay từng bản sao bằng **MoGraph Weightmap**.
+
+<Callout type="tip" title="Muốn chuyển động có độ nảy?">
+Thêm **Delay** Effector vào cuối danh sách và chọn kiểu **Spring**. Mọi bản sao sẽ vượt qua đích rồi lắng lại, không cần đặt thêm keyframe.
+</Callout>
+
+## Làm thử
+
+**Hàng khối loạn dần**
+
+1. Tạo **Cloner** kiểu Linear với 30 bản sao của một **Cube** nhỏ, xếp thành hàng ngang.
+2. Đang chọn Cloner, tạo **Random** Effector. Ở tab Parameter, đặt Position khoảng 80 cm mỗi trục.
+3. Đang chọn Cloner, tạo **Step** Effector. Ở tab Parameter, **tắt Scale** và mọi biến đổi khác, chỉ đặt **Weight Transform** là 100%.
+4. Mở tab **Effectors** của Cloner. Kéo Step lên **trên** Random. Đầu hàng gọn lại, cuối hàng vẫn loạn.
+5. Muốn nhìn thấy trọng số, vào tab **Transform** của Cloner, đổi **Display** sang **Weight**. Đỏ là 0%, vàng là 100%.
+
+**Cho mềm chuyển động**
+
+6. Đặt keyframe cho **Strength** của Random từ 0% lên 100% trong 20 khung hình.
+7. Thêm **Delay** xuống cuối danh sách, thử **Spring** và phát lại.
+
+<Callout type="warning" title="Không thấy khác gì?">
+Xem lại danh sách Effectors của Cloner. Effector đặt trọng số phải nằm trên Effector dùng trọng số. Mỗi Effector còn có một thanh trượt riêng ngay dưới danh sách, và giá trị này nhân với Strength của nó.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Bạn cần các khối nằm rải rác quanh một đường cong. Danh sách đang là Random rồi tới Spline, và khối nào cũng nằm khít trên đường. Sửa thế nào?
+<Option id="a">Tăng Strength của Random lên 200%</Option>
+<Option id="b">Thêm một Random nữa lên trên cùng</Option>
+<Option id="c">Kéo Random xuống dưới Spline</Option>
+</Question>
+<Question kind="choice" answer="a">
+Delay Effector nên nằm ở đâu?
+<Option id="a">Dưới các Effector mà nó cần làm mượt</Option>
+<Option id="b">Trên cùng, để chạy trước tiên</Option>
+<Option id="c">Ở đâu cũng được</Option>
+</Question>
+<Question kind="choice" answer="b">
+Một bản sao có trọng số 0%. Effector phía dưới dời các khối lên 100 cm. Bản sao này sẽ ra sao?
+<Option id="a">Lên đủ 100 cm</Option>
+<Option id="b">Đứng yên</Option>
+<Option id="c">Biến mất</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,96 @@
+---
+title: "Quản lý màu và ACES"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Gán đúng không gian màu cho từng loại texture, biết vì sao vùng sáng bị cháy bệt, và xuất file còn chỉnh tiếp được.
+
+## Xem
+
+Tăng **Phơi sáng** lên 3 EV và so hai bên. Đặt lại, rồi gán sai không gian màu cho quả cầu gạch.
+
+<ColorSandbox />
+
+## Hiểu
+
+Mỗi điểm ảnh đi qua ba chặng. Phần lớn lỗi màu là do sai ở một trong ba chặng này:
+
+| Chặng | Việc xảy ra | Lỗi hay gặp |
+| --- | --- | --- |
+| **Vào** | Texture được đổi về không gian render | Gán sai loại, vật liệu sai độ bóng |
+| **Tính** | Renderer cộng ánh sáng, giá trị có thể vượt xa 1 | Hiếm khi phải đụng tới |
+| **Ra** | Nén dải sáng rộng cho vừa màn hình | Quên nén, hoặc nén hai lần |
+
+**Vì sao phải nén?** Màn hình chỉ hiện từ 0 đến 1, còn bóng đèn trong cảnh có thể là 30. Cắt thẳng ở 1 thì vùng sáng thành mảng bệt và màu chói gắt. **View transform** như ACES uốn cong đoạn sáng, để màu nhạt dần về trắng như phim.
+
+**ACEScg** là không gian để tính toán, rộng hơn sRGB. **ACES SDR** là cách hiển thị ra màn hình. Hai thứ khác nhau dù cùng mang tên ACES.
+
+**Quy tắc gán texture,** dùng được cho hầu hết trường hợp:
+
+| Texture | Không gian màu |
+| --- | --- |
+| Ảnh màu JPG, PNG | **sRGB** |
+| HDRI, ảnh màu EXR | **Scene-linear Rec.709-sRGB** |
+| Roughness, metalness, normal, displacement | **Raw** |
+
+Cách nhớ: ảnh **để ngắm** thì là màu, ảnh **để đo** thì là Raw.
+
+<Callout type="warning" title="Lỗi khó thấy nhất">
+Ảnh roughness bị gán sRGB sẽ làm vật bóng hơn hẳn mà không có thông báo nào. Nếu vật liệu tải về trông bóng hoặc gồ ghề lạ thường, hãy kiểm tra không gian màu trước khi chỉnh thông số.
+</Callout>
+
+## Làm thử
+
+<Engine name="redshift">
+
+1. Mở phần quản lý màu trong Render Settings. Mặc định đã là **ACEScg** để tính và **ACES 2.0 SDR-video** để hiển thị. Người mới giữ nguyên là tốt.
+2. **Display** đặt theo màn hình của bạn, thường là sRGB.
+3. Chọn từng texture và xem ô **Color Space**. Redshift đoán theo tên file và có thể đoán sai, nhất là với roughness và normal.
+4. Xuất ảnh dùng ngay: chọn PNG hoặc JPG và **bật** Bake View Transform.
+5. Xuất để hậu kỳ: chọn **OpenEXR** 16 bit và **tắt** Bake View Transform. Khi ghép, dùng lại đúng view transform đã xem trong Redshift.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Cách đơn giản nhất: trong **Octane Camera Tag**, mở **Camera Imager**, bật Camera Imager, rồi bật **ACES Tone Mapping**. Không cần file cấu hình nào.
+2. Xuất PNG 8 hoặc 16 bit. Màu đã được **ghi chết** vào ảnh: muốn đổi thì phải render lại.
+3. Đừng bật tùy chọn này nếu bạn đã cài ACES bằng file OCIO ở thẻ **Color Management** trong cài đặt Live Viewer. Hai cách không dùng chung.
+4. Phần tài liệu ACES và OCIO nâng cao của Octane đang được viết lại. Nếu cần EXR cho hậu kỳ, hãy thử với một khung hình trước khi render cả cảnh.
+
+</Engine>
+
+<Callout type="tip" title="Màu logo bị lệch?">
+Nén sáng làm đổi mọi màu, kể cả màu thương hiệu. Với logo phẳng, cách chắc nhất là ghép logo ở hậu kỳ, sau bước hiển thị.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Bạn nạp ảnh “wood_normal.png”. Chọn không gian màu nào?
+<Option id="a">sRGB, vì là file PNG</Option>
+<Option id="b">Raw, vì là số liệu chứ không phải màu</Option>
+<Option id="c">ACEScg, vì đang render bằng ACES</Option>
+</Question>
+<Question kind="choice" answer="c">
+Bóng đèn neon xanh lam hiện thành một mảng xanh bệt, không có chuyển sắc. Nguyên nhân dễ gặp nhất?
+<Option id="a">Đèn quá yếu</Option>
+<Option id="b">Render thiếu mẫu</Option>
+<Option id="c">Ảnh đang hiển thị mà không nén vùng sáng</Option>
+</Question>
+<Question kind="choice" answer="a">
+Bạn sẽ chỉnh màu tiếp ở phần mềm khác. Xuất thế nào?
+<Option id="a">EXR 16 bit, không ghi view transform vào ảnh</Option>
+<Option id="b">PNG 8 bit, có ghi view transform</Option>
+<Option id="c">JPG chất lượng cao nhất</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

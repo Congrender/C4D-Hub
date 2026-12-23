@@ -1,0 +1,83 @@
+---
+title: "Keyframe và Timeline"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Đặt được hai khóa cho một vật chuyển động, rồi chỉnh **F-Curve** để vật có trọng lượng thay vì trôi đều như máy.
+
+## Xem
+
+Bấm **Phát** với từng kiểu nội suy. Hai quả bóng đi cùng quãng đường trong cùng thời gian, chỉ khác nhịp. Sau đó tự kéo hai chấm trắng.
+
+<CurveSandbox />
+
+## Hiểu
+
+**Keyframe** ghi lại một giá trị tại một thời điểm. Bạn đặt điểm đầu và điểm cuối, Cinema 4D tự điền mọi khung ở giữa. Việc điền đó gọi là **nội suy**.
+
+**Đọc F-Curve bằng một câu:** càng dốc càng nhanh, nằm ngang là đứng yên.
+
+| Kiểu | Vật chuyển động thế nào | Dùng khi |
+| --- | --- | --- |
+| **Linear** | Tốc độ không đổi | Máy móc, vật xoay liên tục |
+| **Spline** | Nhanh chậm theo tay nắm | Hầu hết mọi chuyển động |
+| **Step** | Đứng yên rồi nhảy | Bật tắt đèn, stop motion |
+
+**Ease In và Ease Out dễ nhầm.** Trong Cinema 4D, tên gọi tính theo **khóa**. Ease In làm êm phần đi **vào** khóa, tức là dừng lại nhẹ nhàng. Ease Out làm êm phần **rời** khóa, tức là khởi hành nhẹ nhàng. Nhiều phần mềm web đặt tên ngược lại.
+
+**Track** là tất cả khóa của một thuộc tính, như Position Y. Mỗi track có một F-Curve riêng, nên bạn chỉnh được độ cao mà không đụng tới chiều ngang.
+
+| Việc | Phím |
+| --- | --- |
+| Ghi khóa cho vật đang chọn | <Kbd>F9</Kbd> |
+| Bật hoặc tắt Autokeying | <Kbd>Ctrl</Kbd> + <Kbd>F9</Kbd> |
+| Phát hoặc dừng | <Kbd>F8</Kbd> |
+| Mở Timeline | <Kbd>Shift</Kbd> + <Kbd>F3</Kbd> |
+| Đổi giữa Dope Sheet và F-Curve (trong Timeline) | <Kbd>Tab</Kbd> |
+
+## Làm thử
+
+**Quả bóng nảy**
+
+1. Tạo một **Sphere**. Ở khung 0, dời lên cao 200 cm rồi bấm <Kbd>F9</Kbd>.
+2. Tới khung 15, dời xuống sát sàn, bấm <Kbd>F9</Kbd>. Tới khung 30, dời lên lại 200 cm, bấm <Kbd>F9</Kbd>.
+3. Phát thử (<Kbd>F8</Kbd>). Bóng chạm sàn quá êm, như rơi xuống đệm.
+4. Mở Timeline (<Kbd>Shift</Kbd> + <Kbd>F3</Kbd>), bấm <Kbd>Tab</Kbd> để sang F-Curve, chọn track **Position Y**.
+5. Chọn khóa ở giữa. Giữ <Kbd>Shift</Kbd> và kéo một tay nắm để tách đôi, rồi dựng cả hai tay nắm thành hình chữ **V** nhọn. Giờ bóng đập mạnh xuống sàn rồi bật lên.
+6. Muốn bóng nảy mãi, chọn track và đặt **After** thành **Repeat**.
+
+<Callout type="warning" title="Autokeying bật mà không ghi gì?">
+Autokeying cần có sẵn track. Bấm <Kbd>F9</Kbd> một lần để tạo khóa đầu tiên, từ đó mọi thay đổi mới tự được ghi. Khi Autokeying đang bật, khung nhìn có viền đỏ. Nhớ tắt khi làm xong, nếu không mọi lần dời vật đều thành khóa.
+</Callout>
+
+<Callout type="tip" title="Ít khóa hơn thì dễ sửa hơn">
+Hãy chỉnh đường cong trước khi nghĩ tới việc thêm khóa. Hai khóa với đường cong tốt thường đẹp hơn mười khóa.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="keys" answer="F9">
+Bấm phím ghi khóa cho vật đang chọn.
+</Question>
+<Question kind="choice" answer="b">
+Trên F-Curve của Position X, đoạn giữa hai khóa nằm ngang hoàn toàn. Vật đang làm gì?
+<Option id="a">Chạy với tốc độ đều</Option>
+<Option id="b">Đứng yên</Option>
+<Option id="c">Chạy nhanh nhất</Option>
+</Question>
+<Question kind="choice" answer="c">
+Chiếc xe cần dừng êm ở khóa cuối. Áp dụng gì cho khóa đó?
+<Option id="a">Step</Option>
+<Option id="b">Ease Out</Option>
+<Option id="c">Ease In</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

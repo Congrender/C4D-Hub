@@ -1,0 +1,97 @@
+---
+title: "Camera: khung hình và chuyển động máy"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Chọn tiêu cự có chủ đích, đặt đúng điểm nét, và điều khiển độ mờ của phông nền.
+
+## Xem
+
+Kéo **Focal Length** từ 18 tới 135 mm. Nhân vật giữ nguyên kích thước, nhưng hàng cột phía sau đổi hẳn. Sau đó hạ khẩu độ xuống f/1.4.
+
+<CameraSandbox />
+
+## Hiểu
+
+Ba con số quyết định phần lớn tấm hình:
+
+| Câu hỏi | Tham số | Nhớ nhanh |
+| --- | --- | --- |
+| Lấy bao nhiêu cảnh vào hình? | **Tiêu cự** | Số nhỏ thì rộng, số lớn thì hẹp |
+| Nét ở đâu? | **Khoảng lấy nét** | Đo từ máy tới vật |
+| Mờ nhiều hay ít? | **Khẩu độ** (f/) | Số **nhỏ** thì mờ **nhiều** |
+
+**Vì sao ống dài làm phông “gần lại”?** Tiêu cự chỉ cắt khung rộng hay hẹp. Thứ làm phối cảnh thay đổi là **khoảng cách máy**. Dùng ống 135 mm, bạn phải lùi rất xa để giữ nguyên cỡ nhân vật. Khi đó khoảng cách từ máy tới nhân vật và tới phông gần bằng nhau, nên chúng trông gần nhau. Chọn **Máy đứng yên** trong sandbox để tách hai chuyện này.
+
+| Tiêu cự | Cảm giác | Hay dùng cho |
+| --- | --- | --- |
+| 18–28 mm | Rộng, sâu, dễ méo ở mép | Nội thất, cảnh hoành tráng |
+| 35–50 mm | Tự nhiên | Kể chuyện, cảnh đời thường |
+| 85–135 mm | Gọn, phông mờ mịn | Sản phẩm, chân dung |
+
+<Callout type="warning" title="Kích thước cảnh phải thật">
+Độ mờ được tính theo kích thước thật. Chiếc nhẫn dựng to 2 mét sẽ gần như không có phông mờ. Trước khi chỉnh khẩu độ, hãy xem vật có đúng cỡ ngoài đời không.
+</Callout>
+
+## Làm thử
+
+1. Từ menu **Create**, tạo một camera thường (Standard).
+2. Ở menu **Cameras** của khung nhìn, mở **Use Camera** và chọn camera vừa tạo. Từ giờ, xoay khung nhìn là đang di chuyển camera.
+3. Chọn tiêu cự 85 mm, rồi lùi máy ra cho vật vừa khung.
+4. Lấy nét và làm mờ phông:
+
+<Engine name="redshift">
+
+- Ở tab **Optical**, bật **Bokeh**. Chưa bật thì khẩu độ không làm mờ gì cả.
+- Bấm biểu tượng chọn điểm bên cạnh **Focus Distance**, rồi bấm vào vật cần nét trong khung nhìn.
+- Vật có di chuyển? Kéo nó vào ô **Object**, máy sẽ tự bám nét theo. Bản 2027 có thêm **Auto Focus Distance**, luôn lấy nét vào giữa khung hình.
+- Hạ **Aperture (f/#)** xuống khoảng 2.8.
+- **Exposure Type** quyết định khẩu độ có làm ảnh sáng lên không. **EV only** thì không, dễ dùng hơn cho người mới. **Filmic** thì có, giống máy ảnh thật.
+
+</Engine>
+
+<Engine name="octane">
+
+- Trong **Octane Camera Tag**, chọn kiểu **Thin Lens** và mở phần Depth of Field.
+- Tắt **Auto Focus**, vì mặc định đang bật và luôn nét ở giữa hình.
+- Trong Live Viewer, giữ <Kbd>Ctrl</Kbd> và bấm chuột giữa vào chỗ cần nét.
+- Tăng **Aperture** để mờ nhiều hơn. Ở Octane đây là bán kính lỗ mở tính bằng cm, nên số **lớn** thì mờ nhiều, **ngược** với F-Stop. Đặt bằng 0 thì cả cảnh đều nét.
+
+</Engine>
+
+5. Đặt hai keyframe cho vị trí camera cách nhau 60 khung hình, rồi dùng Ease Ease. Máy đẩy vào thật chậm thường đẹp hơn máy bay lượn.
+
+<Callout type="tip" title="Nhiều góc máy trong một cảnh">
+Dùng **Stage** để cắt từ camera này sang camera khác. Dùng tag **Camera Morph** để chuyển mượt giữa các camera.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Bạn muốn phông nền sau chai nước hoa mờ hẳn. Chọn f/ nào?
+<Option id="a">f/1.4</Option>
+<Option id="b">f/8</Option>
+<Option id="c">f/16</Option>
+</Question>
+<Question kind="choice" answer="c">
+Đổi ống 24 mm sang 100 mm và lùi máy để giữ cỡ nhân vật. Ngọn núi phía sau sẽ thế nào?
+<Option id="a">Nhỏ lại và xa hơn</Option>
+<Option id="b">Không đổi</Option>
+<Option id="c">To hơn, như tiến sát lại</Option>
+</Question>
+<Question kind="choice" answer="b">
+Khẩu độ đã là f/1.4 nhưng ảnh vẫn nét từ đầu tới cuối. Kiểm tra gì trước?
+<Option id="a">Số lượng đèn trong cảnh</Option>
+<Option id="b">Hiệu ứng mờ đã bật chưa và vật có đúng kích thước thật không</Option>
+<Option id="c">Độ phân giải của ảnh xuất ra</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

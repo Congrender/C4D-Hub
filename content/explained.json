@@ -725,5 +725,304 @@
   "lessons": [
    "L1.4"
   ]
+ },
+ {
+  "id": "c4d-step",
+  "name": "Step",
+  "what": "Effector tăng dần tác động từ bản sao đầu tới bản sao cuối.",
+  "when": [
+   "Làm cầu thang, hàng cột cao dần.",
+   "Đặt trọng số tăng dần cho Effector phía sau."
+  ],
+  "params": [
+   [
+    "Spline",
+    "Đường cong quyết định tăng nhanh hay chậm ở từng đoạn."
+   ],
+   [
+    "Step Gap",
+    "Gộp các bản sao thành từng bậc."
+   ],
+   [
+    "Weight Transform",
+    "Đặt trọng số cho các Effector nằm dưới."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trọng số không có tác dụng",
+    "Step phải nằm trên Effector cần dùng trọng số đó."
+   ]
+  ],
+  "related": [
+   "c4d-randomize",
+   "c4d-delay-effectors",
+   "c4d-mograph-weightmap"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-delay-effectors",
+  "name": "Delay",
+  "what": "Effector làm mượt và trì hoãn tác động của các Effector khác theo thời gian.",
+  "when": [
+   "Cho bản sao dừng lại mềm mại.",
+   "Tạo độ nảy bằng kiểu Spring mà không cần keyframe."
+  ],
+  "params": [
+   [
+    "Spring",
+    "Kiểu lò xo: vượt qua đích rồi lắng lại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy độ trễ",
+    "Delay phải nằm dưới các Effector cần làm mượt trong danh sách."
+   ]
+  ],
+  "related": [
+   "c4d-step",
+   "c4d-randomize",
+   "c4d-delay"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-mograph-weightmap",
+  "name": "MoGraph Weightmap",
+  "what": "Tag lưu trọng số tô tay cho từng bản sao.",
+  "when": [
+   "Chọn vùng bị tác động bằng cọ, có chuyển mềm ở mép."
+  ],
+  "params": [],
+  "pitfalls": [
+   [
+    "Tô xong nhưng Effector không đổi",
+    "Kéo tag vào ô Selection ở tab Effector của Effector đó."
+   ]
+  ],
+  "related": [
+   "c4d-step",
+   "c4d-spherical-field"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-camera-morph",
+  "name": "Camera Morph",
+  "what": "Tag chuyển mượt giữa nhiều camera.",
+  "when": [
+   "Đi qua nhiều góc máy mà không phải vẽ đường bay."
+  ],
+  "params": [],
+  "pitfalls": [],
+  "related": [
+   "rs-redshift-camera"
+  ],
+  "pair": "",
+  "lessons": [
+   "L1.9"
+  ]
+ },
+ {
+  "id": "rs-redshift-camera",
+  "name": "Redshift Camera",
+  "what": "Camera riêng của Redshift: gộp ống kính, phơi sáng, độ mờ và chỉnh màu vào một đối tượng.",
+  "when": [
+   "Mọi cảnh mới render bằng Redshift."
+  ],
+  "params": [
+   [
+    "Bokeh",
+    "Công tắc cho độ mờ. Tắt thì khẩu độ không làm mờ gì."
+   ],
+   [
+    "Focus Distance",
+    "Khoảng cách tới mặt phẳng nét. Có nút chọn điểm trực tiếp trong khung nhìn."
+   ],
+   [
+    "Aperture (f/#)",
+    "Số nhỏ thì mờ nhiều."
+   ],
+   [
+    "Exposure Type",
+    "EV only: khẩu độ chỉ đổi độ mờ. Filmic: khẩu độ, ISO và màn trập đổi cả độ sáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạ khẩu độ mà phông vẫn nét",
+    "Bật Bokeh, rồi kiểm tra vật có đúng kích thước thật không."
+   ],
+   [
+    "Cảnh cũ dùng Redshift Camera Tag",
+    "Tag này đã được thay thế. Dùng nút chuyển đổi trong Project Settings, đừng trộn hai loại trong một cảnh."
+   ]
+  ],
+  "related": [
+   "c4d-camera-morph",
+   "rs-physical-light"
+  ],
+  "pair": "oc-thinlens",
+  "lessons": [
+   "L1.9",
+   "L2.1"
+  ]
+ },
+ {
+  "id": "oc-thinlens",
+  "name": "Thinlens",
+  "what": "Kiểu camera thông dụng nhất của Octane, dùng cho phần lớn cảnh.",
+  "when": [
+   "Ảnh sản phẩm, nhân vật, nội thất thông thường."
+  ],
+  "params": [
+   [
+    "Auto Focus",
+    "Bật sẵn, luôn nét ở giữa hình."
+   ],
+   [
+    "Aperture",
+    "Bán kính lỗ mở, tính bằng cm. Số lớn thì mờ nhiều, bằng 0 thì nét hết."
+   ],
+   [
+    "F-Stop",
+    "Đi ngược với Aperture: số nhỏ thì mờ nhiều."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bấm chọn điểm nét nhưng máy vẫn nét ở giữa",
+    "Tắt Auto Focus trước."
+   ]
+  ],
+  "related": [
+   "oc-camera-imager",
+   "oc-octane-area-targeted-area-light"
+  ],
+  "pair": "rs-redshift-camera",
+  "lessons": [
+   "L1.9"
+  ]
+ },
+ {
+  "id": "oc-camera-imager",
+  "name": "Camera Imager",
+  "what": "Phần xử lý ảnh sau khi tính sáng: phơi sáng, nén vùng sáng, đường cong màu, LUT.",
+  "when": [
+   "Chỉnh sáng tối cả ảnh mà không đụng tới đèn.",
+   "Bật nhanh ACES để xuất PNG."
+  ],
+  "params": [
+   [
+    "Exposure",
+    "Độ sáng của cả ảnh."
+   ],
+   [
+    "Highlight Compression",
+    "Nén vùng cháy sáng."
+   ],
+   [
+    "ACES Tone Mapping",
+    "Áp ACES có sẵn, không cần file OCIO."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Màu bị nén hai lần",
+    "Đừng bật ACES Tone Mapping khi đã cấu hình ACES ở thẻ Color Management."
+   ]
+  ],
+  "related": [
+   "oc-thinlens"
+  ],
+  "pair": "",
+  "lessons": [
+   "L2.1",
+   "L2.4"
+  ]
+ },
+ {
+  "id": "rs-physical-light",
+  "name": "Physical Light",
+  "what": "Đèn đa năng của Redshift: Area, Point, Spot, Infinite và nhiều kiểu khác.",
+  "when": [
+   "Đèn chính, đèn phụ, đèn viền trong hầu hết cảnh."
+  ],
+  "params": [
+   [
+    "Exposure (EV)",
+    "Mỗi 1.0 là gấp đôi độ sáng."
+   ],
+   [
+    "Units",
+    "Lumens, Watts: tổng lượng sáng, không đổi theo cỡ đèn. Nits, Radiance: đèn to thì sáng hơn."
+   ],
+   [
+    "Normalize Intensity",
+    "Với đơn vị Image: bật để đổi cỡ đèn mà không đổi độ sáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phóng to đèn thì cảnh cháy",
+    "Chọn đơn vị theo tổng lượng, hoặc bật Normalize Intensity."
+   ]
+  ],
+  "related": [
+   "rs-dome-light",
+   "rs-portal-light",
+   "rs-redshift-camera"
+  ],
+  "pair": "oc-octane-area-targeted-area-light",
+  "lessons": [
+   "L2.1"
+  ]
+ },
+ {
+  "id": "oc-octane-area-targeted-area-light",
+  "name": "Octane Area & Targeted Area Light",
+  "what": "Đèn mặt phẳng, loại dùng nhiều nhất trong Octane. Bản Targeted tự quay về phía một đối tượng.",
+  "when": [
+   "Đèn chính, đèn phụ, đèn viền trong hầu hết cảnh."
+  ],
+  "params": [
+   [
+    "Power",
+    "Độ mạnh, tính bằng watt."
+   ],
+   [
+    "Temperature",
+    "Màu đèn theo độ Kelvin: thấp thì ấm, cao thì lạnh."
+   ],
+   [
+    "Surface Brightness",
+    "Bật thì đèn càng to càng sáng. Tắt thì độ sáng giữ nguyên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thấy đèn hiện trong ảnh",
+    "Đèn Octane mặc định hiện trước máy ảnh. Chỉnh ở thẻ Visibility của Octane Light Tag."
+   ]
+  ],
+  "related": [
+   "oc-hdr-texture-environment",
+   "oc-thinlens"
+  ],
+  "pair": "rs-physical-light",
+  "lessons": [
+   "L2.1"
+  ]
  }
 ]
