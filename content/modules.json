@@ -1,0 +1,50 @@
+[
+ {
+  "id": "M1",
+  "level": "intro",
+  "title": {
+   "vi": "Nền tảng Cinema 4D",
+   "en": "Cinema 4D foundations"
+  },
+  "blurb": {
+   "vi": "Từ giao diện tới MoGraph: đủ để tự dựng và làm chuyển động một cảnh đơn giản.",
+   "en": "From the interface to MoGraph."
+  }
+ },
+ {
+  "id": "M2",
+  "level": "basic",
+  "title": {
+   "vi": "Nguyên lý render",
+   "en": "Rendering principles"
+  },
+  "blurb": {
+   "vi": "Ánh sáng, vật liệu, nhiễu và màu. Đúng với mọi renderer, học một lần.",
+   "en": "Light, materials, noise and colour, for any renderer."
+  }
+ },
+ {
+  "id": "M3",
+  "level": "intermediate",
+  "title": {
+   "vi": "Renderer bạn chọn",
+   "en": "Your renderer"
+  },
+  "blurb": {
+   "vi": "Mỗi bài có bản Redshift và bản Octane. Nút Renderer trên thanh trên quyết định bản nào hiện ra.",
+   "en": "Each lesson has a Redshift and an Octane version."
+  }
+ },
+ {
+  "id": "M4",
+  "level": "advanced",
+  "title": {
+   "vi": "Dự án",
+   "en": "Projects"
+  },
+  "blurb": {
+   "vi": "Sáu dự án trọn vẹn, từ cảnh trống tới ảnh hoặc clip hoàn chỉnh.",
+   "en": "Six complete projects."
+  }
+ }
+]

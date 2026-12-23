@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { DocLink, SrcTag, Verified } from "@/components/bits";
+import Icon from "@/components/Icon";
+import { catalogRows, catTypes, explained, getLessons } from "@/lib/content";
+import { docUrl } from "@/lib/app";
+import type { Lang } from "@/lib/types";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => explained.map((e) => ({ id: e.id }));
+const row = (id: string) => catalogRows().find((r) => r[0] === id)!;
+export async function generateMetadata({ params }: PageProps<"/[lang]/catalog/[id]">): Promise<Metadata> { const { id } = await params; return { title: row(id)[3], description: explained.find((e) => e.id === id)!.what }; }
+const h2 = "text-[20px] font-bold leading-7";
+export default async function Page({ params }: PageProps<"/[lang]/catalog/[id]">) {
+  const { lang: l, id } = await params; const lang = l as Lang;
+  const e = explained.find((x) => x.id === id)!; const [, src, ty, name, crumb, path] = row(id); const type = catTypes.find((x) => x.id === ty)!;
+  const pair = e.pair ? row(e.pair) : null; const has = (x: string) => explained.some((y) => y.id === x);
+  const lessons = getLessons(lang).filter((x) => e.lessons.includes(x.id) && x.hasContent);
+  return (
+    <article className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="min-w-0 space-y-8">
+        <header>
+          <nav aria-label="Đường dẫn" className="text-sm text-muted"><Link href={`/${lang}/catalog/`} className="hover:text-ink">Danh mục</Link> › <Link href={`/${lang}/catalog/#${ty}`} className="hover:text-ink">{type.title.vi}</Link></nav>
+          <div className="mt-3 flex items-start gap-4"><span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-accent-soft"><Icon name={type.icon} size={28} className="text-accent-ink" /></span>
+            <div className="min-w-0"><h1 className="text-[28px] font-extrabold leading-9 tracking-tight sm:text-[32px]">{name}</h1><p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1"><SrcTag src={src} /><span className="text-[13px] text-muted">{crumb}</span></p></div></div>
+          <p className="mt-5 max-w-[65ch] text-lg leading-8">{e.what}</p>
+          <p className="mt-3"><Verified status="docs" /></p>
+        </header>
+        <section><h2 className={h2}>Dùng khi nào</h2><ul className="mt-2 list-disc space-y-1.5 pl-5">{e.when.map((x) => <li key={x}>{x}</li>)}</ul></section>
+        {e.params.length > 0 && <section><h2 className={h2}>Tham số nên biết trước</h2><dl className="mt-3 divide-y divide-line rounded-lg border border-line bg-raised">{e.params.map(([k, v]) => <div key={k} className="grid gap-1 p-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4"><dt className="font-semibold">{k}</dt><dd className="m-0 text-ink/85">{v}</dd></div>)}</dl></section>}
+        {e.pitfalls.length > 0 && <section><h2 className={h2}>Khi không như ý</h2><div className="mt-3 space-y-2">{e.pitfalls.map(([a, b]) => <div key={a} className="rounded-lg bg-warning-soft p-4"><p className="font-semibold">{a}</p><p>{b}</p></div>)}</div></section>}
+      </div>
+      <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+        <DocLink src={src} path={path} className="block rounded-md bg-accent px-4 py-2.5 text-center font-semibold text-on-accent [&>svg]:text-on-accent">Đọc trang gốc</DocLink>
+        {pair && <section className="rounded-lg border border-line bg-raised p-4"><h2 className="text-sm font-semibold">Gần tương đương ở {pair[1] === "rs" ? "Redshift" : "Octane"}</h2>{has(pair[0]) ? <Link href={`/${lang}/catalog/${pair[0]}/`} className="mt-1 block text-link underline">{pair[3]}</Link> : <a href={docUrl(pair[1], pair[5])} target="_blank" rel="noopener" className="mt-1 block text-link underline">{pair[3]}</a>}<p className="mt-1 text-[13px] leading-5 text-muted">Cùng mục đích, tham số không giống hệt.</p></section>}
+        {lessons.length > 0 && <section className="rounded-lg border border-line bg-raised p-4"><h2 className="text-sm font-semibold">Học trong bài</h2>{lessons.map((x) => <Link key={x.id} href={`/${lang}/lessons/${x.id}/`} className="mt-1 block text-link underline">{x.id.slice(1)}. {x.title[lang]}</Link>)}</section>}
+        {e.related.length > 0 && <section className="rounded-lg border border-line bg-raised p-4"><h2 className="text-sm font-semibold">Liên quan</h2><ul className="mt-1 space-y-1">{e.related.map((x) => <li key={x}><Link href={`/${lang}/catalog/${x}/`} className="text-link underline">{row(x)[3]}</Link></li>)}</ul></section>}
+      </aside>
+    </article>
+  );
+}

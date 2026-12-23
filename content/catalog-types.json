@@ -1,0 +1,155 @@
+[
+ {
+  "id": "primitive",
+  "scope": "c4d",
+  "icon": "Box",
+  "title": {
+   "vi": "Khối cơ bản",
+   "en": "Khối cơ bản"
+  }
+ },
+ {
+  "id": "spline",
+  "scope": "c4d",
+  "icon": "PenTool",
+  "title": {
+   "vi": "Spline",
+   "en": "Spline"
+  }
+ },
+ {
+  "id": "generator",
+  "scope": "c4d",
+  "icon": "Boxes",
+  "title": {
+   "vi": "Generator",
+   "en": "Generator"
+  }
+ },
+ {
+  "id": "deformer",
+  "scope": "c4d",
+  "icon": "Shapes",
+  "title": {
+   "vi": "Deformer",
+   "en": "Deformer"
+  }
+ },
+ {
+  "id": "effector",
+  "scope": "c4d",
+  "icon": "Sparkles",
+  "title": {
+   "vi": "Effector",
+   "en": "Effector"
+  }
+ },
+ {
+  "id": "field",
+  "scope": "c4d",
+  "icon": "Target",
+  "title": {
+   "vi": "Field",
+   "en": "Field"
+  }
+ },
+ {
+  "id": "tag",
+  "scope": "c4d",
+  "icon": "Link2",
+  "title": {
+   "vi": "Tag",
+   "en": "Tag"
+  }
+ },
+ {
+  "id": "tool",
+  "scope": "c4d",
+  "icon": "Hammer",
+  "title": {
+   "vi": "Công cụ lưới và spline",
+   "en": "Công cụ lưới và spline"
+  }
+ },
+ {
+  "id": "sim",
+  "scope": "c4d",
+  "icon": "Atom",
+  "title": {
+   "vi": "Mô phỏng",
+   "en": "Mô phỏng"
+  }
+ },
+ {
+  "id": "node",
+  "scope": "c4d",
+  "icon": "Network",
+  "title": {
+   "vi": "Node của Cinema 4D",
+   "en": "Node của Cinema 4D"
+  }
+ },
+ {
+  "id": "material",
+  "scope": "render",
+  "icon": "Palette",
+  "title": {
+   "vi": "Vật liệu",
+   "en": "Vật liệu"
+  }
+ },
+ {
+  "id": "texture",
+  "scope": "render",
+  "icon": "Layers",
+  "title": {
+   "vi": "Texture và node shader",
+   "en": "Texture và node shader"
+  }
+ },
+ {
+  "id": "light",
+  "scope": "render",
+  "icon": "Lightbulb",
+  "title": {
+   "vi": "Đèn và môi trường",
+   "en": "Đèn và môi trường"
+  }
+ },
+ {
+  "id": "camera",
+  "scope": "render",
+  "icon": "Aperture",
+  "title": {
+   "vi": "Camera",
+   "en": "Camera"
+  }
+ },
+ {
+  "id": "volume",
+  "scope": "render",
+  "icon": "Compass",
+  "title": {
+   "vi": "Volume và medium",
+   "en": "Volume và medium"
+  }
+ },
+ {
+  "id": "render",
+  "scope": "render",
+  "icon": "SlidersHorizontal",
+  "title": {
+   "vi": "Thiết lập render",
+   "en": "Thiết lập render"
+  }
+ },
+ {
+  "id": "aov",
+  "scope": "render",
+  "icon": "Film",
+  "title": {
+   "vi": "AOV",
+   "en": "AOV"
+  }
+ }
+]

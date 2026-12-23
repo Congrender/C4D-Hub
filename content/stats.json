@@ -1,0 +1,32 @@
+{
+ "manual": {
+  "c4d": 7496,
+  "rs": 237,
+  "oc": 312
+ },
+ "catalog": 1140,
+ "types": {
+  "tag": 66,
+  "node": 530,
+  "spline": 15,
+  "primitive": 18,
+  "generator": 34,
+  "deformer": 32,
+  "field": 40,
+  "tool": 84,
+  "sim": 48,
+  "effector": 17,
+  "render": 15,
+  "camera": 25,
+  "light": 23,
+  "material": 31,
+  "texture": 133,
+  "volume": 14,
+  "aov": 15
+ },
+ "src": {
+  "c4d": 884,
+  "rs": 127,
+  "oc": 129
+ }
+}

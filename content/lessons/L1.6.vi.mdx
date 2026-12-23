@@ -1,0 +1,89 @@
+---
+title: "Cloner, Effector và Field: một vật thành cả trăm"
+verified: docs
+checked: "2026-12-23"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Biến một khối Cube thành một tấm lưới biết gợn sóng: nhân bản bằng **Cloner**, đẩy bản sao lên bằng **Plain Effector**, và giới hạn vùng bị đẩy bằng **Spherical Field**.
+
+## Xem
+
+Kéo thử các thanh trượt. Quả cầu là Field: khối nào nằm trong cầu thì bị Effector tác động, càng gần tâm càng mạnh.
+
+<ClonerSandbox />
+
+## Hiểu
+
+Ba thành phần, ba việc khác nhau:
+
+| Thành phần | Trả lời câu hỏi | Ví dụ |
+| --- | --- | --- |
+| **Cloner** | Bao nhiêu bản sao, xếp thế nào? | Lưới 12 × 12 |
+| **Effector** | Bản sao bị thay đổi gì? | Dời lên 150 cm |
+| **Field** | Thay đổi ở đâu, mạnh tới mức nào? | Mạnh nhất ở tâm quả cầu |
+
+Hãy hình dung một dàn đèn sân khấu. Cloner là giá treo xếp đèn thành hàng. Effector là lệnh “nâng lên”. Field là vùng đèn rọi: chỉ người đứng trong vùng sáng mới nghe lệnh.
+
+**Vì sao không đặt keyframe cho từng khối?** Với 144 khối, bạn chỉ cần di chuyển một Field. Đổi số lượng bản sao, chuyển động vẫn đúng.
+
+<Callout type="warning" title="Lỗi hay gặp nhất">
+Vật cần nhân bản phải là **con** của Cloner. Field thì ngược lại: phải nằm trong **danh sách Fields** của Effector, đặt làm con trong Object Manager không có tác dụng.
+</Callout>
+
+## Làm thử
+
+1. Tạo một **Cube**, thu nhỏ kích thước còn khoảng 40 cm mỗi cạnh.
+2. Tạo **Cloner**, rồi kéo Cube vào trong Cloner ở Object Manager.
+3. Chọn Cloner, ở tab Object đổi **Mode** sang **Grid**. Đặt lưới 12 × 1 × 12 và giãn khoảng cách để các khối không chạm nhau.
+4. **Vẫn đang chọn Cloner**, tạo **Plain** Effector. Vì Cloner đang được chọn, Plain tự vào danh sách Effectors của nó.
+5. Ở tab Parameter của Plain, bật Position và đặt P.Y khoảng 150 cm. Cả tấm lưới nhô lên, vì chưa có Field nào giới hạn.
+6. Mở tab **Fields** của Plain, thêm **Spherical Field**. Giờ chỉ vùng trong quả cầu nhô lên.
+7. Đặt keyframe cho vị trí của Spherical Field để nó chạy ngang tấm lưới.
+
+<Callout type="tip" title="Thử thêm">
+Thêm **Random Effector** sau Plain để các khối xoay lệch nhau. Đổi thứ tự hai Effector trong danh sách và xem kết quả khác đi thế nào.
+</Callout>
+
+### Chiếu sáng để xem kết quả
+
+<Engine name="redshift">
+
+Thêm **Dome Light** của Redshift và gắn một ảnh HDR để có ánh sáng nền. Gán **Standard Material** cho Cube: mọi bản sao dùng chung vật liệu này.
+
+</Engine>
+
+<Engine name="octane">
+
+Từ Live Viewer, tạo **HDR Environment** và nạp một ảnh HDR. Gán **Universal Material** cho Cube. Nhớ hạ **Metallic** về 0.0 nếu muốn bề mặt nhựa, vì mặc định là 1.0.
+
+</Engine>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Bạn thêm Plain Effector và cả tấm lưới cùng nhô lên. Cần làm gì để chỉ một vùng nhô lên?
+<Option id="a">Giảm số bản sao của Cloner</Option>
+<Option id="b">Thêm một Field vào danh sách Fields của Plain</Option>
+<Option id="c">Đặt một Field làm con của Cloner</Option>
+</Question>
+<Question kind="choice" answer="c">
+Cảnh có hàng chục nghìn bụi cỏ nhân bản và máy rất chậm. Nên đổi thiết lập nào trước?
+<Option id="a">Mode từ Grid sang Honeycomb</Option>
+<Option id="b">Clones từ Iterate sang Random</Option>
+<Option id="c">Instance Mode sang Multi-Instance</Option>
+</Question>
+<Question kind="choice" answer="a">
+Tạo Effector xong nhưng Cloner không đổi gì. Kiểm tra gì đầu tiên?
+<Option id="a">Effector đã nằm trong danh sách Effectors của Cloner chưa</Option>
+<Option id="b">Cube đã có vật liệu chưa</Option>
+<Option id="c">Dome Light đã bật chưa</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Các trang gốc bên dưới giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

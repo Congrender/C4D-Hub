@@ -1,0 +1,69 @@
+[
+ {
+  "id": "motion",
+  "title": {
+   "vi": "Motion design",
+   "en": "Motion design"
+  },
+  "desc": {
+   "vi": "Logo, chữ chuyển động, clip mạng xã hội",
+   "en": "Logo, chữ chuyển động, clip mạng xã hội"
+  },
+  "modules": [
+   "M1",
+   "M2",
+   "M3",
+   "M4"
+  ]
+ },
+ {
+  "id": "product",
+  "title": {
+   "vi": "Sản phẩm",
+   "en": "Sản phẩm"
+  },
+  "desc": {
+   "vi": "Ảnh và phim sản phẩm",
+   "en": "Ảnh và phim sản phẩm"
+  },
+  "modules": [
+   "M1",
+   "M2",
+   "M3",
+   "M4"
+  ]
+ },
+ {
+  "id": "interior",
+  "title": {
+   "vi": "Nội thất, kiến trúc",
+   "en": "Nội thất, kiến trúc"
+  },
+  "desc": {
+   "vi": "Không gian, ánh sáng tự nhiên",
+   "en": "Không gian, ánh sáng tự nhiên"
+  },
+  "modules": [
+   "M1",
+   "M2",
+   "M3",
+   "M4"
+  ]
+ },
+ {
+  "id": "lookdev",
+  "title": {
+   "vi": "Lookdev và ánh sáng",
+   "en": "Lookdev và ánh sáng"
+  },
+  "desc": {
+   "vi": "Đã dựng được, muốn render đẹp",
+   "en": "Đã dựng được, muốn render đẹp"
+  },
+  "modules": [
+   "M2",
+   "M3",
+   "M4"
+  ]
+ }
+]

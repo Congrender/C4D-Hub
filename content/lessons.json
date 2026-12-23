@@ -1,0 +1,566 @@
+[
+ {
+  "id": "L1.1",
+  "module": "M1",
+  "title": {
+   "vi": "Giao diện và điều hướng khung nhìn",
+   "en": "Giao diện và điều hướng khung nhìn"
+  },
+  "minutes": 15,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/CINEMA_4D_QUICKSTART.html",
+    "title": "C4D - The quick start"
+   },
+   {
+    "path": "c4d:html/5426.html",
+    "title": "Views and Viewports"
+   }
+  ]
+ },
+ {
+  "id": "L1.2",
+  "module": "M1",
+  "title": {
+   "vi": "Object Manager: cây đối tượng và thứ tự cha con",
+   "en": "Object Manager: cây đối tượng và thứ tự cha con"
+  },
+  "minutes": 15,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/5743.html",
+    "title": "Object Manager"
+   }
+  ]
+ },
+ {
+  "id": "L1.3",
+  "module": "M1",
+  "title": {
+   "vi": "Spline và generator: từ đường cong thành khối",
+   "en": "Spline và generator: từ đường cong thành khối"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/5420.html",
+    "title": "Spline"
+   },
+   {
+    "path": "c4d:html/OLOFT.html",
+    "title": "Loft Object"
+   }
+  ]
+ },
+ {
+  "id": "L1.4",
+  "module": "M1",
+  "title": {
+   "vi": "Dựng hình polygon: Polygon Pen, Bevel, Subdivision Surface",
+   "en": "Dựng hình polygon: Polygon Pen, Bevel, Subdivision Surface"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/TOOLPOLYPEN.html",
+    "title": "Polygon Pen"
+   },
+   {
+    "path": "c4d:html/XBEVELTOOL.html",
+    "title": "Bevel Tool"
+   },
+   {
+    "path": "c4d:html/OSDS.html",
+    "title": "Subdivision Surface"
+   }
+  ]
+ },
+ {
+  "id": "L1.5",
+  "module": "M1",
+  "title": {
+   "vi": "Deformer: uốn, xoắn mà không phá lưới",
+   "en": "Deformer: uốn, xoắn mà không phá lưới"
+  },
+  "minutes": 15,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OBEND.html",
+    "title": "Bend Object"
+   }
+  ]
+ },
+ {
+  "id": "L1.6",
+  "module": "M1",
+  "title": {
+   "vi": "Cloner, Effector và Field: một vật thành cả trăm",
+   "en": "Cloner, Effector và Field: một vật thành cả trăm"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OMOGRAPH_CLONER.html",
+    "title": "Cloner Object"
+   },
+   {
+    "path": "c4d:html/OEPLAIN.html",
+    "title": "Plain"
+   },
+   {
+    "path": "c4d:html/FSPHERE.html",
+    "title": "Spherical Field"
+   },
+   {
+    "path": "c4d:html/58455.html",
+    "title": "Field Objects"
+   }
+  ]
+ },
+ {
+  "id": "L1.7",
+  "module": "M1",
+  "title": {
+   "vi": "MoGraph nâng thêm: kết hợp Effector, thứ tự và trọng số",
+   "en": "MoGraph nâng thêm: kết hợp Effector, thứ tự và trọng số"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/7439.html",
+    "title": "MoGraph"
+   },
+   {
+    "path": "c4d:html/OERANDOMIZE.html",
+    "title": "Randomize"
+   }
+  ]
+ },
+ {
+  "id": "L1.8",
+  "module": "M1",
+  "title": {
+   "vi": "Keyframe và Timeline",
+   "en": "Keyframe và Timeline"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/10594.html",
+    "title": "Animation Palette"
+   },
+   {
+    "path": "c4d:html/10596.html",
+    "title": "Timeline"
+   }
+  ]
+ },
+ {
+  "id": "L1.9",
+  "module": "M1",
+  "title": {
+   "vi": "Camera: khung hình và chuyển động máy",
+   "en": "Camera: khung hình và chuyển động máy"
+  },
+  "minutes": 15,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/ORSCAMERA.html",
+    "title": "Redshift Camera"
+   }
+  ]
+ },
+ {
+  "id": "L1.10",
+  "module": "M1",
+  "title": {
+   "vi": "UV: trải bề mặt để dán texture",
+   "en": "UV: trải bề mặt để dán texture"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/UV_Editor_Overview.html",
+    "title": "The UV Editor and Its Tools"
+   }
+  ]
+ },
+ {
+  "id": "L2.1",
+  "module": "M2",
+  "title": {
+   "vi": "Ánh sáng và phơi sáng",
+   "en": "Ánh sáng và phơi sáng"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Photographic+Exposure.html",
+    "title": "Photographic Exposure"
+   },
+   {
+    "path": "oc:LetThereBeLight.html",
+    "title": "Let There Be Light"
+   }
+  ]
+ },
+ {
+  "id": "L2.2",
+  "module": "M2",
+  "title": {
+   "vi": "Vật liệu PBR: roughness, metalness, IOR",
+   "en": "Vật liệu PBR: roughness, metalness, IOR"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Standard_Material.html",
+    "title": "Standard Material"
+   },
+   {
+    "path": "oc:BRDFModels.html",
+    "title": "BRDF Models"
+   }
+  ]
+ },
+ {
+  "id": "L2.3",
+  "module": "M2",
+  "title": {
+   "vi": "Sampling và nhiễu: vì sao ảnh bị hạt",
+   "en": "Sampling và nhiễu: vì sao ảnh bị hạt"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Global+Illumination.html",
+    "title": "Global Illumination"
+   },
+   {
+    "path": "oc:RenderKernels.html",
+    "title": "Render Kernels"
+   }
+  ]
+ },
+ {
+  "id": "L2.4",
+  "module": "M2",
+  "title": {
+   "vi": "Quản lý màu và ACES",
+   "en": "Quản lý màu và ACES"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Color+Management+-+OCIO+ACES.html",
+    "title": "Color Management - OCIO ACES"
+   },
+   {
+    "path": "oc:ColorManagementandACES.html",
+    "title": "Color Management and ACES"
+   }
+  ]
+ },
+ {
+  "id": "L3.1",
+  "module": "M3",
+  "title": {
+   "vi": "Cửa sổ xem trước: Render View và Live Viewer",
+   "en": "Cửa sổ xem trước: Render View và Live Viewer"
+  },
+  "minutes": 15,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Render+View.html",
+    "title": "Render View"
+   },
+   {
+    "path": "oc:ExploringtheLiveViewer.html",
+    "title": "Exploring the Live Viewer"
+   }
+  ]
+ },
+ {
+  "id": "L3.2",
+  "module": "M3",
+  "title": {
+   "vi": "Đèn và HDRI",
+   "en": "Đèn và HDRI"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Dome+Light.html",
+    "title": "Dome Light"
+   },
+   {
+    "path": "oc:HDRTextureEnvironment.html",
+    "title": "HDR/Texture Environment"
+   }
+  ]
+ },
+ {
+  "id": "L3.3",
+  "module": "M3",
+  "title": {
+   "vi": "Vật liệu chính: Standard Material và Universal Material",
+   "en": "Vật liệu chính: Standard Material và Universal Material"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Standard_Material.html",
+    "title": "Standard Material"
+   },
+   {
+    "path": "oc:UniversalMaterial.html",
+    "title": "Universal Material"
+   }
+  ]
+ },
+ {
+  "id": "L3.4",
+  "module": "M3",
+  "title": {
+   "vi": "Texture và Node Editor",
+   "en": "Texture và Node Editor"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Texture+Options.html",
+    "title": "Texture Options"
+   },
+   {
+    "path": "oc:NodeEditor.html",
+    "title": "Node Editor"
+   }
+  ]
+ },
+ {
+  "id": "L3.5",
+  "module": "M3",
+  "title": {
+   "vi": "Kính, chất lỏng và tán xạ dưới bề mặt",
+   "en": "Kính, chất lỏng và tán xạ dưới bề mặt"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Standard_Material.html",
+    "title": "Standard Material"
+   },
+   {
+    "path": "oc:SpecularMaterial.html",
+    "title": "Specular Material"
+   },
+   {
+    "path": "oc:WhatareMediums.html",
+    "title": "What are Mediums?"
+   }
+  ]
+ },
+ {
+  "id": "L3.6",
+  "module": "M3",
+  "title": {
+   "vi": "Khói, lửa và volume",
+   "en": "Khói, lửa và volume"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Volume+Object.html",
+    "title": "Volume Object"
+   },
+   {
+    "path": "oc:VolumeObjects.html",
+    "title": "Volume Objects"
+   }
+  ]
+ },
+ {
+  "id": "L3.7",
+  "module": "M3",
+  "title": {
+   "vi": "AOV: tách lớp để hậu kỳ",
+   "en": "AOV: tách lớp để hậu kỳ"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Intro+to+AOVs.html",
+    "title": "Intro to AOVs"
+   },
+   {
+    "path": "oc:AOVsandComposites.html",
+    "title": "AOVs and Composites"
+   }
+  ]
+ },
+ {
+  "id": "L3.8",
+  "module": "M3",
+  "title": {
+   "vi": "Tối ưu: nhanh hơn, ít VRAM hơn",
+   "en": "Tối ưu: nhanh hơn, ít VRAM hơn"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Dealing+with+Out-Of-VRAM+situations.html",
+    "title": "Dealing with Out-Of-VRAM situations"
+   },
+   {
+    "path": "oc:OctaneSceneOptimization.html",
+    "title": "Octane Scene Optimization"
+   }
+  ]
+ },
+ {
+  "id": "L4.1",
+  "module": "M4",
+  "title": {
+   "vi": "Logo loop 5 giây",
+   "en": "Logo loop 5 giây"
+  },
+  "minutes": 45,
+  "tags": [
+   "project"
+  ],
+  "sources": [
+   {
+    "path": "c4d:html/7439.html",
+    "title": "MoGraph"
+   }
+  ]
+ },
+ {
+  "id": "L4.2",
+  "module": "M4",
+  "title": {
+   "vi": "Ảnh sản phẩm trên nền studio",
+   "en": "Ảnh sản phẩm trên nền studio"
+  },
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": [
+   {
+    "path": "rs:html/Dome+Light.html",
+    "title": "Dome Light"
+   },
+   {
+    "path": "oc:OctaneAreaTargetedAreaLight.html",
+    "title": "Octane Area & Targeted Area Light"
+   }
+  ]
+ },
+ {
+  "id": "L4.3",
+  "module": "M4",
+  "title": {
+   "vi": "Nội thất với ánh sáng qua cửa sổ",
+   "en": "Nội thất với ánh sáng qua cửa sổ"
+  },
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": [
+   {
+    "path": "rs:html/Portal+Light.html",
+    "title": "Portal Light"
+   },
+   {
+    "path": "oc:PortalMaterial.html",
+    "title": "Portal Material"
+   }
+  ]
+ },
+ {
+  "id": "L4.4",
+  "module": "M4",
+  "title": {
+   "vi": "Chữ chuyển động",
+   "en": "Chữ chuyển động"
+  },
+  "minutes": 45,
+  "tags": [
+   "project"
+  ],
+  "sources": [
+   {
+    "path": "c4d:html/OMOGRAPH_TEXT.html",
+    "title": "Text"
+   }
+  ]
+ },
+ {
+  "id": "L4.5",
+  "module": "M4",
+  "title": {
+   "vi": "Hạt và Pyro",
+   "en": "Hạt và Pyro"
+  },
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": [
+   {
+    "path": "c4d:html/OFP_Emitter_Main.html",
+    "title": "Particle Emitter"
+   },
+   {
+    "path": "c4d:html/OPYRO.html",
+    "title": "Pyro Output"
+   }
+  ]
+ },
+ {
+  "id": "L4.6",
+  "module": "M4",
+  "title": {
+   "vi": "Xuất AOV và ghép hậu kỳ",
+   "en": "Xuất AOV và ghép hậu kỳ"
+  },
+  "minutes": 45,
+  "tags": [
+   "project"
+  ],
+  "sources": [
+   {
+    "path": "rs:html/Integrated+AOVs.html",
+    "title": "Integrated AOVs"
+   },
+   {
+    "path": "oc:RenderAOVs.html",
+    "title": "Render AOVs"
+   }
+  ]
+ }
+]
