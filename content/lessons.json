@@ -230,6 +230,14 @@
     "title": "Standard Material"
    },
    {
+    "path": "oc:UniversalMaterial.html",
+    "title": "Universal Material"
+   },
+   {
+    "path": "oc:GlossyMaterial.html",
+    "title": "Glossy Material"
+   },
+   {
     "path": "oc:BRDFModels.html",
     "title": "BRDF Models"
    }
@@ -246,12 +254,20 @@
   "tags": [],
   "sources": [
    {
-    "path": "rs:html/Global+Illumination.html",
-    "title": "Global Illumination"
+    "path": "rs:html/Render+Settings+-+Basic.html",
+    "title": "Basic Render Settings"
    },
    {
-    "path": "oc:RenderKernels.html",
-    "title": "Render Kernels"
+    "path": "rs:html/Sampling+-+Advanced.html",
+    "title": "Sampling - Production"
+   },
+   {
+    "path": "oc:PathTracing.html",
+    "title": "Path Tracing"
+   },
+   {
+    "path": "oc:Denoiser.html",
+    "title": "Denoiser"
    }
   ]
  },

@@ -1,0 +1,87 @@
+---
+title: "Vật liệu PBR: roughness, metalness, IOR"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Nhìn một vật ngoài đời và đoán được ba con số: **metalness**, **roughness**, **IOR**. Có ba số này, bạn dựng được phần lớn vật liệu ở mọi renderer.
+
+## Xem
+
+Bấm từng mẫu, rồi đổi một thanh trượt mỗi lần. Để ý hai chỗ: hình phản chiếu của đèn và phần viền quả cầu.
+
+<MaterialSandbox />
+
+## Hiểu
+
+PBR nghĩa là render dựa trên vật lý. Thay vì chỉnh cho “trông giống”, bạn mô tả bề mặt, còn renderer tự tính ánh sáng.
+
+| Câu hỏi | Tham số | Gợi ý |
+| --- | --- | --- |
+| Có phải kim loại không? | **Metalness** | Gần như luôn là 0 hoặc 1 |
+| Bề mặt nhẵn hay ráp? | **Roughness** | Gương gần 0, cao su khoảng 0.7 |
+| Phản chiếu mạnh cỡ nào? | **IOR** | Phi kim phần lớn từ 1.4 đến 1.6 |
+
+**Kim loại và phi kim khác nhau ở đâu?** Nhựa đỏ có thân màu đỏ, nhưng vệt đèn trên nó vẫn trắng. Vàng thì ngược lại: chính vệt phản chiếu có màu vàng, và không có thân màu nào bên dưới.
+
+**Roughness không làm mất ánh sáng.** Hãy hình dung mặt hồ. Lặng gió, bạn thấy rõ mặt trăng. Có gió, mặt trăng thành một vệt dài và nhạt. Lượng sáng vẫn vậy, chỉ trải ra.
+
+**Vì sao viền luôn sáng hơn?** Nhìn càng xiên, bề mặt nào cũng phản chiếu mạnh hơn. Đó là hiệu ứng Fresnel. Renderer tự tính, bạn không cần vẽ thêm viền sáng.
+
+<Callout type="tip" title="Không có gì nhẵn tuyệt đối">
+Roughness bằng 0 trông giả. Kể cả kính và nhựa mới, hãy để một giá trị nhỏ. Dùng texture cho roughness (vân tay, vết xước) còn làm vật thật hơn cả đổi màu.
+</Callout>
+
+## Làm thử
+
+Tạo một quả cầu, một đèn môi trường có ảnh HDR, rồi dựng ba vật liệu: nhựa bóng, thép xước, sơn xe.
+
+<Engine name="redshift">
+
+1. Tạo **Standard Material** và gán cho quả cầu.
+2. **Nhựa bóng:** Metalness 0, Reflection Roughness khoảng 0.15, IOR 1.5, Base Color tùy ý.
+3. **Thép xước:** Metalness 1, Base Color xám sáng, Reflection Roughness khoảng 0.45.
+4. **Sơn xe:** tăng Reflection Roughness của lớp dưới lên khoảng 0.5, rồi mở phần **Coat** và tăng Weight để có lớp phủ bóng bên trên.
+5. Giữ **Reflection Weight** ở 1.0. Muốn phản chiếu yếu đi thì đổi roughness hoặc IOR.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Tạo **Universal Material** và gán cho quả cầu.
+2. **Nhựa bóng:** hạ **Metallic** về 0, vì mặc định là 1. Roughness khoảng 0.15, Albedo tùy ý.
+3. **Thép xước:** Metallic 1, Albedo xám sáng, Roughness khoảng 0.45.
+4. **Sơn xe:** Roughness lớp dưới khoảng 0.5, rồi bật **Coating** với roughness thấp.
+5. Kiểm tra **BRDF Model**. Beckmann, GGX và Ward theo đúng vật lý; kiểu Octane cũ thì không, chỉ dùng khi cố ý phá luật.
+
+</Engine>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Vệt đèn trên một chiếc ấm có màu cam, cùng màu với thân ấm. Chiếc ấm này nhiều khả năng là gì?
+<Option id="a">Nhựa cam bóng</Option>
+<Option id="b">Đồng</Option>
+<Option id="c">Gốm tráng men cam</Option>
+</Question>
+<Question kind="choice" answer="c">
+Tăng roughness từ 0.1 lên 0.8 thì điều gì xảy ra với ánh sáng phản chiếu?
+<Option id="a">Bề mặt hấp thụ bớt nên tổng ánh sáng giảm mạnh</Option>
+<Option id="b">Phản chiếu đổi sang màu của bề mặt</Option>
+<Option id="c">Phản chiếu tản rộng ra nên mờ và nhạt hơn ở từng chỗ</Option>
+</Question>
+<Question kind="choice" answer="a">
+Bạn làm một bức tường sơn nước mờ. Chọn bộ số nào để bắt đầu?
+<Option id="a">Metalness 0, roughness 0.8, IOR 1.5</Option>
+<Option id="b">Metalness 0.5, roughness 0.8, IOR 1.5</Option>
+<Option id="c">Metalness 1, roughness 0.8, IOR 1.0</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc có ảnh so sánh cho từng tham số. Trang mở ở tab mới, bằng tiếng Anh.

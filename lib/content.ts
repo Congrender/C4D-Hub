@@ -11,7 +11,7 @@ import type { Lang, LessonMeta, Module, SearchDoc, Track } from "./types";
 export const modules = modulesJson as Module[];
 export const tracks = tracksJson as Track[];
 export const catTypes = typesJson as { id: string; scope: "c4d" | "render"; icon: string; title: { vi: string; en: string } }[];
-export interface Explained { id: string; what: string; when: string[]; params: string[][]; pitfalls: string[][]; related: string[]; pair?: string; lessons: string[] }
+export interface Explained { id: string; name: string; what: string; when: string[]; params: string[][]; pitfalls: string[][]; related: string[]; pair?: string; lessons: string[] }
 export const explained = explainedJson as Explained[];
 const file = (id: string, lang: Lang) => path.join(process.cwd(), "content", "lessons", `${id}.${lang}.mdx`);
 export const getLessons = (lang: Lang): LessonMeta[] => (lessonsJson as LessonMeta[]).map((l) => ({ ...l, hasContent: fs.existsSync(file(l.id, lang)) }));

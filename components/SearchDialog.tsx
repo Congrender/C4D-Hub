@@ -37,7 +37,7 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
 
   const results = useMemo<Hit[]>(() => {
     const k = fold(q.trim());
-    if (k.length < 2) return docs.filter((d) => d.id === "L1.6").map((d) => ({ group: "lesson", ...d, score: 1 }));
+    if (k.length < 2) return docs.map((d) => ({ group: "lesson", ...d, score: 1 }));
     const srcs = engineSrcs(engine);
     const alias = ALIASES.filter(([vi]) => k === vi || (k.length > 3 && (vi.startsWith(k) || k.includes(vi)))).flatMap(([, en]) => en.split(" "));
     const words = k.split(/\s+/);
@@ -83,7 +83,7 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
             return (
               <Fragment key={h.group + h.id}>
                 {head && <div role="presentation" className="flex items-center gap-1.5 px-3 pb-1 pt-3 text-[12px] font-semibold text-accent-ink"><Icon name={GROUP[h.group].icon} size={14} />{GROUP[h.group].label}</div>}
-                <a id={`sr-${i}`} role="option" aria-selected={i === sel} href={h.href} {...(ext(h) ? { target: "_blank", rel: "noopener" } : {})} onMouseEnter={() => setSel(i)}
+                <a id={`sr-${i}`} role="option" aria-selected={i === sel} href={ext(h) ? h.href : (process.env.NEXT_PUBLIC_BASE_PATH || "") + h.href} {...(ext(h) ? { target: "_blank", rel: "noopener" } : {})} onMouseEnter={() => setSel(i)}
                   onClick={(e) => { if (!ext(h)) { e.preventDefault(); router.push(h.href); } onClose(); }}
                   className={`flex items-center justify-between gap-3 rounded-md px-3 py-2.5 ${i === sel ? "bg-accent-soft text-ink" : "text-ink/85"}`}>
                   <span className="min-w-0"><span className="block truncate text-sm">{h.title}</span><span className="block truncate text-[12px] text-muted">{h.sub}</span></span>

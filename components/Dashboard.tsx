@@ -71,7 +71,7 @@ export default function Dashboard({ lang, lessons, modules, tracks }: { lang: La
       <section aria-labelledby="ov-ex">
         <SectionTitle id="ov-ex" icon="BookOpenText" right={<Link href={`/${lang}/catalog/`} className="shrink-0 text-sm text-accent-ink">Xem danh mục</Link>}>Đã có giải thích tiếng Việt</SectionTitle>
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {expl.slice(0, 6).map((e) => <li key={e.id}><Link href={`/${lang}/catalog/${e.id}/`} className={`${card} flex h-full flex-col gap-1 p-4 hover:border-accent`}><SrcTag src={e.id.split("-")[0] as "c4d"} /><span className="font-semibold">{NAMES[e.id] ?? e.id}</span><span className="text-[13px] leading-5 text-muted">{e.what}</span></Link></li>)}
+          {expl.slice(0, 6).map((e) => <li key={e.id}><Link href={`/${lang}/catalog/${e.id}/`} className={`${card} flex h-full flex-col gap-1 p-4 hover:border-accent`}><SrcTag src={e.id.split("-")[0] as "c4d"} /><span className="font-semibold">{e.name}</span><span className="text-[13px] leading-5 text-muted">{e.what}</span></Link></li>)}
         </ul>
       </section>
 
@@ -84,4 +84,3 @@ export default function Dashboard({ lang, lessons, modules, tracks }: { lang: La
     </div>
   );
 }
-const NAMES: Record<string, string> = { "c4d-cloner-object": "Cloner Object", "c4d-plain": "Plain Effector", "c4d-randomize": "Random Effector", "c4d-spherical-field": "Spherical Field", "rs-dome-light": "Dome Light", "rs-standard-material": "Standard Material", "oc-hdr-texture-environment": "HDR/Texture Environment", "oc-universal-material": "Universal Material", "oc-portal-material": "Portal Material" };

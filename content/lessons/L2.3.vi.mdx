@@ -1,0 +1,88 @@
+---
+title: "Sampling và nhiễu: vì sao ảnh bị hạt"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Hiểu nhiễu đến từ đâu, để biết khi nào nên tăng số mẫu, khi nào nên sửa ánh sáng, và khi nào để denoiser lo.
+
+## Xem
+
+Hai ảnh dưới đây được tính ngay trên máy bạn. Ảnh bên phải luôn dùng gấp 4 lần số mẫu. Thử đổi đèn sang **Nhỏ** và tắt **Ngắm thẳng vào đèn**.
+
+<NoiseSandbox />
+
+## Hiểu
+
+Với mỗi pixel, renderer bắn ra một số tia đi ngẫu nhiên rồi lấy trung bình. Mỗi tia là một **mẫu** (sample). Ít mẫu thì trung bình còn hên xui, nên pixel cạnh nhau lệch nhau. Mắt ta thấy đó là hạt.
+
+Giống như hỏi ý kiến 4 người rồi đoán cả thành phố nghĩ gì. Hỏi 400 người thì chắc hơn nhiều, nhưng cũng lâu hơn nhiều.
+
+**Muốn nhiễu giảm một nửa, cần khoảng 4 lần số mẫu.** Vì vậy những mẫu đầu tiên rất đáng giá, còn vét nốt chút hạt cuối cùng thì rất tốn thời gian.
+
+**Đèn nhỏ khó tìm.** Tia đi ngẫu nhiên hiếm khi trúng một bóng đèn bé. Khi trúng thì lại rất sáng, để lại những **đốm sáng** rải rác. Renderer thật xử lý bằng cách ngắm thẳng vào đèn. Đốm sáng vẫn còn khi ánh sáng đi đường vòng, ví dụ dội qua gương rồi mới tới tường.
+
+| Bạn thấy | Nguyên nhân hay gặp | Làm gì trước |
+| --- | --- | --- |
+| Hạt đều khắp ảnh | Chưa đủ mẫu | Tăng chất lượng, hoặc bật denoiser |
+| Hạt chỉ ở góc tối trong nhà | Ánh sáng khó lọt vào | Đặt portal ở cửa sổ, thêm đèn |
+| Đốm sáng rải rác | Caustics, đèn nhỏ, vật quá bóng | Tắt caustics, làm đèn to hơn, chặn giá trị quá sáng |
+| Ảnh sạch nhưng bệt như tranh | Denoiser phải đoán quá nhiều | Tăng mẫu trước khi khử nhiễu |
+
+<Callout type="warning" title="Đừng tăng mẫu ngay">
+Tăng mẫu là cách chắc chắn nhưng đắt nhất. Hãy tìm nguồn nhiễu trước: ẩn bớt đèn và vật liệu để xem hạt biến mất khi nào.
+</Callout>
+
+## Làm thử
+
+Mở một cảnh nội thất, hoặc dựng nhanh một chiếc hộp hở một mặt với một đèn trần.
+
+<Engine name="redshift">
+
+1. Trong Render Settings, để chế độ **Basic**. Chọn **Bucket Quality: Low**, render và nhìn hạt ở góc tối.
+2. Đổi sang **Medium** rồi **High**. Ghi lại thời gian mỗi lần. Threshold đi từ 0.100 xuống 0.010 rồi 0.005: số càng nhỏ, ảnh càng sạch.
+3. Quay về **Low** và bật **Denoising** với **OptiX** hoặc **OIDN**. So với bản High.
+4. Bật rồi tắt **Caustics** để xem đốm sáng xuất hiện.
+5. Chỉ chuyển sang **Advanced** khi cần tự đặt số mẫu cho từng loại tia.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Mở Octane Settings, chọn kernel **Path Tracing**.
+2. Đặt **Max. Samples** ở mức thấp, ví dụ 100, và nhìn hạt trong Live Viewer.
+3. Tăng lên 400 rồi 1600. Mỗi lần gấp 4, nhiễu giảm khoảng một nửa.
+4. Nếu có đốm sáng: hạ **GI Clamp**, hoặc giảm **Hot Pixel** trong tab Camera Imager.
+5. Bật **Denoiser** trong tab Camera Imager. Có khói hoặc sương thì nên render ít nhất 1000 mẫu trước khi khử nhiễu.
+
+</Engine>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Ảnh 200 mẫu còn hạt. Bạn muốn nhiễu còn một nửa. Cần khoảng bao nhiêu mẫu?
+<Option id="a">300</Option>
+<Option id="b">400</Option>
+<Option id="c">800</Option>
+</Question>
+<Question kind="choice" answer="b">
+Ảnh khá sạch nhưng có vài đốm sáng chói quanh chiếc ly thủy tinh. Nên thử gì trước?
+<Option id="a">Tăng gấp 10 lần số mẫu</Option>
+<Option id="b">Chặn giá trị quá sáng hoặc tắt caustics</Option>
+<Option id="c">Tăng độ phân giải ảnh</Option>
+</Question>
+<Question kind="choice" answer="a">
+Vì sao đèn nhỏ dễ gây nhiễu hơn đèn lớn?
+<Option id="a">Tia ngẫu nhiên hiếm khi trúng đèn, nhưng khi trúng thì rất sáng</Option>
+<Option id="b">Đèn nhỏ luôn yếu hơn nên ảnh tối và lộ hạt</Option>
+<Option id="c">Đèn nhỏ làm bóng đổ mềm nên cần nhiều mẫu hơn</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc có bảng thời gian render cho từng mức chất lượng. Trang mở ở tab mới, bằng tiếng Anh.
