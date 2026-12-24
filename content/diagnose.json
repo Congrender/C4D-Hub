@@ -1,0 +1,684 @@
+[
+ {
+  "id": "nhieu-hat",
+  "icon": "Sparkles",
+  "group": "Ảnh render",
+  "name": "Ảnh nhiều hạt",
+  "sub": "Lốm đốm như phim cũ, rõ nhất ở vùng tối",
+  "kw": "nhieu noise grain hat lam tam",
+  "checks": [
+   {
+    "q": "Hạt chỉ có ở góc tối trong phòng, ánh sáng vào qua cửa sổ?",
+    "why": "Tia sáng khó tìm ra cửa sổ.",
+    "fix": "Đặt portal ở mọi ô cửa, mặt hướng vào trong phòng.",
+    "link": "L4.3"
+   },
+   {
+    "q": "Hạt chỉ ở chỗ mờ hậu cảnh hoặc chỗ phản chiếu mờ?",
+    "why": "Độ mờ và phản chiếu nhám cần nhiều mẫu hơn bề mặt thường.",
+    "fix": "Giảm độ mờ một chút, hoặc tăng chất lượng riêng cho cảnh này. Bật Show Samples trong Render View để thấy chỗ tốn mẫu nhất.",
+    "only": "redshift",
+    "link": "L3.8"
+   },
+   {
+    "q": "Hạt chỉ ở chỗ mờ hậu cảnh hoặc chỗ phản chiếu mờ?",
+    "why": "Độ mờ và phản chiếu nhám cần nhiều mẫu hơn bề mặt thường.",
+    "fix": "Tăng Max Samples. Mỗi lần gấp 4 thì hạt giảm khoảng một nửa.",
+    "only": "octane",
+    "link": "L2.3"
+   },
+   {
+    "q": "Đang để chất lượng Low hoặc Threshold cao?",
+    "why": "Renderer dừng quá sớm.",
+    "fix": "Đổi Bucket Quality sang Medium hoặc High. Ở chế độ Advanced thì hạ Threshold xuống 0.01, rồi 0.005.",
+    "only": "redshift",
+    "link": "rs-basic-render-settings"
+   },
+   {
+    "q": "Max Samples đang dưới 500?",
+    "why": "Chưa đủ mẫu.",
+    "fix": "Tăng Max Samples lên 1000 rồi xem lại. Bật Denoiser để dọn phần hạt mịn còn lại.",
+    "only": "octane",
+    "link": "oc-path-tracing"
+   },
+   {
+    "q": "Hạt đều khắp ảnh, dù chất lượng đã cao?",
+    "why": "Một đèn hoặc một vật liệu nào đó khó tính.",
+    "fix": "Tắt từng đèn, rồi thay từng vật liệu bằng màu xám. Hạt biến mất ở bước nào thì lỗi nằm ở đó.",
+    "link": "L2.3"
+   }
+  ]
+ },
+ {
+  "id": "dom-sang",
+  "icon": "Target",
+  "group": "Ảnh render",
+  "name": "Đốm sáng li ti",
+  "sub": "Vài chấm trắng rất chói, rải rác, tăng mẫu cũng không hết",
+  "kw": "firefly fireflies dom trang cham sang",
+  "checks": [
+   {
+    "q": "Đang bật Caustics?",
+    "why": "Caustics tạo ra các tia hiếm nhưng rất sáng.",
+    "fix": "Tắt Caustics nếu cảnh không cần. Đây là cách hết đốm nhanh nhất.",
+    "only": "redshift",
+    "link": "L2.3"
+   },
+   {
+    "q": "Đang dùng Path Tracing hoặc Photon Tracing?",
+    "why": "Vài tia hiếm mang độ sáng quá lớn.",
+    "fix": "Hạ GI Clamp từng nấc. Còn sót thì giảm Hot Pixel Removal trong Camera Imager.",
+    "only": "octane",
+    "link": "oc-path-tracing"
+   },
+   {
+    "q": "Trong cảnh có đèn rất nhỏ mà rất mạnh?",
+    "why": "Tia ngẫu nhiên hiếm khi trúng đèn nhỏ. Khi trúng thì chói.",
+    "fix": "Làm đèn to ra và giảm độ mạnh tương ứng.",
+    "link": "L2.1"
+   },
+   {
+    "q": "HDRI có mặt trời nhỏ và gắt?",
+    "why": "Mặt trời trong ảnh hoạt động như một đèn tí hon.",
+    "fix": "Dùng HDRI trời mây, rồi thêm một đèn mặt trời riêng để dễ kiểm soát.",
+    "link": "L3.2"
+   },
+   {
+    "q": "Đốm chỉ xuất hiện gần gương hoặc kim loại bóng?",
+    "why": "Ánh sáng dội qua gương rồi mới tới tường.",
+    "fix": "Tăng nhẹ roughness của vật bóng, từ 0 lên khoảng 0.05.",
+    "link": "L2.2"
+   }
+  ]
+ },
+ {
+  "id": "anh-den",
+  "icon": "Eye",
+  "group": "Ảnh render",
+  "name": "Ảnh đen hoặc quá tối",
+  "sub": "Không thấy gì, hoặc chỉ thấy lờ mờ",
+  "kw": "den thui toi black dark",
+  "checks": [
+   {
+    "q": "Vừa thêm một đèn, và trước đó cảnh vẫn sáng?",
+    "why": "Khi có đèn thật, đèn mặc định tự tắt.",
+    "fix": "Tăng Exposure của đèn vừa thêm, hoặc thêm môi trường. Đây không phải lỗi.",
+    "only": "redshift",
+    "link": "L2.1"
+   },
+   {
+    "q": "Vừa đổi Default Environment thành đen?",
+    "why": "Không còn nguồn sáng nào ngoài đèn bạn đặt.",
+    "fix": "Thêm Octane Area Light hoặc HDRI. Tăng Power của đèn.",
+    "only": "octane",
+    "link": "L2.1"
+   },
+   {
+    "q": "Máy ảnh có nằm trong một vật kín, hoặc sau bức tường?",
+    "why": "Tường che hết khung hình.",
+    "fix": "Dời máy ảnh ra, hoặc tạm ẩn từng vật lớn để tìm vật đang che.",
+    "link": "L1.9"
+   },
+   {
+    "q": "Cảnh trong nhà, chỉ có ánh sáng từ cửa sổ?",
+    "why": "Ánh sáng vào ít và nảy chưa đủ.",
+    "fix": "Kiểm tra portal có quay vào trong không. Sau đó tăng số lần sáng nảy và phơi sáng của máy ảnh.",
+    "link": "L4.3"
+   },
+   {
+    "q": "Có cả Dome Light lẫn Environment shader?",
+    "why": "Dome Light lấn át environment shader.",
+    "fix": "Giữ lại một trong hai.",
+    "only": "redshift",
+    "link": "rs-environment"
+   },
+   {
+    "q": "Exposure của máy ảnh đang âm nhiều?",
+    "why": "Phơi sáng bị kéo xuống, thường sót lại từ cảnh dùng Sun & Sky.",
+    "fix": "Đưa Exposure về 0 rồi chỉnh lại.",
+    "link": "L2.1"
+   }
+  ]
+ },
+ {
+  "id": "chay-trang",
+  "icon": "Lightbulb",
+  "group": "Ảnh render",
+  "name": "Ảnh cháy trắng",
+  "sub": "Vùng sáng thành mảng trắng, mất chi tiết",
+  "kw": "chay sang trang xoa over exposure",
+  "checks": [
+   {
+    "q": "Đang dùng Sun & Sky hoặc Physical Sun?",
+    "why": "Độ sáng của chúng theo mặt trời thật.",
+    "fix": "Hạ Exposure (EV) của Redshift Camera xuống khoảng −4 hoặc −5.",
+    "only": "redshift",
+    "link": "rs-sun-sky"
+   },
+   {
+    "q": "Vừa phóng to đèn?",
+    "why": "Đèn đang tính sáng theo diện tích.",
+    "fix": "Đổi Units sang Lumens, hoặc bật Normalize Intensity.",
+    "only": "redshift",
+    "link": "rs-physical-light"
+   },
+   {
+    "q": "Vừa phóng to đèn?",
+    "why": "Đèn đang tính sáng theo diện tích.",
+    "fix": "Tắt Surface Brightness trong Octane Light Tag.",
+    "only": "octane",
+    "link": "oc-octane-area-targeted-area-light"
+   },
+   {
+    "q": "Cả khung hình trắng mờ, vừa thêm sương hoặc fog?",
+    "why": "Mật độ sương quá cao.",
+    "fix": "Giảm Scattering hoặc Density xuống thật nhỏ rồi tăng dần.",
+    "link": "L3.6"
+   },
+   {
+    "q": "Chỉ vùng sáng nhất bị cắt gắt, màu chói?",
+    "why": "Chưa nén dải sáng cho vừa màn hình.",
+    "fix": "Dùng view transform ACES.",
+    "link": "L2.4"
+   }
+  ]
+ },
+ {
+  "id": "het-vram",
+  "icon": "Laptop",
+  "group": "Ảnh render",
+  "name": "Báo hết bộ nhớ card đồ họa",
+  "sub": "Render dừng, hoặc bỗng chậm đi gấp nhiều lần",
+  "kw": "vram out of memory het bo nho gpu crash",
+  "checks": [
+   {
+    "q": "Đang mở trình duyệt, Photoshop hoặc một phần mềm 3D khác?",
+    "why": "Chúng dùng chung bộ nhớ card với renderer.",
+    "fix": "Đóng hết rồi render lại. Tài liệu Redshift nêu đích danh Chrome là chương trình hay ngốn VRAM.",
+    "link": "L3.8"
+   },
+   {
+    "q": "Có Cloner hoặc nhiều bản sao cùng một vật?",
+    "why": "Mỗi bản sao đang được lưu riêng.",
+    "fix": "Đổi chế độ của Cloner sang Render Instance. Bản sao thủ công thì đổi sang Instance.",
+    "link": "c4d-cloner-object"
+   },
+   {
+    "q": "Có texture 4K hoặc 8K trên vật nhỏ hay ở xa?",
+    "why": "Ảnh lớn gấp đôi thì nặng gấp bốn.",
+    "fix": "Thay bằng bản 1K hoặc 2K cho những vật đó.",
+    "link": "L3.8"
+   },
+   {
+    "q": "Ảnh roughness, mask đang nạp như ảnh màu?",
+    "why": "Ảnh đen trắng chiếm bộ nhớ của ba kênh màu.",
+    "fix": "Đặt Type của Image Texture thành Float.",
+    "only": "octane",
+    "link": "oc-image-texture"
+   },
+   {
+    "q": "Vừa cài driver mới hoặc máy chạy đã nhiều ngày?",
+    "why": "Driver cũ hoặc chương trình bị kẹt giữ bộ nhớ.",
+    "fix": "Khởi động lại máy. Dùng driver ra trong vài tháng gần đây.",
+    "link": "doc:rs:html/Dealing+with+Out-Of-VRAM+situations.html"
+   }
+  ]
+ },
+ {
+  "id": "render-lau",
+  "icon": "Repeat",
+  "group": "Ảnh render",
+  "name": "Render quá lâu",
+  "sub": "Chạy đều, không báo lỗi, nhưng mãi không xong",
+  "kw": "cham lau slow render time",
+  "checks": [
+   {
+    "q": "Threshold đang dưới 0.003?",
+    "why": "Đang trả thời gian cho phần mắt không thấy.",
+    "fix": "Đưa về 0.01 rồi bật denoiser. Hạ dần chỉ khi thấy còn hạt.",
+    "only": "redshift",
+    "link": "L3.8"
+   },
+   {
+    "q": "Max Samples trên 5000 mà chưa bật Denoiser?",
+    "why": "Phần hạt cuối cùng tốn thời gian nhất.",
+    "fix": "Bật Denoiser và giảm Max Samples còn một nửa, rồi so hai ảnh.",
+    "only": "octane",
+    "link": "oc-denoiser"
+   },
+   {
+    "q": "Có khói, sương hoặc nhiều lớp kính?",
+    "why": "Volume và kính là thứ đắt nhất.",
+    "fix": "Khói: tăng cỡ bước. Kính: giảm số lần tia đi xuyên khi không cần nhiều lớp.",
+    "link": "L3.6"
+   },
+   {
+    "q": "Là phim motion graphics, không cần thật tuyệt đối?",
+    "why": "Path Tracing chính xác hơn mức cần.",
+    "fix": "Thử kernel Direct Lighting với GI_DIFFUSE.",
+    "only": "octane",
+    "link": "oc-direct-lighting"
+   },
+   {
+    "q": "Kích thước ảnh lớn hơn nơi sẽ dùng?",
+    "why": "4K nặng gấp bốn Full HD.",
+    "fix": "Render đúng cỡ sẽ dùng.",
+    "link": "L3.8"
+   }
+  ]
+ },
+ {
+  "id": "lech-mau",
+  "icon": "Palette",
+  "group": "Ảnh render",
+  "name": "Ảnh lưu ra khác màu lúc xem",
+  "sub": "Nhạt hơn, đậm hơn hoặc xỉn hơn cửa sổ render",
+  "kw": "sai mau lech mau color gamma washed out aces",
+  "checks": [
+   {
+    "q": "Lưu EXR rồi mở ở phần mềm khác thấy tối hoặc gắt?",
+    "why": "EXR lưu dữ liệu thô, chưa có view transform.",
+    "fix": "Đọc file là linear, rồi áp cùng view transform đã xem trong Cinema 4D.",
+    "link": "L2.4"
+   },
+   {
+    "q": "Lưu PNG hoặc JPG mà ảnh nhạt hoặc gắt?",
+    "why": "View transform chưa được ghi vào ảnh.",
+    "fix": "Bật Bake View Transform khi lưu PNG hoặc JPG.",
+    "only": "redshift",
+    "link": "L2.4"
+   },
+   {
+    "q": "Bật ACES Tone Mapping và cài cả OCIO?",
+    "why": "Màu bị nén hai lần.",
+    "fix": "Chỉ giữ một trong hai cách.",
+    "only": "octane",
+    "link": "oc-camera-imager"
+   },
+   {
+    "q": "Lưu bằng phần Save của Cinema 4D?",
+    "why": "Phiên bản cũ của Cinema 4D có thể thêm một lớp chỉnh sáng ngoài ý muốn.",
+    "fix": "Lưu bằng đường dẫn trong Render AOV Manager và bật Save Beauty.",
+    "only": "octane",
+    "link": "oc-render-aov-manager"
+   },
+   {
+    "q": "Chỉ có màu logo bị lệch?",
+    "why": "Nén sáng làm đổi mọi màu, kể cả màu thương hiệu.",
+    "fix": "Ghép logo phẳng ở hậu kỳ, sau bước hiển thị.",
+    "link": "L4.6"
+   }
+  ]
+ },
+ {
+  "id": "khac-xem-truoc",
+  "icon": "LayoutPanelLeft",
+  "group": "Ảnh render",
+  "name": "Render cuối khác cửa sổ xem trước",
+  "sub": "Lúc xem thì đúng, bản cuối thì khác",
+  "kw": "picture viewer live viewer render view khac nhau",
+  "checks": [
+   {
+    "q": "Đang dùng Live Viewer?",
+    "why": "Live Viewer có bộ thiết lập chất lượng riêng.",
+    "fix": "Dùng Copy to Video Post để chép thiết lập sang render chính.",
+    "only": "octane",
+    "link": "L3.1"
+   },
+   {
+    "q": "Khác ở độ nhòe chuyển động hoặc mô phỏng?",
+    "why": "Cửa sổ xem trước không phải lúc nào cũng tính đủ hai thứ này.",
+    "fix": "Render thử một khung trong Picture Viewer. Mô phỏng thì cache trước.",
+    "link": "L3.1"
+   },
+   {
+    "q": "Có vật hiện thêm hoặc biến mất?",
+    "why": "Chấm hiện trong khung nhìn và chấm hiện khi render là hai thứ riêng.",
+    "fix": "Xem chấm dưới bên cạnh tên vật trong Object Manager. Đỏ là ẩn khi render.",
+    "link": "L1.2"
+   },
+   {
+    "q": "Góc máy khác hẳn?",
+    "why": "Đang xem qua một máy ảnh, render qua máy khác.",
+    "fix": "Trong khung nhìn, mở Cameras › Use Camera và chọn đúng máy ảnh muốn render.",
+    "link": "L1.9"
+   }
+  ]
+ },
+ {
+  "id": "nhap-nhay",
+  "icon": "Film",
+  "group": "Ảnh render",
+  "name": "Phim nhấp nháy giữa các khung",
+  "sub": "Từng ảnh thì đẹp, ghép lại thì vùng tối hoặc bóng rung",
+  "kw": "flicker nhay rung chop",
+  "checks": [
+   {
+    "q": "GI đang dùng Irradiance Cache hoặc Irradiance Point Cloud?",
+    "why": "Hai kiểu này nội suy, nên mỗi khung có thể ra hơi khác.",
+    "fix": "Đổi cả hai engine sang Brute Force. Hoặc dùng chế độ Rebuild (prepass) rồi Load, trộn 2 đến 4 khung.",
+    "only": "redshift",
+    "link": "doc:rs:html/The+Irradiance+Point+Cloud+GI+Engine.html"
+   },
+   {
+    "q": "Nhiều hạt, và đang dựa vào denoiser để dọn?",
+    "why": "Denoiser đoán lại từ đầu ở mỗi khung.",
+    "fix": "Tăng mẫu cho đến khi ảnh gốc gần sạch, rồi mới khử nhiễu.",
+    "link": "L2.3"
+   },
+   {
+    "q": "Chỉ vật do Cloner hoặc mô phỏng bị rung?",
+    "why": "Mỗi khung được tính lại hơi khác nhau.",
+    "fix": "Bake MoGraph Cache, hoặc cache mô phỏng trước khi render.",
+    "link": "c4d-mograph-cache"
+   },
+   {
+    "q": "Clip lặp chỉ giật đúng lúc quay về đầu?",
+    "why": "Khung cuối trùng khung đầu, hoặc khóa đang chậm dần.",
+    "fix": "Render tới khung ngay trước khung lặp, và đổi khóa sang Linear.",
+    "link": "L4.1"
+   }
+  ]
+ },
+ {
+  "id": "mat-texture",
+  "icon": "FileSearch",
+  "group": "Vật liệu",
+  "name": "Texture mất hoặc nằm sai chỗ",
+  "sub": "Vật trơn màu, hoặc hình bị kéo giãn, lệch, lặp",
+  "kw": "texture mat anh missing uv keo gian",
+  "checks": [
+   {
+    "q": "Vừa chép file sang máy khác hoặc dời thư mục?",
+    "why": "Đường dẫn ảnh không còn đúng.",
+    "fix": "Mở Project Asset Inspector. Chọn Edit › Select Missing Assets, rồi Assets › Relink Assets và chỉ vào thư mục chứa ảnh. Lần sau lưu bằng Save Project with Assets.",
+    "link": "doc:c4d:html/68600.html"
+   },
+   {
+    "q": "Hình bị kéo thành vệt dài ở mặt bên?",
+    "why": "Vật chưa có UV phù hợp.",
+    "fix": "Trải UV lại, hoặc dùng Triplanar nếu là đá, bê tông, đất.",
+    "link": "L1.10"
+   },
+   {
+    "q": "Texture đúng nhưng quá to hoặc quá nhỏ?",
+    "why": "Tỉ lệ lặp chưa đúng.",
+    "fix": "Dùng một node chung để phóng to và xoay cả bộ ảnh, đừng chỉnh từng ảnh.",
+    "link": "L3.4"
+   },
+   {
+    "q": "Đang dùng node Bitmap của Cinema 4D trong vật liệu Octane?",
+    "why": "Octane không đọc node này như ảnh của nó.",
+    "fix": "Thay bằng node Image Texture.",
+    "only": "octane",
+    "link": "oc-image-texture"
+   },
+   {
+    "q": "Viền trắng quanh lá cây hoặc hình cắt bằng alpha?",
+    "why": "Màu nền của ảnh lọt ra ở mép.",
+    "fix": "Xem mục Texture Sampler để chỉnh cách đọc alpha.",
+    "only": "redshift",
+    "link": "rs-texture-sampler"
+   }
+  ]
+ },
+ {
+  "id": "sai-be-mat",
+  "icon": "Shapes",
+  "group": "Vật liệu",
+  "name": "Vật quá bóng hoặc gồ ghề lạ",
+  "sub": "Trông như nhựa ướt, kim loại, hoặc lồi lõm ngược",
+  "kw": "bong kim loai roughness normal bump nguoc",
+  "checks": [
+   {
+    "q": "Vật liệu Octane mới tạo trông như kim loại?",
+    "why": "Universal Material mới có Metallic bằng 1.",
+    "fix": "Hạ Metallic về 0.",
+    "only": "octane",
+    "link": "oc-universal-material"
+   },
+   {
+    "q": "Vừa nối ảnh roughness hoặc metalness?",
+    "why": "Ảnh đo đang bị đọc như ảnh màu.",
+    "fix": "Đổi Color Space của ảnh sang Raw.",
+    "only": "redshift",
+    "link": "L2.4"
+   },
+   {
+    "q": "Vừa nối ảnh roughness hoặc metalness?",
+    "why": "Ảnh đo đang bị đọc như ảnh màu.",
+    "fix": "Đổi Color Space sang Non-Color Data, Type sang Float.",
+    "only": "octane",
+    "link": "L3.4"
+   },
+   {
+    "q": "Chỗ lõm trông thành lồi?",
+    "why": "Ảnh normal theo kiểu DirectX, renderer dùng kiểu OpenGL.",
+    "fix": "Bật Flip Normal Y trong node Bump Map.",
+    "only": "redshift",
+    "link": "rs-bump-map"
+   },
+   {
+    "q": "Nhìn thẳng thì gồ ghề, nhưng đường viền vẫn thẳng băng?",
+    "why": "Bump và normal chỉ đánh lừa ánh sáng.",
+    "fix": "Cảnh cận thì dùng Displacement. Vật ở xa thì để nguyên.",
+    "link": "L3.4"
+   },
+   {
+    "q": "Nối cả Bump lẫn Normal mà bump mất tác dụng?",
+    "why": "Octane ưu tiên normal map và bỏ qua bump.",
+    "fix": "Chỉ dùng một trong hai.",
+    "only": "octane",
+    "link": "doc:oc:Issue5RenderLooksStrange.html"
+   }
+  ]
+ },
+ {
+  "id": "kinh-den",
+  "icon": "Aperture",
+  "group": "Vật liệu",
+  "name": "Kính đen hoặc không trong",
+  "sub": "Ly, chai, cửa kính tối sầm",
+  "kw": "kinh glass den thuy tinh",
+  "checks": [
+   {
+    "q": "Dựng bằng một lớp mặt, không có bề dày?",
+    "why": "Ánh sáng vào mà không có mặt để đi ra.",
+    "fix": "Thêm Thicken, hoặc dựng cả mặt trong. Cửa kính mỏng thì bật Thin Walled.",
+    "only": "redshift",
+    "link": "L3.5"
+   },
+   {
+    "q": "Dựng bằng một lớp mặt, không có bề dày?",
+    "why": "Ánh sáng vào mà không có mặt để đi ra.",
+    "fix": "Thêm Thicken, hoặc dựng cả mặt trong. Cửa kính mỏng thì bật Thin Wall.",
+    "only": "octane",
+    "link": "L3.5"
+   },
+   {
+    "q": "Kính trong nhưng bóng của nó đen đặc?",
+    "why": "Ánh sáng không được phép đi xuyên khi tính bóng.",
+    "fix": "Bật Fake Shadows.",
+    "only": "octane",
+    "link": "oc-specular-material"
+   },
+   {
+    "q": "Nhiều lớp kính chồng nhau, lớp trong đen?",
+    "why": "Tia bị dừng trước khi đi hết các lớp.",
+    "fix": "Tăng Trace Depth cho khúc xạ, từng nấc một.",
+    "only": "redshift",
+    "link": "doc:rs:html/Globals+-+Advanced.html"
+   },
+   {
+    "q": "Xung quanh vật chỉ là nền đen?",
+    "why": "Kính lấy hình từ những gì quanh nó. Không có gì thì nó đen.",
+    "fix": "Thêm HDRI hoặc vài tấm sáng quanh vật.",
+    "link": "L3.2"
+   }
+  ]
+ },
+ {
+  "id": "gay-khuc",
+  "icon": "Box",
+  "group": "Vật liệu",
+  "name": "Bề mặt gãy khúc hoặc có vệt lạ",
+  "sub": "Thấy rõ từng mặt phẳng, hoặc vệt sáng tối kỳ lạ",
+  "kw": "phong facet normal gay vet",
+  "checks": [
+   {
+    "q": "Mặt cong hiện rõ từng ô phẳng?",
+    "why": "Vật thiếu Phong Tag, hoặc Angle Limit quá thấp.",
+    "fix": "Thêm Phong Tag, hoặc tăng Angle Limit.",
+    "link": "doc:c4d:html/TPHONG.html"
+   },
+   {
+    "q": "Có vệt tối ở vài mặt lẻ?",
+    "why": "Normal của vài mặt quay ngược.",
+    "fix": "Chọn hết các mặt, dùng Align Normals.",
+    "link": "doc:c4d:html/5669.html"
+   },
+   {
+    "q": "Uốn hoặc xoắn rồi mới bị gãy?",
+    "why": "Vật không đủ điểm để uốn cong.",
+    "fix": "Tăng số đoạn chia dọc theo hướng uốn.",
+    "link": "L1.5"
+   },
+   {
+    "q": "Vòng tròn đồng tâm phủ khắp ảnh?",
+    "why": "Cảnh sai tỉ lệ rất nhiều lần.",
+    "fix": "Đưa cảnh về đúng cỡ thật, hoặc chỉnh Ray Epsilon.",
+    "only": "octane",
+    "link": "doc:oc:Issue5RenderLooksStrange.html"
+   },
+   {
+    "q": "Vệt tam giác ở góc sau khi gắn Round Corners?",
+    "why": "Bán kính bo quá lớn so với vật.",
+    "fix": "Giảm Radius trước, rồi mới tăng Num samples.",
+    "only": "redshift",
+    "link": "rs-round-corners"
+   }
+  ]
+ },
+ {
+  "id": "cong-cu-khong-chay",
+  "icon": "Wrench",
+  "group": "Cảnh và chuyển động",
+  "name": "Công cụ không có tác dụng",
+  "sub": "Thêm Bend, Cloner, Effector… mà không thấy gì đổi",
+  "kw": "generator deformer effector cloner khong co tac dung",
+  "checks": [
+   {
+    "q": "Là generator: Extrude, Cloner, Subdivision Surface?",
+    "why": "Generator tác động lên con của nó.",
+    "fix": "Kéo vật vào làm con của generator.",
+    "link": "L1.2"
+   },
+   {
+    "q": "Là deformer: Bend, Twist?",
+    "why": "Deformer tác động lên cha của nó.",
+    "fix": "Đặt deformer làm con của vật, hoặc cùng nhóm với vật.",
+    "link": "L1.5"
+   },
+   {
+    "q": "Là Effector?",
+    "why": "Effector chưa nằm trong danh sách của Cloner.",
+    "fix": "Chọn Cloner, mở tab Effectors và kéo Effector vào.",
+    "link": "L1.6"
+   },
+   {
+    "q": "Là Field?",
+    "why": "Field đặt làm con thì không có tác dụng.",
+    "fix": "Kéo Field vào danh sách trong tab Fields của Effector.",
+    "link": "c4d-spherical-field"
+   },
+   {
+    "q": "Dấu tích cạnh tên công cụ đang tắt?",
+    "why": "Công cụ bị tắt.",
+    "fix": "Bấm dấu tích cho tới khi chuyển xanh.",
+    "link": "L1.2"
+   },
+   {
+    "q": "Bevel, Extrude của công cụ dựng lưới không chạy?",
+    "why": "Vật vẫn là đối tượng tham số.",
+    "fix": "Bấm C để chuyển sang lưới, rồi chọn đúng chế độ điểm, cạnh hoặc mặt.",
+    "link": "L1.4"
+   }
+  ]
+ },
+ {
+  "id": "chuyen-dong-loi",
+  "icon": "Play",
+  "group": "Cảnh và chuyển động",
+  "name": "Chuyển động không ghi hoặc đi sai",
+  "sub": "Đặt khóa rồi mà vật đứng yên, vọt lố hoặc khựng",
+  "kw": "keyframe autokey timeline khong ghi giat",
+  "checks": [
+   {
+    "q": "Autokeying bật mà không ghi?",
+    "why": "Autokeying chỉ ghi vào track đã có.",
+    "fix": "Bấm F9 một lần để tạo khóa đầu tiên.",
+    "link": "L1.8"
+   },
+   {
+    "q": "Vật đi quá đích rồi lùi về?",
+    "why": "Tay nắm của đường cong kéo quá khóa.",
+    "fix": "Mở F-Curve, hạ tay nắm xuống ngang khóa, hoặc bật Clamp.",
+    "link": "L1.8"
+   },
+   {
+    "q": "Vật xoay đều mà cứ chậm lại ở đầu và cuối?",
+    "why": "Khóa mặc định là loại Spline.",
+    "fix": "Đổi hai khóa sang Linear.",
+    "link": "L4.1"
+   },
+   {
+    "q": "Delay không có tác dụng?",
+    "why": "Delay đứng trước Effector cần làm trễ.",
+    "fix": "Kéo Delay xuống sau trong danh sách Effectors.",
+    "link": "c4d-delay-effectors"
+   }
+  ]
+ },
+ {
+  "id": "mo-phong-sai",
+  "icon": "Atom",
+  "group": "Cảnh và chuyển động",
+  "name": "Mô phỏng sai hoặc không hiện",
+  "sub": "Khói, lửa, hạt nhảy lung tung, hoặc render ra trống",
+  "kw": "pyro khoi lua hat simulation cache volume trong",
+  "checks": [
+   {
+    "q": "Sai khi kéo timeline tới lui?",
+    "why": "Mỗi khung phải được tính từ khung trước.",
+    "fix": "Chạy lại từ khung đầu, rồi cache.",
+    "link": "L4.5"
+   },
+   {
+    "q": "Khung nhìn có khói mà render ra trống?",
+    "why": "Tên kênh trong vật liệu không khớp.",
+    "fix": "Kiểm tra Volume Channel là density, Emission Channel là temperature. Trên Pyro Output, đặt các kênh đó thành On hoặc On Export.",
+    "only": "redshift",
+    "link": "rs-standard-volume-shader"
+   },
+   {
+    "q": "Khung nhìn có khói mà render ra trống?",
+    "why": "Tên kênh trong vật liệu không khớp.",
+    "fix": "Kiểm tra Density Channel là density. Trên Pyro Output, đặt các kênh cần dùng thành On hoặc On Export.",
+    "only": "octane",
+    "link": "oc-standard-volume-medium"
+   },
+   {
+    "q": "Khói thô thành từng ô vuông?",
+    "why": "Voxel quá lớn.",
+    "fix": "Hạ Voxel Size, hoặc dùng Upres trên bản đã cache.",
+    "link": "L4.5"
+   },
+   {
+    "q": "Hạt không bay theo khói?",
+    "why": "Cache khói thiếu kênh Velocity.",
+    "fix": "Đặt Velocity thành On Export rồi cache lại.",
+    "link": "c4d-pyro-advect"
+   }
+  ]
+ }
+]

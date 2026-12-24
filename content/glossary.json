@@ -1,0 +1,1184 @@
+{
+ "terms": [
+  {
+   "id": "object-manager",
+   "term": "Object Manager",
+   "vi": "cây đối tượng",
+   "group": "Cinema 4D",
+   "link": "L1.2",
+   "def": "Danh sách mọi thứ trong cảnh, xếp theo cha con. Vị trí trong cây quyết định vật nào tác động lên vật nào."
+  },
+  {
+   "id": "attribute-manager",
+   "term": "Attribute Manager",
+   "vi": "bảng thuộc tính",
+   "group": "Cinema 4D",
+   "link": "L1.1",
+   "def": "Nơi chỉnh thông số của thứ đang chọn."
+  },
+  {
+   "id": "null",
+   "term": "Null",
+   "vi": "đối tượng rỗng",
+   "group": "Cinema 4D",
+   "link": "L1.2",
+   "def": "Chiếc hộp rỗng để gom nhóm hoặc làm mốc. Không hiện khi render."
+  },
+  {
+   "id": "generator",
+   "term": "Generator",
+   "vi": "bộ tạo hình",
+   "group": "Cinema 4D",
+   "link": "L1.2",
+   "def": "Đối tượng tạo ra hình từ con của nó, như Extrude hay Cloner. Luôn làm cha."
+  },
+  {
+   "id": "deformer",
+   "term": "Deformer",
+   "vi": "bộ biến dạng",
+   "group": "Cinema 4D",
+   "link": "L1.5",
+   "def": "Đối tượng bẻ cong, xoắn vật khác, như Bend. Luôn làm con hoặc nằm cùng nhóm."
+  },
+  {
+   "id": "primitive",
+   "term": "Primitive",
+   "vi": "khối cơ bản, đối tượng tham số",
+   "group": "Cinema 4D",
+   "link": "L1.1",
+   "def": "Hình có sẵn như Cube, Sphere. Còn chỉnh được bằng con số cho tới khi bấm C."
+  },
+  {
+   "id": "make-editable",
+   "term": "Make Editable",
+   "vi": "chuyển sang lưới, phím C",
+   "group": "Cinema 4D",
+   "link": "L1.4",
+   "def": "Biến đối tượng tham số thành lưới để sửa từng điểm. Không quay lại được, trừ khi Undo."
+  },
+  {
+   "id": "spline",
+   "term": "Spline",
+   "vi": "đường cong",
+   "group": "Cinema 4D",
+   "link": "L1.3",
+   "def": "Đường vẽ không có bề mặt. Dùng để đùn khối, làm đường đi hoặc đường dẫn."
+  },
+  {
+   "id": "polygon",
+   "term": "Polygon",
+   "vi": "mặt, lưới",
+   "group": "Cinema 4D",
+   "link": "L1.4",
+   "def": "Mảnh nhỏ tạo nên bề mặt, thường có bốn cạnh. Nhiều mảnh ghép thành lưới."
+  },
+  {
+   "id": "normal",
+   "term": "Normal",
+   "vi": "pháp tuyến, hướng mặt",
+   "group": "Cinema 4D",
+   "link": "L4.3",
+   "def": "Hướng mà một mặt đang quay ra. Quay ngược thì vật có vệt tối, portal thì không hoạt động."
+  },
+  {
+   "id": "phong-tag",
+   "term": "Phong Tag",
+   "vi": "làm mượt bóng",
+   "group": "Cinema 4D",
+   "link": "doc:c4d:html/TPHONG.html",
+   "def": "Làm bề mặt trông cong mượt mà không thêm mặt. Đường viền vẫn gãy khúc."
+  },
+  {
+   "id": "tag",
+   "term": "Tag",
+   "vi": "nhãn gắn trên vật",
+   "group": "Cinema 4D",
+   "link": "L1.2",
+   "def": "Biểu tượng nhỏ bên phải tên vật, thêm tính năng cho vật đó."
+  },
+  {
+   "id": "subdivision-surface",
+   "term": "Subdivision Surface",
+   "vi": "SDS, làm mịn lưới",
+   "group": "Cinema 4D",
+   "link": "L1.4",
+   "def": "Chia nhỏ và làm tròn lưới thô. Cạnh gần nhau thì góc sắc hơn."
+  },
+  {
+   "id": "uv",
+   "term": "UV",
+   "vi": "bản trải bề mặt",
+   "group": "Cinema 4D",
+   "link": "L1.10",
+   "def": "Bề mặt vật được trải phẳng, để biết điểm nào của ảnh dán vào đâu."
+  },
+  {
+   "id": "seam",
+   "term": "Seam",
+   "vi": "đường cắt UV",
+   "group": "Cinema 4D",
+   "link": "L1.10",
+   "def": "Nơi bề mặt bị cắt ra khi trải phẳng. Nên giấu ở chỗ khuất."
+  },
+  {
+   "id": "keyframe",
+   "term": "Keyframe",
+   "vi": "khóa, khung khóa",
+   "group": "Cinema 4D",
+   "link": "L1.8",
+   "def": "Điểm ghi giá trị ở một thời điểm. Phần mềm tự tính các khung ở giữa."
+  },
+  {
+   "id": "f-curve",
+   "term": "F-Curve",
+   "vi": "đường cong chuyển động",
+   "group": "Cinema 4D",
+   "link": "L1.8",
+   "def": "Đồ thị giá trị theo thời gian. Độ dốc là tốc độ."
+  },
+  {
+   "id": "cloner",
+   "term": "Cloner",
+   "vi": "nhân bản",
+   "group": "MoGraph",
+   "link": "L1.6",
+   "def": "Tạo nhiều bản sao từ một vật, xếp theo lưới, vòng tròn hoặc bám lên vật khác."
+  },
+  {
+   "id": "effector",
+   "term": "Effector",
+   "vi": "bộ điều khiển clone",
+   "group": "MoGraph",
+   "link": "L1.6",
+   "def": "Thay đổi vị trí, cỡ, góc, màu của các bản sao."
+  },
+  {
+   "id": "field",
+   "term": "Field",
+   "vi": "vùng tác động",
+   "group": "MoGraph",
+   "link": "L1.6",
+   "def": "Quyết định chỗ nào chịu tác động và mạnh bao nhiêu."
+  },
+  {
+   "id": "falloff",
+   "term": "Falloff",
+   "vi": "vùng chuyển tiếp",
+   "group": "MoGraph",
+   "link": "L1.6",
+   "def": "Khoảng tác động giảm dần từ mạnh tới không."
+  },
+  {
+   "id": "weightmap",
+   "term": "Weightmap",
+   "vi": "bản đồ trọng số",
+   "group": "MoGraph",
+   "link": "L1.7",
+   "def": "Ghi mỗi bản sao chịu bao nhiêu phần trăm tác động."
+  },
+  {
+   "id": "fracture",
+   "term": "Fracture",
+   "vi": "tách mảnh",
+   "group": "MoGraph",
+   "link": "L4.1",
+   "def": "Biến các vật có sẵn thành bản sao, để Effector điều khiển được."
+  },
+  {
+   "id": "area-light",
+   "term": "Area Light",
+   "vi": "đèn mặt, đèn có diện tích",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L2.1",
+   "def": "Đèn có bề mặt thật. Càng to và càng gần thì bóng càng mềm."
+  },
+  {
+   "id": "hdri",
+   "term": "HDRI",
+   "vi": "ảnh môi trường, bầu trời 360 độ",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L3.2",
+   "def": "Ảnh chụp trọn xung quanh, lưu cả độ sáng thật, dùng để chiếu sáng cảnh."
+  },
+  {
+   "id": "exposure",
+   "term": "Exposure",
+   "vi": "phơi sáng, EV",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L2.1",
+   "def": "Độ sáng của cả ảnh, tính theo nấc. Thêm 1 EV là sáng gấp đôi."
+  },
+  {
+   "id": "global-illumination",
+   "term": "Global Illumination",
+   "vi": "GI, sáng nảy, chiếu sáng gián tiếp",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L4.3",
+   "def": "Ánh sáng dội từ vật này sang vật khác. Thiếu nó, góc phòng đen kịt."
+  },
+  {
+   "id": "portal",
+   "term": "Portal",
+   "vi": "cổng sáng cửa sổ",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L4.3",
+   "def": "Tấm phẳng ở ô cửa, chỉ cho renderer biết ánh sáng vào từ đâu."
+  },
+  {
+   "id": "caustics",
+   "term": "Caustics",
+   "vi": "vệt sáng hội tụ",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L3.5",
+   "def": "Vệt sáng lấp lánh khi ánh sáng đi qua ly nước hoặc dội từ kim loại."
+  },
+  {
+   "id": "rim-light",
+   "term": "Rim Light",
+   "vi": "đèn viền",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L4.2",
+   "def": "Đèn đặt sau vật, tạo đường sáng ở mép để tách vật khỏi nền."
+  },
+  {
+   "id": "focal-length",
+   "term": "Focal Length",
+   "vi": "tiêu cự",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L1.9",
+   "def": "Số nhỏ thì góc rộng, số lớn thì góc hẹp và hình ít méo."
+  },
+  {
+   "id": "depth-of-field",
+   "term": "Depth of Field",
+   "vi": "DOF, độ sâu trường ảnh, xóa phông",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L1.9",
+   "def": "Khoảng nét trước và sau điểm lấy nét. Ngoài khoảng đó thì mờ."
+  },
+  {
+   "id": "bokeh",
+   "term": "Bokeh",
+   "vi": "đốm sáng mờ",
+   "group": "Ánh sáng và máy ảnh",
+   "link": "L1.9",
+   "def": "Hình của điểm sáng khi nằm ngoài vùng nét."
+  },
+  {
+   "id": "pbr",
+   "term": "PBR",
+   "vi": "vật liệu theo vật lý",
+   "group": "Vật liệu",
+   "link": "L2.2",
+   "def": "Cách mô tả vật liệu bằng vài thông số thật, để vật trông đúng dưới mọi ánh sáng."
+  },
+  {
+   "id": "roughness",
+   "term": "Roughness",
+   "vi": "độ nhám",
+   "group": "Vật liệu",
+   "link": "L2.2",
+   "def": "0 là bóng như gương, 1 là nhám hoàn toàn."
+  },
+  {
+   "id": "metalness",
+   "term": "Metalness",
+   "vi": "tính kim loại, metallic",
+   "group": "Vật liệu",
+   "link": "L2.2",
+   "def": "0 là không phải kim loại, 1 là kim loại. Hiếm khi dùng số ở giữa."
+  },
+  {
+   "id": "ior",
+   "term": "IOR",
+   "vi": "chiết suất",
+   "group": "Vật liệu",
+   "link": "L3.5",
+   "def": "Độ bẻ cong ánh sáng. Nước 1.33, thủy tinh khoảng 1.5."
+  },
+  {
+   "id": "fresnel",
+   "term": "Fresnel",
+   "vi": "phản chiếu theo góc nhìn",
+   "group": "Vật liệu",
+   "link": "L2.2",
+   "def": "Nhìn nghiêng thì bề mặt phản chiếu mạnh hơn nhìn thẳng."
+  },
+  {
+   "id": "bump-map",
+   "term": "Bump Map",
+   "vi": "gồ ghề giả",
+   "group": "Vật liệu",
+   "link": "L3.4",
+   "def": "Đánh lừa ánh sáng để bề mặt trông lồi lõm. Đường viền vẫn thẳng."
+  },
+  {
+   "id": "normal-map",
+   "term": "Normal Map",
+   "vi": "bản đồ hướng mặt",
+   "group": "Vật liệu",
+   "link": "L3.4",
+   "def": "Giống bump nhưng lưu cả hướng nghiêng, nên chi tiết hơn."
+  },
+  {
+   "id": "displacement",
+   "term": "Displacement",
+   "vi": "dịch bề mặt thật",
+   "group": "Vật liệu",
+   "link": "L3.4",
+   "def": "Đẩy bề mặt ra vào thật, nên viền cũng lồi lõm. Tốn máy hơn."
+  },
+  {
+   "id": "subsurface-scattering",
+   "term": "Subsurface Scattering",
+   "vi": "SSS, tán xạ dưới bề mặt",
+   "group": "Vật liệu",
+   "link": "L3.5",
+   "def": "Ánh sáng vào trong rồi ló ra chỗ khác, như ở da, sáp, sữa."
+  },
+  {
+   "id": "triplanar",
+   "term": "Triplanar",
+   "vi": "chiếu ba phía",
+   "group": "Vật liệu",
+   "link": "L3.4",
+   "def": "Dán ảnh từ ba hướng, không cần UV."
+  },
+  {
+   "id": "node",
+   "term": "Node",
+   "vi": "nút",
+   "group": "Vật liệu",
+   "link": "L3.4",
+   "def": "Một ô làm một việc trong mạng vật liệu. Dây mang kết quả sang ô kế tiếp."
+  },
+  {
+   "id": "sample",
+   "term": "Sample",
+   "vi": "mẫu, tia mẫu",
+   "group": "Render",
+   "link": "L2.3",
+   "def": "Một lần bắn tia để đoán màu của pixel. Nhiều mẫu thì ít hạt."
+  },
+  {
+   "id": "noise",
+   "term": "Noise",
+   "vi": "nhiễu, hạt",
+   "group": "Render",
+   "link": "L2.3",
+   "def": "Lốm đốm do chưa đủ mẫu. Muốn giảm một nửa cần khoảng 4 lần số mẫu."
+  },
+  {
+   "id": "denoiser",
+   "term": "Denoiser",
+   "vi": "khử nhiễu",
+   "group": "Render",
+   "link": "L2.3",
+   "def": "Đoán và làm sạch phần hạt còn lại. Cần ảnh đã tương đối sạch."
+  },
+  {
+   "id": "firefly",
+   "term": "Firefly",
+   "vi": "đốm sáng",
+   "group": "Render",
+   "link": "L2.3",
+   "def": "Chấm trắng chói do một tia hiếm nhưng quá sáng."
+  },
+  {
+   "id": "vram",
+   "term": "VRAM",
+   "vi": "bộ nhớ card đồ họa",
+   "group": "Render",
+   "link": "L3.8",
+   "def": "Nơi chứa lưới và texture khi render bằng GPU. Đầy thì chậm hẳn hoặc dừng."
+  },
+  {
+   "id": "out-of-core",
+   "term": "Out-of-core",
+   "vi": "tràn sang RAM",
+   "group": "Render",
+   "link": "L3.8",
+   "def": "Mượn RAM của máy khi VRAM đầy. Chạy được nhưng chậm."
+  },
+  {
+   "id": "instance",
+   "term": "Instance",
+   "vi": "bản sao dùng chung",
+   "group": "Render",
+   "link": "L3.8",
+   "def": "Bản sao chỉ lưu vị trí, dùng chung lưới với bản gốc nên rất nhẹ."
+  },
+  {
+   "id": "kernel",
+   "term": "Kernel",
+   "vi": "kiểu tính của Octane",
+   "group": "Render",
+   "link": "L3.8",
+   "def": "Bộ quy tắc render: Direct Lighting nhanh, Path Tracing thật, Photon Tracing cho caustics."
+  },
+  {
+   "id": "bucket",
+   "term": "Bucket",
+   "vi": "ô render",
+   "group": "Render",
+   "link": "L3.1",
+   "def": "Render từng ô vuông cho tới khi sạch. Kiểu dùng cho ảnh cuối."
+  },
+  {
+   "id": "trace-depth",
+   "term": "Trace Depth",
+   "vi": "số lần tia đi tiếp",
+   "group": "Render",
+   "link": "L3.5",
+   "def": "Tia được dội hoặc xuyên bao nhiêu lần. Thấp quá thì kính đen."
+  },
+  {
+   "id": "motion-blur",
+   "term": "Motion Blur",
+   "vi": "nhòe chuyển động",
+   "group": "Render",
+   "link": "L4.5",
+   "def": "Vệt nhòe của vật chạy nhanh, như máy ảnh thật."
+  },
+  {
+   "id": "aces",
+   "term": "ACES",
+   "vi": "chuẩn màu phim",
+   "group": "Màu và hậu kỳ",
+   "link": "L2.4",
+   "def": "Bộ quy ước tính và hiển thị màu, giúp vùng sáng nhạt dần thay vì cháy bệt."
+  },
+  {
+   "id": "color-space",
+   "term": "Color Space",
+   "vi": "không gian màu",
+   "group": "Màu và hậu kỳ",
+   "link": "L2.4",
+   "def": "Quy ước con số nào là màu nào. Ảnh để ngắm là sRGB, ảnh để đo là Raw."
+  },
+  {
+   "id": "raw",
+   "term": "Raw",
+   "vi": "dữ liệu thô, non-color",
+   "group": "Màu và hậu kỳ",
+   "link": "L2.4",
+   "def": "Đọc ảnh đúng từng con số, không đổi màu. Dùng cho roughness, normal."
+  },
+  {
+   "id": "view-transform",
+   "term": "View Transform",
+   "vi": "bước hiển thị",
+   "group": "Màu và hậu kỳ",
+   "link": "L2.4",
+   "def": "Nén dải sáng rộng cho vừa màn hình. Luôn đặt ở cuối."
+  },
+  {
+   "id": "aov",
+   "term": "AOV",
+   "vi": "lớp render, render pass",
+   "group": "Màu và hậu kỳ",
+   "link": "L3.7",
+   "def": "Từng phần của ảnh được lưu riêng để sửa ở hậu kỳ."
+  },
+  {
+   "id": "beauty",
+   "term": "Beauty",
+   "vi": "ảnh đầy đủ",
+   "group": "Màu và hậu kỳ",
+   "link": "L3.7",
+   "def": "Ảnh cuối cùng, tổng của mọi lớp ánh sáng."
+  },
+  {
+   "id": "cryptomatte",
+   "term": "Cryptomatte",
+   "vi": "mặt nạ tự động",
+   "group": "Màu và hậu kỳ",
+   "link": "L3.7",
+   "def": "Lớp cho phép chọn từng vật hoặc từng vật liệu bằng một cú bấm ở hậu kỳ."
+  },
+  {
+   "id": "exr",
+   "term": "EXR",
+   "vi": "OpenEXR",
+   "group": "Màu và hậu kỳ",
+   "link": "L4.6",
+   "def": "File ảnh lưu được giá trị sáng quá 1. Dùng cho hậu kỳ."
+  },
+  {
+   "id": "alpha",
+   "term": "Alpha",
+   "vi": "kênh trong suốt",
+   "group": "Màu và hậu kỳ",
+   "link": "L4.4",
+   "def": "Cho biết chỗ nào có vật, chỗ nào trống, để đặt ảnh lên nền khác."
+  },
+  {
+   "id": "pyro",
+   "term": "Pyro",
+   "vi": "mô phỏng lửa khói",
+   "group": "Mô phỏng",
+   "link": "L4.5",
+   "def": "Hệ mô phỏng khí, lửa, khói của Cinema 4D."
+  },
+  {
+   "id": "voxel",
+   "term": "Voxel",
+   "vi": "ô khối ba chiều",
+   "group": "Mô phỏng",
+   "link": "L4.5",
+   "def": "Ô nhỏ của lưới không gian. Nhỏ đi một nửa thì tốn gấp tám."
+  },
+  {
+   "id": "vdb",
+   "term": "VDB",
+   "vi": "OpenVDB",
+   "group": "Mô phỏng",
+   "link": "L3.6",
+   "def": "Định dạng file lưu khói, lửa, mây theo voxel."
+  },
+  {
+   "id": "volume",
+   "term": "Volume",
+   "vi": "khối đặc loãng",
+   "group": "Mô phỏng",
+   "link": "L3.6",
+   "def": "Vật không có bề mặt như khói, sương. Ánh sáng đi xuyên qua."
+  },
+  {
+   "id": "cache",
+   "term": "Cache",
+   "vi": "lưu sẵn kết quả",
+   "group": "Mô phỏng",
+   "link": "L4.5",
+   "def": "Ghi kết quả từng khung để xem khung nào cũng đúng và không phải tính lại."
+  },
+  {
+   "id": "particle",
+   "term": "Particle",
+   "vi": "hạt",
+   "group": "Mô phỏng",
+   "link": "L4.5",
+   "def": "Điểm rời có vị trí, vận tốc, tuổi. Gắn vật vào để thành tia lửa, tuyết, lá."
+  }
+ ],
+ "pairs": [
+  {
+   "group": "Ánh sáng",
+   "what": "Chiếu sáng bằng ảnh HDRI",
+   "rs": [
+    "Dome Light",
+    "rs-dome-light"
+   ],
+   "oc": [
+    "HDR/Texture Environment",
+    "oc-hdr-texture-environment"
+   ],
+   "same": 1,
+   "note": "Redshift là một loại đèn. Octane là đối tượng môi trường, cái nằm trên trong Object Manager thắng."
+  },
+  {
+   "group": "Ánh sáng",
+   "what": "Nắng và trời",
+   "rs": [
+    "Sun & Sky",
+    "rs-sun-sky"
+   ],
+   "oc": [
+    "Octane Daylight",
+    "oc-octane-daylight-environment"
+   ],
+   "same": 1,
+   "note": "Redshift sáng theo thực tế nên phải hạ phơi sáng máy ảnh."
+  },
+  {
+   "group": "Ánh sáng",
+   "what": "Đèn mặt",
+   "rs": [
+    "Physical Light, kiểu Area",
+    "rs-physical-light"
+   ],
+   "oc": [
+    "Octane Area Light",
+    "oc-octane-area-targeted-area-light"
+   ],
+   "same": 1,
+   "note": "Redshift chỉnh bằng Exposure (EV). Octane chỉnh bằng Power, tính theo watt: gấp đôi là thêm 1 EV."
+  },
+  {
+   "group": "Ánh sáng",
+   "what": "Phóng to đèn mà không sáng thêm",
+   "rs": [
+    "Units: Lumens, hoặc Normalize Intensity",
+    "rs-physical-light"
+   ],
+   "oc": [
+    "Tắt Surface Brightness",
+    "oc-octane-area-targeted-area-light"
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Ánh sáng",
+   "what": "Giấu đèn khỏi máy ảnh",
+   "rs": [
+    "Contribution › Camera về 0",
+    "rs-physical-light"
+   ],
+   "oc": [
+    "Visibility › tắt Camera Visibility",
+    "oc-octane-area-targeted-area-light"
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Ánh sáng",
+   "what": "Portal ở cửa sổ",
+   "rs": [
+    "Portal Light",
+    "rs-portal-light"
+   ],
+   "oc": [
+    "Portal Material",
+    "oc-portal-material"
+   ],
+   "same": 1,
+   "note": "Redshift là đèn, trục Z chỉ vào phòng. Octane là vật liệu gán lên tấm phẳng, normal hướng vào phòng."
+  },
+  {
+   "group": "Máy ảnh",
+   "what": "Máy ảnh",
+   "rs": [
+    "Redshift Camera",
+    "rs-redshift-camera"
+   ],
+   "oc": [
+    "Octane Camera Tag, kiểu Thinlens",
+    "oc-thinlens"
+   ],
+   "same": 1,
+   "note": "Redshift có máy ảnh riêng. Octane gắn tag lên máy ảnh của Cinema 4D."
+  },
+  {
+   "group": "Máy ảnh",
+   "what": "Phơi sáng và tông màu",
+   "rs": [
+    "Exposure trong Redshift Camera",
+    "rs-redshift-camera"
+   ],
+   "oc": [
+    "Camera Imager",
+    "oc-camera-imager"
+   ],
+   "same": 1,
+   "note": "Camera Imager gộp cả phơi sáng, ACES và lọc đốm sáng."
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Vật liệu chính",
+   "rs": [
+    "Standard Material",
+    "rs-standard-material"
+   ],
+   "oc": [
+    "Universal Material",
+    "oc-universal-material"
+   ],
+   "same": 1,
+   "note": "Universal mới tạo có Metallic bằng 1. Nhớ hạ về 0."
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Màu thân",
+   "rs": [
+    "Base Color",
+    ""
+   ],
+   "oc": [
+    "Albedo",
+    ""
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Kính, nước",
+   "rs": [
+    "Transmission trong Standard Material",
+    "rs-standard-material"
+   ],
+   "oc": [
+    "Specular Material",
+    "oc-specular-material"
+   ],
+   "same": 1,
+   "note": "Octane tách thành vật liệu riêng. Universal Material cũng làm được kính."
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Da, sáp, sữa",
+   "rs": [
+    "Subsurface trong Standard Material",
+    "rs-standard-material"
+   ],
+   "oc": [
+    "Random Walk Medium",
+    "oc-random-walk-medium"
+   ],
+   "same": 1,
+   "note": "Octane gắn dưới dạng medium vào vật liệu."
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Node đọc ảnh",
+   "rs": [
+    "Texture Sampler",
+    "rs-texture-sampler"
+   ],
+   "oc": [
+    "Image Texture",
+    "oc-image-texture"
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Đọc ảnh như số đo",
+   "rs": [
+    "Color Space: Raw",
+    ""
+   ],
+   "oc": [
+    "Color Space: Non-Color Data, Type: Float",
+    ""
+   ],
+   "same": 2,
+   "note": "Type Float còn giúp bớt bộ nhớ."
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Ảnh normal",
+   "rs": [
+    "Bump Map, kiểu Tangent-Space Normal",
+    "rs-bump-map"
+   ],
+   "oc": [
+    "Nối thẳng vào cổng Normal",
+    ""
+   ],
+   "same": 1,
+   "note": "Redshift cần một node ở giữa."
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Dán ảnh không cần UV",
+   "rs": [
+    "Tri Planar",
+    "rs-tri-planar"
+   ],
+   "oc": [
+    "Triplanar",
+    "oc-triplanar"
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Phóng, xoay cả bộ ảnh",
+   "rs": [
+    "UV Context Projection",
+    "rs-uv-context-projection"
+   ],
+   "oc": [
+    "Một node Transform nối vào mọi ảnh",
+    ""
+   ],
+   "same": 1,
+   "note": "Redshift nối vào vật liệu, Octane nối vào từng ảnh."
+  },
+  {
+   "group": "Vật liệu",
+   "what": "Bo cạnh giả",
+   "rs": [
+    "Round Corners",
+    "rs-round-corners"
+   ],
+   "oc": [
+    "Rounded Edges",
+    ""
+   ],
+   "same": 2,
+   "note": "Cả hai chỉ hợp với bán kính nhỏ."
+  },
+  {
+   "group": "Khói, sương",
+   "what": "Vật liệu khói lửa",
+   "rs": [
+    "Standard Volume",
+    "rs-standard-volume-shader"
+   ],
+   "oc": [
+    "Standard Volume Medium",
+    "oc-standard-volume-medium"
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Khói, sương",
+   "what": "Nạp file VDB",
+   "rs": [
+    "Redshift Volume Object",
+    "rs-volume-object"
+   ],
+   "oc": [
+    "Octane VDB Volume",
+    "oc-creating-loading-volumetrics"
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Khói, sương",
+   "what": "Sương cả cảnh",
+   "rs": [
+    "Volumetric Scattering And Fog",
+    "rs-volumetric-scattering-and-fog"
+   ],
+   "oc": [
+    "Analytic Fog hoặc Fog Volume",
+    "oc-analytic-fog"
+   ],
+   "same": 1,
+   "note": "Analytic Fog là hậu kỳ: nhanh, nhưng không hiện khi nhìn qua kính."
+  },
+  {
+   "group": "Render",
+   "what": "Cửa sổ xem trước",
+   "rs": [
+    "Redshift RenderView",
+    "L3.1"
+   ],
+   "oc": [
+    "Live Viewer",
+    "L3.1"
+   ],
+   "same": 1,
+   "note": "Live Viewer có thiết lập riêng. Dùng Copy to Video Post trước khi render cuối."
+  },
+  {
+   "group": "Render",
+   "what": "Núm chất lượng chính",
+   "rs": [
+    "Threshold",
+    "rs-basic-render-settings"
+   ],
+   "oc": [
+    "Max Samples",
+    "oc-path-tracing"
+   ],
+   "same": 1,
+   "note": "Ngược chiều nhau: Threshold càng nhỏ càng sạch, Max Samples càng lớn càng sạch."
+  },
+  {
+   "group": "Render",
+   "what": "Sáng nảy chính xác",
+   "rs": [
+    "GI: Brute Force",
+    ""
+   ],
+   "oc": [
+    "Kernel Path Tracing",
+    "oc-path-tracing"
+   ],
+   "same": 1,
+   "note": "Redshift bật GI riêng. Octane chọn cả kernel."
+  },
+  {
+   "group": "Render",
+   "what": "Khử nhiễu",
+   "rs": [
+    "Denoising: OptiX, OIDN",
+    "rs-basic-render-settings"
+   ],
+   "oc": [
+    "Denoiser",
+    "oc-denoiser"
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Render",
+   "what": "Vệt sáng qua ly nước",
+   "rs": [
+    "Bật Caustics",
+    "rs-basic-render-settings"
+   ],
+   "oc": [
+    "Kernel Photon Tracing và Allow Caustics",
+    "oc-photon-tracing"
+   ],
+   "same": 1,
+   "note": "Ở Octane còn phải tắt Fake Shadows của kính."
+  },
+  {
+   "group": "Render",
+   "what": "Thiết lập riêng cho từng vật",
+   "rs": [
+    "Redshift Object Tag",
+    ""
+   ],
+   "oc": [
+    "Octane Object Tag",
+    ""
+   ],
+   "same": 2,
+   "note": ""
+  },
+  {
+   "group": "Hậu kỳ",
+   "what": "Lớp ánh sáng",
+   "rs": [
+    "Integrated AOVs",
+    "rs-integrated-aovs"
+   ],
+   "oc": [
+    "Render AOVs",
+    "oc-render-aovs"
+   ],
+   "same": 1,
+   "note": "Tên lớp khác nhau: Specular Lighting gần với Reflection Direct, Reflections gần với Reflection Indirect."
+  },
+  {
+   "group": "Hậu kỳ",
+   "what": "Tách theo từng đèn",
+   "rs": [
+    "Light Group AOVs",
+    "rs-light-group-aovs"
+   ],
+   "oc": [
+    "Light AOV và Light Pass ID",
+    "oc-render-aovs"
+   ],
+   "same": 1,
+   "note": "Redshift đặt tên nhóm bằng chữ. Octane đánh số từ 1 đến 8."
+  },
+  {
+   "group": "Hậu kỳ",
+   "what": "Mặt nạ tự động",
+   "rs": [
+    "Cryptomatte",
+    "rs-cryptomatte"
+   ],
+   "oc": [
+    "Cryptomatte",
+    "oc-cryptomatte"
+   ],
+   "same": 2,
+   "note": "Redshift phải dùng Direct Output."
+  }
+ ],
+ "soft": [
+  [
+   "Cây đối tượng",
+   "Object Manager",
+   "Outliner",
+   "Network View",
+   "Outliner"
+  ],
+  [
+   "Bảng thuộc tính",
+   "Attribute Manager",
+   "Properties Editor",
+   "Parameter Editor",
+   "Attribute Editor"
+  ],
+  [
+   "Tìm lệnh theo tên",
+   "Commander (Shift + C)",
+   "Menu Search (F3)",
+   "Tab menu",
+   "Find Menu"
+  ],
+  [
+   "Đối tượng rỗng",
+   "Null",
+   "Empty",
+   "Null",
+   "Locator"
+  ],
+  [
+   "Bản sao dùng chung",
+   "Instance",
+   "Duplicate Linked (Alt + D)",
+   "Copy to Points (Pack and Instance)",
+   "Instance"
+  ],
+  [
+   "Chuyển sang lưới",
+   "Make Editable (C)",
+   "Convert to Mesh",
+   "Convert SOP",
+   "Delete History"
+  ],
+  [
+   "Đùn khối",
+   "Extrude (D)",
+   "Extrude (E)",
+   "PolyExtrude",
+   "Extrude"
+  ],
+  [
+   "Thụt mặt vào",
+   "Inner Extrude (I)",
+   "Inset (I)",
+   "PolyExtrude (Inset)",
+   "Extrude (Offset)"
+  ],
+  [
+   "Vát cạnh",
+   "Bevel (M rồi S)",
+   "Bevel (Ctrl + B)",
+   "PolyBevel",
+   "Bevel"
+  ],
+  [
+   "Cắt vòng cạnh",
+   "Loop/Path Cut (K rồi L)",
+   "Loop Cut (Ctrl + R)",
+   "Edge Loop",
+   "Insert Edge Loop"
+  ],
+  [
+   "Cắt tự do",
+   "Line Cut (K rồi K)",
+   "Knife (K)",
+   "PolyKnife",
+   "Multi-Cut"
+  ],
+  [
+   "Làm mịn lưới",
+   "Subdivision Surface",
+   "Subdivision Surface Modifier",
+   "Subdivide",
+   "Smooth Mesh Preview (3)"
+  ],
+  [
+   "Đối xứng",
+   "Symmetry",
+   "Mirror Modifier",
+   "Mirror",
+   "Mirror"
+  ],
+  [
+   "Cộng trừ khối",
+   "Boolean Generator",
+   "Boolean Modifier",
+   "Boolean",
+   "Booleans"
+  ],
+  [
+   "Làm dày mặt",
+   "Thicken",
+   "Solidify Modifier",
+   "PolyExtrude (Output Back)",
+   "Extrude (Thickness)"
+  ],
+  [
+   "Giảm số mặt",
+   "Polygon Reduction",
+   "Decimate Modifier",
+   "PolyReduce",
+   "Reduce"
+  ],
+  [
+   "Bóp bằng khung lưới",
+   "FFD",
+   "Lattice",
+   "Lattice",
+   "Lattice"
+  ],
+  [
+   "Nhân bản",
+   "Cloner",
+   "Instance on Points",
+   "Copy to Points",
+   "MASH"
+  ],
+  [
+   "Vùng tác động",
+   "Field",
+   "Vertex Group, Geometry Nodes",
+   "Attribute, Mask",
+   "MASH Falloff"
+  ],
+  [
+   "Dựng theo thủ tục",
+   "Scene Nodes",
+   "Geometry Nodes",
+   "Mạng SOP",
+   "Bifrost"
+  ],
+  [
+   "Đặt khóa",
+   "Record (F9)",
+   "Insert Keyframe (I)",
+   "K hoặc Alt + chuột trái",
+   "Set Key (S)"
+  ],
+  [
+   "Đường cong chuyển động",
+   "Timeline, kiểu F-Curve",
+   "Graph Editor",
+   "Animation Editor",
+   "Graph Editor"
+  ],
+  [
+   "Nối thông số bằng biểu thức",
+   "XPresso",
+   "Driver",
+   "Expression",
+   "Set Driven Key"
+  ],
+  [
+   "Khớp xương",
+   "Joint",
+   "Bone",
+   "KineFX Joint",
+   "Joint"
+  ],
+  [
+   "Lửa khói",
+   "Pyro",
+   "Fluid (Gas)",
+   "Pyro",
+   "Bifrost Aero"
+  ],
+  [
+   "Vải",
+   "Cloth",
+   "Cloth",
+   "Vellum Cloth",
+   "nCloth"
+  ],
+  [
+   "Vật liệu chính",
+   "Standard hoặc Universal Material",
+   "Principled BSDF",
+   "MtlX Standard Surface",
+   "Standard Surface"
+  ],
+  [
+   "Trời HDRI",
+   "Dome Light, HDRI Environment",
+   "World Environment Texture",
+   "Environment Light",
+   "Skydome Light"
+  ]
+ ]
+}

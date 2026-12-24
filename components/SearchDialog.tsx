@@ -3,6 +3,8 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CornerDownLeft, ExternalLink, Search } from "lucide-react";
 import Icon from "./Icon";
+import diagnose from "@/content/diagnose.json";
+import glossary from "@/content/glossary.json";
 import explainedJson from "@/content/explained.json";
 import { ALIASES, SOURCES, docUrl, engineSrcs, fold, type Src } from "@/lib/app";
 import { useCatalog, useManual, type CatRow, type ManRow } from "@/lib/data";
@@ -15,7 +17,9 @@ type Hit = { group: string; id: string; title: string; sub: string; href: string
 const WHAT = Object.fromEntries(explainedJson.map((e) => [e.id, e.what]));
 const GROUP: Record<string, { icon: string; label: string; limit: number }> = {
   lesson: { icon: "BookOpen", label: "Bài học", limit: 5 },
+  help: { icon: "LifeBuoy", label: "Gỡ rối", limit: 4 },
   catalog: { icon: "Boxes", label: "Danh mục", limit: 10 },
+  term: { icon: "Languages", label: "Thuật ngữ", limit: 4 },
   manual: { icon: "Library", label: "Tài liệu gốc, mở ở tab mới", limit: 8 },
 };
 /** Điểm khớp: trùng tên > bắt đầu bằng > chứa đủ từ. 0 = không khớp. */
@@ -49,6 +53,8 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
       const s = pts(name, WHAT[id] ?? "");
       if (s) out.push({ group: "catalog", id, title: name, sub: `${SOURCES[src].name} · ${WHAT[id] ?? crumb}`, href: WHAT[id] ? `/${lang}/catalog/${id}/` : docUrl(src, path), score: s + (WHAT[id] ? 12 : 0) });
     }
+    for (const d of diagnose) { const s = Math.max(score(d.name, `${d.kw} ${d.sub}`, words, k), d.kw.includes(k) ? 45 : 0); if (s) out.push({ group: "help", id: d.id, title: d.name, sub: d.sub, href: `/${lang}/help/#${d.id}`, score: s }); }
+    for (const g of glossary.terms) { const s = score(g.term, g.vi, words, k); if (s) out.push({ group: "term", id: g.id, title: g.term, sub: g.def, href: `/${lang}/glossary/#${g.id}`, score: s }); }
     const seen = new Set(out.map((o) => o.href));
     for (const [src, rows] of [["c4d", mc], ["rs", mr], ["oc", mo]] as [Src, ManRow[] | null][]) {
       if (!srcs.includes(src)) continue;
