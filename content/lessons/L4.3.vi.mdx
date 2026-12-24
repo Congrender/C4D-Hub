@@ -35,6 +35,12 @@ Hai nửa ảnh dùng cùng số mẫu. Nửa trái không có portal. Nửa ph�
 Ở Redshift, portal là một **loại đèn**. Tài liệu ghi nó lấy màu từ **Environment shader**, và Dome Light lấn át các shader này. Vì vậy bài dùng Environment thay cho Dome Light. Ở Octane, portal là một **vật liệu** gán lên tấm phẳng. Nó không chạy với kernel Direct Lighting.
 </Callout>
 
+<Callout type="note" title="Có gì mới trong 2027.1">
+**Redshift:** bản này sửa lỗi Sun & Sky render sai khi có Portal Light. Muốn dùng Sun & Sky làm trời thì cập nhật trước.
+
+**Octane:** Daylight và HDRI có thêm **visibility cache**, giúp cảnh trong nhà bớt hạt. Bật nó lên và so thử với portal.
+</Callout>
+
 ## Làm thử
 
 **Chặng A. Căn phòng**

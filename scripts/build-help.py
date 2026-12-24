@@ -238,7 +238,7 @@ P = [
 ("Ánh sáng", "Portal ở cửa sổ", ("Portal Light", "rs-portal-light"), ("Portal Material", "oc-portal-material"), 1, "Redshift là đèn, trục Z chỉ vào phòng. Octane là vật liệu gán lên tấm phẳng, normal hướng vào phòng."),
 ("Máy ảnh", "Máy ảnh", ("Redshift Camera", "rs-redshift-camera"), ("Octane Camera Tag, kiểu Thinlens", "oc-thinlens"), 1, "Redshift có máy ảnh riêng. Octane gắn tag lên máy ảnh của Cinema 4D."),
 ("Máy ảnh", "Phơi sáng và tông màu", ("Exposure trong Redshift Camera", "rs-redshift-camera"), ("Camera Imager", "oc-camera-imager"), 1, "Camera Imager gộp cả phơi sáng, ACES và lọc đốm sáng."),
-("Vật liệu", "Vật liệu chính", ("Standard Material", "rs-standard-material"), ("Universal Material", "oc-universal-material"), 1, "Universal mới tạo có Metallic bằng 1. Nhớ hạ về 0."),
+("Vật liệu", "Vật liệu chính", ("OpenPBR Material", "rs-openpbr-material"), ("Universal Material", "oc-universal-material"), 1, "Video cũ dùng Standard Material, OpenPBR thay từ bản 2026.2. Universal mới tạo có Metallic bằng 1. Nhớ hạ về 0."),
 ("Vật liệu", "Màu thân", ("Base Color", ""), ("Albedo", ""), 2, ""),
 ("Vật liệu", "Kính, nước", ("Transmission trong Standard Material", "rs-standard-material"), ("Specular Material", "oc-specular-material"), 1, "Octane tách thành vật liệu riêng. Universal Material cũng làm được kính."),
 ("Vật liệu", "Da, sáp, sữa", ("Subsurface trong Standard Material", "rs-standard-material"), ("Random Walk Medium", "oc-random-walk-medium"), 1, "Octane gắn dưới dạng medium vào vật liệu."),

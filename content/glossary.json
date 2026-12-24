@@ -678,15 +678,15 @@
    "group": "Vật liệu",
    "what": "Vật liệu chính",
    "rs": [
-    "Standard Material",
-    "rs-standard-material"
+    "OpenPBR Material",
+    "rs-openpbr-material"
    ],
    "oc": [
     "Universal Material",
     "oc-universal-material"
    ],
    "same": 1,
-   "note": "Universal mới tạo có Metallic bằng 1. Nhớ hạ về 0."
+   "note": "Video cũ dùng Standard Material, OpenPBR thay từ bản 2026.2. Universal mới tạo có Metallic bằng 1. Nhớ hạ về 0."
   },
   {
    "group": "Vật liệu",

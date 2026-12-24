@@ -1,0 +1,384 @@
+{
+ "old": [
+  {
+   "s": "rs",
+   "v": "2026.2",
+   "t": "Tạo vật liệu mới",
+   "was": "Bấm đúp trong Material Manager ra Standard Material, hoặc RS Material còn cũ hơn.",
+   "now": "Bấm đúp ra OpenPBR Material. Cách nghĩ giống nhau, vài tên đổi: Reflection thành Specular, Sheen thành Fuzz.",
+   "l": "L3.3",
+   "src": "doc:c4d:html/5808.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2026.3",
+   "t": "Trải UV",
+   "was": "Mở layout BP UV Edit và dùng các bảng của BodyPaint 3D.",
+   "now": "Có UV Editor mới hoàn toàn. Công cụ chọn, kéo, xoay giống khung nhìn 3D. Các bảng cũ đã bị gỡ.",
+   "l": "L1.10",
+   "src": "https://help.maxon.net/c4d/2026/en-us/Content/html/33010.html"
+  },
+  {
+   "s": "rs",
+   "v": "2027.0",
+   "t": "Màu của ảnh render",
+   "was": "Ảnh xem qua ACES 1.0 SDR-video.",
+   "now": "Mặc định là ACES 2.0 SDR-video, tương phản dịu hơn. Cùng một cảnh sẽ ra màu khác video cũ, đó không phải lỗi.",
+   "l": "L2.4",
+   "src": "doc:c4d:html/DDOC-DOCUMENT_GROUP_PROJECTSETTINGS.html"
+  },
+  {
+   "s": "rs",
+   "v": "2025.3",
+   "t": "Giấu Dome Light khỏi nền",
+   "was": "Bỏ tích Background của Dome Light, hoặc bỏ tích Visible của Area Light.",
+   "now": "Mở Contribution và kéo Camera về 0. Hai ô tích kia không còn.",
+   "l": "L3.2",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "rs",
+   "v": "2025.0",
+   "t": "Caustics",
+   "was": "Một số đèn và vật liệu tự tạo caustics.",
+   "now": "Caustics phải tự bật. Có công tắc chung cho cả cảnh.",
+   "l": "L3.5",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "rs",
+   "v": "2026.1",
+   "t": "Phóng to, xoay texture",
+   "was": "Nối riêng một node chỉnh tỉ lệ cho từng ảnh.",
+   "now": "Một node UV Context Projection nối vào vật liệu, chỉnh cả bộ ảnh cùng lúc.",
+   "l": "L3.4",
+   "src": "https://help.maxon.net/c4d/2026/en-us/Content/html/33010.html"
+  },
+  {
+   "s": "rs",
+   "v": "2026.4",
+   "t": "Xem trước thật nhanh",
+   "was": "Chọn chế độ Redshift RT.",
+   "now": "RT đã bị thay bằng Redshift Live. Live chưa có tán xạ dưới bề mặt, khói, motion blur và AOV, nên ảnh cuối vẫn dùng Production.",
+   "l": "L3.1",
+   "src": "doc:rs:html/Redshift+Live.html"
+  },
+  {
+   "s": "rs",
+   "v": "2026.8",
+   "t": "Menu của Redshift RenderView",
+   "was": "Hàng menu nằm riêng phía trên.",
+   "now": "Menu dời vào cạnh nút ba gạch để đỡ tốn chỗ.",
+   "l": "L3.1",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "rs",
+   "v": "",
+   "t": "Vật liệu khói, lửa",
+   "was": "Dùng Pyro Volume.",
+   "now": "Dùng Standard Volume, rồi bấm Presets để điền tên kênh của Pyro.",
+   "l": "L3.6",
+   "src": "doc:c4d:html/RS_Pyro_Volume_Startpage.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2024.4",
+   "t": "Hạt",
+   "was": "Emitter kiểu cũ hoặc Thinking Particles.",
+   "now": "Hệ hạt mới chạy bằng card đồ họa, trong menu Simulate. Maxon khuyên dùng hệ này cho mọi dự án mới.",
+   "l": "L4.5",
+   "src": "doc:c4d:html/Particles_Introduction.html"
+  },
+  {
+   "s": "oc",
+   "v": "2.0",
+   "t": "Giao diện Live Viewer",
+   "was": "Biểu tượng cũ ở Live Viewer, đèn và tag.",
+   "now": "Bộ biểu tượng mới. Vị trí gần như cũ, nên hãy dò theo tên khi rê chuột.",
+   "l": "L3.1",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85864"
+  },
+  {
+   "s": "oc",
+   "v": "",
+   "t": "Tách lớp ảnh",
+   "was": "Dùng mục Render Passes.",
+   "now": "Dùng AOV, trong Render AOV Manager. Cảnh cũ dùng Render Passes có thể chuyển sang.",
+   "l": "L3.7",
+   "src": "doc:oc:AOVsandComposites.html"
+  }
+ ],
+ "new": [
+  {
+   "s": "c4d",
+   "v": "2027.0",
+   "lv": 1,
+   "t": "Scatter Object",
+   "d": "Rải cỏ, đá, cây lên bề mặt bằng một đối tượng duy nhất. Trước đây phải ghép Cloner, Effector và Field.",
+   "l": "L1.6",
+   "src": "doc:c4d:html/OMOGRAPH_FXSCATTER.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2027.0",
+   "lv": 1,
+   "t": "Gợi ý phím ngay trong khung nhìn",
+   "d": "Bấm mũi tên nhỏ cạnh tên công cụ ở mép trái khung nhìn để xem mọi phím và thao tác chuột của công cụ đó.",
+   "l": "L1.1",
+   "src": "doc:c4d:html/5593.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2027.0",
+   "lv": 1,
+   "t": "Gom tag cùng loại",
+   "d": "Bấm biểu tượng thư mục ở đầu Object Manager. Năm tag vật liệu thu lại còn một.",
+   "l": "L1.2",
+   "src": "doc:c4d:html/5743.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2027.0",
+   "lv": 1,
+   "t": "Bend kéo được hướng",
+   "d": "Có thêm vòng vàng để xoay hướng uốn ngay trong khung nhìn, khỏi gõ số vào Angle.",
+   "l": "L1.5",
+   "src": "doc:c4d:html/OBEND.html"
+  },
+  {
+   "s": "rs",
+   "v": "2027.0",
+   "lv": 1,
+   "t": "Tự nhận không gian màu theo tên file",
+   "d": "Ảnh có chữ albedo, basecolor được đặt sRGB. Ảnh có chữ normal, roughness, height được đặt Raw. Đặt tên file đúng thì đỡ sai.",
+   "l": "L2.4",
+   "src": "doc:c4d:html/33010.html"
+  },
+  {
+   "s": "rs",
+   "v": "2027.0",
+   "lv": 1,
+   "t": "Tự lấy nét giữa khung hình",
+   "d": "Bật Auto Focus Distance trong Redshift Camera, máy luôn nét vào vật ở giữa.",
+   "l": "L1.9",
+   "src": "doc:c4d:html/33010.html"
+  },
+  {
+   "s": "oc",
+   "v": "2027.1",
+   "lv": 1,
+   "t": "Xem trước gần như hết hạt",
+   "d": "Chế độ real-time neural trong Live Viewer cho ảnh sạch chỉ sau vài mẫu. Cần card NVIDIA. Dùng để xem và đặt đèn, ảnh cuối vẫn render như thường.",
+   "l": "L3.1",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85940"
+  },
+  {
+   "s": "rs",
+   "v": "2026.1",
+   "lv": 2,
+   "t": "Texture displacement",
+   "d": "Lồi lõm thật mà không cần lưới dày. Mức chi tiết không còn phụ thuộc số điểm của vật.",
+   "l": "L3.4",
+   "src": "https://help.maxon.net/c4d/2026/en-us/Content/html/33010.html"
+  },
+  {
+   "s": "rs",
+   "v": "2026.8",
+   "lv": 2,
+   "t": "Scratches",
+   "d": "Node tạo vết xước, không cần tìm ảnh.",
+   "l": "L3.4",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "rs",
+   "v": "2027.1",
+   "lv": 2,
+   "t": "Sun & Sky chạy đúng với Portal",
+   "d": "Bản này sửa lỗi Sun & Sky render sai khi có Portal Light. Đang dùng bản cũ hơn thì cập nhật trước khi làm nội thất.",
+   "l": "L4.3",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "rs",
+   "v": "2027.1",
+   "lv": 2,
+   "t": "Ảnh trên Area Light không lặp ở mép",
+   "d": "Ảnh gắn vào đèn chữ nhật và đĩa giờ dừng ở mép. Cảnh cũ vẫn giữ kiểu lặp.",
+   "l": "L4.2",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "rs",
+   "v": "2027.0",
+   "lv": 2,
+   "t": "Procedural Fur",
+   "d": "Cỏ, lông, thảm sinh ra lúc render nên nhẹ cho khung nhìn. Bản 2027.1 thêm hình xem trước và vật liệu tự tạo.",
+   "l": "",
+   "src": "doc:c4d:html/ORSPROCEDURAL.html"
+  },
+  {
+   "s": "rs",
+   "v": "2026.2",
+   "lv": 2,
+   "t": "Trời đêm",
+   "d": "Sun & Sky có thêm phần trời đêm.",
+   "l": "L3.2",
+   "src": "https://help.maxon.net/c4d/2026/en-us/Content/html/33010.html"
+  },
+  {
+   "s": "rs",
+   "v": "2026.0",
+   "lv": 2,
+   "t": "Mây thật",
+   "d": "Redshift Cloud tạo mây ba chiều, đi cùng Sun & Sky.",
+   "l": "L3.6",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2027.0",
+   "lv": 2,
+   "t": "Liquid FX",
+   "d": "Thêm bọt, bong bóng và tia bắn cho mô phỏng chất lỏng.",
+   "l": "",
+   "src": "doc:c4d:html/Spray_Foam_Bubbles_Introduction.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2027.0",
+   "lv": 2,
+   "t": "Tô màu ngẫu nhiên trong khung nhìn",
+   "d": "Mỗi vật một màu, để nhìn ra vật nào tách với vật nào trong cảnh đông.",
+   "l": "",
+   "src": "doc:c4d:html/5860.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2026.3",
+   "lv": 2,
+   "t": "Particle Property Manager",
+   "d": "Một bảng để xem và thêm thuộc tính cho hạt.",
+   "l": "L4.5",
+   "src": "doc:c4d:html/OFPMANAGER.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2026.3",
+   "lv": 2,
+   "t": "Cloner rải theo cạnh và theo UV",
+   "d": "Thêm các kiểu xếp Edge, Rivet và UV Projection.",
+   "l": "L1.6",
+   "src": "https://help.maxon.net/c4d/2026/en-us/Content/html/33010.html"
+  },
+  {
+   "s": "oc",
+   "v": "2027.1",
+   "lv": 2,
+   "t": "Visibility cache cho môi trường",
+   "d": "Bật ở HDRI hoặc Daylight để cảnh nội thất bớt hạt, đổi lại tốn thêm VRAM. Đáng thử trước khi đặt portal từng cửa.",
+   "l": "L4.3",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85747"
+  },
+  {
+   "s": "oc",
+   "v": "2027.1",
+   "lv": 2,
+   "t": "AI Light 2.0",
+   "d": "Cách chọn đèn mới, giúp cảnh có rất nhiều đèn sạch nhanh hơn. Cảnh cũ phải tự chuyển sang phiên bản mới nhất.",
+   "l": "L3.8",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85940"
+  },
+  {
+   "s": "oc",
+   "v": "2027.1",
+   "lv": 2,
+   "t": "Khói và mây nhanh hơn",
+   "d": "OTOY công bố nhanh hơn tới 5 lần. Mức thực tế tùy cảnh.",
+   "l": "L3.6",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85940"
+  },
+  {
+   "s": "oc",
+   "v": "2.0.4",
+   "lv": 2,
+   "t": "Chuyển vật liệu Redshift tốt hơn",
+   "d": "Lệnh Convert Materials được viết lại, giữ được texture, ramp và Color Correct.",
+   "l": "L3.3",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85918"
+  },
+  {
+   "s": "oc",
+   "v": "2.0.5",
+   "lv": 2,
+   "t": "Phím chuyển lớp ảnh",
+   "d": "Trong Live Viewer, bấm Ctrl và mũi tên trái phải để xem lần lượt các lớp.",
+   "l": "L3.7",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85944"
+  },
+  {
+   "s": "oc",
+   "v": "2.0.2",
+   "lv": 2,
+   "t": "Hỗ trợ Scatter và Liquid FX",
+   "d": "Octane render được hai tính năng mới của Cinema 4D 2027.",
+   "l": "",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85892"
+  },
+  {
+   "s": "oc",
+   "v": "2027.1",
+   "lv": 2,
+   "t": "Physical Optics Material",
+   "d": "Vật liệu cho ánh cầu vồng: đĩa CD, màng xà phòng, tem hologram.",
+   "l": "L3.5",
+   "src": "https://render.otoy.com/forum/viewtopic.php?t=85940"
+  },
+  {
+   "s": "c4d",
+   "v": "2026.4",
+   "lv": 3,
+   "t": "MCP Server",
+   "d": "Cho trợ lý AI điều khiển Cinema 4D: tạo vật, đọc thông số, chạy lệnh. Trợ lý không tự nhìn thấy cảnh của bạn.",
+   "l": "",
+   "src": "doc:c4d:html/What_is_an_MCP_Server.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2027.0",
+   "lv": 3,
+   "t": "Effector và Field bằng node",
+   "d": "Tự dựng Effector hoặc Field riêng trong Scene Nodes.",
+   "l": "",
+   "src": "doc:c4d:html/33010.html"
+  },
+  {
+   "s": "c4d",
+   "v": "2027.1",
+   "lv": 3,
+   "t": "Maxon Plus",
+   "d": "Tạo model và texture bằng AI, duyệt bài trực tuyến. Là gói riêng, không nằm trong Cinema 4D.",
+   "l": "",
+   "src": "doc:c4d:html/33010.html"
+  },
+  {
+   "s": "rs",
+   "v": "2027.1",
+   "lv": 3,
+   "t": "Cắt gọt lúc render",
+   "d": "Cắt vật ngay khi render mà không sửa lưới, hợp với hình cắt sản phẩm.",
+   "l": "",
+   "src": "doc:rs:html/Release+Notes+Latest.html"
+  },
+  {
+   "s": "oc",
+   "v": "2027.1",
+   "lv": 3,
+   "t": "MCP Server của Octane",
+   "d": "Cho trợ lý AI điều khiển Octane bản Standalone, chưa phải plugin Cinema 4D.",
+   "l": "",
+   "src": "https://home.otoy.com/octane2027/"
+  }
+ ]
+}

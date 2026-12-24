@@ -39,9 +39,9 @@ Mặc định **Metallic** của nó là 1. Làm nhựa, gỗ, vải hay kính t
 
 <Engine name="redshift">
 
-- **Standard Material** là lựa chọn quen thuộc, có nhiều hướng dẫn nhất.
-- **OpenPBR Material** là chuẩn mở mới, dùng chung được với nhiều phần mềm. Cách dùng rất giống Standard. Khác nhiều nhất ở lớp **Fuzz** (thay cho Sheen) và ở chỗ lớp phủ làm phần dưới tối đi.
-- Đổi qua lại bằng **Convert Materials** trong menu công cụ vật liệu.
+- **OpenPBR Material** là mặc định từ bản 2026.2, theo chuẩn mở dùng chung được với nhiều phần mềm.
+- **Standard Material** là loại trước đó, có trong hầu hết video hướng dẫn. Cách dùng hai loại rất giống nhau. OpenPBR khác nhiều nhất ở lớp **Fuzz** (thay cho Sheen) và ở chỗ lớp phủ làm phần dưới tối đi.
+- Mở cảnh cũ thì có thể chuyển hết sang OpenPBR bằng lệnh **Convert and Replace RS Standard Materials To OpenPBR Materials**.
 
 </Engine>
 
@@ -58,6 +58,8 @@ Mặc định **Metallic** của nó là 1. Làm nhựa, gỗ, vải hay kính t
 Dựng một chiếc tai nghe: vỏ nhựa mờ, vòng kim loại, đệm vải. Dùng cảnh có HDRI studio ở bài 3.2.
 
 <Engine name="redshift">
+
+<OpenPbr />
 
 1. Trong Material Manager, mở **Create › Redshift › Materials** và chọn **Standard Material**. Kéo vào vật để gán.
 2. **Vỏ nhựa mờ:** Metalness 0, Reflection Roughness 0.45, IOR 1.5. Giữ Reflection Weight là 1.

@@ -27,7 +27,7 @@ export const HUB_MAIN: HubItem[] = [
 ];
 
 export const HUB_SUPPORT: HubItem[] = [
-  { id: "whats-new", path: "/whats-new/", icon: "Sparkles", label: { vi: "Mới trong 2027", en: "New in 2027" }, ready: false },
+  { id: "whats-new", path: "/whats-new/", icon: "Sparkles", label: { vi: "Mới trong 2027", en: "New in 2027" }, ready: true },
   { id: "glossary", path: "/glossary/", icon: "Languages", label: { vi: "Thuật ngữ", en: "Glossary" }, ready: true },
   { id: "help", path: "/help/", icon: "LifeBuoy", label: { vi: "Gỡ rối", en: "Fix it" }, ready: true },
 ];

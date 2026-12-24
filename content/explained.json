@@ -158,10 +158,10 @@
  },
  {
   "id": "rs-standard-material",
-  "what": "Vật liệu đa dụng mặc định nên dùng của Redshift, theo nguyên lý PBR và bảo toàn năng lượng.",
+  "what": "Vật liệu đa dụng của Redshift, theo nguyên lý PBR và bảo toàn năng lượng. Từ bản 2026.2, OpenPBR thay nó làm mặc định.",
   "when": [
    "Gần như mọi bề mặt: nhựa, kim loại, gốm, da, lá cây.",
-   "Bắt đầu cảnh mới thay cho Redshift Material cũ."
+   "Làm theo video hướng dẫn cũ, hoặc sửa cảnh cũ."
   ],
   "params": [
    [
@@ -192,6 +192,7 @@
    ]
   ],
   "related": [
+   "rs-openpbr-material",
    "rs-dome-light"
   ],
   "pair": "oc-universal-material",
@@ -1055,10 +1056,10 @@
  {
   "id": "rs-openpbr-material",
   "name": "OpenPBR Material",
-  "what": "Vật liệu theo chuẩn mở OpenPBR, dùng chung được với nhiều phần mềm.",
+  "what": "Vật liệu mặc định của Redshift từ bản 2026.2, theo chuẩn mở dùng chung với nhiều phần mềm.",
   "when": [
-   "Dự án phải chuyển vật liệu qua lại giữa các phần mềm.",
-   "Thay cho Standard Material trong dự án mới."
+   "Mọi vật liệu trong dự án mới.",
+   "Dự án phải chuyển vật liệu qua lại giữa các phần mềm."
   ],
   "params": [
    [
@@ -1078,6 +1079,10 @@
    [
     "Chuyển từ Standard sang mà màu tối hơn",
     "Xem lại phần Coat Darkening, vì mặc định đang bật."
+   ],
+   [
+    "Làm theo video mà không thấy Reflection hay Sheen",
+    "Trong OpenPBR, chúng tên là Specular và Fuzz."
    ]
   ],
   "related": [
@@ -1086,7 +1091,10 @@
   ],
   "pair": "oc-standard-surface-material",
   "lessons": [
-   "L3.3"
+   "L2.2",
+   "L3.3",
+   "L3.4",
+   "L3.5"
   ]
  },
  {

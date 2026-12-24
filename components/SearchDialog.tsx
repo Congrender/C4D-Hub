@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { CornerDownLeft, ExternalLink, Search } from "lucide-react";
 import Icon from "./Icon";
 import diagnose from "@/content/diagnose.json";
+import news from "@/content/news.json";
 import keys from "@/content/shortcuts.json";
 import glossary from "@/content/glossary.json";
 import explainedJson from "@/content/explained.json";
@@ -21,6 +22,7 @@ const GROUP: Record<string, { icon: string; label: string; limit: number }> = {
   key: { icon: "Keyboard", label: "Phím tắt", limit: 4 },
   help: { icon: "LifeBuoy", label: "Gỡ rối", limit: 4 },
   catalog: { icon: "Boxes", label: "Danh mục", limit: 10 },
+  news: { icon: "Sparkles", label: "Mới trong 2027", limit: 3 },
   term: { icon: "Languages", label: "Thuật ngữ", limit: 4 },
   manual: { icon: "Library", label: "Tài liệu gốc, mở ở tab mới", limit: 8 },
 };
@@ -58,6 +60,7 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
     for (const d of diagnose) { const s = Math.max(score(d.name, `${d.kw} ${d.sub}`, words, k), d.kw.includes(k) ? 45 : 0); if (s) out.push({ group: "help", id: d.id, title: d.name, sub: d.sub, href: `/${lang}/help/#${d.id}`, score: s }); }
     for (const g of glossary.terms) { const s = score(g.term, g.vi, words, k); if (s) out.push({ group: "term", id: g.id, title: g.term, sub: g.def, href: `/${lang}/glossary/#${g.id}`, score: s }); }
     for (const s of keys) { const p = score(s.vi, s.en, words, k); if (p) out.push({ group: "key", id: s.id, title: `${s.k.replaceAll(" / ", " hoặc ").replaceAll("Drag", "kéo chuột").replaceAll("Create", "tạo đối tượng")}: ${s.vi}`, sub: `${s.en} · ${s.g}`, href: `/${lang}/shortcuts/`, score: p }); }
+    for (const n of [...news.new, ...news.old]) { const p = score(n.t, "d" in n ? n.d : `${n.was} ${n.now}`, words, k); if (p) out.push({ group: "news", id: n.t, title: n.t, sub: "d" in n ? n.d : n.now, href: `/${lang}/whats-new/`, score: p }); }
     const seen = new Set(out.map((o) => o.href));
     for (const [src, rows] of [["c4d", mc], ["rs", mr], ["oc", mo]] as [Src, ManRow[] | null][]) {
       if (!srcs.includes(src)) continue;
