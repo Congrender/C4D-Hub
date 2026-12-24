@@ -1,0 +1,96 @@
+---
+title: "Dự án: chữ chuyển động"
+verified: docs
+checked: "2026-12-24"
+prerequisites: ["L1.6", "L1.7", "L1.8"]
+---
+
+## Mục tiêu
+
+Làm một dòng chữ 3D hiện ra từng ký tự trong clip 4 giây, vừa có nhịp vừa **đọc kịp**. Dùng được cho tiêu đề video, khuyến mãi, mở đầu sự kiện.
+
+## Xem
+
+Gõ chữ của bạn vào ô bên dưới. Mỗi thanh xanh là thời gian chạy của một ký tự. Vùng tô màu là thời gian còn lại để đọc.
+
+<TypeSandbox />
+
+## Hiểu
+
+**1. Người xem phải đọc được hai lần.** Bạn đã thuộc câu chữ nên luôn thấy nó đủ lâu. Người xem lần đầu thì không. Hãy đọc thầm hai lần từ lúc chữ hiện đủ: chưa đọc xong mà clip đã hết là quá nhanh.
+
+**2. Nhịp đến từ độ lệch, không phải từ chuyển động cầu kỳ.** Từng chữ cùng làm một việc, chữ sau trễ hơn chữ trước vài khung. Để chúng gối lên nhau thì cả dòng chảy như một làn sóng. Không gối thì ra máy đánh chữ.
+
+**3. Thứ tự kể một ý khác nhau.**
+
+| Thứ tự | Cảm giác | Hợp với |
+| --- | --- | --- |
+| **Trái sang phải** | Theo hướng đọc, dễ theo dõi | Câu dài, thông tin |
+| **Từ giữa ra** | Bung ra, có điểm nhấn | Tên thương hiệu, một hai từ |
+| **Ngẫu nhiên** | Lộn xộn rồi gọn lại | Từ ngắn, phong cách mạnh. Câu dài sẽ khó đọc |
+
+**4. Effector là chênh lệch so với chữ đã đứng yên.** Dựng dòng chữ hoàn chỉnh trước. Plain mô tả chữ **khác đi** thế nào lúc chưa hiện. Field quyết định chữ nào đang chịu khác đi đó. Field rút đi thì chữ tự về đúng chỗ.
+
+<Callout type="tip" title="Ở đây lại nên dùng Linear Field">
+Bài 4.1 khuyên tránh Linear Field vì nó để lại tác động phía sau. Với chữ hiện ra thì đó đúng là điều cần: quét qua tới đâu, chữ đứng yên tới đó và ở lại luôn.
+</Callout>
+
+## Làm thử
+
+**Chặng A. Dòng chữ đứng yên**
+
+1. Trong menu **MoGraph**, tạo **Text**. Đây là đối tượng có sẵn chiều dày và cho Effector điều khiển từng chữ. Đừng nhầm với spline Text.
+2. Gõ chữ ở ô Text. Chọn font có đủ dấu tiếng Việt: gõ thử **“Ở Ễ Ậ Ữ Đ”** rồi mới chốt font.
+3. Chỉnh **Depth** cho độ dày, và bo nhẹ ở tab **Caps**.
+4. Chỉnh khoảng cách chữ bằng **Tracking** và **Kerning**. Làm bước này trước khi có chuyển động.
+
+**Chặng B. Cho chữ chạy vào**
+
+1. Tạo **Plain**. Kéo nó vào ô **Effects** trong tab **Letters** của Text. Kéo vào tab Words thì cả từ chạy cùng nhau, tab Lines thì cả dòng.
+2. Trong Plain, chỉnh Position Y xuống dưới và Scale về −1 (bật Uniform Scale). Cả dòng chữ biến mất: đó là trạng thái chưa hiện.
+3. Trong tab **Fields** của Plain, thêm **Linear Field**. Đặt hướng dọc theo dòng chữ.
+4. Khung 5: Field nằm sao cho mọi chữ đều đang ẩn. Khung 40: kéo Field qua hết dòng chữ, mọi chữ đã hiện. Đặt khóa vị trí ở hai khung đó. Nếu chữ biến mất thay vì hiện ra, bật **Invert** ở tab Remapping của Field.
+5. Chỉnh **Length** của Field. Dài thì nhiều chữ cùng chạy và gối lên nhau, ngắn thì từng chữ một.
+6. Muốn nảy khi dừng: thêm **Delay**, đặt **sau** Plain trong danh sách Effector, rồi đổi Mode sang **Spring**.
+7. Chữ xoay quanh chân thay vì quanh giữa? Dời tâm ở ô **Axis**, vẫn trong tab Letters.
+
+**Chặng C. Hoàn thiện**
+
+1. Muốn chạy từ giữa ra, thay Linear Field bằng **Spherical Field** đặt ở giữa dòng chữ, rồi đặt khóa cho **Size** của nó.
+2. Gắn tag **MoGraph Cache** vào Text và bake trước khi render. Tài liệu của Maxon khuyên làm vậy mỗi khi dùng Delay.
+3. Ánh sáng: một đèn chính chếch bên, một đèn viền phía sau. Cạnh bo của chữ sẽ lóe lên khi chữ xoay vào.
+4. Xuất chuỗi ảnh như bài 4.1. Cần nền trong suốt để đặt lên video thì bật kênh **Alpha** và lưu PNG hoặc EXR.
+
+**Tự chấm trước khi giao**
+
+- Đưa cho người chưa biết nội dung xem một lần. Họ đọc lại đúng câu chữ.
+- Tắt tiếng, xem trên điện thoại: vẫn đọc được.
+- Dấu tiếng Việt đủ, không rời khỏi chữ khi chữ đang chạy.
+- Khoảng cách chữ lúc đứng yên đều mắt.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Chữ hiện ra rời rạc như máy đánh chữ. Chỉnh gì để chảy mượt hơn?
+<Option id="a">Giảm số khung mỗi giây</Option>
+<Option id="b">Tăng Length của Field để nhiều chữ cùng chạy</Option>
+<Option id="c">Tăng Depth của chữ</Option>
+</Question>
+<Question kind="choice" answer="c">
+Bạn muốn cả từ bay vào cùng lúc, không phải từng chữ. Kéo Effector vào đâu?
+<Option id="a">Tab All</Option>
+<Option id="b">Tab Letters</Option>
+<Option id="c">Tab Words</Option>
+</Question>
+<Question kind="choice" answer="a">
+Thêm Delay kiểu Spring mà chữ không nảy. Kiểm tra gì trước?
+<Option id="a">Delay có nằm sau Plain trong danh sách Effector không</Option>
+<Option id="b">Font có đủ dấu không</Option>
+<Option id="c">Đèn viền có bật không</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

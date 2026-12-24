@@ -1,0 +1,111 @@
+---
+title: "Dự án: xuất AOV và ghép hậu kỳ"
+verified: docs
+checked: "2026-12-24"
+prerequisites: ["L2.4", "L3.7", "L4.2"]
+---
+
+## Mục tiêu
+
+Xuất ảnh sản phẩm ở bài 4.2 thành nhiều lớp, ghép lại **khớp đúng** ảnh gốc, rồi sửa theo ý khách mà không render lại.
+
+## Xem
+
+Bản ghép bên dưới đang sai bốn chỗ. Đưa độ lệch về **0%**.
+
+<CompSandbox />
+
+## Hiểu
+
+**1. Ghép cho khớp trước, chỉnh sau.** Nếu tổng các lớp chưa ra đúng Beauty mà đã kéo màu, bạn không biết mình đang sửa ảnh hay đang che lỗi. Khớp 0% rồi thì mọi thay đổi sau đó đều do bạn chủ ý.
+
+**2. Công thức.** Tài liệu Redshift ghi cách ghép như sau:
+
+| Bước | Lớp | Phép |
+| --- | --- | --- |
+| 1 | Diffuse, GI, Specular, Reflections, Refractions, SSS, Emission, Caustics, Background | **Cộng** |
+| 2 | Volume Fog Tint | **Nhân** |
+| 3 | Volume Lighting, Volume Fog Emission | **Cộng** |
+
+Không có sương hay khói thì chỉ cần bước 1.
+
+**3. Làm việc ở không gian tuyến tính.** Phép cộng ánh sáng chỉ đúng khi số liệu tuyến tính. Đặt dự án hậu kỳ ở **32 bit, linear**, đọc EXR là linear, và để view transform ở **cuối cùng**.
+
+**4. Đừng tách nhiều hơn mức sẽ dùng.** Với đa số ảnh, bộ gọn là: Beauty theo **light group** cộng **Cryptomatte**. Các light group cộng lại cũng ra Beauty, mà ít lớp hơn hẳn.
+
+## Làm thử
+
+**Chặng A. Xuất từ Cinema 4D**
+
+<Engine name="redshift">
+
+1. Đặt tên nhóm cho ba đèn của bài 4.2 ở **AOV Light Group**: `key`, `rim`, `fill`.
+2. Mở **AOV Manager**. Thêm **Beauty** và bật xuất theo tất cả light group. Thêm **Cryptomatte** với **Direct Output**.
+3. Muốn luyện công thức đầy đủ thì thêm Diffuse Lighting, Global Illumination, Specular Lighting, Reflections, Refractions, Emission và Background.
+4. Đặt định dạng **OpenEXR 16 bit**. Riêng Cryptomatte để 32 bit.
+5. Tăng **Min Samples** lên từ 32 nếu lớp nào bị răng cưa hoặc nhiều hạt. Redshift chia mẫu theo Beauty, nên một lớp tối có thể còn hạt dù Beauty đã sạch.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Gán **Light Pass ID** 1, 2, 3 cho ba đèn của bài 4.2.
+2. Mở Render Settings › **Octane Renderer › Render AOV Manager**. Đưa sang cột **Active**: **Light AOV** cho từng ID và **Cryptomatte**. Có môi trường chiếu sáng thì thêm cả lớp của môi trường.
+3. Bật **Save Beauty**, chọn **EXR** và đặt đường dẫn ngay trong Render AOV Manager. Không lưu bằng phần Save của Cinema 4D.
+4. Bật **Multilayer File** để mọi lớp nằm trong một file.
+
+</Engine>
+
+**Chặng B. Dựng lại Beauty**
+
+1. Mở phần mềm ghép: Nuke, Fusion, After Effects đều được. Đặt dự án 32 bit, linear.
+2. Nạp các lớp ánh sáng và nối chúng bằng phép cộng: **Plus** ở Nuke, **Add** ở Fusion và After Effects.
+3. Đặt Beauty bên cạnh, dùng chế độ **Difference**. Ảnh đen hoàn toàn là khớp.
+4. Không đen? Kiểm tra theo thứ tự: có lớp nào bị đọc thành sRGB không, thiếu lớp nào, có lớp tiện ích nào lọt vào phép cộng không.
+
+<Engine name="octane">
+
+5. Không muốn rời Cinema 4D thì ghép ngay bằng **Output AOV**. Nó hoạt động như layer của Photoshop: thêm từng Render AOV làm một lớp và chọn kiểu hòa trộn.
+
+</Engine>
+
+**Chặng C. Chỉnh theo ý khách**
+
+1. **“Viền sáng hơi gắt.”** Giảm riêng lớp `rim` xuống 0.5 EV.
+2. **“Đổi nắp chai sang bạc.”** Dùng **Cryptomatte** chọn nắp, giảm độ bão hòa chỉ trong vùng đó.
+3. **“Lung linh hơn.”** Thêm glow, chỉ lấy từ những chỗ sáng hơn 1. Đây là lúc EXR thắng PNG.
+4. Đặt view transform làm nút cuối cùng, dùng cùng loại như khi xem trong Cinema 4D.
+5. Xuất bản giao: PNG hoặc JPG, sRGB. Giữ lại EXR và file ghép để sửa tiếp.
+
+**Tự chấm trước khi giao**
+
+- Tắt mọi chỉnh sửa: ảnh trở về đúng Beauty.
+- Phóng 200% quanh vùng Cryptomatte: mép sạch, không có viền màu lạ.
+- Ảnh xuất ra trông giống trên màn hình làm việc và trên điện thoại.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Volume Fog Tint được ghép thế nào?
+<Option id="a">Nhân vào tổng các lớp bề mặt, trước khi cộng Volume Lighting</Option>
+<Option id="b">Cộng cùng các lớp khác</Option>
+<Option id="c">Không cần dùng tới</Option>
+</Question>
+<Question kind="choice" answer="c">
+Ghép đúng công thức mà vẫn lệch ở những chỗ sáng nhất. Nguyên nhân dễ gặp nhất là gì?
+<Option id="a">Thiếu Cryptomatte</Option>
+<Option id="b">Số mẫu quá cao</Option>
+<Option id="c">Các lớp lưu bằng PNG 8 bit nên bị cắt sáng</Option>
+</Question>
+<Question kind="choice" answer="b">
+Nên đặt view transform ở đâu trong chuỗi ghép?
+<Option id="a">Trên từng lớp trước khi cộng</Option>
+<Option id="b">Ở cuối cùng, sau mọi chỉnh sửa</Option>
+<Option id="c">Ngay sau lớp Diffuse</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

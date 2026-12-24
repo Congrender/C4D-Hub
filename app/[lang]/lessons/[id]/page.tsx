@@ -22,6 +22,9 @@ import VramSandbox from "@/components/VramSandbox";
 import LoopSandbox from "@/components/LoopSandbox";
 import StudioSandbox from "@/components/StudioSandbox";
 import PortalSandbox from "@/components/PortalSandbox";
+import TypeSandbox from "@/components/TypeSandbox";
+import SimSandbox from "@/components/SimSandbox";
+import CompSandbox from "@/components/CompSandbox";
 import ClonerSandbox from "@/components/ClonerSandbox";
 import Icon from "@/components/Icon";
 import Kbd from "@/components/Kbd";
@@ -55,7 +58,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
     components: {
       h2: ({ children }: { children?: ReactNode }) => { const s = slug(String(children)), sec = sectionOf(s); return <h2 id={s} className="lesson-h2">{sec && <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${TONE[sec.tone]}`}><Icon name={sec.icon} size={20} /></span>}<span className="min-w-0">{children}</span></h2>; },
       table: ({ children }: { children?: ReactNode }) => <div className="overflow-x-auto"><table>{children}</table></div>,
-      Callout, Engine, Kbd, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
+      Callout, Engine, Kbd, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
     },
   });
   return (

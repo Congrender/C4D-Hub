@@ -815,7 +815,23 @@
   "sources": [
    {
     "path": "c4d:html/OMOGRAPH_TEXT.html",
-    "title": "Text"
+    "title": "Text (MoGraph)"
+   },
+   {
+    "path": "c4d:html/FLINEAR.html",
+    "title": "Linear Field"
+   },
+   {
+    "path": "c4d:html/OEDELAY.html",
+    "title": "Delay"
+   },
+   {
+    "path": "c4d:html/TMOGRAPH_CACHE.html",
+    "title": "MoGraph Cache"
+   },
+   {
+    "path": "c4d:html/DRENDERSETTINGS-RDATA_GROUP_SAVE.html",
+    "title": "Render Settings: Save"
    }
   ]
  },
@@ -832,12 +848,32 @@
   ],
   "sources": [
    {
-    "path": "c4d:html/OFP_Emitter_Main.html",
-    "title": "Particle Emitter"
+    "path": "c4d:html/GETTING_STARTED_WITH_PYRO_OVERVIEW.html",
+    "title": "Pyro Simulation Introduction"
+   },
+   {
+    "path": "c4d:html/TPYRO.html",
+    "title": "Pyro Emitter Tag"
    },
    {
     "path": "c4d:html/OPYRO.html",
     "title": "Pyro Output"
+   },
+   {
+    "path": "c4d:html/Particles_Introduction.html",
+    "title": "Introduction to Particle Simulation"
+   },
+   {
+    "path": "c4d:html/OFPPYRO.html",
+    "title": "Pyro Advect"
+   },
+   {
+    "path": "rs:html/Cinema+4D+Particles.html",
+    "title": "Cinema 4D Particles"
+   },
+   {
+    "path": "oc:InterfaceSettings.html",
+    "title": "Octane Object Tag"
    }
   ]
  },
@@ -854,12 +890,28 @@
   ],
   "sources": [
    {
+    "path": "rs:html/AOV+Tutorial.html",
+    "title": "AOV Tutorial"
+   },
+   {
     "path": "rs:html/Integrated+AOVs.html",
     "title": "Integrated AOVs"
    },
    {
-    "path": "oc:RenderAOVs.html",
-    "title": "Render AOVs"
+    "path": "rs:html/Light+Group+AOVs.html",
+    "title": "Light Group AOVs"
+   },
+   {
+    "path": "oc:AOVsandComposites.html",
+    "title": "AOVs and Composites"
+   },
+   {
+    "path": "oc:OutputAOVs2.html",
+    "title": "Output AOVs"
+   },
+   {
+    "path": "oc:RenderAOVManagertab.html",
+    "title": "Render AOV Manager tab"
    }
   ]
  }

@@ -1,0 +1,118 @@
+---
+title: "Dự án: lửa trại với hạt và Pyro"
+verified: docs
+checked: "2026-12-24"
+prerequisites: ["L3.6"]
+---
+
+## Mục tiêu
+
+Dựng một đống lửa nhỏ có khói và tia lửa bay lên, cache lại rồi render. Bạn sẽ biết trình tự làm mô phỏng để không phải chạy lại từ đầu mỗi lần đổi ý.
+
+## Xem
+
+Thử kéo **Timeline** ngay khi chưa cache để thấy vấn đề. Sau đó bấm **Cache** và kéo lại.
+
+<SimSandbox />
+
+## Hiểu
+
+**1. Mô phỏng chỉ đi tới, không nhảy cóc.** Khung 50 được tính từ khung 49, khung 49 từ khung 48. Muốn xem khung 50 thì phải chạy qua cả 49 khung trước. **Cache** là lưu kết quả từng khung ra đĩa, để sau đó xem khung nào cũng được.
+
+**2. Voxel nhỏ đi một nửa thì tốn gấp tám.** Chia nhỏ theo cả ba chiều nên số ô tăng 2 × 2 × 2. Vì vậy luôn chỉnh dáng lửa ở voxel lớn trước. Nhưng nhớ rằng đổi voxel cũng **đổi cả dáng lửa**, không chỉ nét hơn.
+
+**3. Hạt và khói là hai hệ khác nhau.** Hạt là các điểm rời: tia lửa, bụi, tuyết. Khói là khối đặc loãng trong không gian. Để tia lửa trông như thuộc về đám cháy, phải cho hạt **đi theo luồng khí** của khói.
+
+**Trình tự tiết kiệm thời gian**
+
+| Bước | Làm | Chưa làm |
+| --- | --- | --- |
+| 1 | Dáng lửa, voxel lớn | Vật liệu, đèn |
+| 2 | Cache khói | |
+| 3 | Hạt đi theo khói đã cache | |
+| 4 | Cache hạt | |
+| 5 | Vật liệu, đèn, render | Đụng lại mô phỏng |
+
+<Callout type="warning" title="Cỡ vật quyết định cách lửa cháy">
+Ngọn nến cháy êm, đống lửa trại thì cuộn, đám cháy nhà lại khác hẳn. Pyro tính theo kích thước thật. Dựng đống củi 40 cm thì để đúng 40 cm.
+</Callout>
+
+## Làm thử
+
+**Chặng A. Lửa và khói**
+
+1. Dựng vài khúc củi, tổng bề ngang khoảng 40 cm. Đặt một vật đơn giản ở giữa làm nguồn cháy, ví dụ **Disc** hoặc **Sphere** dẹt.
+2. Gán tag **Pyro Emitter** cho vật đó, trong nhóm **Simulation Tags**. Cinema 4D tự tạo **Pyro Output**. Bật cả **Density** (khói) và **Temperature** (lửa).
+3. Chọn **Pyro Output**, mở tab **Pyro Scene**. Đặt **Voxel Size** khoảng 2 cm để thử.
+4. Bấm Play từ khung 0. Lửa lên quá chậm thì tăng **Temperature Buoyancy**. Lửa quá thẳng thì tăng **Turbulence** hoặc **Vorticity Strength**.
+5. Cho khói né củi: gán tag **Collider** cho củi và chọn dạng Triangle Mesh hoặc Convex Hull. Dạng Box và Sphere hiện chưa dùng được với Pyro.
+6. Hài lòng với dáng lửa thì mới hạ Voxel Size, từng nấc một.
+
+**Chặng B. Cache lửa**
+
+1. Ở tab **Object** của Pyro Output, đặt **Density**, **Temperature** và **Velocity** thành **On Export**. Cần Velocity vì tia lửa sẽ đi theo nó.
+2. Mở tab **Cache** và bấm **Cache**. Mỗi khung là một file VDB, nên đặt đúng độ dài clip trước khi bấm.
+3. Lửa đúng dáng nhưng thiếu chi tiết? Dùng **Upres** trên bản đã cache. Nó thêm chi tiết nhỏ mà giữ nguyên dáng.
+
+**Chặng C. Tia lửa**
+
+1. Trong menu **Simulate**, tạo **Basic Emitter**. Cinema 4D tự tạo luôn **Particle Group**.
+2. Đặt nguồn phát trùng với gốc lửa, chế độ **Continuous**, **Rate** thấp và tính **Per Second**. Vài chục hạt mỗi giây là đủ, nhiều quá thành pháo hoa.
+3. Bật **Limited** ở Lifetime và đặt khoảng 30 đến 45 khung, kèm một ít **Variance** để hạt tắt không cùng lúc.
+4. Đặt **Speed** gần 0. Thêm **Pyro Advect** vào trong Particle Group, chọn **Set Absolute Velocity** để hạt đi hoàn toàn theo luồng khí.
+5. Hạt bay quá đều thì giảm Velocity Strength và thêm một chút lực Turbulence.
+6. Ở Particle Group, mở tab **Cache** và bấm **Cache Object**. Không có cache này thì render sẽ không có motion blur cho hạt.
+
+**Chặng D. Render**
+
+<Engine name="redshift">
+
+1. Tạo **Standard Volume**, dùng nút **Presets** để điền sẵn tên kênh của Pyro. Gán thẳng vào Pyro Output.
+2. Gán **Redshift Object Tag** cho Particle Group. Ở phần **Particles**, chọn **Optimized Spheres** và giảm **Scale Multiplier** tới khi hạt chỉ còn là chấm nhỏ.
+3. Tạo **Standard Material** cho hạt, bật **Emission** màu cam và tăng mạnh. Optimized Spheres không hỗ trợ GI, nên hạt không tự chiếu sáng ra xung quanh.
+4. Cảnh cần ánh lửa lên củi và mặt đất? Đặt thêm một đèn Area nhỏ màu cam ở gốc lửa.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Gán **Octane Object Tag** cho Pyro Output. Ở thẻ **Particle Rendering**, đặt Enable là **Voxel**, rồi tạo **Standard Volume Medium** trong ô Medium. Chọn kênh `density` và `temperature`.
+2. Gán **Octane Object Tag** cho Particle Group, đặt Enable là **Geometry** và đưa vào một quả cầu ít mặt. Hạt không hiện thì dùng **Cloner** ở chế độ Object, trỏ vào Particle Group.
+3. Vật liệu của hạt: Diffuse với **Blackbody Emission**, nhiệt độ khoảng 1500 đến 2000.
+4. Cảnh cần ánh lửa lên củi và mặt đất? Đặt thêm một đèn Area nhỏ màu cam ở gốc lửa.
+
+</Engine>
+
+**Tự chấm trước khi giao**
+
+- Kéo timeline tới lui: lửa và hạt luôn giống nhau ở cùng một khung.
+- Tia lửa cuộn cùng hướng với ngọn lửa, không bay thành luồng riêng.
+- Lõi lửa sáng nhưng vẫn thấy hình, không phải một mảng trắng.
+- Che phần lửa đi: củi và đất vẫn có ánh cam chiếu lên.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Bạn hạ Voxel Size từ 2 cm xuống 1 cm. Bộ nhớ cần tăng khoảng bao nhiêu?
+<Option id="a">2 lần</Option>
+<Option id="b">4 lần</Option>
+<Option id="c">8 lần</Option>
+</Question>
+<Question kind="choice" answer="a">
+Nhảy thẳng tới khung 80, lửa trông sai hẳn. Vì sao?
+<Option id="a">Mô phỏng chưa được cache nên thiếu các khung trước đó</Option>
+<Option id="b">Voxel quá nhỏ</Option>
+<Option id="c">Thiếu vật liệu volume</Option>
+</Question>
+<Question kind="choice" answer="b">
+Pyro Advect không làm hạt di chuyển sau khi cache khói. Nghi ngờ gì đầu tiên?
+<Option id="a">Hạt quá nhỏ</Option>
+<Option id="b">Kênh Velocity không được lưu vào cache</Option>
+<Option id="c">Đèn chưa đủ mạnh</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

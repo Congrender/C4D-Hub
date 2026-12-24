@@ -74,7 +74,8 @@
   ],
   "lessons": [
    "L1.6",
-   "L4.1"
+   "L4.1",
+   "L4.4"
   ],
   "name": "Plain Effector"
  },
@@ -121,7 +122,8 @@
   ],
   "lessons": [
    "L1.6",
-   "L4.1"
+   "L4.1",
+   "L4.4"
   ],
   "name": "Spherical Field"
  },
@@ -746,7 +748,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L1.7"
+   "L1.7",
+   "L4.4"
   ]
  },
  {
@@ -1503,7 +1506,8 @@
   ],
   "pair": "oc-standard-volume-medium",
   "lessons": [
-   "L3.6"
+   "L3.6",
+   "L4.5"
   ]
  },
  {
@@ -1622,7 +1626,8 @@
   ],
   "pair": "rs-standard-volume-shader",
   "lessons": [
-   "L3.6"
+   "L3.6",
+   "L4.5"
   ]
  },
  {
@@ -1663,7 +1668,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L3.6"
+   "L3.6",
+   "L4.5"
   ]
  },
  {
@@ -1695,7 +1701,8 @@
   ],
   "pair": "oc-render-aovs",
   "lessons": [
-   "L3.7"
+   "L3.7",
+   "L4.6"
   ]
  },
  {
@@ -1723,7 +1730,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L3.7"
+   "L3.7",
+   "L4.6"
   ]
  },
  {
@@ -1750,7 +1758,8 @@
   ],
   "pair": "oc-cryptomatte",
   "lessons": [
-   "L3.7"
+   "L3.7",
+   "L4.6"
   ]
  },
  {
@@ -1777,7 +1786,8 @@
   ],
   "pair": "rs-integrated-aovs",
   "lessons": [
-   "L3.7"
+   "L3.7",
+   "L4.6"
   ]
  },
  {
@@ -1804,7 +1814,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L3.7"
+   "L3.7",
+   "L4.6"
   ]
  },
  {
@@ -1826,7 +1837,8 @@
   ],
   "pair": "rs-cryptomatte",
   "lessons": [
-   "L3.7"
+   "L3.7",
+   "L4.6"
   ]
  },
  {
@@ -2089,6 +2101,298 @@
   "pair": "rs-portal-light",
   "lessons": [
    "L4.3"
+  ]
+ },
+ {
+  "id": "c4d-text",
+  "name": "Text",
+  "what": "Chữ 3D có sẵn chiều dày, mỗi chữ, từ và dòng đều điều khiển được bằng Effector.",
+  "when": [
+   "Tiêu đề, chữ chuyển động.",
+   "Cần chữ 3D nhanh mà không dựng Extrude."
+  ],
+  "params": [
+   [
+    "Depth",
+    "Chiều dày của chữ."
+   ],
+   [
+    "Letters, Words, Lines, All",
+    "Bốn tab, bốn cấp. Kéo Effector vào tab nào thì cấp đó chuyển động."
+   ],
+   [
+    "Axis",
+    "Tâm xoay và phóng của từng cấp."
+   ],
+   [
+    "Tracking, Kerning",
+    "Khoảng cách chữ, chỉnh ngay trong khung nhìn được."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Effector làm cả dòng chạy một khối",
+    "Đang kéo vào tab All hoặc Lines. Chuyển sang Letters."
+   ],
+   [
+    "Dấu tiếng Việt hiện ô vuông",
+    "Font thiếu ký tự. Đổi font khác."
+   ]
+  ],
+  "related": [
+   "c4d-plain",
+   "c4d-linear-field",
+   "c4d-delay-effectors",
+   "c4d-mograph-cache"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "c4d-linear-field",
+  "name": "Linear Field",
+  "what": "Chia không gian thành hai phía, với một vùng chuyển tiếp ở giữa.",
+  "when": [
+   "Chữ hoặc vật hiện dần theo một hướng.",
+   "Chuyển vật liệu từ trái sang phải."
+  ],
+  "params": [
+   [
+    "Length",
+    "Độ dài vùng chuyển tiếp. Dài thì nhiều clone chuyển động cùng lúc."
+   ],
+   [
+    "Direction",
+    "Trục quét."
+   ],
+   [
+    "Invert",
+    "Đổi phía chịu tác động, trong tab Remapping."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Quét qua rồi mà vật không trở lại",
+    "Đúng bản chất: phía sau vẫn chịu tác động. Muốn trở lại thì dùng Spherical Field."
+   ]
+  ],
+  "related": [
+   "c4d-spherical-field",
+   "c4d-plain",
+   "c4d-text"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "c4d-mograph-cache",
+  "name": "MoGraph Cache",
+  "what": "Tag lưu sẵn chuyển động của clone, gồm cả tác động của mọi Effector.",
+  "when": [
+   "Trước khi render cảnh có Delay.",
+   "Cảnh nhiều clone chạy chậm trong khung nhìn."
+  ],
+  "params": [
+   [
+    "Bake",
+    "Tính và lưu cả đoạn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa Effector mà không thấy gì đổi",
+    "Cache đang bật, tag màu xanh lá. Xóa cache rồi bake lại."
+   ]
+  ],
+  "related": [
+   "c4d-delay-effectors",
+   "c4d-cloner-object",
+   "c4d-text"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "c4d-pyro-simulation-introduction",
+  "name": "Pyro Simulation Introduction",
+  "what": "Hệ mô phỏng lửa, khói, nổ của Cinema 4D, chạy trên lưới voxel.",
+  "when": [
+   "Lửa trại, khói, vụ nổ, mây."
+  ],
+  "params": [
+   [
+    "Voxel Size",
+    "Cỡ ô lưới. Nhỏ đi một nửa thì tốn gấp tám."
+   ],
+   [
+    "Density Buoyancy, Temperature Buoyancy",
+    "Khói và khí nóng bay lên hay chìm xuống, mạnh hay yếu."
+   ],
+   [
+    "Vorticity Strength, Turbulence",
+    "Cuộn xoáy nhỏ và độ rối chung."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tua timeline thì hình sai",
+    "Mô phỏng phải chạy từ khung đầu. Hãy cache."
+   ],
+   [
+    "Lửa trông như của vật tí hon",
+    "Kiểm tra cỡ thật của vật phát."
+   ]
+  ],
+  "related": [
+   "c4d-pyro-output",
+   "c4d-pyro-advect"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.6",
+   "L4.5"
+  ]
+ },
+ {
+  "id": "c4d-particle-emitter",
+  "name": "Particle Emitter",
+  "what": "Nơi sinh ra hạt trong hệ hạt mới, có từ bản 2024.4.",
+  "when": [
+   "Tia lửa, bụi, tuyết, đám đông vật nhỏ."
+  ],
+  "params": [
+   [
+    "Emission Mode",
+    "Shot: một lần. Continuous: đều đặn. Pulse: từng đợt."
+   ],
+   [
+    "Rate",
+    "Số hạt mỗi khung hoặc mỗi giây."
+   ],
+   [
+    "Lifetime: Limited",
+    "Bật để hạt tự biến mất, tính bằng khung."
+   ],
+   [
+    "Speed",
+    "Quãng đường trong một giây."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt ngày càng nhiều làm máy chậm",
+    "Mặc định hạt sống mãi. Bật Limited."
+   ]
+  ],
+  "related": [
+   "c4d-particle-groups",
+   "c4d-pyro-advect"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.5"
+  ]
+ },
+ {
+  "id": "c4d-particle-groups",
+  "name": "Particle Groups",
+  "what": "Nơi quản lý hạt: cách hiện, cache, và gắn vật vào hạt.",
+  "when": [
+   "Mọi cảnh có hạt."
+  ],
+  "params": [
+   [
+    "Cache Object",
+    "Lưu ra file Alembic. Cần có để render motion blur."
+   ],
+   [
+    "Thả lực và modifier vào trong",
+    "Chỉ tác động lên nhóm đó. Để ngoài thì tác động lên mọi hạt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt chỉ là chấm, muốn thay bằng vật",
+    "Dùng Cloner ở chế độ Object trỏ vào nhóm, hoặc Redshift Object Tag kiểu Custom Objects."
+   ]
+  ],
+  "related": [
+   "c4d-particle-emitter",
+   "c4d-cloner-object"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.5"
+  ]
+ },
+ {
+  "id": "c4d-pyro-advect",
+  "name": "Pyro Advect",
+  "what": "Cho hạt trôi theo luồng khí của Pyro.",
+  "when": [
+   "Tia lửa cuộn theo lửa, mảnh vụn bay theo vụ nổ."
+  ],
+  "params": [
+   [
+    "Set Absolute Velocity",
+    "Hạt đi hoàn toàn theo luồng khí."
+   ],
+   [
+    "Add to Velocity",
+    "Cộng luồng khí vào vận tốc sẵn có của hạt."
+   ],
+   [
+    "Velocity Strength",
+    "Dưới 1 là yếu đi, trên 1 là mạnh lên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt không nhúc nhích",
+    "Khói đã cache mà thiếu kênh Velocity. Bật On Export rồi cache lại."
+   ]
+  ],
+  "related": [
+   "c4d-pyro-output",
+   "c4d-particle-groups"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.5"
+  ]
+ },
+ {
+  "id": "oc-output-aovs",
+  "name": "Output AOVs",
+  "what": "Ghép các lớp ngay trong Octane, kiểu layer của Photoshop.",
+  "when": [
+   "Muốn thấy ảnh đã ghép trong Live Viewer."
+  ],
+  "params": [
+   [
+    "Add Layer",
+    "Thêm một lớp, mỗi lớp có kiểu hòa trộn riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lớp dưới bị che mất",
+    "Các lớp chồng từ dưới lên. Kiểm tra kiểu hòa trộn."
+   ]
+  ],
+  "related": [
+   "oc-render-aovs",
+   "oc-render-aov-manager"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.6"
   ]
  }
 ]
