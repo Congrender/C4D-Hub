@@ -73,7 +73,8 @@
    "c4d-randomize"
   ],
   "lessons": [
-   "L1.6"
+   "L1.6",
+   "L4.1"
   ],
   "name": "Plain Effector"
  },
@@ -119,7 +120,8 @@
    "c4d-cloner-object"
   ],
   "lessons": [
-   "L1.6"
+   "L1.6",
+   "L4.1"
   ],
   "name": "Spherical Field"
  },
@@ -224,7 +226,8 @@
   "pair": "rs-dome-light",
   "lessons": [
    "L1.6",
-   "L3.2"
+   "L3.2",
+   "L4.3"
   ],
   "name": "HDR/Texture Environment"
  },
@@ -267,36 +270,6 @@
    "L3.5"
   ],
   "name": "Universal Material"
- },
- {
-  "id": "oc-portal-material",
-  "what": "Gắn lên tấm phẳng che cửa sổ để Octane tìm ra nguồn sáng ngoài trời, giúp ảnh nội thất bớt nhiễu.",
-  "when": [
-   "Nội thất chỉ được chiếu sáng qua cửa sổ, dùng mặt trời, bầu trời hoặc HDRI."
-  ],
-  "params": [
-   [
-    "Enabled",
-    "Phải bật thì portal mới hoạt động."
-   ]
-  ],
-  "pitfalls": [
-   [
-    "Có portal mà ảnh vẫn nhiễu",
-    "Mọi cửa sổ đều phải có portal, và mặt trước tấm phẳng hướng vào trong phòng."
-   ],
-   [
-    "Portal không có tác dụng",
-    "Đừng để vật khác như tấm kính chắn portal."
-   ]
-  ],
-  "related": [
-   "oc-hdr-texture-environment",
-   "oc-path-tracing"
-  ],
-  "pair": "rs-portal-light",
-  "lessons": [],
-  "name": "Portal Material"
  },
  {
   "id": "c4d-subdivision-surface",
@@ -381,36 +354,6 @@
   ]
  },
  {
-  "id": "rs-portal-light",
-  "name": "Portal Light",
-  "what": "Đèn hình chữ nhật đặt ở cửa sổ, đưa ánh sáng môi trường bên ngoài vào phòng.",
-  "when": [
-   "Cảnh nội thất chỉ có ánh sáng từ cửa sổ.",
-   "Muốn giảm số tia GI mà ảnh vẫn sạch."
-  ],
-  "params": [
-   [
-    "Intensity",
-    "Hệ số nhân độ sáng của portal."
-   ],
-   [
-    "Exposure",
-    "Tính theo f-stop: tăng 1 là sáng gấp đôi, tăng 2 là gấp bốn."
-   ]
-  ],
-  "pitfalls": [
-   [
-    "Phòng thiếu sáng từ các hướng khác",
-    "Portal chặn và hấp thụ tia GI đi qua nó. Đặt vừa khít từng ô cửa."
-   ]
-  ],
-  "related": [
-   "rs-dome-light"
-  ],
-  "pair": "oc-portal-material",
-  "lessons": []
- },
- {
   "id": "rs-basic-render-settings",
   "name": "Basic Render Settings",
   "what": "Bảng thiết lập render rút gọn của Redshift: chất lượng, khử nhiễu, GI, motion blur.",
@@ -490,7 +433,8 @@
   "pair": "",
   "lessons": [
    "L2.3",
-   "L3.8"
+   "L3.8",
+   "L4.3"
   ]
  },
  {
@@ -561,7 +505,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L1.3"
+   "L1.3",
+   "L4.1"
   ]
  },
  {
@@ -597,7 +542,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L1.3"
+   "L1.3",
+   "L4.2"
   ]
  },
  {
@@ -885,7 +831,8 @@
   "pair": "oc-thinlens",
   "lessons": [
    "L1.9",
-   "L2.1"
+   "L2.1",
+   "L4.2"
   ]
  },
  {
@@ -921,7 +868,8 @@
   ],
   "pair": "rs-redshift-camera",
   "lessons": [
-   "L1.9"
+   "L1.9",
+   "L4.2"
   ]
  },
  {
@@ -958,7 +906,8 @@
   "pair": "",
   "lessons": [
    "L2.1",
-   "L2.4"
+   "L2.4",
+   "L4.2"
   ]
  },
  {
@@ -995,7 +944,8 @@
   ],
   "pair": "oc-octane-area-targeted-area-light",
   "lessons": [
-   "L2.1"
+   "L2.1",
+   "L4.2"
   ]
  },
  {
@@ -1031,7 +981,8 @@
   ],
   "pair": "rs-physical-light",
   "lessons": [
-   "L2.1"
+   "L2.1",
+   "L4.2"
   ]
  },
  {
@@ -1094,7 +1045,8 @@
   ],
   "pair": "rs-sun-sky",
   "lessons": [
-   "L3.2"
+   "L3.2",
+   "L4.3"
   ]
  },
  {
@@ -1926,6 +1878,217 @@
   "lessons": [
    "L3.5",
    "L3.8"
+  ]
+ },
+ {
+  "id": "c4d-fracture-object",
+  "name": "Fracture Object",
+  "what": "Biến các vật con thành clone, để Effector điều khiển được từng mảnh.",
+  "when": [
+   "Logo, chữ hoặc model có nhiều mảnh rời.",
+   "Vật có sẵn mà không muốn dựng lại bằng Cloner."
+  ],
+  "params": [
+   [
+    "Mode: Straight",
+    "Mỗi vật con là một mảnh."
+   ],
+   [
+    "Mode: Explode Segments",
+    "Tách tiếp các phần rời nhau bên trong cùng một vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Effector tác động cả logo một lúc",
+    "Các mảnh đang nằm chung một Extrude. Đổi Mode sang Explode Segments."
+   ]
+  ],
+  "related": [
+   "c4d-plain",
+   "c4d-cloner-object",
+   "c4d-spherical-field"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.1"
+  ]
+ },
+ {
+  "id": "c4d-target-expression",
+  "name": "Target Expression",
+  "what": "Giữ cho trục Z của vật luôn chỉ vào một vật khác.",
+  "when": [
+   "Đèn luôn rọi vào sản phẩm.",
+   "Camera luôn nhìn vào nhân vật."
+  ],
+  "params": [
+   [
+    "Target Object",
+    "Vật để nhìn vào."
+   ],
+   [
+    "Pitch",
+    "Tắt đi thì vật chỉ xoay ngang, không ngẩng lên cúi xuống."
+   ]
+  ],
+  "pitfalls": [],
+  "related": [
+   "rs-physical-light",
+   "oc-octane-area-targeted-area-light"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.2"
+  ]
+ },
+ {
+  "id": "rs-round-corners",
+  "name": "Round Corners",
+  "what": "Làm cạnh trông như được bo mà không thêm lưới.",
+  "when": [
+   "Model CAD hoặc hộp cạnh sắc cần bắt sáng ở mép."
+  ],
+  "params": [
+   [
+    "Radius",
+    "Cỡ bo theo đơn vị cảnh. Giữ nhỏ."
+   ],
+   [
+    "Num samples",
+    "Mặc định 6. Tăng khi góc bị lốm đốm."
+   ],
+   [
+    "Consider Same Object Only",
+    "Bật để không bo chỗ hai vật khác nhau chạm vào nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hiện vệt tam giác ở góc",
+    "Giảm Radius trước, rồi mới tăng Num samples."
+   ],
+   [
+    "Đang có bump map sẵn",
+    "Dùng Bump Blender để trộn hai thứ."
+   ]
+  ],
+  "related": [
+   "rs-bump-map",
+   "c4d-bevel-tool"
+  ],
+  "pair": "",
+  "lessons": [
+   "L4.2"
+  ]
+ },
+ {
+  "id": "rs-environment",
+  "name": "Environment",
+  "what": "Bầu trời dạng shader: chiếu một ảnh quanh cả cảnh.",
+  "when": [
+   "Cảnh nội thất dùng Portal Light."
+  ],
+  "params": [
+   [
+    "Map",
+    "Ảnh HDRI."
+   ],
+   [
+    "Background, Reflections, GI",
+    "Chỉnh riêng độ mạnh cho từng loại tia."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Gắn rồi mà không thấy gì",
+    "Trong cảnh còn Dome Light. Dome Light lấn át environment shader."
+   ]
+  ],
+  "related": [
+   "rs-portal-light",
+   "rs-dome-light"
+  ],
+  "pair": "oc-hdr-texture-environment",
+  "lessons": [
+   "L4.3"
+  ]
+ },
+ {
+  "id": "rs-portal-light",
+  "name": "Portal Light",
+  "what": "Đèn hình chữ nhật đặt ở cửa sổ, đưa ánh sáng môi trường bên ngoài vào phòng.",
+  "when": [
+   "Cảnh nội thất chỉ có ánh sáng từ cửa sổ.",
+   "Muốn giảm số tia GI mà ảnh vẫn sạch."
+  ],
+  "params": [
+   [
+    "Exposure",
+    "Tăng 1 là sáng gấp đôi, tăng 2 là gấp bốn."
+   ],
+   [
+    "Custom Environment",
+    "Gắn riêng một Environment Material cho portal này."
+   ],
+   [
+    "Size X, Size Y",
+    "Khớp vừa khít ô cửa."
+   ],
+   [
+    "Spread",
+    "Nhỏ thì sáng gom thẳng vào trong. 1.0 là đúng vật lý."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phòng tối đi sau khi đặt portal",
+    "Trục Z phải chỉ vào trong phòng. Portal chặn tia GI đi qua nó."
+   ],
+   [
+    "Portal không ăn theo HDRI",
+    "Portal đọc Environment shader. Bỏ Dome Light, gắn Environment Material vào Default Environment hoặc Custom Environment."
+   ]
+  ],
+  "related": [
+   "rs-environment",
+   "rs-dome-light"
+  ],
+  "pair": "oc-portal-material",
+  "lessons": [
+   "L4.3"
+  ]
+ },
+ {
+  "id": "oc-portal-material",
+  "name": "Portal Material",
+  "what": "Gắn lên tấm phẳng che cửa sổ để Octane tìm ra nguồn sáng ngoài trời, giúp ảnh nội thất bớt nhiễu.",
+  "when": [
+   "Nội thất chỉ được chiếu sáng qua cửa sổ, dùng mặt trời, bầu trời hoặc HDRI."
+  ],
+  "params": [
+   [
+    "Enabled",
+    "Phải bật thì portal mới hoạt động."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Có portal mà ảnh vẫn nhiễu",
+    "Mọi cửa sổ đều phải có portal, và mặt trước tấm phẳng hướng vào trong phòng."
+   ],
+   [
+    "Portal không có tác dụng",
+    "Đừng để vật khác như tấm kính chắn portal, và đừng dùng kernel Direct Lighting."
+   ]
+  ],
+  "related": [
+   "oc-hdr-texture-environment",
+   "oc-path-tracing"
+  ],
+  "pair": "rs-portal-light",
+  "lessons": [
+   "L4.3"
   ]
  }
 ]

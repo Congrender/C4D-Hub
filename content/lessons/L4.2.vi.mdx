@@ -1,0 +1,123 @@
+---
+title: "Dự án: ảnh sản phẩm trên nền studio"
+verified: docs
+checked: "2026-12-24"
+prerequisites: ["L2.1", "L2.2", "L3.2", "L3.3"]
+---
+
+## Mục tiêu
+
+Chụp một sản phẩm bóng (chai, lọ, hộp) trên phông liền, đủ sạch để đưa lên trang bán hàng. Bạn sẽ đặt từng đèn một và biết mỗi đèn để làm gì.
+
+## Xem
+
+Góc chụp dưới đây còn ba lỗi: phông có đường gấp, vệt sáng trên chai nhỏ và gắt, cạnh phải chìm vào nền. Làm theo ba việc bên dưới để sửa.
+
+<StudioSandbox />
+
+## Hiểu
+
+**1. Vật bóng không cho bạn thấy ánh sáng, nó cho thấy hình của cái đèn.** Vệt trắng dọc thân chai chính là ảnh phản chiếu của hộp đèn. Muốn vệt dài và đẹp thì hộp đèn phải dài và đẹp. Đặt đèn cho chai bóng là việc chọn thứ gì sẽ soi lên chai.
+
+**2. Mép vệt sáng mềm nhờ mặt đèn mờ dần.** Hộp đèn thật sáng nhất ở giữa rồi tối dần ra mép. Đèn 3D mặc định sáng đều nên mép vệt cắt gắt. Gắn một ảnh chuyển sắc vào đèn là khác hẳn.
+
+**3. Mỗi đèn một việc.**
+
+| Đèn | Việc của nó | Đặt ở |
+| --- | --- | --- |
+| **Chính** | Tạo khối và vệt sáng lớn | Chếch trước, một bên, to hơn sản phẩm |
+| **Viền** | Tách sản phẩm khỏi nền | Phía sau, bên đối diện, hẹp và cao |
+| **Tấm hắt** | Đỡ phần tối, không thêm bóng mới | Đối diện đèn chính, gần sản phẩm |
+
+**4. Phông liền thì mắt không bị kéo đi.** Đường gấp giữa sàn và tường chạy ngang sau lưng sản phẩm là thứ người xem thấy ngay. Studio thật dùng giấy cuộn uốn cong. Trong 3D cũng vậy.
+
+<Callout type="tip" title="Dựng đúng cỡ thật">
+Chai cao 15 cm thì dựng 15 cm. Độ mờ hậu cảnh, bán kính bo cạnh và độ trong của vật liệu đều tính theo kích thước thật. Cảnh sai cỡ thì mọi con số trong bài đều lệch.
+</Callout>
+
+## Làm thử
+
+**Chặng A. Sản phẩm và phông**
+
+1. Dựng chai bằng **Lathe** như ở bài 1.3, hoặc nhập model có sẵn. Kiểm tra chiều cao thật.
+2. Vẽ một spline hình chữ L: chạy ngang phía dưới, rồi đi lên phía sau. Chọn điểm góc và bo tròn bằng **Chamfer** với bán kính lớn hơn chiều cao chai.
+3. Đặt spline vào **Extrude** và kéo rộng ra hai bên cho tới khi không thấy mép phông trong khung hình.
+4. Đặt camera xa và dùng tiêu cự **85 đến 100 mm**, để chai không bị phình như khi chụp gần.
+
+**Chặng B. Đặt đèn, từng cái một**
+
+<Engine name="redshift">
+
+1. Tắt **Default Light** nếu còn. Cảnh phải đen hoàn toàn.
+2. Tạo **Area Light** làm đèn chính, cao gấp rưỡi chai, chếch 45° bên trái. Bấm **Add Target Tag** để đèn luôn nhìn vào chai.
+3. Chọn **Units** là **Lumens**, để kéo to nhỏ mà không đổi độ sáng.
+4. Nạp một ảnh chuyển sắc (trắng ở giữa, tối dần ra mép) vào ô **Color** của đèn. Vệt sáng trên chai mềm ngay.
+5. Thêm **Area Light** thứ hai phía sau bên phải, hẹp và cao. Nhìn cạnh phải chai và chỉnh cho tới khi có một đường viền mảnh.
+6. Đèn lọt vào khung hình? Mở **Contribution** của đèn và kéo **Camera** về 0. Đèn vẫn chiếu và vẫn soi lên chai.
+7. Tấm hắt: đặt một **Plane** trắng nhám bên phải, sát ngoài khung hình.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Đổi màu **Default Environment** thành đen trong Octane Settings, thẻ Environment. Cảnh phải đen hoàn toàn.
+2. Chọn chai, rồi tạo **Octane Targeted Area Light**. Đèn này tự nhìn vào vật đang chọn. Cho cao gấp rưỡi chai, đặt chếch 45° bên trái.
+3. Trong **Octane Light Tag**, tắt **Surface Brightness** để kéo to nhỏ mà không đổi độ sáng.
+4. Nạp một ảnh chuyển sắc (trắng ở giữa, tối dần ra mép) vào ô **Texture** của đèn. Ô này làm mặt đèn hiện ra ảnh đó, nên vệt sáng trên chai mềm ngay. Đừng nhầm với **Distribution**, ô đó chiếu hoa văn ra cảnh.
+5. Thêm **Octane Area Light** thứ hai phía sau bên phải, hẹp và cao. Chỉnh cho tới khi cạnh phải chai có một đường viền mảnh.
+6. Đèn lọt vào khung hình? Ở thẻ **Visibility** của Light Tag, tắt **Camera Visibility**. Đèn vẫn chiếu bình thường.
+7. Tấm hắt: đặt một **Plane** trắng nhám bên phải, sát ngoài khung hình.
+
+</Engine>
+
+**Chặng C. Hoàn thiện**
+
+<Engine name="redshift">
+
+1. Cạnh nào còn sắc như dao thì nối node **Round Corners** vào cổng bump của vật liệu. Giữ **Radius** thật nhỏ. Cần bo to thì phải bo thật bằng Bevel.
+2. Bật độ mờ hậu cảnh ở **Redshift Camera**, lấy nét vào nhãn chai. Mờ vừa đủ, nhãn phải đọc được hết.
+3. Chỉnh **Exposure** của camera lần cuối, rồi render ra **EXR**.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Cạnh nào còn sắc như dao thì bật **Rounded Edges** trong Material Editor và tăng **Radius** từng chút. Cần bo to thì phải bo thật bằng Bevel.
+2. Trong **Octane Camera Tag**, tăng **Aperture** từ từ để mờ hậu cảnh. Tắt **Auto Focus** nếu muốn tự chọn điểm nét. Nhãn chai phải đọc được hết.
+3. Chỉnh **Exposure** của **Camera Imager** lần cuối, rồi render ra **EXR**.
+
+</Engine>
+
+**Tự chấm trước khi giao**
+
+- Nheo mắt nhìn: sản phẩm là thứ sáng và rõ nhất.
+- Cả hai cạnh chai đều tách khỏi nền.
+- Vệt sáng thẳng, dài, không bị vật khác cắt ngang.
+- Nhãn đọc được, không bị vệt sáng che chữ.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Trên lọ thủy tinh đen chỉ thấy một chấm trắng nhỏ. Làm gì để có vệt sáng dài?
+<Option id="a">Tăng độ mạnh của đèn</Option>
+<Option id="b">Làm hộp đèn to và dài hơn, hoặc đưa lại gần</Option>
+<Option id="c">Giảm số mẫu</Option>
+</Question>
+<Question kind="choice" answer="a">
+Chai màu đen chụp trên nền tối bị mất một cạnh. Cách sửa đúng nhất là gì?
+<Option id="a">Thêm đèn viền từ phía sau, bên cạnh bị mất</Option>
+<Option id="b">Tăng phơi sáng cả ảnh</Option>
+<Option id="c">Phóng to đèn chính</Option>
+</Question>
+<Question kind="choice" answer="c">
+Đèn hiện ra trong khung hình. Muốn giấu đi mà chai vẫn có vệt sáng thì làm gì?
+<Option id="a">Tắt đèn</Option>
+<Option id="b">Giảm độ mạnh về 0</Option>
+<Option id="c">Chỉ tắt phần camera nhìn thấy đèn</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -692,8 +692,28 @@
   ],
   "sources": [
    {
-    "path": "c4d:html/7439.html",
-    "title": "MoGraph"
+    "path": "c4d:html/OARTSMART.html",
+    "title": "Vector Import"
+   },
+   {
+    "path": "c4d:html/OEXTRUDE.html",
+    "title": "Extrude Object"
+   },
+   {
+    "path": "c4d:html/OMOGRAPH_FRACTURE.html",
+    "title": "Fracture Object"
+   },
+   {
+    "path": "c4d:html/FSPHERE.html",
+    "title": "Spherical Field"
+   },
+   {
+    "path": "c4d:html/CKVALUE.html",
+    "title": "Khóa và kiểu nội suy"
+   },
+   {
+    "path": "c4d:html/DRENDERSETTINGS-RDATA_GROUP_OUTPUT.html",
+    "title": "Render Settings: Output"
    }
   ]
  },
@@ -710,12 +730,32 @@
   ],
   "sources": [
    {
-    "path": "rs:html/Dome+Light.html",
-    "title": "Dome Light"
+    "path": "rs:html/Physical+Light.html",
+    "title": "Physical Light"
+   },
+   {
+    "path": "rs:html/Round+Corners.html",
+    "title": "Round Corners"
+   },
+   {
+    "path": "rs:html/Camera+Basics.html",
+    "title": "Camera Basics"
    },
    {
     "path": "oc:OctaneAreaTargetedAreaLight.html",
     "title": "Octane Area & Targeted Area Light"
+   },
+   {
+    "path": "oc:OctaneLightTagIntroduction.html",
+    "title": "Octane Light Tag"
+   },
+   {
+    "path": "oc:RoundedEdges.html",
+    "title": "Rounded Edges"
+   },
+   {
+    "path": "oc:Thinlens1.html",
+    "title": "Thinlens"
    }
   ]
  },
@@ -732,12 +772,32 @@
   ],
   "sources": [
    {
-    "path": "rs:html/Portal+Light.html",
+    "path": "rs:html/C4D_Portal+Light.html",
     "title": "Portal Light"
+   },
+   {
+    "path": "rs:html/Environment.html",
+    "title": "Environment"
+   },
+   {
+    "path": "rs:html/Globals+-+Advanced.html",
+    "title": "Globals"
+   },
+   {
+    "path": "rs:html/Physical+Sun.html",
+    "title": "Physical Sun"
    },
    {
     "path": "oc:PortalMaterial.html",
     "title": "Portal Material"
+   },
+   {
+    "path": "oc:PathTracing.html",
+    "title": "Path Tracing"
+   },
+   {
+    "path": "oc:OctaneDaylightEnvironment.html",
+    "title": "Octane Daylight Environment"
    }
   ]
  },

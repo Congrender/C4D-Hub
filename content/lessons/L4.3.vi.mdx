@@ -1,0 +1,113 @@
+---
+title: "Dự án: nội thất với ánh sáng qua cửa sổ"
+verified: docs
+checked: "2026-12-24"
+prerequisites: ["L2.1", "L2.3", "L3.2", "L3.8"]
+---
+
+## Mục tiêu
+
+Render một căn phòng chỉ dùng ánh sáng ban ngày qua cửa sổ, sạch hạt trong thời gian chấp nhận được. Công cụ chính là **portal**.
+
+## Xem
+
+Hai nửa ảnh dùng cùng số mẫu. Nửa trái không có portal. Nửa phải có, nhưng đang đặt sai: hãy sửa hướng và che đủ cửa sổ.
+
+<PortalSandbox />
+
+## Hiểu
+
+**Vì sao phòng kín hay nhiều hạt?** Từ mỗi điểm trên tường, máy bắn tia ra ngẫu nhiên để tìm ánh sáng. Cửa sổ nhỏ, nên phần lớn tia đập vào tường và về tay không. Vài tia may mắn trúng cửa sổ thì rất sáng. Chênh lệch đó chính là hạt.
+
+**Portal chỉ cho máy biết cửa sổ ở đâu.** Nó là một tấm phẳng đặt ở ô cửa. Nó không thêm ánh sáng mới, chỉ giúp máy nhắm thẳng vào chỗ có ánh sáng.
+
+**Ba điều kiện để portal có tác dụng**
+
+| Điều kiện | Sai thì sao |
+| --- | --- |
+| Mặt hướng **vào trong** phòng | Phòng tối hoặc sáng sai |
+| Che **mọi** ô mở, kể cả cửa ra vào và giếng trời | Ô bị bỏ quên vẫn sinh hạt |
+| Tấm phẳng đơn giản, vừa khít ô cửa | Tấm phức tạp hoặc quá lớn làm chậm |
+
+**Trời và nắng là hai nguồn khác nhau.** Trời chiếu êm và hơi xanh từ mọi phía, đó là phần portal lo. Nắng là một nguồn nhỏ, gắt, tạo mảng sáng trên sàn. Chỉnh riêng từng thứ thì dễ hơn nhiều.
+
+<Callout type="warning" title="Portal của hai renderer không giống nhau">
+Ở Redshift, portal là một **loại đèn**. Tài liệu ghi nó lấy màu từ **Environment shader**, và Dome Light lấn át các shader này. Vì vậy bài dùng Environment thay cho Dome Light. Ở Octane, portal là một **vật liệu** gán lên tấm phẳng. Nó không chạy với kernel Direct Lighting.
+</Callout>
+
+## Làm thử
+
+**Chặng A. Căn phòng**
+
+1. Dựng đúng cỡ thật: phòng khoảng 4 × 5 m, trần cao 2.7 m, cửa sổ rộng 1.2 m.
+2. Tường phải có **độ dày**. Tường mỏng một lớp dễ lọt sáng ở góc.
+3. Đừng dùng tường trắng tinh. Sơn trắng thật chỉ phản xạ khoảng 80%. Đặt màu khoảng 0.75 đến 0.8, sáng nảy sẽ tự nhiên và ảnh đỡ bệt.
+4. Đặt camera cao **1.2 đến 1.5 m**, tiêu cự **20 đến 28 mm**, và giữ camera nằm ngang để đường tường thẳng đứng.
+5. Tạm phủ cả cảnh một vật liệu xám. Xong ánh sáng rồi mới làm vật liệu.
+
+**Chặng B. Ánh sáng**
+
+<Engine name="redshift">
+
+1. Tắt **Default Light**, cũng ở phần **Globals › Options** của Render Settings. Bật **Global Illumination** với **Brute Force**.
+2. Tạo **Redshift Environment Material** và nạp HDRI trời vào node Environment. Kéo vật liệu này vào **Render Settings › Redshift › Globals › Options › Default Environment**. Đừng để Dome Light nào trong cảnh.
+3. Render thử. Phòng sẽ rất tối và nhiều hạt. Giữ lại ảnh này để so.
+4. Tạo **Portal Light**, đặt vừa khít ô cửa. Trục **Z** (mũi tên xanh dương) phải chỉ **vào phòng**. Làm cho từng ô mở.
+5. Không thấy thay đổi? Kéo vật liệu Environment vào thẳng ô **Custom Environment** của portal.
+6. Chỉnh **Exposure** của các portal cho bằng nhau.
+7. Thêm nắng bằng **Physical Sun**, xoay cho nắng rọi chéo xuống sàn.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Đổi kernel sang **Path Tracing**.
+2. Tạo **Octane HDRI Environment** và nạp HDRI trời, hoặc dùng **Octane Daylight** nếu muốn có nắng.
+3. Render thử. Giữ lại ảnh này để so.
+4. Đặt một **Plane** ít mặt vừa khít mỗi ô cửa. Kiểm tra **normal** hướng vào phòng, sai thì dùng Reverse Normals.
+5. Trong Live Viewer, mở menu **Materials**, tạo **Octane Portal Material** và gán cho các tấm đó. Chúng sẽ vô hình khi render.
+6. Đừng để kính cửa sổ che trước portal.
+7. Nắng quá gắt? Tăng **Sun Size** của Daylight để bóng mềm hơn.
+
+</Engine>
+
+**Chặng C. Phơi sáng và làm sạch**
+
+1. Chỉnh **phơi sáng của camera** cho phòng đủ sáng. Ngoài cửa sổ hơi cháy là bình thường, máy ảnh thật cũng vậy.
+2. Phòng vẫn tối ở góc xa? Tăng số lần sáng nảy trước khi thêm đèn giả.
+3. Hết hạt lớn rồi mới bật denoiser. Nó dọn phần hạt mịn còn lại, không cứu được ảnh thiếu mẫu.
+4. Giờ mới gán vật liệu thật, từ mảng lớn tới nhỏ: sàn, tường, rèm, đồ gỗ.
+
+**Tự chấm trước khi giao**
+
+- Nhìn ảnh là đoán được ánh sáng tới từ đâu.
+- Tường thẳng đứng, không đổ nghiêng.
+- Góc tối nhất vẫn thấy chi tiết, và không có vệt sáng lọt ở khe tường.
+- Phóng to vùng tối: không còn vệt loang lổ do denoiser.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Vừa đặt portal vào cửa sổ thì phòng tối hẳn đi. Kiểm tra gì trước?
+<Option id="a">Số mẫu</Option>
+<Option id="b">Màu tường</Option>
+<Option id="c">Portal có đang quay mặt ra ngoài không</Option>
+</Question>
+<Question kind="choice" answer="a">
+Phòng có ba cửa sổ và một cửa ra vào đang mở. Cần mấy portal?
+<Option id="a">Che đủ cả bốn ô</Option>
+<Option id="b">Một, ở cửa sổ lớn nhất</Option>
+<Option id="c">Một tấm lớn bọc quanh cả phòng</Option>
+</Question>
+<Question kind="choice" answer="b">
+Portal thực sự giúp được gì?
+<Option id="a">Thêm một nguồn sáng mới</Option>
+<Option id="b">Giúp máy tìm ra ánh sáng nhanh hơn, nên ít hạt hơn</Option>
+<Option id="c">Làm bóng sắc nét hơn</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,99 @@
+---
+title: "Dự án: logo loop 5 giây"
+verified: docs
+checked: "2026-12-24"
+prerequisites: ["L1.3", "L1.6", "L1.8"]
+---
+
+## Mục tiêu
+
+Dựng một logo 3D chuyển động lặp mãi mà không ai thấy chỗ nối. Kết quả là một clip 5 giây, dùng được cho màn hình chờ, đầu video hoặc mạng xã hội.
+
+## Xem
+
+Vòng lặp dưới đây đang bị lỗi. Bấm **Phát chậm mối nối** để thấy chỗ giật, rồi đổi từng lựa chọn cho tới khi thanh trạng thái chuyển xanh.
+
+<LoopSandbox />
+
+## Hiểu
+
+**1. Khung cuối phải đứng ngay trước khung đầu, không phải giống khung đầu.** 5 giây ở 30 khung/giây là 150 khung, đánh số từ 0 đến 149. Khung 150 trùng hình với khung 0. Vì vậy: đặt khóa cuối ở **150**, nhưng chỉ render tới **149**.
+
+**2. Vật xoay liên tục phải dùng khóa Linear.** Khóa mặc định là loại Spline, và nó cho chuyển động chậm lại ở khóa đầu và khóa cuối. Đẹp khi vật đi rồi dừng, nhưng làm vòng lặp khựng lại mỗi 5 giây.
+
+**3. Mọi thứ khác phải trở về trạng thái đầu.** Cách chắc ăn nhất là cho Field đi từ ngoài logo, quét qua, rồi ra hẳn bên kia. Ở cả hai đầu clip, logo đều đứng yên nguyên hình.
+
+<Callout type="warning" title="Quét bằng Spherical Field, đừng bằng Linear Field">
+Linear Field chia không gian làm hai phía. Khi nó quét qua, phía sau vẫn giữ nguyên tác động nên logo không trở lại như cũ. Spherical Field chỉ tác động bên trong quả cầu, đi qua là hết.
+</Callout>
+
+## Làm thử
+
+**Chặng A. Dựng logo**
+
+1. Mở file mới. Trong **Scene Settings** (`Ctrl D`), đặt **FPS** là 30. Kéo thanh thời gian tới khung 150.
+2. Đưa file `.ai`, `.svg` hoặc `.pdf` của logo vào bằng **File › Merge Objects**. Bật **Create Vector object on import** để được một đối tượng Vector Import.
+3. Chỉnh **Extrude Depth** cho logo có độ dày. Chưa có logo? Dùng spline **Text** trong **Extrude** như ở bài 1.3.
+4. Cần bo cạnh thì bấm `C` để biến Vector Import thành các Extrude rời. Trong tab **Caps** của từng Extrude, tăng nhẹ **Size** và để **Subdivision** từ 3 trở lên. Cạnh bo nhỏ là chỗ bắt sáng, thiếu nó logo trông như nhựa cắt.
+
+**Chặng B. Cho chuyển động**
+
+1. Tạo **Fracture**, đặt logo vào làm con. Để **Mode** là **Straight** nếu mỗi mảnh là một vật riêng, hoặc **Explode Segments** nếu mọi mảnh nằm chung một Extrude.
+2. Chọn Fracture rồi tạo **Plain**. Chỉnh Position Z và Rotation để các mảnh nhô ra và lật.
+3. Trong tab **Fields** của Plain, thêm **Spherical Field**. Cho bán kính đủ trùm khoảng một phần ba logo.
+4. Khung 0: kéo Field ra hẳn bên trái logo, đặt khóa vị trí. Khung 150: kéo ra hẳn bên phải, đặt khóa.
+5. Thêm một vòng xoay chậm: gom vật trang trí hoặc cả logo vào Null, đặt khóa xoay 0° ở khung 0 và 360° ở khung 150.
+6. Mở Timeline, chọn hai khóa xoay và đổi **Type** thành **Linear**. Làm tương tự với hai khóa của Field.
+
+**Chặng C. Ánh sáng và xuất**
+
+<Engine name="redshift">
+
+1. Chiếu bằng **Dome Light** với một HDRI studio, thêm một **Area Light** phía sau để viền logo sáng lên.
+2. Gán **Standard Material**: kim loại hoặc nhựa bóng đều hợp, vì phản chiếu trượt trên cạnh bo mới làm chuyển động trông đắt tiền.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Chiếu bằng **Octane HDRI Environment** với một HDRI studio, thêm một **Octane Area Light** phía sau để viền logo sáng lên.
+2. Gán **Universal Material**: kim loại hoặc nhựa bóng đều hợp, vì phản chiếu trượt trên cạnh bo mới làm chuyển động trông đắt tiền.
+
+</Engine>
+
+3. Đừng cho đèn hay camera chuyển động, trừ khi chúng cũng trở về đúng chỗ ở khung 150.
+4. Trong **Render Settings › Output**, đặt **Frame Range** từ 0 tới **149** và xem dòng **Frames** có ghi 150 không.
+5. Xuất ra **chuỗi ảnh PNG hoặc EXR**, không xuất thẳng video. Render đứt giữa chừng thì chuỗi ảnh chạy tiếp được, còn file video phải làm lại từ đầu. Ghép thành video ở phần mềm dựng.
+
+**Tự chấm trước khi giao**
+
+- Đặt clip nối đuôi ba lần trong phần mềm dựng. Xem ở chỗ nối, không thấy khựng, không thấy nhảy.
+- Dừng ở khung 0: logo đọc được rõ ràng, đúng tỉ lệ bản gốc.
+- Thu clip nhỏ bằng ngón tay cái: vẫn nhận ra logo.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Loop dài 4 giây ở 25 khung/giây. Khóa cuối đặt ở đâu, render tới đâu?
+<Option id="a">Khóa ở 100, render tới 100</Option>
+<Option id="b">Khóa ở 100, render tới 99</Option>
+<Option id="c">Khóa ở 99, render tới 99</Option>
+</Question>
+<Question kind="choice" answer="a">
+Số khung đã đúng nhưng vòng xoay vẫn chậm lại sau mỗi vòng. Sửa gì?
+<Option id="a">Đổi hai khóa xoay sang Linear</Option>
+<Option id="b">Thêm một khóa ở giữa</Option>
+<Option id="c">Tăng số khung mỗi giây</Option>
+</Question>
+<Question kind="choice" answer="c">
+Các mảnh logo nhảy hình đúng lúc clip quay lại đầu. Nguyên nhân dễ gặp nhất là gì?
+<Option id="a">Bo cạnh quá nhỏ</Option>
+<Option id="b">Ánh sáng quá mạnh</Option>
+<Option id="c">Field vẫn còn chạm logo ở khung 0 hoặc khung cuối</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
