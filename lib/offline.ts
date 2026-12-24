@@ -22,7 +22,7 @@ export async function saveAll(onStep?: (done: number, total: number) => void) {
   const work = async () => {
     while (i < files.length) {
       const url = new URL(`${BASE}/${files[i++]}`, location.origin).href;
-      if (!(await cache.match(url))) { const r = await fetch(url); if (!r.ok) throw new Error(url); await cache.put(url, r); }
+      if (!(await cache.match(url))) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url); await cache.put(url, r); }
       onStep?.(++done, files.length);
     }
   };
@@ -34,8 +34,10 @@ export async function removeAll() { put(KEY, null); put(`${KEY}-v`, null); await
 export async function start() {
   if (!supported()) return;
   try {
-    await navigator.serviceWorker.register(`${BASE}/sw.js?v=${encodeURIComponent(V)}`, { scope: `${BASE}/`, updateViaCache: "none" });
-    await navigator.serviceWorker.ready;
+    const reg = await navigator.serviceWorker.register(`${BASE}/sw.js?v=${encodeURIComponent(V)}`, { scope: `${BASE}/`, updateViaCache: "none" });
+    // Chờ bản mới nhận việc, để tệp tải lại không đi qua kho của bản cũ.
+    const next = reg.installing ?? reg.waiting;
+    if (next && next.state !== "activated") await new Promise<void>((ok) => { const t = setTimeout(ok, 15000); next.addEventListener("statechange", () => { if (next.state === "activated" || next.state === "redundant") { clearTimeout(t); ok(); } }); });
     // Có bản mới thì tải lại phần đã lưu, trừ khi máy đang bật tiết kiệm dữ liệu.
     const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (wanted() && !complete() && navigator.onLine && !saver) await saveAll();

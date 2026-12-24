@@ -16,7 +16,7 @@ const cacheFirst = async (name, req) => (await (await caches.open(name)).match(r
 /** Khóa lưu bỏ phần ?… để trang mở từ link có tham số vẫn khớp. */
 const clean = (url) => url.origin + url.pathname;
 const netFirst = async (req, url) => {
-  try { return await save(CACHE, clean(url), await fetch(req)); }
+  try { return await save(CACHE, clean(url), await fetch(req, { cache: "no-cache" })); }
   catch (err) { const hit = await (await caches.open(CACHE)).match(clean(url)); if (hit) return hit; if (req.mode === "navigate") return new Response(OFF, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }); throw err; }
 };
 self.addEventListener("fetch", (e) => {
