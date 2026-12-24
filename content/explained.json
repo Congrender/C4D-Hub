@@ -147,7 +147,8 @@
   ],
   "pair": "oc-hdr-texture-environment",
   "lessons": [
-   "L1.6"
+   "L1.6",
+   "L3.2"
   ],
   "name": "Dome Light"
  },
@@ -192,7 +193,8 @@
   "pair": "oc-universal-material",
   "lessons": [
    "L1.6",
-   "L2.2"
+   "L2.2",
+   "L3.3"
   ],
   "name": "Standard Material"
  },
@@ -220,7 +222,8 @@
   ],
   "pair": "rs-dome-light",
   "lessons": [
-   "L1.6"
+   "L1.6",
+   "L3.2"
   ],
   "name": "HDR/Texture Environment"
  },
@@ -258,7 +261,8 @@
   "pair": "rs-standard-material",
   "lessons": [
    "L1.6",
-   "L2.2"
+   "L2.2",
+   "L3.3"
   ],
   "name": "Universal Material"
  },
@@ -1023,6 +1027,345 @@
   "pair": "rs-physical-light",
   "lessons": [
    "L2.1"
+  ]
+ },
+ {
+  "id": "rs-sun-sky",
+  "name": "Sun & Sky",
+  "what": "Mặt trời và bầu trời theo mô hình thật, từ bình minh tới ban đêm.",
+  "when": [
+   "Cảnh ngoài trời, kiến trúc."
+  ],
+  "params": [
+   [
+    "Độ sáng",
+    "Theo thực tế, nên trưa nắng rất mạnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh trắng xóa",
+    "Hạ Exposure (EV) của camera xuống khoảng −4 hoặc −5."
+   ],
+   [
+    "Thêm nhiều cái mà không thấy",
+    "Tối đa 4 Sun & Sky hoạt động cùng lúc."
+   ]
+  ],
+  "related": [
+   "rs-dome-light",
+   "rs-redshift-camera"
+  ],
+  "pair": "oc-octane-daylight-environment",
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-octane-daylight-environment",
+  "name": "Octane Daylight Environment",
+  "what": "Mặt trời và bầu trời của Octane, đặt được theo vĩ độ và kinh độ.",
+  "when": [
+   "Cảnh ngoài trời, kiến trúc."
+  ],
+  "params": [
+   [
+    "Turbidity",
+    "Độ đục của không khí. Thấp thì bóng sắc, cao thì bóng tản."
+   ],
+   [
+    "Sun Size",
+    "Mặt trời càng to, bóng càng mềm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "HDRI trong cảnh mất tác dụng",
+    "Daylight luôn được ưu tiên hơn HDRI. Dùng Mix Sky Texture để trộn hai thứ."
+   ]
+  ],
+  "related": [
+   "oc-hdr-texture-environment"
+  ],
+  "pair": "rs-sun-sky",
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "rs-openpbr-material",
+  "name": "OpenPBR Material",
+  "what": "Vật liệu theo chuẩn mở OpenPBR, dùng chung được với nhiều phần mềm.",
+  "when": [
+   "Dự án phải chuyển vật liệu qua lại giữa các phần mềm.",
+   "Thay cho Standard Material trong dự án mới."
+  ],
+  "params": [
+   [
+    "Metalness",
+    "0 là phi kim, 1 là kim loại."
+   ],
+   [
+    "Fuzz",
+    "Lớp bụi hoặc viền vải, thay cho Sheen."
+   ],
+   [
+    "Coat",
+    "Lớp phủ bóng. Mặc định làm phần bên dưới tối đi một chút, như thật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chuyển từ Standard sang mà màu tối hơn",
+    "Xem lại phần Coat Darkening, vì mặc định đang bật."
+   ]
+  ],
+  "related": [
+   "rs-standard-material",
+   "rs-texture-sampler"
+  ],
+  "pair": "oc-standard-surface-material",
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "oc-standard-surface-material",
+  "name": "Standard Surface Material",
+  "what": "Vật liệu tất cả trong một theo chuẩn Autodesk Standard Surface.",
+  "when": [
+   "Nhận vật liệu chuyển từ Redshift Standard Material."
+  ],
+  "params": [],
+  "pitfalls": [
+   [
+    "Vật liệu Redshift chuyển sang bị thiếu",
+    "Chỉ Redshift Standard Material được chuyển. Các node tạo hoa văn bằng công thức thường phải làm lại."
+   ]
+  ],
+  "related": [
+   "oc-universal-material"
+  ],
+  "pair": "rs-standard-material",
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "oc-glossy-material",
+  "name": "Glossy Material",
+  "what": "Vật liệu bóng đơn giản, tính nhanh.",
+  "when": [
+   "Nhựa, sơn, gốm, khi không cần kim loại thật hay trong suốt."
+  ],
+  "params": [
+   [
+    "Roughness",
+    "Mặc định 0. Nên để một giá trị nhỏ, vì không có gì nhẵn tuyệt đối."
+   ],
+   [
+    "BRDF Model",
+    "GGX, Beckmann và Ward theo đúng vật lý."
+   ]
+  ],
+  "pitfalls": [],
+  "related": [
+   "oc-universal-material"
+  ],
+  "pair": "rs-standard-material",
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "rs-texture-sampler",
+  "name": "Texture Sampler",
+  "what": "Node nạp ảnh vào vật liệu Redshift.",
+  "when": [
+   "Mọi texture dạng file."
+  ],
+  "params": [
+   [
+    "Color Space",
+    "Auto thường đúng, nhưng hãy kiểm tra. Ảnh màu là sRGB, ảnh số liệu là Raw."
+   ],
+   [
+    "Scale, Offset, Rotate",
+    "Chỉnh vị trí ảnh trên UV."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật bóng hoặc gồ ghề bất thường",
+    "Ảnh roughness hoặc normal đang để sRGB."
+   ],
+   [
+    "Viền trắng quanh lá cây cắt bằng alpha",
+    "Đổi Filter Enable sang Magnification ở thẻ Advanced."
+   ]
+  ],
+  "related": [
+   "rs-uv-context-projection",
+   "rs-bump-map",
+   "rs-tri-planar"
+  ],
+  "pair": "oc-image-texture",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-image-texture",
+  "name": "Image Texture",
+  "what": "Node nạp ảnh vào vật liệu Octane.",
+  "when": [
+   "Mọi texture dạng file."
+  ],
+  "params": [
+   [
+    "Color Space",
+    "Ảnh số liệu như normal, roughness: chọn Non-Color Data."
+   ],
+   [
+    "Type",
+    "Float cho ảnh đen trắng, tốn ít bộ nhớ hơn Normal."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dùng node Bitmap của Cinema 4D",
+    "Không hợp với vật liệu Octane. Luôn dùng Image Texture."
+   ],
+   [
+    "Video MP4 không chạy",
+    "Chỉ nhận chuỗi ảnh."
+   ]
+  ],
+  "related": [
+   "oc-triplanar",
+   "oc-universal-material"
+  ],
+  "pair": "rs-texture-sampler",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-bump-map",
+  "name": "Bump Map",
+  "what": "Node đổi ảnh độ cao hoặc normal thành hướng nghiêng của bề mặt.",
+  "when": [
+   "Thêm chi tiết nhỏ mà không thêm lưới."
+  ],
+  "params": [
+   [
+    "Input Map Type",
+    "Height-Field cho ảnh đen trắng, Tangent-Space Normal cho ảnh normal tím xanh."
+   ],
+   [
+    "Flip Normal Y",
+    "Bật khi ảnh normal theo kiểu DirectX."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỗ lõm thành lồi",
+    "Bật Flip Normal Y."
+   ],
+   [
+    "Đường viền vẫn thẳng",
+    "Bump không dịch bề mặt. Cần thì dùng Displacement."
+   ]
+  ],
+  "related": [
+   "rs-texture-sampler",
+   "rs-displacement"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-tri-planar",
+  "name": "Tri Planar",
+  "what": "Chiếu ảnh từ ba phía rồi hòa vào nhau, không cần UV.",
+  "when": [
+   "Đá, bê tông, mô hình quét không có UV."
+  ],
+  "params": [
+   [
+    "Blend Amount",
+    "Độ hòa ở chỗ tiếp giáp giữa ba phía."
+   ],
+   [
+    "Same Image On Each Axis",
+    "Bật để dùng một ảnh cho cả ba phía."
+   ]
+  ],
+  "pitfalls": [],
+  "related": [
+   "rs-uv-context-projection",
+   "rs-texture-sampler"
+  ],
+  "pair": "oc-triplanar",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-triplanar",
+  "name": "Triplanar",
+  "what": "Chiếu ảnh từ ba phía rồi hòa vào nhau, không cần UV.",
+  "when": [
+   "Đá, bê tông, mô hình quét không có UV."
+  ],
+  "params": [
+   [
+    "Blend Angle",
+    "Độ mềm ở chỗ tiếp giáp."
+   ],
+   [
+    "Single Texture",
+    "Dùng một ảnh cho mọi phía."
+   ]
+  ],
+  "pitfalls": [],
+  "related": [
+   "oc-image-texture"
+  ],
+  "pair": "rs-tri-planar",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-uv-context-projection",
+  "name": "UV Context Projection",
+  "what": "Một node chỉnh vị trí, tỉ lệ và kiểu chiếu cho mọi texture của vật liệu.",
+  "when": [
+   "Giữ cả bộ ảnh khớp nhau khi phóng to hoặc xoay.",
+   "Phủ bề mặt lớn mà không lộ ô lặp, bằng Hex tiling."
+  ],
+  "params": [
+   [
+    "Projection",
+    "Theo UV, Tri-Planar, Spherical, Flat và các kiểu khác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hex tiling không chạy",
+    "Không dùng được với hoa văn tạo bằng công thức."
+   ]
+  ],
+  "related": [
+   "rs-texture-sampler",
+   "rs-tri-planar"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.4"
   ]
  }
 ]

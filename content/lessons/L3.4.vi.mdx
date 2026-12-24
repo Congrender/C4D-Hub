@@ -1,0 +1,91 @@
+---
+title: "Texture và Node Editor"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Nối một bộ texture tải về thành vật liệu hoàn chỉnh, đúng cổng và đúng không gian màu.
+
+## Xem
+
+Có ba ảnh ở bên trái và một vật liệu ở bên phải. Bấm chấm vàng của một ảnh, rồi bấm cổng muốn nối. Quả cầu đổi theo ngay.
+
+<NodeSandbox />
+
+## Hiểu
+
+**Node Editor đọc từ trái sang phải.** Ảnh nằm bên trái, vật liệu bên phải, dây mang giá trị từ cái này sang cái kia. Mỗi cổng vào là một câu hỏi mà texture trả lời cho từng điểm trên bề mặt.
+
+| Ảnh trong bộ texture | Trả lời câu hỏi | Nối vào | Không gian màu |
+| --- | --- | --- | --- |
+| Color, Albedo, Diffuse | Màu gì? | Màu thân | sRGB |
+| Roughness | Ráp cỡ nào? | Roughness | Raw |
+| Metallic, Metalness | Có phải kim loại? | Metalness | Raw |
+| Normal | Nghiêng về đâu? | Cổng Bump hoặc Normal | Raw |
+| Height, Displacement | Cao bao nhiêu? | Bump hoặc Displacement | Raw |
+
+**Bump, normal và displacement khác nhau chỗ nào?** Bump và normal chỉ đánh lừa ánh sáng: bề mặt trông gồ ghề nhưng đường viền vẫn thẳng. Displacement dịch bề mặt thật, nên viền cũng lồi lõm, đổi lại tốn máy hơn và cần lưới đủ dày. Vật ở xa dùng normal là đủ. Tường gạch nhìn cận cảnh mới cần displacement.
+
+**Vật chưa có UV?** Dùng **Triplanar**: ảnh được chiếu từ ba phía rồi hòa vào nhau ở chỗ tiếp giáp. Hợp với đá, bê tông, đất.
+
+## Làm thử
+
+Tải một bộ texture gạch miễn phí từ một thư viện như Poly Haven, rồi dựng vật liệu.
+
+<Engine name="redshift">
+
+1. Tạo **Standard Material** và mở **Node Editor**.
+2. Kéo cả bộ ảnh vào. Mỗi ảnh nằm trong một node **Texture Sampler**.
+3. Nối ảnh màu vào **Base Color**, để Color Space là sRGB.
+4. Nối ảnh roughness vào **Reflection Roughness**, đổi Color Space sang **Raw**.
+5. Ảnh normal: đặt Raw, nối vào node **Bump Map**, chọn Input Map Type là **Tangent-Space Normal**, rồi nối Bump Map vào cổng Bump của vật liệu.
+6. Chỗ lõm trông thành lồi? Bật **Flip Normal Y**. Redshift dùng normal kiểu OpenGL, còn nhiều bộ ảnh theo kiểu DirectX.
+7. Nối một node **UV Context Projection** vào vật liệu để phóng to, xoay hoặc đổi sang Tri-Planar cho cả bộ ảnh cùng lúc.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Tạo **Universal Material**, hạ Metallic về 0, rồi mở **Octane Node Editor** từ menu Materials của Live Viewer.
+2. Mỗi ảnh dùng một node **Image Texture**. Đừng dùng node Bitmap của Cinema 4D.
+3. Nối ảnh màu vào **Albedo**.
+4. Nối ảnh roughness vào **Roughness**. Đổi Color Space sang **Non-Color Data** và Type sang **Float** để bớt tốn bộ nhớ.
+5. Nối ảnh normal thẳng vào cổng **Normal**, đặt Non-Color Data.
+6. Nối một node **Transform** chung vào cả ba ảnh để phóng to và xoay cùng lúc.
+7. Kéo dây từ một cổng ra chỗ trống để mở bảng tìm node. Bấm đúp vào dây để gỡ.
+
+</Engine>
+
+<Callout type="tip" title="Kiểm tra từng ảnh một">
+Vật liệu trông sai thì gỡ hết dây, nối lại từng ảnh và xem sau mỗi lần nối. Nhanh hơn nhiều so với nhìn cả mạng dây để đoán.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Tường gạch bóng loáng như tráng men dù ảnh roughness đã nối đúng cổng. Nguyên nhân dễ gặp nhất?
+<Option id="a">Ảnh màu có độ phân giải thấp</Option>
+<Option id="b">Ảnh roughness đang để sRGB thay vì Raw</Option>
+<Option id="c">Thiếu ảnh displacement</Option>
+</Question>
+<Question kind="choice" answer="c">
+Bạn quay cận cảnh mép tường gạch, và đường viền trông thẳng băng. Cần dùng gì?
+<Option id="a">Normal map độ phân giải cao hơn</Option>
+<Option id="b">Tăng độ mạnh của bump</Option>
+<Option id="c">Displacement</Option>
+</Question>
+<Question kind="choice" answer="a">
+Tảng đá từ bản quét 3D không có UV. Cách nhanh nhất để phủ texture đá?
+<Option id="a">Triplanar</Option>
+<Option id="b">Tự trải UV từng mặt</Option>
+<Option id="c">Chiếu phẳng từ phía trước</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

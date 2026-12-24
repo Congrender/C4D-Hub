@@ -426,8 +426,16 @@
     "title": "Render View"
    },
    {
-    "path": "oc:ExploringtheLiveViewer.html",
-    "title": "Exploring the Live Viewer"
+    "path": "oc:AnatomyoftheLiveViewer.html",
+    "title": "Anatomy of the Live Viewer"
+   },
+   {
+    "path": "oc:LiveViewerCommands.html",
+    "title": "Live Viewer Commands"
+   },
+   {
+    "path": "oc:LiveViewerMenus.html",
+    "title": "Live Viewer Menus"
    }
   ]
  },
@@ -446,8 +454,16 @@
     "title": "Dome Light"
    },
    {
+    "path": "rs:html/Sun+and+Sky.html",
+    "title": "Sun & Sky"
+   },
+   {
     "path": "oc:HDRTextureEnvironment.html",
     "title": "HDR/Texture Environment"
+   },
+   {
+    "path": "oc:OctaneDaylightEnvironment.html",
+    "title": "Octane Daylight Environment"
    }
   ]
  },
@@ -466,8 +482,24 @@
     "title": "Standard Material"
    },
    {
+    "path": "rs:html/Material+OpenPBR.html",
+    "title": "OpenPBR Material"
+   },
+   {
+    "path": "rs:html/Redshift+Material+Tools.html",
+    "title": "Redshift Material Tools"
+   },
+   {
     "path": "oc:UniversalMaterial.html",
     "title": "Universal Material"
+   },
+   {
+    "path": "oc:MaterialTypeOverview.html",
+    "title": "Material Type Overview"
+   },
+   {
+    "path": "oc:ConvertMaterials.html",
+    "title": "Convert Materials"
    }
   ]
  },
@@ -482,12 +514,32 @@
   "tags": [],
   "sources": [
    {
-    "path": "rs:html/Texture+Options.html",
-    "title": "Texture Options"
+    "path": "rs:html/Texture+Sampler.html",
+    "title": "Texture Sampler"
+   },
+   {
+    "path": "rs:html/Bump+Map.html",
+    "title": "Bump Map"
+   },
+   {
+    "path": "rs:html/UV+Context+Projection.html",
+    "title": "UV Context Projection"
+   },
+   {
+    "path": "c4d:html/60626.html",
+    "title": "The Node Editor"
+   },
+   {
+    "path": "oc:ImageTexture.html",
+    "title": "Image Texture"
    },
    {
     "path": "oc:NodeEditor.html",
     "title": "Node Editor"
+   },
+   {
+    "path": "oc:Triplanar.html",
+    "title": "Triplanar"
    }
   ]
  },

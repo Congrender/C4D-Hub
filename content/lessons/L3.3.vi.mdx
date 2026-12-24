@@ -1,0 +1,103 @@
+---
+title: "Vật liệu chính: Standard Material và Universal Material"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Dựng một vật liệu theo ảnh mẫu bằng cách đọc phản chiếu, và biết vật liệu nào của mỗi renderer làm được việc gì.
+
+## Xem
+
+Nhìn quả cầu bên trái và chỉnh quả cầu bên phải cho giống. Có năm mẫu, khó dần. Bí thì bấm **Gợi ý**.
+
+<MatchSandbox />
+
+## Hiểu
+
+Cả hai vật liệu đều là **vật liệu tất cả trong một**: một khối duy nhất, bật phần nào dùng phần đó. Hãy hình dung các lớp chồng lên nhau, từ trong ra ngoài:
+
+| Lớp | Dùng cho | Redshift | Octane |
+| --- | --- | --- | --- |
+| Thân | Màu của gạch, nhựa, sơn | Base Color | Albedo |
+| Kim loại | Vàng, thép, nhôm | Metalness | Metallic |
+| Phản chiếu | Bóng hay mờ | Reflection Roughness, IOR | Roughness, IOR |
+| Trong suốt | Kính, nước | Transmission | Transmission |
+| Dưới bề mặt | Da, sáp, sữa | Subsurface | Medium |
+| Viền vải | Nhung, vải nỉ | Sheen | Sheen Layer |
+| Lớp phủ | Sơn xe, gỗ đánh bóng | Coat | Coating Layer |
+
+**Thứ tự chỉnh nên theo:** kim loại hay không, rồi độ ráp, rồi màu, cuối cùng mới tới các lớp phụ. Làm ngược lại, mỗi bước sau sẽ phá bước trước.
+
+<Callout type="warning" title="Universal Material mới tạo trông như kim loại">
+Mặc định **Metallic** của nó là 1. Làm nhựa, gỗ, vải hay kính thì việc đầu tiên là hạ Metallic về 0.
+</Callout>
+
+**Mỗi renderer có hơn một vật liệu chính:**
+
+<Engine name="redshift">
+
+- **Standard Material** là lựa chọn quen thuộc, có nhiều hướng dẫn nhất.
+- **OpenPBR Material** là chuẩn mở mới, dùng chung được với nhiều phần mềm. Cách dùng rất giống Standard. Khác nhiều nhất ở lớp **Fuzz** (thay cho Sheen) và ở chỗ lớp phủ làm phần dưới tối đi.
+- Đổi qua lại bằng **Convert Materials** trong menu công cụ vật liệu.
+
+</Engine>
+
+<Engine name="octane">
+
+- **Universal Material** làm được mọi thứ nhưng thuộc loại tính chậm nhất.
+- **Glossy**, **Diffuse** và **Specular** đơn giản và nhanh hơn. Tài liệu khuyên dùng chúng khi đủ đáp ứng.
+- **Standard Surface** theo cùng chuẩn với Standard Material của Redshift. Lệnh **Convert Materials** chuyển vật liệu Redshift Standard sang loại này.
+
+</Engine>
+
+## Làm thử
+
+Dựng một chiếc tai nghe: vỏ nhựa mờ, vòng kim loại, đệm vải. Dùng cảnh có HDRI studio ở bài 3.2.
+
+<Engine name="redshift">
+
+1. Trong Material Manager, mở **Create › Redshift › Materials** và chọn **Standard Material**. Kéo vào vật để gán.
+2. **Vỏ nhựa mờ:** Metalness 0, Reflection Roughness 0.45, IOR 1.5. Giữ Reflection Weight là 1.
+3. **Vòng kim loại:** Metalness 1, Base Color xám sáng, Roughness 0.25. Tăng **Anisotropy** nếu muốn vân xước xoay tròn.
+4. **Đệm vải:** Metalness 0, Roughness 0.8, tăng **Sheen Weight** lên khoảng 0.5.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Trong Live Viewer, mở menu **Materials**, tạo ba vật liệu và gán vào vật.
+2. **Vỏ nhựa mờ:** dùng **Glossy** cho nhanh. Roughness 0.45. Với Universal thì nhớ hạ Metallic về 0.
+3. **Vòng kim loại:** Universal, Metallic 1, Albedo xám sáng, Roughness 0.25. Muốn đúng kim loại thật, đổi Metallic Reflection Mode sang **RGB IOR** và chọn trong **IOR Presets**.
+4. **Đệm vải:** Universal, Metallic 0, Roughness 0.8, bật **Sheen Layer**.
+
+</Engine>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Một quả cầu có vệt đèn rất sắc nằm trên một mảng sáng loang rộng cùng màu thân. Thiếu lớp nào nếu bạn chỉ có mảng loang?
+<Option id="a">Sheen</Option>
+<Option id="b">Lớp phủ bóng (Coat, Coating)</Option>
+<Option id="c">Transmission</Option>
+</Question>
+<Question kind="choice" answer="a">
+Bạn tạo Universal Material, đặt Albedo màu gỗ, nhưng trông như đồng. Sửa gì?
+<Option id="a">Hạ Metallic về 0</Option>
+<Option id="b">Tăng IOR</Option>
+<Option id="c">Bật Coating Layer</Option>
+</Question>
+<Question kind="choice" answer="c">
+Nên chỉnh gì trước khi dựng vật liệu theo ảnh mẫu?
+<Option id="a">Màu thân thật khớp</Option>
+<Option id="b">Các lớp phụ như Sheen và Coat</Option>
+<Option id="c">Có phải kim loại không, rồi tới độ ráp</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

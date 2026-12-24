@@ -14,7 +14,7 @@ vec3 ball(vec3 n,vec3 al,float ro,float rn){vec3 v=vec3(0.,0.,1.),df=vec3(0.),s=
   float c=sqrt((1.-u.y)/(1.+(a*a-1.)*u.y)),q=sqrt(max(0.,1.-c*c));vec3 h=b*vec3(q*cos(6.2831853*u.x),q*sin(6.2831853*u.x),c),l=reflect(-v,h);float f=.05+.95*pow(1.-max(dot(v,h),0.),5.);if(dot(n,l)>0.)s+=env(l)*f;}return (df*al+s)/16.;}
 vec3 enc(vec3 c){c=clamp(c,0.,1.);return mix(12.92*c,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));}
 vec3 aces(vec3 c){c/=.6;c=vec3(dot(c,vec3(.59719,.35458,.04823)),dot(c,vec3(.076,.90834,.01566)),dot(c,vec3(.0284,.13383,.83777)));c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);return vec3(dot(c,vec3(1.60475,-.53108,-.07367)),dot(c,vec3(-.10208,1.10813,-.00605)),dot(c,vec3(-.00327,-.07276,1.07602)));}
-void main(){float rn=h1(vec3(gl_FragCoord.xy,fr*7.1));float wd=step(R.y,R.x);vec2 H=wd>.5?vec2(R.x*.5,R.y):vec2(R.x,R.y*.5),fc=gl_FragCoord.xy;float rt=wd>.5?step(H.x,fc.x):1.-step(H.y,fc.y);if(wd>.5)fc.x-=rt*H.x;else fc.y-=(1.-rt)*H.y;vec2 q=(fc+vec2(rn,fract(rn*51.))-.5*H)/min(H.y/2.5,H.x/4.5);q.x+=.02;
+void main(){float rn=fract(h1(vec3(gl_FragCoord.xy,7.1))+fr*.61803399);float wd=step(R.y,R.x);vec2 H=wd>.5?vec2(R.x*.5,R.y):vec2(R.x,R.y*.5),fc=gl_FragCoord.xy;float rt=wd>.5?step(H.x,fc.x):1.-step(H.y,fc.y);if(wd>.5)fc.x-=rt*H.x;else fc.y-=(1.-rt)*H.y;vec2 q=(fc+vec2(rn,fract(rn*51.))-.5*H)/min(H.y/2.5,H.x/4.5);q.x+=.02;
  vec3 c=mix(vec3(.05,.055,.07),vec3(.11,.12,.15),smoothstep(-1.4,1.4,q.y));
  vec2 a=q-vec2(-1.1,0.);float r=dot(a,a);if(r<1.){vec3 n=vec3(a,sqrt(1.-r));vec2 g=vec2(atan(n.x,n.z)*2.,asin(n.y)*2.);float k=mod(floor(g.x*1.5+20.)+floor(g.y*1.5+20.),2.);
   vec3 t=k>.5?vec3(.80,.22,.16):vec3(.86,.80,.66);float ro=k>.5?.25:.65;t=cr>.5?t:pow(t,vec3(2.2));ro=rs>.5?pow(ro,2.2):ro;c=ball(n,t,ro,rn);}

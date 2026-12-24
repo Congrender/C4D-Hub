@@ -1,0 +1,91 @@
+---
+title: "Cửa sổ xem trước: Render View và Live Viewer"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Biến cửa sổ render thành nơi làm việc chính: xem ngay kết quả, chỉ tính chỗ cần xem, và so sánh hai phương án bằng mắt thay vì bằng trí nhớ.
+
+## Xem
+
+Đây là một cửa sổ render thu nhỏ, đang tính ảnh thật. Bật **Region** rồi kéo một khung quanh quả cầu gương.
+
+<RenderViewSandbox />
+
+## Hiểu
+
+**Render tương tác** nghĩa là máy tính ảnh liên tục. Ảnh hiện ra ngay, ban đầu nhiều hạt, rồi mịn dần. Bạn đổi đèn hay vật liệu, nó tính lại từ đầu. Vì vậy bạn thường thấy đủ để quyết định sau vài giây, không cần chờ ảnh sạch.
+
+Redshift gọi cửa sổ này là **Render View**, chế độ chạy liên tục là **IPR**. Octane gọi là **Live Viewer**. Hai bên có cùng bộ dụng cụ:
+
+| Việc cần làm | Redshift | Octane |
+| --- | --- | --- |
+| Bật xem liên tục | Start IPR | Send Scene and Start New Render |
+| Chỉ tính một vùng | Region Render | Render Region |
+| Bỏ màu, chỉ xem ánh sáng | Render Mode › Clay | Clay Mode |
+| Giữ lại ảnh để so | Snapshot | Compare › Store Render Buffer |
+| So hai ảnh bằng vạch kéo | Chọn A và B trong Snapshots | Compare › Enable A/B comparison |
+| Bấm vào ảnh để lấy nét | Click to Focus | Pick Focus |
+| Bấm vào ảnh để chọn vật liệu | Select Material | Pick Material |
+
+**Ba thói quen giúp làm nhanh hơn:**
+
+1. **Khoanh vùng** khi chỉnh vật liệu. Máy dồn sức cho vùng nhỏ nên sạch nhanh hơn nhiều.
+2. **Xem clay** khi chỉnh đèn. Nếu cảnh màu xám đã đẹp thì ánh sáng đúng.
+3. **Lưu ảnh trước mỗi thay đổi lớn.** Mắt quen rất nhanh, nhìn một lúc là không nhớ bản cũ ra sao.
+
+## Làm thử
+
+<Engine name="redshift">
+
+1. Trong Render Settings, chọn renderer là **Redshift**. Chưa chọn thì các menu của Redshift chưa hiện ra.
+2. Từ menu Render, mở **Render View**, rồi bấm **Start IPR**.
+3. Trong cửa sổ này, giữ <Kbd>Shift</Kbd> và kéo để khoanh vùng nhanh. Phím <Kbd>R</Kbd> bật tắt chế độ vùng.
+4. Mở thanh Snapshots, bấm **Take Snapshot**. Đổi một đèn, chụp thêm bản nữa. Bấm chuột phải vào từng ảnh để đặt làm **A** và **B**.
+5. Chọn camera ở ô **Camera Select**. Khung render được khóa vào camera đó, và bạn xoay khung làm việc thoải mái.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Trong Render Settings, chọn renderer là **Octane Renderer**.
+2. Mở **Live Viewer** từ menu Octane, rồi bấm biểu tượng đầu tiên, **Send Scene and Start New Render**.
+3. Bấm **Render Region** và kéo một khung quanh vật.
+4. Vào menu **Compare**, chọn **Store Render Buffer**. Đổi một đèn, rồi chọn **Enable A/B comparison** và kéo vạch chia.
+5. Live Viewer đi theo khung nhìn của Cinema 4D. Muốn tách ra, tắt **Options › Check Camera**.
+
+</Engine>
+
+<Callout type="warning" title="Đừng tin hoàn toàn vào cửa sổ xem trước">
+Trước khi render cả đoạn phim, hãy render thử một khung hình thật. Với Octane, tài liệu nói rõ Live Viewer có thể cho kết quả khác ở motion blur, chuyển động và mô phỏng. Nó cũng có bộ thiết lập chất lượng riêng: dùng **Copy to Video Post** để chép sang thiết lập render chính.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Bạn chỉ đang chỉnh độ bóng của nắp chai. Cách nào cho kết quả nhanh nhất?
+<Option id="a">Giảm số đèn trong cảnh</Option>
+<Option id="b">Khoanh vùng quanh nắp chai</Option>
+<Option id="c">Render cả ảnh ra file rồi phóng to</Option>
+</Question>
+<Question kind="choice" answer="a">
+Cảnh trông rối và bạn không rõ lỗi do đèn hay do màu vật liệu. Bật gì?
+<Option id="a">Clay</Option>
+<Option id="b">Snapshot</Option>
+<Option id="c">Khóa camera</Option>
+</Question>
+<Question kind="choice" answer="c">
+Đoạn phim có motion blur trông đúng trong cửa sổ xem trước. Bước tiếp theo nên là gì?
+<Option id="a">Render cả đoạn ngay</Option>
+<Option id="b">Tăng độ phân giải của cửa sổ</Option>
+<Option id="c">Render thử một vài khung hình thật với số mẫu thấp</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

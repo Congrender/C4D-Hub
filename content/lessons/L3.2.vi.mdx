@@ -1,0 +1,88 @@
+---
+title: "Đèn và HDRI"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Chiếu sáng cả cảnh bằng một tấm ảnh, biết chọn ảnh theo loại bóng muốn có, và biết khi nào cần thêm đèn.
+
+## Xem
+
+Kéo ngang dải ảnh bên dưới để xoay bầu trời. Đổi giữa **Nắng gắt** và **Trời mây**, rồi so bóng trên sàn.
+
+<HdriSandbox />
+
+## Hiểu
+
+**HDRI** là ảnh chụp trọn 360° quanh một điểm và lưu được độ sáng thật. Ảnh JPG coi mặt trời và tờ giấy trắng là cùng một màu trắng. HDRI thì biết mặt trời sáng hơn hàng nghìn lần, nên dùng được làm đèn.
+
+**Nhìn ảnh là đoán được bóng.** Vùng sáng nhỏ và gắt cho bóng sắc. Vùng sáng rộng cho bóng mềm. Đây chính là quy tắc cỡ đèn ở bài 2.1.
+
+| Bạn muốn | Chọn HDRI |
+| --- | --- |
+| Bóng rõ, tương phản mạnh | Trời quang, thấy rõ mặt trời |
+| Ánh sáng êm, dễ xem vật liệu | Trời nhiều mây, phòng kính lớn |
+| Ảnh sản phẩm | Studio có hộp đèn |
+| Kim loại, kính trông đẹp | Ảnh có mảng sáng và mảng tối rõ ràng |
+
+**Xoay trước, chỉnh độ mạnh sau.** Hướng sáng quyết định phần lớn cảm xúc của ảnh. Sáng từ phía máy ảnh thì phẳng. Sáng từ bên cạnh hoặc từ sau lưng vật thì có khối.
+
+**HDRI không thay hết được đèn.** Nó giỏi làm nền và phản chiếu, nhưng chiếu đều lên mọi thứ. Muốn nhấn vào một vật, hãy thêm một đèn Area như ở bài 2.1. Cách làm hay gặp là để HDRI yếu đi và để đèn dẫn dắt.
+
+## Làm thử
+
+<Engine name="redshift">
+
+1. Tạo **Dome Light** của Redshift. Nạp file HDRI vào ô **Texture**. Nên dùng EXR.
+2. Xoay đèn quanh trục đứng cho tới khi bóng đổ đúng hướng.
+3. Chỉnh **Exposure**: mỗi 1.0 là gấp đôi.
+4. Muốn giấu ảnh nền, mở phần **Contribution** của đèn và kéo **Camera** về 0. Vật vẫn được chiếu sáng và vẫn phản chiếu bầu trời.
+5. Bóng loang lổ hạt? Bật Global Illumination trước, rồi mới nghĩ tới tăng số mẫu của đèn.
+6. Cần trời ngoài trời nhanh gọn, dùng **Sun & Sky**. Độ sáng của nó theo thực tế nên ảnh sẽ cháy trắng. Hạ **Exposure (EV)** của camera xuống khoảng −4 hoặc −5.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Trong Live Viewer, mở menu **Objects** và chọn **Octane HDRI Environment**. Nạp file vào node **Image Texture**.
+2. Giữ **gamma là 1.0** cho ảnh HDR.
+3. Xoay bằng cách chọn đối tượng Sky và dùng công cụ Rotate, hoặc chỉnh **Rot.X**.
+4. Chỉnh **Power** để tăng giảm độ mạnh. Giữ **Importance Sample** bật để ảnh sạch nhanh hơn.
+5. Muốn nền khác với ánh sáng, thêm một môi trường thứ hai và đổi **Type** sang **Visible Environment**. Cái đầu vẫn chiếu sáng, cái sau lo phần nhìn thấy.
+6. Cần trời ngoài trời nhanh gọn, dùng **Octane Daylight**. **Sun Size** càng lớn, bóng càng mềm.
+
+</Engine>
+
+<Callout type="warning" title="Thêm bầu trời thứ hai mà không thấy gì đổi?">
+Hai môi trường cùng loại không cộng vào nhau trong Octane: cái nằm trên trong Object Manager thắng, và Daylight luôn được ưu tiên hơn HDRI. Trong Redshift, Dome Light sẽ lấn át environment shader, và mỗi cảnh có tối đa 4 Dome Light.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+HDRI bạn dùng có mặt trời rất nhỏ và rất sáng. Bóng trên sàn sẽ thế nào?
+<Option id="a">Gần như không có</Option>
+<Option id="b">Mềm và rộng</Option>
+<Option id="c">Sắc nét</Option>
+</Question>
+<Question kind="choice" answer="b">
+Khách muốn nền trắng trơn, nhưng chai kim loại vẫn phải phản chiếu studio. Làm thế nào?
+<Option id="a">Xóa HDRI và dùng đèn trắng</Option>
+<Option id="b">Giữ HDRI để chiếu sáng, chỉ ẩn nó khỏi máy ảnh</Option>
+<Option id="c">Giảm HDRI về 0</Option>
+</Question>
+<Question kind="choice" answer="a">
+Ảnh trông phẳng dù HDRI đẹp. Nên thử gì đầu tiên?
+<Option id="a">Xoay HDRI để sáng tới từ bên cạnh hoặc phía sau</Option>
+<Option id="b">Tăng gấp đôi độ mạnh</Option>
+<Option id="c">Đổi HDRI độ phân giải cao hơn</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

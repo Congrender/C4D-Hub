@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export function Range({ id, label, hint, value, min, max, step = 1, unit = "", onChange }: { id: string; label: string; hint: string; value: number; min: number; max: number; step?: number; unit?: string; onChange: (n: number) => void }) {
   return (
     <div>
-      <label htmlFor={id} className="flex items-baseline justify-between gap-2 text-sm"><span><b className="font-semibold">{label}</b> <span className="text-muted">{hint}</span></span><span className="font-mono text-[13px]">{value}{unit}</span></label>
+      <label htmlFor={id} className="flex items-baseline justify-between gap-2 text-sm"><span><b className="font-semibold">{label}</b> <span className="text-muted">{hint}</span></span><span className="whitespace-nowrap font-mono text-[13px]">{value}{unit}</span></label>
       <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} className="h-8 w-full accent-[var(--accent)]" />
     </div>
   );
