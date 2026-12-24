@@ -1,0 +1,2181 @@
+{
+ "c4d-cloner-object": {
+  "start": "Đi theo thứ tự này: chọn Mode, đặt số lượng và khoảng cách, chọn Instance Mode, rồi mới thêm Effector.",
+  "groups": [
+   {
+    "t": "Cách xếp",
+    "items": [
+     {
+      "n": "Mode",
+      "d": "Quyết định hình dáng chung. Linear xếp hàng. Radial xếp vòng. Grid xếp khối. Honeycomb xếp so le như gạch. Object bám lên vật khác.",
+      "v": "Chưa rõ thì bắt đầu với Grid.",
+      "f": "clmode",
+      "c": [
+       "Linear",
+       "Radial",
+       "Grid",
+       "Honeycomb",
+       "Object"
+      ]
+     },
+     {
+      "n": "Count",
+      "d": "Số bản sao. Ở Grid, bạn đặt riêng cho ba chiều, nên 10 × 10 × 10 đã là 1.000 vật.",
+      "v": "Dựng với số nhỏ, tăng lên khi đã ưng."
+     },
+     {
+      "n": "Per Step, End Point",
+      "d": "Per Step: số bạn nhập là khoảng cách giữa hai bản sao. End Point: số đó là cả đoạn, từ bản đầu tới bản cuối.",
+      "v": "End Point khi cần khớp một chiều dài cố định."
+     }
+    ]
+   },
+   {
+    "t": "Chế độ Linear",
+    "items": [
+     {
+      "n": "P, S, R",
+      "d": "Mỗi bản sao dời, phóng, xoay thêm một chút so với bản trước.",
+      "v": "R.B 5 đến 10 độ là đã thấy xoắn.",
+      "f": "clstep",
+      "c": [
+       "Chỉ P.X",
+       "P.X, P.Y và R.B",
+       "Step Rotation"
+      ]
+     },
+     {
+      "n": "Step Rotation",
+      "d": "Bẻ cong cả hàng. Nhập một trục thì ra cung tròn, nhập từ hai trục thì ra hình xoắn ốc.",
+      "v": "360 chia cho số bản sao để khép kín vòng."
+     },
+     {
+      "n": "Step Size",
+      "d": "Thu ngắn khoảng cách mà giữ nguyên hình. Đặt key được, hợp với vật thò ra thụt vào.",
+      "v": "0% đến 100%"
+     }
+    ]
+   },
+   {
+    "t": "Chế độ Object",
+    "items": [
+     {
+      "n": "Object",
+      "d": "Vật để bám lên: lưới, spline, nhóm hạt hoặc Matrix.",
+      "v": "Vật không nhận thì đặt nó vào Connect Object trước."
+     },
+     {
+      "n": "Distribution",
+      "d": "Chỗ đặt: đỉnh, cạnh, tâm mặt, hay rải trên bề mặt và trong thể tích.",
+      "v": "Surface cho rải tự nhiên, Vertex cho đều đặn."
+     },
+     {
+      "n": "Align Clone, Up Vector",
+      "d": "Align Clone cho bản sao đứng theo hướng bề mặt. Up Vector giữ chúng không xoay lung tung quanh trục đó.",
+      "v": "Bật cả hai khi bề mặt đang chuyển động."
+     }
+    ]
+   },
+   {
+    "t": "Nhiều vật con và bộ nhớ",
+    "items": [
+     {
+      "n": "Clones",
+      "d": "Khi bên trong có nhiều vật: Iterate lần lượt, Random ngẫu nhiên, Blend biến dần, Sort để Effector chọn.",
+      "v": "Random cho cây cỏ, Blend cho hình nối tiếp."
+     },
+     {
+      "n": "Instance Mode",
+      "d": "Instance nặng như vật thật. Render Instance nhẹ hơn. Multi-Instance gộp tất cả, nhẹ nhất, nhưng không dùng được với một số hiệu ứng như Dynamics.",
+      "v": "Multi-Instance từ vài nghìn bản sao trở lên."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Tường gạch",
+    "s": [
+     [
+      "Mode",
+      "Honeycomb"
+     ],
+     [
+      "Vật con",
+      "Một khối gạch bo cạnh"
+     ],
+     [
+      "Effector",
+      "Random, xoay 1 đến 2 độ"
+     ]
+    ],
+    "note": "Lệch rất nhẹ là đủ thật."
+   },
+   {
+    "n": "Vòng đồng hồ",
+    "s": [
+     [
+      "Mode",
+      "Radial"
+     ],
+     [
+      "Count",
+      "12 hoặc 60"
+     ],
+     [
+      "Align",
+      "Bật"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Lông tơ trên cầu",
+    "s": [
+     [
+      "Mode",
+      "Object"
+     ],
+     [
+      "Distribution",
+      "Surface"
+     ],
+     [
+      "Instance Mode",
+      "Multi-Instance"
+     ]
+    ],
+    "note": "Bắt đầu với 500, rồi tăng lên 20.000."
+   }
+  ]
+ },
+ "c4d-plain": {
+  "start": "Plain chỉ đẩy một giá trị đều cho mọi clone. Phần hay nằm ở Field: gắn field vào thì giá trị đó mới đi theo vùng.",
+  "groups": [
+   {
+    "t": "Biến đổi",
+    "items": [
+     {
+      "n": "Position, Scale, Rotation",
+      "d": "Ba ô bật tắt riêng. Số bạn nhập là mức tối đa, đạt được ở nơi field mạnh 100%.",
+      "v": "Tắt những ô không dùng để dễ đọc.",
+      "f": "plpar",
+      "c": [
+       "P.Y",
+       "Scale",
+       "R.H 45°"
+      ]
+     },
+     {
+      "n": "Uniform Scale",
+      "d": "Phóng đều ba chiều. Số nhập là phần cộng thêm: 1 là to gấp đôi, -1 là biến mất.",
+      "v": "-1 để vật hiện ra từ không khí."
+     },
+     {
+      "n": "Transform Mode",
+      "d": "Relative cộng thêm vào cỡ đang có. Remap tính lại từ 0. Absolute kéo hẳn về giá trị đặt.",
+      "v": "Giữ Relative trong hầu hết trường hợp.",
+      "f": "pltm",
+      "c": [
+       "Chưa có Effector",
+       "Relative",
+       "Remap"
+      ]
+     },
+     {
+      "n": "Transform Space",
+      "d": "Hướng của trục. Node: theo trục riêng của từng clone. Object: theo trục chung của Cloner. Effector: theo trục của Effector.",
+      "v": "Node để nở tỏa ra, Object để dời cùng một hướng.",
+      "f": "plsp",
+      "c": [
+       "Chưa dời",
+       "Node",
+       "Object"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Màu và chọn lọc",
+    "items": [
+     {
+      "n": "Color Mode",
+      "d": "Off thì không đụng tới màu. Fields Color lấy màu từ field, là cách nên dùng.",
+      "v": "Fields Color khi cần tô màu theo vùng."
+     },
+     {
+      "n": "Strength",
+      "d": "Độ mạnh tổng, quá 100% hoặc âm đều được. Âm thì đi ngược hướng.",
+      "v": "Đặt key ở đây để bật cả hiệu ứng từ từ."
+     },
+     {
+      "n": "Selection",
+      "d": "Kéo MoGraph Selection vào để chỉ tác động một nhóm clone.",
+      "v": "Dùng khi hai nhóm cần chuyển động khác nhau."
+     }
+    ]
+   },
+   {
+    "t": "Dùng làm deformer",
+    "items": [
+     {
+      "n": "Deformation",
+      "d": "Đặt Plain vào trong một vật rồi chọn Point: nó đẩy từng điểm của lưới. Polygon đẩy từng mặt. Object đẩy cả vật.",
+      "v": "Point cùng Spherical Field làm chỗ phồng rất nhanh."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Sóng nhô lên",
+    "s": [
+     [
+      "P.Y",
+      "50 cm"
+     ],
+     [
+      "Field",
+      "Spherical, đặt key vị trí"
+     ],
+     [
+      "Thêm",
+      "Delay kiểu Spring"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Vật hiện dần",
+    "s": [
+     [
+      "Scale",
+      "Uniform, -1"
+     ],
+     [
+      "Field",
+      "Linear, bật Invert nếu ngược chiều"
+     ]
+    ],
+    "note": "Nhớ tắt Position."
+   },
+   {
+    "n": "Xoay lật như bảng ghép",
+    "s": [
+     [
+      "R.P",
+      "180°"
+     ],
+     [
+      "Field",
+      "Linear"
+     ],
+     [
+      "Length của field",
+      "Ngắn, để lật từng hàng"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-spherical-field": {
+  "start": "Hình cầu trong khung nhìn có hai lớp: lớp trong mạnh 100%, lớp ngoài là chỗ tác động về 0. Mọi thông số chỉ chỉnh khoảng giữa hai lớp đó.",
+  "groups": [
+   {
+    "t": "Vùng",
+    "items": [
+     {
+      "n": "Size",
+      "d": "Bán kính lớp ngoài.",
+      "v": "To gần bằng nhóm clone để thấy rõ, rồi thu lại.",
+      "f": "fsize",
+      "c": [
+       "Nhỏ",
+       "Vừa",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Inner Offset",
+      "d": "Đẩy lớp trong ra gần lớp ngoài. Số cao thì mép gắt.",
+      "v": "0% cho dốc thoải, 80% trở lên cho mép rõ.",
+      "f": "finner",
+      "c": [
+       "0%",
+       "50%",
+       "90%"
+      ]
+     },
+     {
+      "n": "Clip to Shape",
+      "d": "Quyết định field có che các field bên dưới ở phần nằm ngoài hình hay không.",
+      "v": "Đụng tới khi xếp chồng nhiều field."
+     }
+    ]
+   },
+   {
+    "t": "Remapping",
+    "items": [
+     {
+      "n": "Invert",
+      "d": "Đổi trong thành ngoài.",
+      "v": "Bật để khoét lỗ thay vì nhô lên.",
+      "f": "finv",
+      "c": [
+       "Tắt",
+       "Bật"
+      ]
+     },
+     {
+      "n": "Contour Mode",
+      "d": "Hình dáng của dốc. None là thẳng. Quadratic là cong. Step và Quantize là bậc thang. Curve để tự vẽ.",
+      "v": "Quadratic khi muốn đỉnh nhọn hoặc mượt hơn.",
+      "f": "fcont",
+      "c": [
+       "None",
+       "Quadratic",
+       "Step, 3 bậc"
+      ]
+     },
+     {
+      "n": "Min, Max",
+      "d": "Kẹp giá trị ra. Max 50% thì chỗ mạnh nhất cũng chỉ còn một nửa.",
+      "v": "Min 20% để vùng ngoài không đứng yên hẳn."
+     }
+    ]
+   },
+   {
+    "t": "Khi có nhiều field",
+    "items": [
+     {
+      "n": "Blending",
+      "d": "Cách trộn với field bên dưới, chọn trong danh sách field: Normal, Add, Subtract, Multiply, Max.",
+      "v": "Max để ghép hai vùng cầu, Subtract để khoét."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Chạm rồi lan ra",
+    "s": [
+     [
+      "Size",
+      "Đặt key từ 0 lên lớn"
+     ],
+     [
+      "Inner Offset",
+      "70%"
+     ],
+     [
+      "Effector",
+      "Plain, P.Y"
+     ]
+    ],
+    "note": "Thêm Random Field ở chế độ Multiply cho mép bớt tròn."
+   },
+   {
+    "n": "Đẩy ra quanh con trỏ",
+    "s": [
+     [
+      "Field",
+      "Làm con của Null đang chạy"
+     ],
+     [
+      "Effector",
+      "Plain, Transform Space là Effector"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-randomize": {
+  "start": "Chọn Random Mode trước. Đó là khác biệt lớn nhất giữa lộn xộn và gợn sóng.",
+  "groups": [
+   {
+    "t": "Kiểu ngẫu nhiên",
+    "items": [
+     {
+      "n": "Random Mode",
+      "d": "Random và Gaussian: mỗi clone một giá trị, Gaussian thường nhẹ hơn. Noise và Turbulence: clone gần nhau có giá trị gần nhau. Sorted: không giá trị nào lặp lại.",
+      "v": "Noise khi cần chuyển động.",
+      "f": "rmode",
+      "c": [
+       "Random",
+       "Noise, Scale nhỏ",
+       "Noise, Scale lớn"
+      ]
+     },
+     {
+      "n": "Seed",
+      "d": "Đổi số để có một lần xáo khác. Chỉ có ở kiểu ngẫu nhiên thật.",
+      "v": "Thử 5 đến 10 số rồi chọn bố cục đẹp nhất."
+     },
+     {
+      "n": "Scale",
+      "d": "Cỡ mảng của Noise.",
+      "v": "Tăng cho tới khi thấy sóng rõ."
+     },
+     {
+      "n": "Animation Speed",
+      "d": "Noise tự trôi theo thời gian, không cần key.",
+      "v": "10% đến 30% cho cảm giác trôi nhẹ."
+     },
+     {
+      "n": "Space",
+      "d": "Global: noise đứng yên, Cloner đi qua thì clone đổi giá trị. UV: giá trị dính theo clone.",
+      "v": "UV khi cả Cloner đang di chuyển."
+     }
+    ]
+   },
+   {
+    "t": "Mức độ",
+    "items": [
+     {
+      "n": "Strength",
+      "d": "Vặn cả hiệu ứng lên xuống mà không phải sửa từng ô.",
+      "v": "20% đến 40% cho cảm giác tự nhiên.",
+      "f": "rstr",
+      "c": [
+       "0%",
+       "30%",
+       "100%"
+      ]
+     },
+     {
+      "n": "Position, Scale, Rotation",
+      "d": "Giá trị đi cả hai phía: P.Y 50 nghĩa là từ -50 đến 50.",
+      "v": "Đẩy xoay nhiều hơn dời. Mắt chấp nhận xoay dễ hơn."
+     },
+     {
+      "n": "Minimum, Maximum",
+      "d": "Kẹp khoảng giá trị. Minimum 0 thì chỉ còn đi một phía.",
+      "v": "Minimum 0% khi clone không được chìm xuống sàn."
+     },
+     {
+      "n": "Absolute Scale",
+      "d": "Chặn phóng âm, thứ làm vật bị lộn trong ra ngoài.",
+      "v": "Bật mỗi khi random cỡ."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Đá cuội",
+    "s": [
+     [
+      "Mode",
+      "Random"
+     ],
+     [
+      "Scale",
+      "Uniform 0.5, Absolute Scale"
+     ],
+     [
+      "Rotation",
+      "180° cả ba trục"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Mặt nước lăn tăn",
+    "s": [
+     [
+      "Mode",
+      "Noise"
+     ],
+     [
+      "P.Y",
+      "Nhỏ"
+     ],
+     [
+      "Animation Speed",
+      "20%"
+     ]
+    ],
+    "note": "Bật Render Instance cho nhẹ."
+   },
+   {
+    "n": "Sách trên kệ",
+    "s": [
+     [
+      "Rotation",
+      "R.B 3°"
+     ],
+     [
+      "Scale",
+      "Chỉ S.Y, 0.15"
+     ]
+    ],
+    "note": "Tắt Uniform Scale."
+   }
+  ]
+ },
+ "c4d-delay-effectors": {
+  "start": "Delay không tự tạo chuyển động. Nó làm mượt chuyển động do các Effector phía trên gây ra, nên luôn nằm cuối danh sách.",
+  "groups": [
+   {
+    "t": "Cách làm mượt",
+    "items": [
+     {
+      "n": "Mode",
+      "d": "Even: đi đều tới đích. Blend: nhanh lúc đầu, chậm dần. Spring: vượt qua đích rồi lắng lại.",
+      "v": "Blend cho đồ họa sạch, Spring cho vui mắt.",
+      "f": "svg:delay",
+      "c": [
+       "Even",
+       "Blend",
+       "Spring"
+      ]
+     },
+     {
+      "n": "Strength",
+      "d": "Trễ nhiều hay ít. Với Spring, số lớn nghĩa là lò xo mềm và lắc lâu hơn.",
+      "v": "30% đến 50% cho Blend, 40% đến 60% cho Spring."
+     },
+     {
+      "n": "Selection",
+      "d": "Chỉ làm mượt một nhóm clone."
+     }
+    ]
+   },
+   {
+    "t": "Áp vào đâu",
+    "items": [
+     {
+      "n": "Position, Scale, Rotation",
+      "d": "Chọn thứ được làm mượt. Có thể để vị trí nảy, còn xoay thì không.",
+      "v": "Tắt Scale nếu vật bị âm cỡ khi nảy."
+     }
+    ]
+   },
+   {
+    "t": "Trước khi render",
+    "items": [
+     {
+      "n": "MoGraph Cache",
+      "d": "Delay cần biết khung trước đó. Render từ giữa phim hoặc trên nhiều máy sẽ sai nếu chưa bake.",
+      "v": "Bake ngay khi chốt chuyển động."
+     },
+     {
+      "n": "Motion blur",
+      "d": "Tài liệu lưu ý Delay có thể gây lỗi với motion blur chia nhỏ khung.",
+      "v": "Bake rồi render thử vài khung."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nảy nhẹ khi hiện ra",
+    "s": [
+     [
+      "Mode",
+      "Spring"
+     ],
+     [
+      "Strength",
+      "50%"
+     ],
+     [
+      "Đứng sau",
+      "Plain có Scale -1"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Dừng mềm",
+    "s": [
+     [
+      "Mode",
+      "Blend"
+     ],
+     [
+      "Strength",
+      "40%"
+     ]
+    ],
+    "note": "Thay được cho việc chỉnh F-Curve từng clone."
+   }
+  ]
+ },
+ "c4d-subdivision-surface": {
+  "start": "Giữ lưới gốc thật thưa. Càng ít điểm thì càng dễ nắn, phần mượt để Subdivision Surface lo.",
+  "groups": [
+   {
+    "t": "Mức chia",
+    "items": [
+     {
+      "n": "Subdivision Viewport",
+      "d": "Mức chia khi đang làm. Mỗi mức tăng thêm, số mặt nhân bốn.",
+      "v": "1 hoặc 2.",
+      "f": "sdlv",
+      "c": [
+       "Lưới gốc",
+       "Mức 1",
+       "Mức 2",
+       "Mức 3"
+      ]
+     },
+     {
+      "n": "Subdivision Renderer",
+      "d": "Mức chia lúc render, tách riêng để khung nhìn vẫn nhẹ.",
+      "v": "3. Vật ở xa chỉ cần 2."
+     },
+     {
+      "n": "Linear Pre-Subdivision",
+      "d": "Chia trước mà không bo tròn, nên hình sau đó giữ sát lưới gốc hơn.",
+      "v": "1 khi vật bị teo quá nhiều."
+     }
+    ]
+   },
+   {
+    "t": "Giữ cạnh cứng",
+    "items": [
+     {
+      "n": "Trọng số cạnh",
+      "d": "Chọn cạnh rồi tăng weight để kéo bề mặt về sát cạnh đó. 100% là cạnh sắc.",
+      "v": "Giữ phím chấm rồi kéo chuột khi đang ở chế độ Edges.",
+      "f": "sdw",
+      "c": [
+       "0%",
+       "Một phần",
+       "100%"
+      ]
+     },
+     {
+      "n": "Thêm vòng cạnh",
+      "d": "Cách thứ hai: đặt thêm cạnh sát hai bên góc. Xuất sang phần mềm nào cũng đúng.",
+      "v": "Khoảng cách càng nhỏ thì cạnh càng cứng."
+     }
+    ]
+   },
+   {
+    "t": "Kiểu và UV",
+    "items": [
+     {
+      "n": "Type",
+      "d": "Catmull-Clark là chuẩn chung, hợp để xuất đi nơi khác. Kiểu N-Gons là mặc định an toàn khi lưới có mặt nhiều cạnh. OpenSubdiv dành cho quy trình cần khớp với Pixar.",
+      "v": "Để nguyên nếu không có lý do."
+     },
+     {
+      "n": "Subdivide UVs",
+      "d": "Standard giữ UV thẳng. Edge và Boundary làm mượt cả UV để texture đỡ méo.",
+      "v": "Thử Edge khi ảnh bị kéo ở góc."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Vỏ máy bo tròn",
+    "s": [
+     [
+      "Lưới gốc",
+      "Khối hộp có vòng cạnh sát góc"
+     ],
+     [
+      "Viewport, Renderer",
+      "2 và 3"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Nhân vật, vật mềm",
+    "s": [
+     [
+      "Weight",
+      "Không dùng"
+     ],
+     [
+      "Lưới gốc",
+      "Toàn mặt bốn cạnh"
+     ]
+    ],
+    "note": "Mặt tam giác dễ tạo vết lõm."
+   }
+  ]
+ },
+ "c4d-extrude-object": {
+  "start": "Hai phần cần chỉnh: chiều dày ở tab Object, và viền bo ở tab Caps. Viền bo mới là thứ làm chữ trông đắt tiền.",
+  "groups": [
+   {
+    "t": "Chiều dày",
+    "items": [
+     {
+      "n": "Direction, Offset",
+      "d": "Auto tự tìm hướng vuông góc với spline. Offset là chiều dày.",
+      "v": "Để Auto. Chữ thường đẹp với chiều dày khoảng 1/5 chiều cao."
+     },
+     {
+      "n": "Subdivision",
+      "d": "Số đoạn chia dọc theo chiều dày, cần khi định uốn.",
+      "v": "1 khi đứng yên, 10 trở lên khi dùng Bend."
+     },
+     {
+      "n": "Hierarchical",
+      "d": "Bật khi bên trong là một Null chứa nhiều spline.",
+      "v": "Bật cho logo nhập từ file vector."
+     }
+    ]
+   },
+   {
+    "t": "Viền bo",
+    "items": [
+     {
+      "n": "Size",
+      "d": "Độ rộng viền. Bằng 0 thì cạnh sắc như dao và trông giả.",
+      "v": "2% đến 5% chiều cao chữ.",
+      "f": "exsize",
+      "c": [
+       "0",
+       "Nhỏ",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Shape",
+      "d": "Round là bo tròn. Step là bậc thang. Spline để tự vẽ đường bo. Solid thêm cạnh để dùng cùng Subdivision Surface.",
+      "v": "Round.",
+      "f": "exshape",
+      "c": [
+       "Vát phẳng",
+       "Round",
+       "Tension âm",
+       "Step"
+      ]
+     },
+     {
+      "n": "Tension",
+      "d": "Âm thì viền lõm vào, 0 là vát phẳng, dương thì phồng ra.",
+      "v": "100%"
+     },
+     {
+      "n": "Subdivision của viền",
+      "d": "Số đoạn của đường bo. 1 luôn cho ra vát phẳng.",
+      "v": "3 đến 5 là đủ mượt."
+     },
+     {
+      "n": "Bevel Outside",
+      "d": "Bo ra ngoài thay vì ăn vào trong, giữ nguyên cỡ mặt trước.",
+      "v": "Bật khi nét chữ mảnh bị nuốt mất."
+     },
+     {
+      "n": "Avoid Self Intersections",
+      "d": "Chặn viền tự cắt vào nhau ở góc hẹp.",
+      "v": "Luôn bật."
+     }
+    ]
+   },
+   {
+    "t": "Mặt phẳng trước và sau",
+    "items": [
+     {
+      "n": "Tessellation",
+      "d": "Cách chia mặt nắp. N-Gons gọn nhất. Delaunay chia tam giác đều để uốn được. Regular Grid ổn định khi spline đang chuyển động.",
+      "v": "N-Gons nếu không uốn, Delaunay nếu có uốn."
+     },
+     {
+      "n": "Separate Controls",
+      "d": "Cho mặt trước và mặt sau viền khác nhau.",
+      "v": "Tắt bo ở mặt sau khi máy không nhìn thấy, cho nhẹ."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Logo kim loại",
+    "s": [
+     [
+      "Size",
+      "3% chiều cao"
+     ],
+     [
+      "Shape",
+      "Round"
+     ],
+     [
+      "Subdivision của viền",
+      "4"
+     ]
+    ],
+    "note": "Bo có vệt sáng thì kim loại mới ra chất."
+   },
+   {
+    "n": "Chữ uốn theo đường",
+    "s": [
+     [
+      "Subdivision",
+      "20"
+     ],
+     [
+      "Tessellation",
+      "Delaunay"
+     ],
+     [
+      "Spline",
+      "Nội suy Uniform"
+     ]
+    ],
+    "note": "Thiếu một trong ba là sẽ thấy vết gãy."
+   },
+   {
+    "n": "Chữ đục kiểu cổ",
+    "s": [
+     [
+      "Shape",
+      "Vát phẳng, Subdivision 1"
+     ],
+     [
+      "Size",
+      "Lớn, tới khi viền chạm nhau"
+     ],
+     [
+      "Avoid Self Intersections",
+      "Bật"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "rs-openpbr-material": {
+  "start": "Phần lớn vật liệu chỉ cần bốn núm: Base Color, Metalness, Specular Roughness, và Coat nếu có lớp phủ.",
+  "groups": [
+   {
+    "t": "Nền",
+    "items": [
+     {
+      "n": "Base Color",
+      "d": "Màu thân của phi kim, màu phản chiếu của kim loại.",
+      "v": "Tránh đen tuyệt đối và trắng tuyệt đối. Giữ trong khoảng 0.03 đến 0.85."
+     },
+     {
+      "n": "Metalness",
+      "d": "Công tắc nhiều hơn là thanh trượt. Giá trị giữa chỉ dùng ở ranh giới, như gỉ trên sắt.",
+      "v": "0 hoặc 1",
+      "f": "metal",
+      "c": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "n": "Diffuse Roughness",
+      "d": "Làm phần khuếch tán phẳng và khô hơn, như đất sét hay thạch cao.",
+      "v": "0 cho nhựa, 0.5 trở lên cho vật khô."
+     }
+    ]
+   },
+   {
+    "t": "Phản chiếu (Specular)",
+    "items": [
+     {
+      "n": "Roughness",
+      "d": "Núm quan trọng nhất. Quyết định vật trông mới, cũ, ướt hay khô.",
+      "v": "Kính 0.02, nhựa bóng 0.2, nhựa mờ 0.45, cao su 0.7.",
+      "f": "rough",
+      "c": [
+       "0.05",
+       "0.3",
+       "0.6"
+      ]
+     },
+     {
+      "n": "IOR",
+      "d": "Phi kim phản chiếu mạnh bao nhiêu khi nhìn thẳng.",
+      "v": "Nước 1.33, nhựa và kính 1.5, kim cương 2.42.",
+      "f": "ior",
+      "c": [
+       "1.2",
+       "1.5",
+       "2.2"
+      ]
+     },
+     {
+      "n": "Weight, Color",
+      "d": "Weight giữ 1, Color giữ trắng cho phi kim. Đổi hai số này là đi lệch vật lý.",
+      "v": "Weight 1, Color trắng."
+     },
+     {
+      "n": "Anisotropy",
+      "d": "Kéo dài vệt sáng theo một hướng, như kim loại xước. Cần Roughness lớn hơn 0.",
+      "v": "0.5 đến 0.8, Roughness 0.3.",
+      "f": "aniso",
+      "c": [
+       "0",
+       "0.5",
+       "0.9"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Trong suốt và xuyên sáng",
+    "items": [
+     {
+      "n": "Transmission Weight",
+      "d": "1 là kính. Vật phải là khối kín có bề dày.",
+      "v": "1, kèm Roughness 0."
+     },
+     {
+      "n": "Transmission Depth",
+      "d": "Tia đi bao nhiêu cm thì đạt đủ màu. Bằng 0 thì mọi chỗ cùng một màu. Số càng lớn thì màu càng nhạt.",
+      "v": "Bắt đầu bằng đúng bề dày vật, tính theo cm.",
+      "f": "tdepth",
+      "c": [
+       "0",
+       "Nhỏ hơn vật",
+       "Lớn hơn vật"
+      ]
+     },
+     {
+      "n": "Subsurface Radius",
+      "d": "Ánh sáng đi trong vật bao xa rồi mới thoát ra, tính theo đơn vị cảnh. Quá lớn so với vật thì trông như thạch.",
+      "v": "Da mặt người thật khoảng 0.5 đến 1 cm.",
+      "f": "sssr",
+      "c": [
+       "Rất nhỏ",
+       "Vừa",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Subsurface Radius Scale",
+      "d": "Mỗi màu đi xa khác nhau. Da đỏ ở vành tai vì màu đỏ đi xa nhất.",
+      "v": "Da: 1, 0.35, 0.2."
+     },
+     {
+      "n": "Thin Walled",
+      "d": "Coi vật mỏng như tờ giấy, tia không bẻ cong.",
+      "v": "Bật cho cửa kính, lá cây, bong bóng."
+     }
+    ]
+   },
+   {
+    "t": "Lớp phủ",
+    "items": [
+     {
+      "n": "Coat Weight, Coat Roughness",
+      "d": "Một lớp bóng riêng nằm trên. Lớp dưới nhám mà lớp trên bóng là công thức của sơn xe.",
+      "v": "Weight 1, Roughness 0.02.",
+      "f": "coat",
+      "c": [
+       "Không phủ",
+       "Phủ bóng",
+       "Phủ mờ"
+      ]
+     },
+     {
+      "n": "Coat Darkening",
+      "d": "Lớp phủ làm phần dưới đậm và tối hơn, như gỗ đánh vecni. Mặc định bật.",
+      "v": "Giảm khi vật liệu chuyển từ Standard sang bị tối.",
+      "f": "coatdark",
+      "c": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "n": "Fuzz Weight",
+      "d": "Lớp lông tơ hoặc bụi, sáng ở viền.",
+      "v": "Nhung 0.8, vải thường 0.2 đến 0.4.",
+      "f": "fuzz",
+      "c": [
+       "0",
+       "0.5",
+       "1"
+      ]
+     },
+     {
+      "n": "Thin Film",
+      "d": "Màu cầu vồng như bong bóng xà phòng, vết dầu. Độ dày tính theo micromet.",
+      "v": "0.3 đến 0.6 µm, gắn noise nhẹ vào độ dày."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nhựa mờ",
+    "s": [
+     [
+      "Metalness",
+      "0"
+     ],
+     [
+      "Roughness",
+      "0.45"
+     ],
+     [
+      "IOR",
+      "1.5"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Sơn xe",
+    "s": [
+     [
+      "Metalness",
+      "0.6"
+     ],
+     [
+      "Roughness",
+      "0.5"
+     ],
+     [
+      "Coat",
+      "Weight 1, Roughness 0.02"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Nhôm xước",
+    "s": [
+     [
+      "Metalness",
+      "1"
+     ],
+     [
+      "Base Color",
+      "Xám sáng 0.9"
+     ],
+     [
+      "Roughness, Anisotropy",
+      "0.3 và 0.7"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Trà trong ly",
+    "s": [
+     [
+      "Transmission",
+      "Weight 1, IOR 1.33"
+     ],
+     [
+      "Color",
+      "Hổ phách"
+     ],
+     [
+      "Depth",
+      "4 cm"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "oc-universal-material": {
+  "start": "Việc đầu tiên với vật liệu mới tạo: kéo Metallic về 0 nếu vật không phải kim loại. Mặc định của nó là 1.",
+  "groups": [
+   {
+    "t": "Nền",
+    "items": [
+     {
+      "n": "Albedo",
+      "d": "Màu thân của phi kim, màu phản chiếu của kim loại.",
+      "v": "Giữ trong khoảng 0.03 đến 0.85."
+     },
+     {
+      "n": "Metallic",
+      "d": "Bằng 1 thì ô Specular tự tắt.",
+      "v": "0 hoặc 1",
+      "f": "metal",
+      "c": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "n": "Metallic Reflection Mode, IOR Presets",
+      "d": "Chọn RGB IOR để lấy số đo của kim loại thật từ danh sách có sẵn.",
+      "v": "Dùng cho vàng, đồng, nhôm nhìn gần."
+     }
+    ]
+   },
+   {
+    "t": "Phản chiếu",
+    "items": [
+     {
+      "n": "Roughness",
+      "d": "Mặt nhẵn hay ráp.",
+      "v": "Nhựa bóng 0.15, nhựa mờ 0.45, cao su 0.7.",
+      "f": "rough",
+      "c": [
+       "0.05",
+       "0.3",
+       "0.6"
+      ]
+     },
+     {
+      "n": "Dielectric IOR",
+      "d": "Phi kim phản chiếu mạnh bao nhiêu. Gắn ảnh vào ô 1/IOR Map thì số này không còn tác dụng.",
+      "v": "Nước 1.33, nhựa và kính 1.5.",
+      "f": "ior",
+      "c": [
+       "1.2",
+       "1.5",
+       "2.2"
+      ]
+     },
+     {
+      "n": "Anisotropy",
+      "d": "Kéo dài vệt sáng, cho kim loại xước.",
+      "v": "0.5 đến 0.8",
+      "f": "aniso",
+      "c": [
+       "0",
+       "0.5",
+       "0.9"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Lớp phủ",
+    "items": [
+     {
+      "n": "Coating, Coating Roughness",
+      "d": "Lớp bóng nằm trên cùng, có độ nhám và bump riêng.",
+      "v": "Coating 1, Roughness 0.02 cho sơn xe.",
+      "f": "coat",
+      "c": [
+       "Không phủ",
+       "Phủ bóng",
+       "Phủ mờ"
+      ]
+     },
+     {
+      "n": "Coating IOR",
+      "d": "Độ mạnh của lớp phủ. Phải tăng hơn mặc định thì màu phủ mới thấy rõ.",
+      "v": "1.5 cho vecni."
+     },
+     {
+      "n": "Sheen Layer",
+      "d": "Viền sáng của vải.",
+      "v": "0.2 đến 0.5 cho vải thường.",
+      "f": "fuzz",
+      "c": [
+       "0",
+       "0.5",
+       "1"
+      ]
+     },
+     {
+      "n": "Thin Film Layer",
+      "d": "Màu cầu vồng như vết dầu, bong bóng.",
+      "v": "Chỉnh độ dày trước, IOR sau."
+     }
+    ]
+   },
+   {
+    "t": "Trong suốt",
+    "items": [
+     {
+      "n": "Transmission",
+      "d": "Cho tia đi xuyên qua. Đổi Transmission Type cho đúng vật, vì mặc định là Diffuse chứ không phải kính trong.",
+      "v": "Specular cho kính, Thin Wall cho màng mỏng."
+     },
+     {
+      "n": "Medium",
+      "d": "Tạo màu theo bề dày hoặc tán xạ bên trong.",
+      "v": "Absorption cho nước trà, Random Walk cho da, sáp.",
+      "f": "tdepth",
+      "c": [
+       "Không có Medium",
+       "Hút màu mạnh",
+       "Hút màu nhẹ"
+      ]
+     },
+     {
+      "n": "Allow Caustics",
+      "d": "Chỉ có tác dụng với kernel Photon Tracing.",
+      "v": "Bật cho ly, chai khi cần vệt sáng."
+     }
+    ]
+   },
+   {
+    "t": "Tốc độ",
+    "items": [
+     {
+      "n": "Khi nào đổi sang loại khác",
+      "d": "Universal chậm hơn các vật liệu đơn giản. Tài liệu khuyên dùng loại chuyên biệt nếu đủ.",
+      "v": "Glossy cho nhựa và sơn, Specular cho kính trong."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nhựa mờ",
+    "s": [
+     [
+      "Metallic",
+      "0"
+     ],
+     [
+      "Roughness",
+      "0.45"
+     ],
+     [
+      "Dielectric IOR",
+      "1.5"
+     ]
+    ],
+    "note": "Glossy Material làm được y hệt, nhanh hơn."
+   },
+   {
+    "n": "Sơn xe",
+    "s": [
+     [
+      "Metallic",
+      "0.6"
+     ],
+     [
+      "Roughness",
+      "0.5"
+     ],
+     [
+      "Coating",
+      "1, Roughness 0.02"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Kính",
+    "s": [
+     [
+      "Metallic",
+      "0"
+     ],
+     [
+      "Transmission",
+      "1, kiểu Specular"
+     ],
+     [
+      "Roughness",
+      "0"
+     ]
+    ],
+    "note": "Specular Material nhanh hơn."
+   }
+  ]
+ },
+ "rs-dome-light": {
+  "start": "Ảnh HDRI bạn chọn quyết định tới 80% kết quả. Thử vài ảnh trước khi chỉnh bất kỳ số nào.",
+  "groups": [
+   {
+    "t": "Ảnh",
+    "items": [
+     {
+      "n": "Texture",
+      "d": "Ảnh nhỏ một nguồn sáng mạnh cho bóng rõ. Trời mây cho ảnh phẳng, dịu. Ảnh studio cho vệt phản chiếu đẹp.",
+      "v": "File .exr hoặc .hdr, 4K là đủ để chiếu sáng.",
+      "f": "dkind",
+      "c": [
+       "Trời mây",
+       "Trời nắng",
+       "Studio"
+      ]
+     },
+     {
+      "n": "Rotate on Horizon",
+      "d": "Xoay ảnh quanh cảnh, tức là đổi hướng nắng. Núm đáng chỉnh nhất.",
+      "v": "Xoay từng 30 độ và nhìn bóng đổ.",
+      "f": "drot",
+      "c": [
+       "0°",
+       "90°",
+       "200°"
+      ]
+     },
+     {
+      "n": "Flip Horizontal",
+      "d": "Lật gương, để khớp với renderer khác.",
+      "v": "Tắt."
+     }
+    ]
+   },
+   {
+    "t": "Độ sáng và màu",
+    "items": [
+     {
+      "n": "Exposure",
+      "d": "Mỗi 1 đơn vị là gấp đôi, -1 là giảm một nửa.",
+      "v": "Chỉnh ở đây thay vì Intensity.",
+      "f": "lev",
+      "c": [
+       "-1",
+       "0",
+       "+1"
+      ]
+     },
+     {
+      "n": "Gamma",
+      "d": "Tăng thì tương phản cao hơn, bóng gắt hơn. Giảm thì dịu.",
+      "v": "Giữ 1. Chỉ đụng tới khi thiếu ảnh phù hợp."
+     },
+     {
+      "n": "Hue, Saturation",
+      "d": "Đổi sắc hoặc giảm độ đậm của cả ảnh.",
+      "v": "Saturation 50 đến 70 khi ảnh ám màu quá mạnh."
+     }
+    ]
+   },
+   {
+    "t": "Hiện hay ẩn",
+    "items": [
+     {
+      "n": "Contribution: Camera",
+      "d": "Kéo về 0 thì ảnh không hiện ở nền nhưng vẫn chiếu sáng và vẫn soi trong vật bóng. Từ bản 2025.3 đây là cách duy nhất.",
+      "v": "0 khi muốn nền riêng.",
+      "f": "dcam",
+      "c": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "n": "Replace Alpha Channel",
+      "d": "Cho vùng nền trong suốt khi lưu, để ghép nền sau.",
+      "v": "Bật, Alpha 0."
+     }
+    ]
+   },
+   {
+    "t": "Chất lượng",
+    "items": [
+     {
+      "n": "Samples",
+      "d": "Ảnh càng tương phản thì càng cần nhiều.",
+      "v": "Tăng gấp đôi khi bóng đổ còn hạt."
+     },
+     {
+      "n": "Giới hạn",
+      "d": "Tối đa 4 Dome Light mỗi cảnh, và không dùng chung với Environment shader.",
+      "v": "Một Dome là đủ cho hầu hết cảnh."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Sản phẩm sạch",
+    "s": [
+     [
+      "Texture",
+      "HDRI studio"
+     ],
+     [
+      "Camera",
+      "0"
+     ],
+     [
+      "Thêm",
+      "Một Area Light làm đèn chính"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Ngoài trời",
+    "s": [
+     [
+      "Texture",
+      "HDRI có nắng"
+     ],
+     [
+      "Rotate on Horizon",
+      "Nắng chếch 45° so với máy"
+     ]
+    ],
+    "note": "Nắng thật sắc nét thì dùng Sun & Sky."
+   }
+  ]
+ },
+ "oc-hdr-texture-environment": {
+  "start": "Chọn ảnh HDRI trước, xoay cho đẹp, rồi mới chỉnh Power.",
+  "groups": [
+   {
+    "t": "Ảnh",
+    "items": [
+     {
+      "n": "Texture",
+      "d": "Ảnh .hdr nạp qua node Image Texture. Loại ảnh quyết định bóng gắt hay dịu.",
+      "v": "4K là đủ để chiếu sáng.",
+      "f": "dkind",
+      "c": [
+       "Trời mây",
+       "Trời nắng",
+       "Studio"
+      ]
+     },
+     {
+      "n": "Gamma của Image Texture",
+      "d": "HDRI phải để gamma 1.0. Sai số này thì cả cảnh sai sáng.",
+      "v": "1.0"
+     },
+     {
+      "n": "RotX, RotY",
+      "d": "Xoay hướng sáng. Có thể xoay thẳng đối tượng Sky trong khung nhìn, nhanh hơn.",
+      "v": "Xoay từng chút và nhìn bóng đổ.",
+      "f": "drot",
+      "c": [
+       "0°",
+       "90°",
+       "200°"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Độ sáng",
+    "items": [
+     {
+      "n": "Power",
+      "d": "Mức sáng, phụ thuộc từng ảnh nên không có số chung.",
+      "v": "Chỉnh sau khi đã chốt Exposure trong Camera Imager.",
+      "f": "lev",
+      "c": [
+       "Một nửa",
+       "Mốc",
+       "Gấp đôi"
+      ]
+     },
+     {
+      "n": "Importance Sampling",
+      "d": "Dồn tia vào vùng sáng của ảnh, hết hạt nhanh hơn.",
+      "v": "Luôn bật."
+     }
+    ]
+   },
+   {
+    "t": "Hiện hay ẩn",
+    "items": [
+     {
+      "n": "Type: Primary, Visible",
+      "d": "Primary chiếu sáng. Visible chỉ là hình nền. Dùng hai đối tượng để nền một ảnh, sáng một ảnh.",
+      "v": "Thêm một cái Visible màu trơn để có nền sạch.",
+      "f": "dcam",
+      "c": [
+       "Nền là HDRI",
+       "Nền riêng"
+      ]
+     },
+     {
+      "n": "Alpha Channel",
+      "d": "Nằm trong kernel, không ở đây. Bật để lưu nền trong suốt.",
+      "v": "Bật khi ghép nền ở phần mềm khác."
+     }
+    ]
+   },
+   {
+    "t": "Nội thất",
+    "items": [
+     {
+      "n": "Visibility cache",
+      "d": "Có từ Octane 2027.1, giúp phòng kín bớt hạt.",
+      "v": "Bật thử trước khi đặt portal."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Sản phẩm sạch",
+    "s": [
+     [
+      "Primary",
+      "HDRI studio"
+     ],
+     [
+      "Visible",
+      "RGB Spectrum xám nhạt"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Ngoài trời",
+    "s": [
+     [
+      "Texture",
+      "HDRI có nắng"
+     ],
+     [
+      "Importance Sampling",
+      "Bật"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "rs-physical-light": {
+  "start": "Quyết định theo thứ tự: đèn ở đâu, to bao nhiêu, rồi mới sáng bao nhiêu.",
+  "groups": [
+   {
+    "t": "Loại và hình",
+    "items": [
+     {
+      "n": "Type",
+      "d": "Area là đèn có kích thước thật, dùng nhiều nhất. Point, Spot, Infinite không có bề mặt.",
+      "v": "Area."
+     },
+     {
+      "n": "Area Shape, kích thước",
+      "d": "Đèn to và gần cho bóng mềm. Đèn nhỏ và xa cho bóng gắt. Hình của đèn hiện ra trong vật bóng.",
+      "v": "Rectangle, to gấp 1 đến 3 lần vật.",
+      "f": "lsize",
+      "c": [
+       "Rất nhỏ",
+       "Vừa",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Spread",
+      "d": "Thu hẹp chùm sáng như gắn lưới tổ ong. 1 là tỏa tự nhiên, gần 0 thì thành tia song song.",
+      "v": "0.3 đến 0.5 để ánh sáng không tràn ra nền.",
+      "f": "lspread",
+      "c": [
+       "1",
+       "0.5",
+       "0.25"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Độ sáng",
+    "items": [
+     {
+      "n": "Exposure (EV)",
+      "d": "Mỗi 1 đơn vị là gấp đôi. Dễ kiểm soát hơn Intensity.",
+      "v": "Chỉnh từng 0.5.",
+      "f": "lev",
+      "c": [
+       "-1",
+       "0",
+       "+1"
+      ]
+     },
+     {
+      "n": "Normalize Intensity",
+      "d": "Bật thì đổi cỡ đèn không làm đổi độ sáng. Tắt thì đèn to sáng hơn. Mặc định tắt.",
+      "v": "Bật khi đang tìm độ mềm của bóng.",
+      "f": "lnorm",
+      "c": [
+       "Đèn nhỏ",
+       "Đèn to, bật",
+       "Đèn to, tắt"
+      ]
+     },
+     {
+      "n": "Decay",
+      "d": "Inverse-square là đúng vật lý: xa gấp đôi thì sáng còn một phần tư.",
+      "v": "Inverse-square."
+     }
+    ]
+   },
+   {
+    "t": "Màu",
+    "items": [
+     {
+      "n": "Temperature",
+      "d": "Số thấp ấm, số cao lạnh. Redshift nhận từ 1667 đến 25000 K.",
+      "v": "Đèn vàng 2700, ban ngày 5500 đến 6500.",
+      "f": "ltemp",
+      "c": [
+       "2700 K",
+       "5000 K",
+       "9000 K"
+      ]
+     },
+     {
+      "n": "Color có texture",
+      "d": "Gắn ảnh dải chuyển để vệt phản chiếu mềm ở mép như softbox thật.",
+      "v": "Dải tròn, sáng giữa, tối rìa."
+     }
+    ]
+   },
+   {
+    "t": "Hiện và chất lượng",
+    "items": [
+     {
+      "n": "Contribution: Camera",
+      "d": "Hiện hay ẩn đèn trước máy ảnh. Đèn mới tạo để 0.",
+      "v": "0. Bật khi đèn là một phần của cảnh."
+     },
+     {
+      "n": "Samples",
+      "d": "Đèn to và sáng cần nhiều hơn.",
+      "v": "Tăng cho riêng đèn đang gây hạt."
+     },
+     {
+      "n": "Light Group",
+      "d": "Đặt tên để tách đèn này thành một lớp khi hậu kỳ.",
+      "v": "key, fill, rim"
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Đèn chính cho sản phẩm",
+    "s": [
+     [
+      "Shape",
+      "Rectangle, to gấp đôi vật"
+     ],
+     [
+      "Vị trí",
+      "Chếch 45°, cao hơn vật"
+     ],
+     [
+      "Spread",
+      "0.5"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Đèn viền",
+    "s": [
+     [
+      "Shape",
+      "Dải hẹp và cao"
+     ],
+     [
+      "Vị trí",
+      "Phía sau, ngoài khung hình"
+     ],
+     [
+      "Exposure",
+      "Cao hơn đèn chính 1"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Nắng qua cửa",
+    "s": [
+     [
+      "Shape",
+      "Nhỏ và rất xa"
+     ],
+     [
+      "Temperature",
+      "4500 K"
+     ]
+    ],
+    "note": "Hoặc dùng Infinite."
+   }
+  ]
+ },
+ "oc-octane-area-targeted-area-light": {
+  "start": "Cỡ đèn chỉnh ở tab Details của đèn, độ sáng chỉnh ở Octane Light Tag. Hai chỗ khác nhau, người mới hay tìm nhầm.",
+  "groups": [
+   {
+    "t": "Hình và cỡ",
+    "items": [
+     {
+      "n": "Size, trong tab Details",
+      "d": "Đèn to và gần cho bóng mềm. Nhỏ và xa cho bóng gắt.",
+      "v": "To gấp 1 đến 3 lần vật.",
+      "f": "lsize",
+      "c": [
+       "Rất nhỏ",
+       "Vừa",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Area Shape",
+      "d": "Rectangle, Disc, Sphere và nhiều hình khác. Hình này hiện ra trong vật bóng.",
+      "v": "Rectangle cho sản phẩm."
+     },
+     {
+      "n": "Targeted Area Light",
+      "d": "Loại có sẵn tag Target, luôn xoay về vật đang chọn lúc tạo.",
+      "v": "Dùng cho ảnh sản phẩm, đỡ phải xoay tay."
+     }
+    ]
+   },
+   {
+    "t": "Độ sáng, trong Light Settings",
+    "items": [
+     {
+      "n": "Power",
+      "d": "Tính theo watt. Bóng đèn thường 25 đến 100 W.",
+      "v": "Bắt đầu 100, gấp đôi mỗi lần thử.",
+      "f": "lev",
+      "c": [
+       "Một nửa",
+       "Mốc",
+       "Gấp đôi"
+      ]
+     },
+     {
+      "n": "Surface Brightness",
+      "d": "Bật thì đèn to sáng hơn. Tắt thì đổi cỡ không đổi độ sáng.",
+      "v": "Tắt khi đang tìm độ mềm.",
+      "f": "lnorm",
+      "c": [
+       "Đèn nhỏ",
+       "Đèn to, tắt",
+       "Đèn to, bật"
+      ]
+     },
+     {
+      "n": "Distribution",
+      "d": "Gắn ảnh hoặc file IES để tạo mẫu sáng, hoặc Spotlight Distribution để bó hẹp chùm.",
+      "v": "Image Texture phải để Projection là Perspective.",
+      "f": "lspread",
+      "c": [
+       "Không gắn",
+       "Bó vừa",
+       "Bó hẹp"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Màu",
+    "items": [
+     {
+      "n": "Temperature",
+      "d": "Số thấp ấm, số cao lạnh.",
+      "v": "Đèn vàng 2700, ban ngày 5500 đến 6500.",
+      "f": "ltemp",
+      "c": [
+       "2700 K",
+       "5000 K",
+       "9000 K"
+      ]
+     },
+     {
+      "n": "Texture",
+      "d": "Đổi sang RGB Spectrum khi cần màu tùy ý như tím, xanh lá.",
+      "v": "Màu nhạt vừa phải, đậm quá sẽ mất chi tiết."
+     },
+     {
+      "n": "Normalize",
+      "d": "Giữ độ sáng khi đổi nhiệt độ màu. Mặc định bật.",
+      "v": "Bật."
+     }
+    ]
+   },
+   {
+    "t": "Hiện và chất lượng",
+    "items": [
+     {
+      "n": "Camera Visibility",
+      "d": "Ẩn đèn trước máy ảnh mà vẫn chiếu sáng.",
+      "v": "Tắt trong hầu hết cảnh."
+     },
+     {
+      "n": "Visible on Specular",
+      "d": "Tắt thì vật bóng không soi thấy đèn.",
+      "v": "Bật. Vệt đèn là thứ làm vật bóng đẹp."
+     },
+     {
+      "n": "Sampling Rate",
+      "d": "Tỉ lệ tia dành cho đèn này so với các đèn khác.",
+      "v": "1. Tăng riêng đèn đang gây hạt."
+     },
+     {
+      "n": "Light Pass ID",
+      "d": "Đánh số để tách đèn thành lớp riêng.",
+      "v": "1 cho đèn chính, 2 cho đèn viền."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Đèn chính cho sản phẩm",
+    "s": [
+     [
+      "Loại",
+      "Targeted Area Light"
+     ],
+     [
+      "Size",
+      "Gấp đôi vật"
+     ],
+     [
+      "Surface Brightness",
+      "Tắt"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Đèn viền",
+    "s": [
+     [
+      "Size",
+      "Dải hẹp và cao"
+     ],
+     [
+      "Vị trí",
+      "Phía sau, ngoài khung"
+     ],
+     [
+      "Camera Visibility",
+      "Tắt"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "rs-redshift-camera": {
+  "start": "Chốt tiêu cự và chỗ đứng trước. Độ mờ và phơi sáng để sau cùng.",
+  "groups": [
+   {
+    "t": "Khung hình",
+    "items": [
+     {
+      "n": "Focal Length",
+      "d": "Số nhỏ thì rộng và méo, hậu cảnh bị đẩy ra xa. Số lớn thì phẳng, hậu cảnh kéo lại gần. Ba ảnh dưới giữ khối đỏ gần bằng nhau.",
+      "v": "Nội thất 20 đến 28, chung 35 đến 50, sản phẩm 70 đến 135.",
+      "f": "focal",
+      "c": [
+       "20 mm",
+       "50 mm",
+       "135 mm"
+      ]
+     },
+     {
+      "n": "Sensor Size",
+      "d": "Cỡ phim. Đổi cỡ thì cùng một tiêu cự sẽ cho góc nhìn khác.",
+      "v": "36 × 24 mm để khớp con số trên máy ảnh thật."
+     },
+     {
+      "n": "Shift X, Y",
+      "d": "Dời khung mà không nghiêng máy, giữ tường và nhà thẳng đứng.",
+      "v": "Dùng cho kiến trúc thay vì ngửa máy lên."
+     },
+     {
+      "n": "Near, Far Clip Plane",
+      "d": "Bỏ qua mọi thứ quá gần hoặc quá xa. Đặt máy ngoài phòng và cắt bức tường chắn được."
+     }
+    ]
+   },
+   {
+    "t": "Nét và mờ",
+    "items": [
+     {
+      "n": "Bokeh",
+      "d": "Công tắc chung. Chưa bật thì Aperture và Focus Distance không làm gì ở phần mờ.",
+      "v": "Bật khi khung hình đã chốt."
+     },
+     {
+      "n": "Aperture (f/#)",
+      "d": "Số nhỏ thì mờ nhiều, số lớn thì nét sâu.",
+      "v": "Chân dung 1.4 đến 2.8, sản phẩm 5.6 đến 11.",
+      "f": "fstop",
+      "c": [
+       "f nhỏ",
+       "f vừa",
+       "f lớn"
+      ]
+     },
+     {
+      "n": "Focus Distance",
+      "d": "Khoảng cách tới mặt phẳng nét. Bấm ô chọn rồi nhấp vào vật cho nhanh.",
+      "v": "Hoặc kéo một Null vào ô Object để đặt key.",
+      "f": "focus",
+      "c": [
+       "Khối đỏ",
+       "Khối vàng",
+       "Khối xa"
+      ]
+     },
+     {
+      "n": "Auto Focus Distance",
+      "d": "Mới từ bản 2027.0. Tự nét vào vật ở giữa khung.",
+      "v": "Tiện khi thử. Phim thật nên dùng Object."
+     },
+     {
+      "n": "Diaphragm",
+      "d": "Hình của đốm mờ: Circular tròn, Bladed nhiều cạnh, Image tự chọn.",
+      "v": "Bladed 6 đến 8 cho cảm giác ống kính cũ.",
+      "f": "blade",
+      "c": [
+       "Circular",
+       "Bladed, 6 cánh"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Phơi sáng",
+    "items": [
+     {
+      "n": "Exposure Type",
+      "d": "EV only: chỉ một núm sáng tối, còn Aperture và Shutter lo phần mờ. Filmic: ISO, khẩu, tốc độ đều đổi độ sáng như máy thật.",
+      "v": "EV only cho người mới."
+     },
+     {
+      "n": "Exposure (EV)",
+      "d": "Cộng 1 là sáng gấp đôi.",
+      "v": "Chỉnh từng 0.5.",
+      "f": "lev",
+      "c": [
+       "-1",
+       "0",
+       "+1"
+      ]
+     },
+     {
+      "n": "White Point",
+      "d": "Khử ám màu, hoặc cố ý làm ấm, lạnh.",
+      "v": "Lấy màu của nguồn sáng chính."
+     },
+     {
+      "n": "Vignetting",
+      "d": "Tối dần ở bốn góc.",
+      "v": "Rất nhẹ, hoặc để lúc hậu kỳ."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Ảnh sản phẩm",
+    "s": [
+     [
+      "Focal Length",
+      "85 mm"
+     ],
+     [
+      "Aperture",
+      "f/8"
+     ],
+     [
+      "Focus",
+      "Cạnh gần nhất của sản phẩm"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Nội thất",
+    "s": [
+     [
+      "Focal Length",
+      "24 mm"
+     ],
+     [
+      "Shift Y",
+      "Thay cho ngửa máy"
+     ],
+     [
+      "Bokeh",
+      "Tắt"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Cảnh thu nhỏ",
+    "s": [
+     [
+      "Focal Length",
+      "100 mm"
+     ],
+     [
+      "Aperture",
+      "f/1.4"
+     ],
+     [
+      "Góc máy",
+      "Từ trên xuống"
+     ]
+    ],
+    "note": "Độ mờ mạnh làm mắt tưởng vật rất nhỏ."
+   }
+  ]
+ },
+ "oc-path-tracing": {
+  "start": "Giữ mặc định, chỉ chỉnh Max Samples và bật Adaptive Sampling. Các số khác để dành khi có vấn đề cụ thể.",
+  "groups": [
+   {
+    "t": "Số mẫu",
+    "items": [
+     {
+      "n": "Max Samples",
+      "d": "Số tia cho mỗi điểm ảnh. Gấp 4 mẫu thì hạt giảm khoảng một nửa.",
+      "v": "Thử 200, ảnh cuối 1000 đến 3000.",
+      "f": "ptspp",
+      "c": [
+       "4",
+       "32",
+       "512"
+      ]
+     },
+     {
+      "n": "Adaptive Sampling",
+      "d": "Điểm ảnh nào đã sạch thì ngừng tính, dồn sức cho chỗ còn hạt.",
+      "v": "Bật."
+     },
+     {
+      "n": "Noise Threshold",
+      "d": "Mức hạt được coi là sạch. Mặc định 0.02.",
+      "v": "0.01 đến 0.03"
+     },
+     {
+      "n": "Min. Adaptive Samples",
+      "d": "Số mẫu tối thiểu trước khi được phép ngừng.",
+      "v": "Tăng khi vùng tối bị loang."
+     }
+    ]
+   },
+   {
+    "t": "Số lần nảy",
+    "items": [
+     {
+      "n": "Diffuse Depth",
+      "d": "Ánh sáng nảy bao nhiêu lần giữa các bề mặt mờ. Phòng kín cần nhiều, ngoài trời cần ít.",
+      "v": "Tài liệu ghi 3 đến 5 là đủ cho hầu hết cảnh. Phòng kín thử 8.",
+      "f": "ptdiff",
+      "c": [
+       "0",
+       "2",
+       "8"
+      ]
+     },
+     {
+      "n": "Specular Depth",
+      "d": "Số lần tia được xuyên qua kính. Thiếu thì kính có mảng đen.",
+      "v": "Mỗi lớp kính cần ít nhất 2. Bắt đầu 8 đến 12.",
+      "f": "ptspec",
+      "c": [
+       "1",
+       "3",
+       "12"
+      ]
+     },
+     {
+      "n": "Scatter Depth",
+      "d": "Số lần tán xạ trong khói, da.",
+      "v": "Tăng khi khói trông xám xịt."
+     }
+    ]
+   },
+   {
+    "t": "Đốm sáng",
+    "items": [
+     {
+      "n": "GI Clamp",
+      "d": "Chặn tia quá sáng. Mất một chút năng lượng, đổi lại hết đốm.",
+      "v": "Từ 1 đến 10. Càng thấp càng sạch và càng tối."
+     },
+     {
+      "n": "Caustic Blur",
+      "d": "Làm nhòe caustics để bớt đốm, không mất năng lượng.",
+      "v": "0.05 đến 0.1"
+     },
+     {
+      "n": "Hot Pixel",
+      "d": "Nằm trong Camera Imager, xóa đốm lẻ sau khi tính.",
+      "v": "Khoảng 0.35"
+     }
+    ]
+   },
+   {
+    "t": "Tốc độ",
+    "items": [
+     {
+      "n": "Parallel Samples",
+      "d": "Cao thì nhanh hơn và tốn bộ nhớ card hơn.",
+      "v": "Tối đa nếu còn VRAM."
+     },
+     {
+      "n": "Path Term. Power",
+      "d": "Cao thì nhanh, nhưng vùng tối giữ hạt lâu hơn.",
+      "v": "Để mặc định."
+     },
+     {
+      "n": "Coherent Ratio",
+      "d": "Ảnh sạch rất nhanh nhưng nhấp nháy khi thành phim.",
+      "v": "0 cho phim. Chỉ dùng để xem thử."
+     },
+     {
+      "n": "Static Noise",
+      "d": "Giữ hạt đứng yên giữa các khung. Đừng bật cùng AI Denoiser.",
+      "v": "Tắt khi có Denoiser."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Xem thử",
+    "s": [
+     [
+      "Max Samples",
+      "200"
+     ],
+     [
+      "Denoiser",
+      "Bật"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Ảnh cuối",
+    "s": [
+     [
+      "Max Samples",
+      "3000"
+     ],
+     [
+      "Adaptive Sampling",
+      "Bật, Threshold 0.02"
+     ],
+     [
+      "GI Clamp",
+      "10"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Phim",
+    "s": [
+     [
+      "Max Samples",
+      "1000"
+     ],
+     [
+      "Coherent Ratio",
+      "0"
+     ],
+     [
+      "Specular Depth",
+      "8"
+     ]
+    ],
+    "note": "Render thử 5 khung rải đều trước."
+   }
+  ]
+ }
+}

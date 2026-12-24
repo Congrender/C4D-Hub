@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import explainedJson from "@/content/explained.json";
+import deepIds from "@/content/deep-ids.json";
 import typesJson from "@/content/catalog-types.json";
 import { ENGINES, SOURCES, engineSrcs, fold, nf, type Src } from "@/lib/app";
 import { useCatalog } from "@/lib/data";
@@ -11,6 +12,7 @@ import type { Lang } from "@/lib/types";
 import Icon from "./Icon";
 import { DocLink, PageHead, SrcTag } from "./bits";
 
+const DEEP = new Set<string>(deepIds);
 const WHAT = Object.fromEntries(explainedJson.map((e) => [e.id, e.what]));
 const STEP = 60;
 export default function CatalogView({ lang }: { lang: Lang }) {
@@ -28,7 +30,7 @@ export default function CatalogView({ lang }: { lang: Lang }) {
   const count = useMemo(() => pool.reduce<Record<string, number>>((m, r) => ((m[r[2]] = (m[r[2]] ?? 0) + 1), m), {}), [pool]);
   const list = useMemo(() => {
     const w = fold(q.trim()).split(/\s+/).filter(Boolean);
-    return pool.filter((r) => (type === "all" || r[2] === type) && (!only || WHAT[r[0]]) && w.every((x) => fold(`${r[3]} ${r[4]} ${WHAT[r[0]] ?? ""}`).includes(x))).sort((a, b) => Number(!!WHAT[b[0]]) - Number(!!WHAT[a[0]]));
+    return pool.filter((r) => (type === "all" || r[2] === type) && (!only || WHAT[r[0]]) && w.every((x) => fold(`${r[3]} ${r[4]} ${WHAT[r[0]] ?? ""}`).includes(x))).sort((a, b) => Number(!!WHAT[b[0]]) + Number(DEEP.has(b[0])) - Number(!!WHAT[a[0]]) - Number(DEEP.has(a[0])));
   }, [pool, type, q, only]);
   const pick = (id: string) => { setType(id); history.replaceState(null, "", id === "all" ? location.pathname : `#${id}`); };
   const btn = (id: string, icon: string, label: string, n: number) => (
@@ -65,7 +67,7 @@ export default function CatalogView({ lang }: { lang: Lang }) {
             {list.slice(0, limit).map(([id, src, ty, name, crumb, path]) => {
               const tt = typesJson.find((x) => x.id === ty)!;
               const body = (ext: boolean) => (<><span className="flex items-start gap-3"><span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${ext ? "bg-sunken" : "bg-accent-soft"}`}><Icon name={tt.icon} size={18} className={ext ? "text-muted" : "text-accent-ink"} /></span>
-                <span className="min-w-0 flex-1"><span className="block font-semibold leading-6">{name}</span><span className="block text-[13px] leading-5 text-muted">{WHAT[id] ?? crumb}</span><span className="mt-1.5 flex flex-wrap gap-x-3"><SrcTag src={src as Src} /><span className="text-[12px] leading-[18px] text-muted">{tt.title.vi}</span></span></span></span></>);
+                <span className="min-w-0 flex-1"><span className="block font-semibold leading-6">{name}</span><span className="block text-[13px] leading-5 text-muted">{WHAT[id] ?? crumb}</span><span className="mt-1.5 flex flex-wrap gap-x-3"><SrcTag src={src as Src} /><span className="text-[12px] leading-[18px] text-muted">{tt.title.vi}</span>{DEEP.has(id) && <span className="rounded-sm bg-accent-soft px-1.5 text-[12px] font-semibold leading-[18px] text-accent-ink">Đào sâu</span>}</span></span></span></>);
               return (
                 <li key={id}>
                   {WHAT[id] ? <Link href={`/${lang}/catalog/${id}/`} className="block h-full rounded-lg border border-line bg-raised p-3 hover:border-accent">{body(false)}</Link>

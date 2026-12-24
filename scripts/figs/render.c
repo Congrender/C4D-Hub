@@ -1,0 +1,102 @@
+/* Path tracer nhỏ để vẽ ảnh minh họa thông số. Không phải Redshift hay Octane, chỉ mô phỏng cùng nguyên lý.
+   gcc -O3 -march=native -ffast-math -fopenmp render.c -o render -lm ; ./render < scene.txt > out.ppm */
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+typedef struct { float x, y, z; } V;
+static inline V v(float x, float y, float z) { return (V){x, y, z}; }
+static inline V add(V a, V b) { return v(a.x + b.x, a.y + b.y, a.z + b.z); }
+static inline V sub(V a, V b) { return v(a.x - b.x, a.y - b.y, a.z - b.z); }
+static inline V mul(V a, float s) { return v(a.x * s, a.y * s, a.z * s); }
+static inline V had(V a, V b) { return v(a.x * b.x, a.y * b.y, a.z * b.z); }
+static inline float dot(V a, V b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline V cross(V a, V b) { return v(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
+static inline V norm(V a) { return mul(a, 1 / sqrtf(dot(a, a) + 1e-20f)); }
+#define PI 3.14159265f
+typedef struct { unsigned s; } R;
+static inline float rnd(R *r) { r->s ^= r->s << 13; r->s ^= r->s >> 17; r->s ^= r->s << 5; return (r->s >> 8) * (1.f / 16777216.f); }
+typedef struct { V base; float metal, rough, ior, spec, coat, coatr, dark, trans; V tcol; float depth, thin, sss; V rad; float fuzz, aniso; V emis; } M;
+typedef struct { V c; float r; int m; } S;
+typedef struct { V a, e1, e2, na, nb, nc; int m; } T;
+typedef struct { V c, u, w, n; V e; float area, spread; int vis; } L;
+typedef struct { V lo, hi; int l, n; } B;
+static M mats[64]; static S sph[2048]; static T *tri; static L lig[16]; static B *bvh; static int nm, ns, nt, nl, nb;
+static V ce, ct, bgc = {.02, .02, .022}, sund, sunc; static float fov = 30, apt = 0, foc = 1, envi = 1, envr = 0, sunca = 2, clampv = 1e9, expo = 1; static int blades = 0, envm = 0, bgv = 1, W = 400, H = 300, spp = 64, maxd = 6, maxs = 12;
+static V env(V d) {
+  float a = envr * PI / 180, c = cosf(a), s = sinf(a); V e = v(c * d.x + s * d.z, d.y, -s * d.x + c * d.z); V r;
+  if (envm == 0) { float k = .35f + .35f * fmaxf(e.y, 0); r = v(k, k, k * 1.04f); }
+  else if (envm == 1) { float h = fmaxf(e.y, 0); r = e.y < 0 ? v(.16, .14, .12) : v(.75f - .55f * powf(h, .5f), .85f - .45f * powf(h, .5f), 1.f - .15f * h); float g = fmaxf(dot(e, norm(v(.7, .55, .45))), 0); r = add(r, mul(v(1, .85, .6), 2.f * powf(g, 60))); }
+  else if (envm == 2) { float h = fmaxf(e.y, 0), g = fmaxf(dot(e, norm(v(.85, .16, .5))), 0); r = e.y < 0 ? v(.07, .055, .06) : add(mul(v(.6, .29, .19), expf(-5 * h)), mul(v(.12, .16, .33), 1 - expf(-3 * h))); if (e.y > -.02f) r = add(r, mul(v(3, 1.4, .5), powf(g, 24))); }
+  else if (envm == 3) { float k = e.y < 0 ? .3f : .8f; r = v(k, k, k * 1.02f); }
+  else { r = v(.05, .05, .055); float x = atan2f(e.x, e.z), y = asinf(e.y); (void)x; (void)y; if (e.y < 0) r = v(.07, .07, .07); }
+  return mul(r, envi);
+}
+static int hbox(const B *b, V o, V id, float tm) {
+  float x1 = (b->lo.x - o.x) * id.x, x2 = (b->hi.x - o.x) * id.x, y1 = (b->lo.y - o.y) * id.y, y2 = (b->hi.y - o.y) * id.y, z1 = (b->lo.z - o.z) * id.z, z2 = (b->hi.z - o.z) * id.z;
+  float a = fmaxf(fmaxf(fminf(x1, x2), fminf(y1, y2)), fminf(z1, z2)), c = fminf(fminf(fmaxf(x1, x2), fmaxf(y1, y2)), fmaxf(z1, z2)); return c >= fmaxf(a, 0) && a < tm;
+}
+typedef struct { float t; V n, g; int m; } Hit;
+static int hit(V o, V d, float tm, Hit *h) {
+  h->t = tm; h->m = -1;
+  for (int i = 0; i < ns; i++) { V q = sub(o, sph[i].c); float b = dot(q, d), c = dot(q, q) - sph[i].r * sph[i].r, k = b * b - c; if (k < 0) continue; k = sqrtf(k); float t = -b - k; if (t < 1e-3f) t = -b + k; if (t < 1e-3f || t >= h->t) continue; h->t = t; h->m = sph[i].m; h->n = h->g = mul(add(q, mul(d, t)), 1 / sph[i].r); }
+  if (nt) { V id = v(1 / (fabsf(d.x) < 1e-9f ? 1e-9f : d.x), 1 / (fabsf(d.y) < 1e-9f ? 1e-9f : d.y), 1 / (fabsf(d.z) < 1e-9f ? 1e-9f : d.z)); int st[64], sp = 0; st[sp++] = 0;
+    while (sp) { const B *b = &bvh[st[--sp]]; if (!hbox(b, o, id, h->t)) continue; if (!b->n) { st[sp++] = b->l; st[sp++] = b->l + 1; continue; }
+      for (int i = b->l; i < b->l + b->n; i++) { const T *t = &tri[i]; V p = cross(d, t->e2); float det = dot(t->e1, p); if (fabsf(det) < 1e-12f) continue; float iv = 1 / det; V s = sub(o, t->a); float u = dot(s, p) * iv; if (u < 0 || u > 1) continue; V q = cross(s, t->e1); float w = dot(d, q) * iv; if (w < 0 || u + w > 1) continue; float k = dot(t->e2, q) * iv; if (k < 1e-3f || k >= h->t) continue; h->t = k; h->m = t->m; h->n = norm(add(add(mul(t->na, 1 - u - w), mul(t->nb, u)), mul(t->nc, w))); h->g = norm(cross(t->e1, t->e2)); if (dot(h->g, h->n) < 0) h->g = mul(h->g, -1); } } }
+  return h->m >= 0;
+}
+static V shadow(V o, V d, float tm) { V k = v(1, 1, 1); for (int i = 0; i < 12; i++) { Hit h; if (!hit(o, d, tm, &h)) return k; M *m = &mats[h.m]; if (m->trans < .5f) return v(0, 0, 0); k = mul(had(k, v(sqrtf(m->tcol.x), sqrtf(m->tcol.y), sqrtf(m->tcol.z))), .93f); o = add(o, mul(d, h.t + 1e-3f)); tm -= h.t + 1e-3f; if (tm <= 0) return k; } return k; }
+static void frame(V n, V *t, V *b) { V a = fabsf(n.y) < .95f ? v(0, 1, 0) : v(1, 0, 0); *t = norm(cross(a, n)); *b = cross(n, *t); }
+static V cosd(V n, R *r) { float a = 2 * PI * rnd(r), u = rnd(r), s = sqrtf(u); V t, b; frame(n, &t, &b); return norm(add(add(mul(t, s * cosf(a)), mul(b, s * sinf(a))), mul(n, sqrtf(1 - u)))); }
+static V ggx(V n, V wo, float ax, float ay, R *r) { V t, b; frame(n, &t, &b); V o = v(dot(wo, t), dot(wo, b), dot(wo, n)); V vh = norm(v(ax * o.x, ay * o.y, o.z)); float l = vh.x * vh.x + vh.y * vh.y; V t1 = l > 0 ? mul(v(-vh.y, vh.x, 0), 1 / sqrtf(l)) : v(1, 0, 0), t2 = cross(vh, t1); float rr = sqrtf(rnd(r)), p = 2 * PI * rnd(r), a = rr * cosf(p), c = rr * sinf(p), s = .5f * (1 + vh.z); c = (1 - s) * sqrtf(fmaxf(1 - a * a, 0)) + s * c; V h = add(add(mul(t1, a), mul(t2, c)), mul(vh, sqrtf(fmaxf(0, 1 - a * a - c * c)))); h = norm(v(ax * h.x, ay * h.y, fmaxf(1e-6f, h.z))); return add(add(mul(t, h.x), mul(b, h.y)), mul(n, h.z)); }
+static float g1(float c, float a) { float t2 = (1 - c * c) / (c * c + 1e-9f); return 2 / (1 + sqrtf(1 + a * a * t2)); }
+static float fres(float c, float eta) { float s2 = (1 - c * c) / (eta * eta); if (s2 >= 1) return 1; float k = sqrtf(1 - s2), a = (c - eta * k) / (c + eta * k), b = (eta * c - k) / (eta * c + k); return .5f * (a * a + b * b); }
+static V nee(V p, V n, R *r) { V s = v(0, 0, 0);
+  for (int i = 0; i < nl; i++) { L *l = &lig[i]; V q = add(l->c, add(mul(l->u, rnd(r) - .5f), mul(l->w, rnd(r) - .5f))), d = sub(q, p); float d2 = dot(d, d), dd = sqrtf(d2); d = mul(d, 1 / dd); float c1 = dot(n, d), c2 = -dot(l->n, d); if (c1 <= 0 || c2 <= 0) continue; float sf = l->spread >= 1 ? 1 : powf(c2, 2 / (l->spread * l->spread) - 2) / (l->spread); V sh = shadow(p, d, dd - 2e-3f); s = add(s, mul(had(l->e, sh), sf * c1 * c2 * l->area / (d2 * PI))); }
+  if (sunc.x > 0) { V t, b; frame(sund, &t, &b); float a = 2 * PI * rnd(r), k = sqrtf(rnd(r)) * tanf(sunca * PI / 180); V d = norm(add(sund, add(mul(t, k * cosf(a)), mul(b, k * sinf(a))))); float c = dot(n, d); if (c > 0) s = add(s, mul(had(sunc, shadow(p, d, 1e9f)), c)); }
+  return s; }
+static V trace(V o, V d, R *r) {
+  V th = v(1, 1, 1), out = v(0, 0, 0); int cnt = 1, nd = 0, nsp = 0, prim = 1; M *in = 0;
+  for (int b = 0; b < 64; b++) {
+    Hit h; int ok = hit(o, d, 1e9f, &h); L *hl = 0; float tl = h.t;
+    for (int i = 0; i < nl; i++) { L *l = &lig[i]; if (prim && !l->vis) continue; float c = dot(d, l->n); if (c >= 0) continue; float t = dot(sub(l->c, o), l->n) / c; if (t < 1e-3f || t >= tl) continue; V q = sub(add(o, mul(d, t)), l->c); if (fabsf(dot(q, l->u)) > dot(l->u, l->u) * .5f || fabsf(dot(q, l->w)) > dot(l->w, l->w) * .5f) continue; tl = t; hl = l; }
+    if (in && in->depth > 0) { float k = fminf(tl, 50) / in->depth; th = had(th, v(powf(in->tcol.x, k), powf(in->tcol.y, k), powf(in->tcol.z, k))); }
+    if (hl) { if (cnt && nd == 0) { V e = had(th, prim ? v(fminf(hl->e.x, 3), fminf(hl->e.y, 3), fminf(hl->e.z, 3)) : hl->e); out = add(out, e); } break; }
+    if (!ok) { V e = prim && !bgv ? bgc : env(d); if (cnt && nd == 0 && sunc.x > 0 && dot(d, sund) > cosf(sunca * PI / 180) && (bgv || !prim)) e = add(e, mul(sunc, 1 / (PI * powf(tanf(sunca * PI / 180), 2)))); out = add(out, had(th, e)); break; }
+    M *m = &mats[h.m]; V p = add(o, mul(d, h.t)), n = h.n; int back = dot(h.g, d) > 0; if (back) { n = mul(n, -1); h.g = mul(h.g, -1); } if (dot(n, d) > -1e-3f) n = norm(add(n, mul(d, -(dot(n, d) + 2e-3f)))); V wo = mul(d, -1); float nv = fmaxf(dot(n, wo), 1e-4f); if (dot(m->emis, m->emis) > 0) { out = add(out, had(th, m->emis)); break; } prim = 0;
+    V alb = m->base, q = add(p, mul(h.g, 2e-3f)); float a = fmaxf(m->rough * m->rough, 1e-3f), ax = a * (1 + m->aniso), ay = fmaxf(a * (1 - m->aniso), 1e-3f); int dif = 0;
+    if (in || (back && m->trans > .5f)) { V hh = ggx(n, wo, a, a, r); float c = dot(hh, wo), F = fres(c, 1 / m->ior); V nd2; if (rnd(r) < F) nd2 = sub(mul(hh, 2 * c), wo); else { float e = m->ior, k = sqrtf(fmaxf(0, 1 - e * e * (1 - c * c))); nd2 = sub(mul(hh, e * c - k), mul(wo, e)); in = 0; q = sub(p, mul(h.g, 2e-3f)); } d = norm(nd2); o = q; cnt = 1; if (++nsp > maxs) break; continue; }
+    if (m->fuzz > 0 && rnd(r) < m->fuzz * (.12f + .88f * powf(1 - nv, 2.2f))) { alb = v(.85, .85, .88); dif = 1; }
+    if (!dif && m->coat > 0) { float ca = fmaxf(m->coatr * m->coatr, 1e-3f); V hh = ggx(n, wo, ca, ca, r); float c = fmaxf(dot(hh, wo), 1e-4f); if (rnd(r) < m->coat * fres(c, 1.6f)) { d = sub(mul(hh, 2 * c), wo); float nl_ = dot(n, d); if (nl_ <= 0) break; th = mul(th, g1(nl_, ca)); o = q; cnt = 1; if (++nsp > maxs) break; continue; } if (m->dark > 0) { float k = 1 + .9f * m->dark; alb = v(powf(alb.x, k), powf(alb.y, k), powf(alb.z, k)); } }
+    if (!dif) { V hh = ggx(n, wo, ax, ay, r); float c = fmaxf(dot(hh, wo), 1e-4f); int me = rnd(r) < m->metal; float F = me ? 1 : m->spec * fres(c, m->ior);
+      if (rnd(r) < F) { d = sub(mul(hh, 2 * c), wo); float nl_ = dot(n, d); if (nl_ <= 0) break; if (me) { float k = powf(1 - c, 5); th = had(th, add(mul(alb, 1 - k), v(k, k, k))); } th = mul(th, g1(nl_, a)); o = q; cnt = 1; if (++nsp > maxs) break; continue; }
+      if (rnd(r) < m->trans) { if (m->depth <= 0) th = had(th, m->tcol); if (m->thin > .5f) { o = sub(p, mul(h.g, 2e-3f)); cnt = 1; if (++nsp > maxs) break; continue; } float e = 1 / m->ior, k = sqrtf(fmaxf(0, 1 - e * e * (1 - c * c))); d = norm(sub(mul(hh, e * c - k), mul(wo, e))); in = m; o = sub(p, mul(h.g, 2e-3f)); cnt = 1; if (++nsp > maxs) break; continue; }
+      if (rnd(r) < m->sss) { int ch = (int)(rnd(r) * 2.999f); float mf = ch == 0 ? m->rad.x : ch == 1 ? m->rad.y : m->rad.z, al = ch == 0 ? m->base.x : ch == 1 ? m->base.y : m->base.z; al = 1 - powf(1 - al, 2.2f); V x = sub(p, mul(h.g, 2e-3f)), w = mul(cosd(n, r), -1); float tt = 3; int out2 = 0; for (int i = 0; i < 256; i++) { float s = -logf(1 - rnd(r) * .9999f) * mf; Hit g; if (hit(x, w, s, &g)) { V gn = dot(g.g, w) > 0 ? g.g : mul(g.g, -1); p = add(x, mul(w, g.t)); n = gn; h.g = gn; q = add(p, mul(gn, 2e-3f)); out2 = 1; break; } x = add(x, mul(w, s)); tt *= al; if (rnd(r) > .98f) { tt = 0; break; } tt /= .98f; float z = 1 - 2 * rnd(r), f = 2 * PI * rnd(r), ss = sqrtf(1 - z * z); w = v(ss * cosf(f), z, ss * sinf(f)); } if (!out2 || tt <= 0) break; alb = v(ch == 0 ? tt : 0, ch == 1 ? tt : 0, ch == 2 ? tt : 0); }
+    }
+    th = had(th, alb); V e = had(th, nee(q, n, r)); float mx = fmaxf(e.x, fmaxf(e.y, e.z)); if (nd > 0 && mx > clampv) e = mul(e, clampv / mx); out = add(out, e); if (++nd > maxd) break; d = cosd(n, r); if (dot(d, h.g) <= 0) break; o = q; cnt = 0;
+    if (b > 4) { float k = fminf(fmaxf(th.x, fmaxf(th.y, th.z)), .97f); if (rnd(r) > k) break; th = mul(th, 1 / k); }
+  }
+  return out;
+}
+static int ax_; static int cmp(const void *a, const void *b) { const T *p = a, *q = b; V u = add(p->a, mul(add(p->e1, p->e2), .333f)), w = add(q->a, mul(add(q->e1, q->e2), .333f)); float x = ax_ == 0 ? u.x - w.x : ax_ == 1 ? u.y - w.y : u.z - w.z; return x < 0 ? -1 : x > 0; }
+static void build(int id, int l, int n) { B *b = &bvh[id]; b->lo = v(1e9, 1e9, 1e9); b->hi = v(-1e9, -1e9, -1e9); for (int i = l; i < l + n; i++) for (int k = 0; k < 3; k++) { V p = k == 0 ? tri[i].a : add(tri[i].a, k == 1 ? tri[i].e1 : tri[i].e2); b->lo = v(fminf(b->lo.x, p.x), fminf(b->lo.y, p.y), fminf(b->lo.z, p.z)); b->hi = v(fmaxf(b->hi.x, p.x), fmaxf(b->hi.y, p.y), fmaxf(b->hi.z, p.z)); }
+  if (n <= 4) { b->l = l; b->n = n; return; } V s = sub(b->hi, b->lo); ax_ = s.x > s.y ? (s.x > s.z ? 0 : 2) : (s.y > s.z ? 1 : 2); qsort(tri + l, n, sizeof(T), cmp); int c = nb; nb += 2; b->l = c; b->n = 0; build(c, l, n / 2); build(c + 1, l + n / 2, n - n / 2); }
+static V rv(void) { V a; if (scanf("%f %f %f", &a.x, &a.y, &a.z) != 3) exit(2); return a; } static float rf(void) { float a; if (scanf("%f", &a) != 1) exit(3); return a; }
+static float tm1(float x) { x = fmaxf(x, 0); x = x * (2.51f * x + .03f) / (x * (2.43f * x + .59f) + .14f); x = fminf(x, 1); return x < .0031308f ? 12.92f * x : 1.055f * powf(x, 1 / 2.4f) - .055f; }
+int main(void) {
+  char k[32]; tri = malloc(sizeof(T) * 400000); while (scanf("%31s", k) == 1) {
+    if (!strcmp(k, "cam")) { ce = rv(); ct = rv(); fov = rf(); apt = rf(); foc = rf(); blades = rf(); } else if (!strcmp(k, "env")) { envm = rf(); envi = rf(); envr = rf(); bgv = rf(); }
+    else if (!strcmp(k, "opt")) { W = rf(); H = rf(); spp = rf(); maxd = rf(); maxs = rf(); clampv = rf(); expo = rf(); } else if (!strcmp(k, "sun")) { sund = norm(rv()); sunca = rf(); sunc = rv(); }
+    else if (!strcmp(k, "light")) { L *l = &lig[nl++]; l->c = rv(); l->u = rv(); l->w = rv(); l->e = rv(); l->spread = rf(); l->vis = rf(); V c = cross(l->u, l->w); l->area = sqrtf(dot(c, c)); l->n = norm(c); }
+    else if (!strcmp(k, "mat")) { M *m = &mats[nm++]; m->base = rv(); m->metal = rf(); m->rough = rf(); m->ior = rf(); m->spec = rf(); m->coat = rf(); m->coatr = rf(); m->dark = rf(); m->trans = rf(); m->tcol = rv(); m->depth = rf(); m->thin = rf(); m->sss = rf(); m->rad = rv(); m->fuzz = rf(); m->aniso = rf(); m->emis = rv(); }
+    else if (!strcmp(k, "sph")) { S *s = &sph[ns++]; s->c = rv(); s->r = rf(); s->m = rf(); } else if (!strcmp(k, "tri")) { T *t = &tri[nt++]; t->a = rv(); t->e1 = sub(rv(), t->a); t->e2 = sub(rv(), t->a); t->na = rv(); t->nb = rv(); t->nc = rv(); t->m = rf(); } else { fprintf(stderr, "? %s\n", k); return 1; } }
+  if (nt) { bvh = malloc(sizeof(B) * (nt * 2 + 4)); nb = 1; build(0, 0, nt); }
+  V f = norm(sub(ct, ce)), rt = norm(cross(f, v(0, 1, 0))), up = cross(rt, f); float th = tanf(fov * PI / 360); unsigned char *im = malloc(W * H * 3);
+#pragma omp parallel for schedule(dynamic, 4)
+  for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { R r = {(unsigned)(y * W + x + 1) * 2654435761u | 1}; for (int i = 0; i < 8; i++) rnd(&r); V s = v(0, 0, 0);
+    for (int i = 0; i < spp; i++) { float px = (2 * (x + rnd(&r)) / W - 1) * th * W / H, py = (1 - 2 * (y + rnd(&r)) / H) * th; V d = norm(add(f, add(mul(rt, px), mul(up, py)))), o = ce;
+      if (apt > 0) { V fp = add(ce, mul(d, foc / dot(d, f))); float a = 2 * PI * rnd(&r), q = sqrtf(rnd(&r)); if (blades > 2) { float w = 2 * PI / blades, m = fmodf(a, w) - w / 2; q *= cosf(w / 2) / cosf(m); } o = add(ce, add(mul(rt, apt * q * cosf(a)), mul(up, apt * q * sinf(a)))); d = norm(sub(fp, o)); }
+      V c = trace(o, d, &r); if (c.x == c.x && c.y == c.y && c.z == c.z) s = add(s, c); }
+    s = mul(s, expo / spp); unsigned char *p = im + (y * W + x) * 3; p[0] = tm1(s.x) * 255 + .5f; p[1] = tm1(s.y) * 255 + .5f; p[2] = tm1(s.z) * 255 + .5f; }
+  printf("P6\n%d %d\n255\n", W, H); fwrite(im, 1, W * H * 3, stdout); return 0;
+}

@@ -27,6 +27,7 @@ Cần Node 20.9 trở lên. Đăng lên GitHub Pages: bật Settings › Pages �
 - `content/explained.json`: mục danh mục có giải thích tiếng Việt. Thêm mục mới bằng `scripts/add-explained.py`, rồi gắn vào chủ đề trong `scripts/build-topics.py`.
 - `content/diagnose.json`, `content/glossary.json`: trang Gỡ rối và Thuật ngữ. Sửa trong `scripts/build-help.py` rồi chạy `python3 scripts/build-help.py`, lệnh này kiểm tra luôn mọi liên kết.
 - `content/shortcuts.json`: trang Phím tắt, sinh từ `scripts/build-keys.py`.
+- `content/deep.json`: phần Đào sâu của các mục cốt lõi, sinh từ `scripts/build-deep.py`. Ảnh trong `public/fig` do `scripts/figs/figs.py` tạo bằng bộ render nhỏ `scripts/figs/render.c`.
 - `content/topics.json`: trang Kiến thức, sinh từ `scripts/build-topics.py`. Script báo lỗi nếu có bài học, mục giải thích hay triệu chứng chưa nằm trong chủ đề nào.
 - `content/news.json`: trang Mới trong 2027, sinh từ `scripts/build-news.py`.
 - `python3 -I scripts/build-index.py`: sinh lại danh mục và mục lục từ `scripts/raw/`.
