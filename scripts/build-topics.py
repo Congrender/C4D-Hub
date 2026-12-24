@@ -118,6 +118,19 @@ topic("toi-uu", "xuat", "Rocket", "Tối ưu và bộ nhớ", "Render nhanh hơn
  ["Giảm nửa cạnh texture thì bộ nhớ còn một phần tư.", "Đổi từng thứ một và ghi thời gian. Đổi năm thứ cùng lúc thì không biết cái nào có tác dụng.", "Render vài khung rải đều trước khi chạy cả phim."],
  "L3.8 L2.3", "rs-basic-render-settings oc-direct-lighting oc-denoiser c4d-mograph-cache rs-redshift-proxy c4d-instance-object", "het-vram render-lau", "vram out-of-core instance trace-depth", [r("Dealing+with+Out-Of-VRAM+situations"), o("OctaneSceneOptimization")])
 
+# Mục giải thích thêm sau, xếp vào chủ đề có sẵn
+MORE = dict(
+ canh="c4d-cube-object c4d-sphere-object c4d-cylinder-object c4d-plane-object c4d-torus-object c4d-landscape-object c4d-platonic-object c4d-xpresso-tag c4d-atom-array c4d-array-object",
+ spline="c4d-circle-object c4d-rectangle-object c4d-helix-object c4d-text-spline-object c4d-spline-pen c4d-create-outline c4d-chamfer",
+ polygon="c4d-extrude c4d-inset c4d-line-cut c4d-bridge c4d-weld c4d-stich-and-sew c4d-dissolve c4d-optimize c4d-close-polygon-hole c4d-plane-cut c4d-path-loop-cut c4d-slide-tool c4d-iron c4d-brush c4d-magnet c4d-disconnect c4d-split c4d-align-normals c4d-phong-tag c4d-sds-weighting",
+ deformer="c4d-bulge-object c4d-taper-object c4d-shear-object c4d-jiggle c4d-squash-and-stretch c4d-spherify-deformer c4d-delta-mush c4d-surface-deformer c4d-mesh-deformer c4d-explosion-fx-object c4d-vertex-map-tag",
+ mograph="c4d-matrix-object c4d-mograph-selection c4d-spline-effectors",
+ **{"effector-field": "c4d-target c4d-time c4d-sound c4d-shader c4d-reeffector c4d-radial-field c4d-box-field c4d-sound-field c4d-group-field c4d-point-object-field-layer c4d-spline-field-layer c4d-time-field-layer c4d-decay c4d-curve",
+    "hoat-hinh": "c4d-ik c4d-weight", "may-anh": "c4d-look-at-camera-expression c4d-motion-camera",
+    "mo-phong": "c4d-wind-object-forces c4d-turbulence-object c4d-attractor-object c4d-field-force-object c4d-simulation-scene c4d-connector c4d-mesh-emitter c4d-spline-emitter c4d-belt-tag c4d-rope-belt-tag c4d-pyro-emitter-tag c4d-liquid-mesh c4d-follow-spline",
+    "toi-uu": "c4d-polygon-reduction-generator c4d-lod", "vat-lieu": "c4d-redshift-object-tag"},
+ volume="c4d-volume-loader")
+for k, v in MORE.items(): t = next(t for t in T if t["id"] == k); t["tools"] += [x for x in v.split() if x not in t["tools"]]
 for t in T:
     for l in t["lessons"]: assert l in L, (t["id"], l)
     for e in t["tools"]: assert e in EXP, (t["id"], e)
