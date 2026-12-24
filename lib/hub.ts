@@ -22,7 +22,7 @@ export const HUB_MAIN: HubItem[] = [
   { id: "topics", path: "/topics/", icon: "GraduationCap", label: { vi: "Kiến thức", en: "Topics" }, ready: false },
   // Catalog: object, generator, deformer, effector, field, tag of Cinema 4D plus materials, lights, AOVs of Redshift and Octane.
   { id: "catalog", path: "/catalog/", icon: "Boxes", label: { vi: "Danh mục", en: "Catalog" }, ready: true },
-  { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: false },
+  { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: true },
   { id: "manual", path: "/manual/", icon: "Library", label: { vi: "Tài liệu gốc", en: "Manual" }, ready: true },
 ];
 

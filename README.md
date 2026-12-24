@@ -26,6 +26,7 @@ Cần Node 20.9 trở lên. Đăng lên GitHub Pages: bật Settings › Pages �
 - `content/lessons.json`: 28 bài. Bài có tệp `content/lessons/<id>.vi.mdx` thì mở được, chưa có thì hiện "Đang soạn".
 - `content/explained.json`: mục danh mục có giải thích tiếng Việt.
 - `content/diagnose.json`, `content/glossary.json`: trang Gỡ rối và Thuật ngữ. Sửa trong `scripts/build-help.py` rồi chạy `python3 scripts/build-help.py`, lệnh này kiểm tra luôn mọi liên kết.
+- `content/shortcuts.json`: trang Phím tắt, sinh từ `scripts/build-keys.py`.
 - `python3 -I scripts/build-index.py`: sinh lại danh mục và mục lục từ `scripts/raw/`.
 
 ## Độ phủ và góp ý

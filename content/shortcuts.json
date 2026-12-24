@@ -1,0 +1,1020 @@
+[
+ {
+  "id": "0-chu-undo",
+  "g": "Chung",
+  "k": "Ctrl+Z",
+  "vi": "Hoàn tác",
+  "en": "Undo",
+  "must": 1,
+  "std": 1
+ },
+ {
+  "id": "0-chu-redo",
+  "g": "Chung",
+  "k": "Ctrl+Y",
+  "vi": "Làm lại",
+  "en": "Redo",
+  "std": 1
+ },
+ {
+  "id": "0-chu-copy",
+  "g": "Chung",
+  "k": "Ctrl+C",
+  "vi": "Chép",
+  "en": "Copy",
+  "std": 1
+ },
+ {
+  "id": "0-chu-paste",
+  "g": "Chung",
+  "k": "Ctrl+V",
+  "vi": "Dán",
+  "en": "Paste",
+  "std": 1
+ },
+ {
+  "id": "0-chu-commander",
+  "g": "Chung",
+  "k": "Shift+C",
+  "vi": "Gọi lệnh theo tên (Commander)",
+  "en": "Commander",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "0-chu-switch-last-tool-and-selection",
+  "g": "Chung",
+  "k": "Space",
+  "vi": "Đổi qua lại giữa công cụ đang dùng và công cụ chọn",
+  "en": "Switch last tool and Selection",
+  "must": 1
+ },
+ {
+  "id": "0-chu-delete",
+  "g": "Chung",
+  "k": "Backspace / Delete",
+  "vi": "Xóa thứ đang chọn",
+  "en": "Delete"
+ },
+ {
+  "id": "0-chu-quick-command-selection",
+  "g": "Chung",
+  "k": "V",
+  "vi": "Mở vòng lệnh nhanh quanh con trỏ",
+  "en": "Quick command selection"
+ },
+ {
+  "id": "0-chu-open-help",
+  "g": "Chung",
+  "k": "Ctrl+F1",
+  "vi": "Mở trang trợ giúp của thông số dưới con trỏ",
+  "en": "Open Help"
+ },
+ {
+  "id": "0-chu-full-screen-mode",
+  "g": "Chung",
+  "k": "Ctrl+Tab",
+  "vi": "Phóng cửa sổ đang dùng ra toàn màn hình",
+  "en": "Full-screen mode"
+ },
+ {
+  "id": "0-chu-new-project",
+  "g": "Chung",
+  "k": "Ctrl+N",
+  "vi": "Tạo cảnh mới",
+  "en": "New Project"
+ },
+ {
+  "id": "0-chu-open-project",
+  "g": "Chung",
+  "k": "Ctrl+O",
+  "vi": "Mở cảnh",
+  "en": "Open Project"
+ },
+ {
+  "id": "0-chu-save-project",
+  "g": "Chung",
+  "k": "Ctrl+S",
+  "vi": "Lưu",
+  "en": "Save Project",
+  "must": 1
+ },
+ {
+  "id": "0-chu-save-project-as",
+  "g": "Chung",
+  "k": "Ctrl+Shift+S",
+  "vi": "Lưu thành tên khác",
+  "en": "Save Project As"
+ },
+ {
+  "id": "0-chu-save-incremental",
+  "g": "Chung",
+  "k": "Ctrl+Alt+S",
+  "vi": "Lưu thành bản đánh số kế tiếp",
+  "en": "Save Incremental"
+ },
+ {
+  "id": "0-chu-merge-project",
+  "g": "Chung",
+  "k": "Ctrl+Shift+O",
+  "vi": "Gộp một cảnh khác vào cảnh này",
+  "en": "Merge Project"
+ },
+ {
+  "id": "1-khu-move-camera",
+  "g": "Khung nhìn",
+  "k": "1+Drag / Alt+MMB",
+  "vi": "Kéo khung nhìn sang ngang, lên xuống",
+  "en": "Move camera",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "1-khu-dolly-camera",
+  "g": "Khung nhìn",
+  "k": "2+Drag / Alt+RMB",
+  "vi": "Tới gần, lùi xa",
+  "en": "Dolly camera",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "1-khu-orbit-camera",
+  "g": "Khung nhìn",
+  "k": "3+Drag / Alt+LMB",
+  "vi": "Xoay quanh vật",
+  "en": "Orbit camera",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "1-khu-zoom-to-selected-object",
+  "g": "Khung nhìn",
+  "k": "O / Alt+O",
+  "vi": "Đưa vật đang chọn vào giữa khung",
+  "en": "Zoom to selected object",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "1-khu-zoom-to-selected-elements",
+  "g": "Khung nhìn",
+  "k": "S / Alt+S",
+  "vi": "Đưa phần đang chọn vào giữa khung",
+  "en": "Zoom to selected elements",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "1-khu-zoom-to-geometry",
+  "g": "Khung nhìn",
+  "k": "H / Alt+H",
+  "vi": "Nhìn thấy toàn bộ cảnh",
+  "en": "Zoom to geometry"
+ },
+ {
+  "id": "1-khu-viewport-large-small",
+  "g": "Khung nhìn",
+  "k": "MMB",
+  "vi": "Phóng to hoặc thu nhỏ một khung nhìn",
+  "en": "Viewport large/small"
+ },
+ {
+  "id": "1-khu-perspective-view",
+  "g": "Khung nhìn",
+  "k": "F1",
+  "vi": "Khung nhìn phối cảnh",
+  "en": "Perspective view",
+  "l": "L1.1"
+ },
+ {
+  "id": "1-khu-top-view",
+  "g": "Khung nhìn",
+  "k": "F2",
+  "vi": "Nhìn từ trên",
+  "en": "Top view"
+ },
+ {
+  "id": "1-khu-right-view",
+  "g": "Khung nhìn",
+  "k": "F3",
+  "vi": "Nhìn từ bên phải",
+  "en": "Right view"
+ },
+ {
+  "id": "1-khu-front-view",
+  "g": "Khung nhìn",
+  "k": "F4",
+  "vi": "Nhìn từ phía trước",
+  "en": "Front view",
+  "l": "L1.1"
+ },
+ {
+  "id": "1-khu-all-views",
+  "g": "Khung nhìn",
+  "k": "F5",
+  "vi": "Hiện cả bốn khung nhìn",
+  "en": "All views"
+ },
+ {
+  "id": "1-khu-undo-view",
+  "g": "Khung nhìn",
+  "k": "Ctrl+Shift+Z",
+  "vi": "Quay lại góc nhìn trước",
+  "en": "Undo view"
+ },
+ {
+  "id": "1-khu-redo-view",
+  "g": "Khung nhìn",
+  "k": "Ctrl+Shift+Y",
+  "vi": "Trở lại góc nhìn vừa bỏ",
+  "en": "Redo view"
+ },
+ {
+  "id": "1-khu-gouraud-shading",
+  "g": "Khung nhìn",
+  "k": "N A",
+  "vi": "Hiện vật có đánh bóng",
+  "en": "Gouraud Shading"
+ },
+ {
+  "id": "1-khu-gouraud-shading-lines",
+  "g": "Khung nhìn",
+  "k": "N B",
+  "vi": "Hiện vật kèm đường lưới",
+  "en": "Gouraud Shading (Lines)",
+  "must": 1
+ },
+ {
+  "id": "1-khu-wireframe",
+  "g": "Khung nhìn",
+  "k": "N H",
+  "vi": "Đổi lưới sang kiểu khung dây",
+  "en": "Wireframe"
+ },
+ {
+  "id": "1-khu-textures",
+  "g": "Khung nhìn",
+  "k": "N Q",
+  "vi": "Bật hoặc tắt hiện texture",
+  "en": "Textures"
+ },
+ {
+  "id": "1-khu-backface-culling",
+  "g": "Khung nhìn",
+  "k": "N P",
+  "vi": "Ẩn mặt sau",
+  "en": "Backface Culling"
+ },
+ {
+  "id": "1-khu-x-ray",
+  "g": "Khung nhìn",
+  "k": "N R",
+  "vi": "Nhìn xuyên vật",
+  "en": "X-Ray"
+ },
+ {
+  "id": "1-khu-show-hide-axes",
+  "g": "Khung nhìn",
+  "k": "Alt+D",
+  "vi": "Hiện hoặc ẩn trục của vật",
+  "en": "Show/hide axes"
+ },
+ {
+  "id": "2-di-move",
+  "g": "Di chuyển và dựng hình",
+  "k": "E",
+  "vi": "Di chuyển",
+  "en": "Move",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "2-di-rotate",
+  "g": "Di chuyển và dựng hình",
+  "k": "R",
+  "vi": "Xoay",
+  "en": "Rotate",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "2-di-scale",
+  "g": "Di chuyển và dựng hình",
+  "k": "T",
+  "vi": "Phóng to, thu nhỏ",
+  "en": "Scale",
+  "must": 1,
+  "l": "L1.1"
+ },
+ {
+  "id": "2-di-x-axis",
+  "g": "Di chuyển và dựng hình",
+  "k": "X",
+  "vi": "Khóa hoặc mở trục X",
+  "en": "X axis"
+ },
+ {
+  "id": "2-di-y-axis",
+  "g": "Di chuyển và dựng hình",
+  "k": "Y",
+  "vi": "Khóa hoặc mở trục Y",
+  "en": "Y axis"
+ },
+ {
+  "id": "2-di-z-axis",
+  "g": "Di chuyển và dựng hình",
+  "k": "Z",
+  "vi": "Khóa hoặc mở trục Z",
+  "en": "Z axis"
+ },
+ {
+  "id": "2-di-change-coordinate-system",
+  "g": "Di chuyển và dựng hình",
+  "k": "W",
+  "vi": "Đổi giữa trục của vật và trục của thế giới",
+  "en": "Change coordinate system"
+ },
+ {
+  "id": "2-di-move-parent",
+  "g": "Di chuyển và dựng hình",
+  "k": "7+Drag",
+  "vi": "Dời vật cha mà không kéo theo con",
+  "en": "Move parent"
+ },
+ {
+  "id": "2-di-make-editable",
+  "g": "Di chuyển và dựng hình",
+  "k": "C",
+  "vi": "Chuyển đối tượng tham số thành lưới",
+  "en": "Make editable",
+  "must": 1,
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-switch-modeling-mode",
+  "g": "Di chuyển và dựng hình",
+  "k": "Enter",
+  "vi": "Đổi qua lại giữa chế độ vật và chế độ sửa lưới",
+  "en": "Switch modeling mode",
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-extrude",
+  "g": "Di chuyển và dựng hình",
+  "k": "D / M T",
+  "vi": "Đùn mặt ra",
+  "en": "Extrude",
+  "must": 1,
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-extrude-inner",
+  "g": "Di chuyển và dựng hình",
+  "k": "I / M W",
+  "vi": "Thu mặt vào trong",
+  "en": "Extrude Inner",
+  "must": 1,
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-bevel",
+  "g": "Di chuyển và dựng hình",
+  "k": "M S",
+  "vi": "Vát, bo cạnh",
+  "en": "Bevel",
+  "must": 1,
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-loop-path-cut",
+  "g": "Di chuyển và dựng hình",
+  "k": "K L / M L",
+  "vi": "Thêm vòng cạnh",
+  "en": "Loop/Path Cut",
+  "must": 1,
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-line-cut",
+  "g": "Di chuyển và dựng hình",
+  "k": "K K / M K",
+  "vi": "Cắt tự do theo đường vẽ",
+  "en": "Line Cut"
+ },
+ {
+  "id": "2-di-plane-cut",
+  "g": "Di chuyển và dựng hình",
+  "k": "K J / M J",
+  "vi": "Cắt bằng một mặt phẳng",
+  "en": "Plane Cut"
+ },
+ {
+  "id": "2-di-polygon-pen",
+  "g": "Di chuyển và dựng hình",
+  "k": "M E",
+  "vi": "Vẽ và sửa mặt bằng Polygon Pen",
+  "en": "Polygon Pen",
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-bridge",
+  "g": "Di chuyển và dựng hình",
+  "k": "M B / B",
+  "vi": "Nối hai mép với nhau",
+  "en": "Bridge"
+ },
+ {
+  "id": "2-di-close-polygon-hole",
+  "g": "Di chuyển và dựng hình",
+  "k": "M D",
+  "vi": "Vá lỗ hở",
+  "en": "Close Polygon Hole"
+ },
+ {
+  "id": "2-di-dissolve",
+  "g": "Di chuyển và dựng hình",
+  "k": "M N / Ctrl+Backspace",
+  "vi": "Bỏ cạnh hoặc điểm mà giữ mặt",
+  "en": "Dissolve"
+ },
+ {
+  "id": "2-di-slide",
+  "g": "Di chuyển và dựng hình",
+  "k": "M O",
+  "vi": "Trượt cạnh dọc bề mặt",
+  "en": "Slide"
+ },
+ {
+  "id": "2-di-merge-weld",
+  "g": "Di chuyển và dựng hình",
+  "k": "M Q",
+  "vi": "Gộp nhiều điểm thành một",
+  "en": "Merge (Weld)"
+ },
+ {
+  "id": "2-di-sds-weighting",
+  "g": "Di chuyển và dựng hình",
+  "k": "M R / .",
+  "vi": "Chỉnh trọng số cho Subdivision Surface",
+  "en": "SDS weighting",
+  "l": "L1.4"
+ },
+ {
+  "id": "2-di-optimize",
+  "g": "Di chuyển và dựng hình",
+  "k": "U O",
+  "vi": "Dọn điểm trùng nhau",
+  "en": "Optimize"
+ },
+ {
+  "id": "2-di-disconnect",
+  "g": "Di chuyển và dựng hình",
+  "k": "U D",
+  "vi": "Tách rời phần đang chọn",
+  "en": "Disconnect"
+ },
+ {
+  "id": "2-di-reverse-normals",
+  "g": "Di chuyển và dựng hình",
+  "k": "U R",
+  "vi": "Lật ngược hướng mặt",
+  "en": "Reverse Normals"
+ },
+ {
+  "id": "2-di-align-normals",
+  "g": "Di chuyển và dựng hình",
+  "k": "U A",
+  "vi": "Chỉnh mọi mặt về cùng hướng",
+  "en": "Align Normals"
+ },
+ {
+  "id": "2-di-subdivide",
+  "g": "Di chuyển và dựng hình",
+  "k": "U S",
+  "vi": "Chia nhỏ lưới",
+  "en": "Subdivide"
+ },
+ {
+  "id": "2-di-snapping-on-off",
+  "g": "Di chuyển và dựng hình",
+  "k": "Shift+S",
+  "vi": "Bật hoặc tắt bắt dính",
+  "en": "Snapping on/off"
+ },
+ {
+  "id": "2-di-quantize-on-off",
+  "g": "Di chuyển và dựng hình",
+  "k": "Shift+Q",
+  "vi": "Bật hoặc tắt nhảy theo nấc",
+  "en": "Quantize on/off"
+ },
+ {
+  "id": "2-di-toggle-parent-generator",
+  "g": "Di chuyển và dựng hình",
+  "k": "Q",
+  "vi": "Tắt, bật generator cha để xem lưới gốc",
+  "en": "Toggle parent generator",
+  "must": 1,
+  "l": "L1.4"
+ },
+ {
+  "id": "3-ch-live-selection",
+  "g": "Chọn",
+  "k": "9",
+  "vi": "Cọ chọn",
+  "en": "Live Selection",
+  "must": 1
+ },
+ {
+  "id": "3-ch-rectangle-selection",
+  "g": "Chọn",
+  "k": "0",
+  "vi": "Chọn theo khung chữ nhật",
+  "en": "Rectangle Selection"
+ },
+ {
+  "id": "3-ch-freehand-selection",
+  "g": "Chọn",
+  "k": "8",
+  "vi": "Chọn theo nét vẽ tự do",
+  "en": "Freehand Selection"
+ },
+ {
+  "id": "3-ch-select-all",
+  "g": "Chọn",
+  "k": "Ctrl+A",
+  "vi": "Chọn tất cả",
+  "en": "Select all"
+ },
+ {
+  "id": "3-ch-deselect-all",
+  "g": "Chọn",
+  "k": "Ctrl+Shift+A",
+  "vi": "Bỏ chọn tất cả",
+  "en": "Deselect all"
+ },
+ {
+  "id": "3-ch-loop-selection",
+  "g": "Chọn",
+  "k": "U L",
+  "vi": "Chọn cả vòng cạnh",
+  "en": "Loop Selection",
+  "must": 1,
+  "l": "L1.10"
+ },
+ {
+  "id": "3-ch-ring-selection",
+  "g": "Chọn",
+  "k": "U B",
+  "vi": "Chọn dải cạnh song song",
+  "en": "Ring Selection"
+ },
+ {
+  "id": "3-ch-path-selection",
+  "g": "Chọn",
+  "k": "U M",
+  "vi": "Chọn cạnh theo đường đi",
+  "en": "Path Selection",
+  "l": "L1.10"
+ },
+ {
+  "id": "3-ch-fill-selection",
+  "g": "Chọn",
+  "k": "U F",
+  "vi": "Đổ đầy vùng đã khoanh",
+  "en": "Fill Selection"
+ },
+ {
+  "id": "3-ch-outline-selection",
+  "g": "Chọn",
+  "k": "U Q",
+  "vi": "Chọn đường viền của vùng",
+  "en": "Outline Selection"
+ },
+ {
+  "id": "3-ch-phong-break-selection",
+  "g": "Chọn",
+  "k": "U N",
+  "vi": "Chọn các mặt liền nhau tới chỗ gãy góc",
+  "en": "Phong Break Selection"
+ },
+ {
+  "id": "3-ch-select-connected",
+  "g": "Chọn",
+  "k": "U W",
+  "vi": "Chọn cả mảng nối liền",
+  "en": "Select Connected"
+ },
+ {
+  "id": "3-ch-invert-selection",
+  "g": "Chọn",
+  "k": "U I",
+  "vi": "Đảo vùng chọn",
+  "en": "Invert Selection"
+ },
+ {
+  "id": "3-ch-grow-selection",
+  "g": "Chọn",
+  "k": "U Y",
+  "vi": "Nới vùng chọn ra",
+  "en": "Grow Selection"
+ },
+ {
+  "id": "3-ch-shrink-selection",
+  "g": "Chọn",
+  "k": "U K",
+  "vi": "Thu vùng chọn lại",
+  "en": "Shrink Selection"
+ },
+ {
+  "id": "3-ch-convert-selection",
+  "g": "Chọn",
+  "k": "U X",
+  "vi": "Đổi vùng chọn giữa điểm, cạnh, mặt",
+  "en": "Convert Selection"
+ },
+ {
+  "id": "4-chu-record-active-objects",
+  "g": "Chuyển động",
+  "k": "F9",
+  "vi": "Ghi khóa cho vật đang chọn",
+  "en": "Record active objects",
+  "must": 1,
+  "l": "L1.8"
+ },
+ {
+  "id": "4-chu-autokeying",
+  "g": "Chuyển động",
+  "k": "Ctrl+F9",
+  "vi": "Bật hoặc tắt Autokeying",
+  "en": "Autokeying",
+  "l": "L1.8"
+ },
+ {
+  "id": "4-chu-play-forward-stop",
+  "g": "Chuyển động",
+  "k": "F8",
+  "vi": "Phát hoặc dừng",
+  "en": "Play forward/Stop",
+  "must": 1,
+  "l": "L1.8"
+ },
+ {
+  "id": "4-chu-play-backwards-stop",
+  "g": "Chuyển động",
+  "k": "F6",
+  "vi": "Phát lùi hoặc dừng",
+  "en": "Play backwards/Stop"
+ },
+ {
+  "id": "4-chu-stop",
+  "g": "Chuyển động",
+  "k": "F7",
+  "vi": "Dừng",
+  "en": "Stop"
+ },
+ {
+  "id": "4-chu-go-to-start",
+  "g": "Chuyển động",
+  "k": "Shift+F",
+  "vi": "Về khung đầu",
+  "en": "Go to start"
+ },
+ {
+  "id": "4-chu-go-to-end",
+  "g": "Chuyển động",
+  "k": "Shift+G",
+  "vi": "Tới khung cuối",
+  "en": "Go to end"
+ },
+ {
+  "id": "4-chu-previous-frame",
+  "g": "Chuyển động",
+  "k": "F",
+  "vi": "Lùi một khung",
+  "en": "Previous frame"
+ },
+ {
+  "id": "4-chu-next-frame",
+  "g": "Chuyển động",
+  "k": "G",
+  "vi": "Tới một khung",
+  "en": "Next frame"
+ },
+ {
+  "id": "4-chu-previous-key",
+  "g": "Chuyển động",
+  "k": "Ctrl+F",
+  "vi": "Về khóa trước",
+  "en": "Previous key"
+ },
+ {
+  "id": "4-chu-next-key",
+  "g": "Chuyển động",
+  "k": "Ctrl+G",
+  "vi": "Tới khóa sau",
+  "en": "Next key"
+ },
+ {
+  "id": "4-chu-change-animation-time",
+  "g": "Chuyển động",
+  "k": "J+Drag",
+  "vi": "Kéo thời gian ngay trong khung nhìn",
+  "en": "Change animation time"
+ },
+ {
+  "id": "5-tim-timeline",
+  "g": "Timeline",
+  "k": "Shift+F3",
+  "vi": "Mở Timeline",
+  "en": "Timeline",
+  "must": 1,
+  "l": "L1.8"
+ },
+ {
+  "id": "5-tim-switch-dope-sheet-f-curve",
+  "g": "Timeline",
+  "k": "Tab",
+  "vi": "Đổi giữa Dope Sheet và F-Curve",
+  "en": "Switch Dope Sheet/F-Curve",
+  "must": 1,
+  "l": "L1.8"
+ },
+ {
+  "id": "5-tim-show-selected",
+  "g": "Timeline",
+  "k": "S",
+  "vi": "Nhìn vừa các khóa đang chọn",
+  "en": "Show selected"
+ },
+ {
+  "id": "5-tim-show-all",
+  "g": "Timeline",
+  "k": "H",
+  "vi": "Nhìn vừa mọi khóa",
+  "en": "Show all"
+ },
+ {
+  "id": "5-tim-go-to-current-frame",
+  "g": "Timeline",
+  "k": "O",
+  "vi": "Nhảy tới khung hiện tại",
+  "en": "Go to current frame"
+ },
+ {
+  "id": "5-tim-linear",
+  "g": "Timeline",
+  "k": "Alt+L / T 6",
+  "vi": "Đổi khóa sang Linear",
+  "en": "Linear",
+  "must": 1,
+  "l": "L4.1"
+ },
+ {
+  "id": "5-tim-step",
+  "g": "Timeline",
+  "k": "Alt+T / T 7",
+  "vi": "Đổi khóa sang Step",
+  "en": "Step",
+  "l": "L1.8"
+ },
+ {
+  "id": "5-tim-soft",
+  "g": "Timeline",
+  "k": "Alt+S / T 8",
+  "vi": "Đổi khóa sang Soft",
+  "en": "Soft"
+ },
+ {
+  "id": "5-tim-ease-in",
+  "g": "Timeline",
+  "k": "Alt+I / T I",
+  "vi": "Chậm dần khi vào khóa",
+  "en": "Ease In",
+  "l": "L1.8"
+ },
+ {
+  "id": "5-tim-ease-out",
+  "g": "Timeline",
+  "k": "Alt+O / T O",
+  "vi": "Nhanh dần khi rời khóa",
+  "en": "Ease Out",
+  "l": "L1.8"
+ },
+ {
+  "id": "5-tim-ease-ease",
+  "g": "Timeline",
+  "k": "Alt+E / T 9",
+  "vi": "Chậm cả vào lẫn ra",
+  "en": "Ease Ease",
+  "l": "L1.8"
+ },
+ {
+  "id": "5-tim-auto-tangents",
+  "g": "Timeline",
+  "k": "A / T 1",
+  "vi": "Để phần mềm tự chỉnh tay nắm",
+  "en": "Auto tangents"
+ },
+ {
+  "id": "5-tim-break-tangents",
+  "g": "Timeline",
+  "k": "B / T 2",
+  "vi": "Bẻ tay nắm hai bên riêng nhau",
+  "en": "Break tangents"
+ },
+ {
+  "id": "5-tim-zero-angle",
+  "g": "Timeline",
+  "k": "0 / T 3",
+  "vi": "Đặt tay nắm nằm ngang",
+  "en": "Zero angle"
+ },
+ {
+  "id": "5-tim-clamp",
+  "g": "Timeline",
+  "k": "C / T 5",
+  "vi": "Chặn đường cong vọt lố",
+  "en": "Clamp",
+  "l": "L1.8"
+ },
+ {
+  "id": "6-obj-group-objects",
+  "g": "Object Manager và node",
+  "k": "Alt+G",
+  "vi": "Gom vào một Null",
+  "en": "Group objects",
+  "must": 1,
+  "l": "L1.2"
+ },
+ {
+  "id": "6-obj-ungroup-objects",
+  "g": "Object Manager và node",
+  "k": "Shift+G",
+  "vi": "Bỏ nhóm",
+  "en": "Ungroup objects"
+ },
+ {
+  "id": "6-obj-create-as-parent",
+  "g": "Object Manager và node",
+  "k": "Alt+Create",
+  "vi": "Tạo đối tượng mới làm cha",
+  "en": "Create as parent",
+  "must": 1,
+  "l": "L1.2"
+ },
+ {
+  "id": "6-obj-create-as-child",
+  "g": "Object Manager và node",
+  "k": "Shift+Create",
+  "vi": "Tạo đối tượng mới làm con",
+  "en": "Create as child",
+  "must": 1,
+  "l": "L1.2"
+ },
+ {
+  "id": "6-obj-duplicate-by-dragging",
+  "g": "Object Manager và node",
+  "k": "Ctrl+Drag",
+  "vi": "Kéo ra một bản sao",
+  "en": "Duplicate by dragging",
+  "l": "L1.2"
+ },
+ {
+  "id": "6-obj-select-with-children",
+  "g": "Object Manager và node",
+  "k": "MMB",
+  "vi": "Chọn vật cùng toàn bộ con",
+  "en": "Select with children"
+ },
+ {
+  "id": "6-obj-scroll-to-first-active",
+  "g": "Object Manager và node",
+  "k": "S",
+  "vi": "Cuộn tới vật đang chọn",
+  "en": "Scroll to first active"
+ },
+ {
+  "id": "6-obj-show-search-bar",
+  "g": "Object Manager và node",
+  "k": "Ctrl+F",
+  "vi": "Mở ô tìm vật",
+  "en": "Show search bar"
+ },
+ {
+  "id": "6-obj-scene-information",
+  "g": "Object Manager và node",
+  "k": "Ctrl+I",
+  "vi": "Xem số mặt và bộ nhớ của cảnh",
+  "en": "Scene information"
+ },
+ {
+  "id": "6-obj-node-commander",
+  "g": "Object Manager và node",
+  "k": "C",
+  "vi": "Gọi node theo tên, trong Node Editor",
+  "en": "Node Commander",
+  "l": "L3.4"
+ },
+ {
+  "id": "6-obj-arrange-all-nodes",
+  "g": "Object Manager và node",
+  "k": "Shift+L",
+  "vi": "Xếp gọn mọi node, trong Node Editor",
+  "en": "Arrange all nodes"
+ },
+ {
+  "id": "6-obj-arrange-selected-nodes",
+  "g": "Object Manager và node",
+  "k": "L",
+  "vi": "Xếp gọn các node đang chọn",
+  "en": "Arrange selected nodes"
+ },
+ {
+  "id": "7-ren-render-view",
+  "g": "Render và cửa sổ",
+  "k": "Ctrl+R",
+  "vi": "Render ngay trong khung nhìn",
+  "en": "Render View"
+ },
+ {
+  "id": "7-ren-render-to-picture-viewer",
+  "g": "Render và cửa sổ",
+  "k": "Shift+R",
+  "vi": "Render ra Picture Viewer",
+  "en": "Render to Picture Viewer",
+  "must": 1
+ },
+ {
+  "id": "7-ren-interactive-render-region",
+  "g": "Render và cửa sổ",
+  "k": "Alt+R",
+  "vi": "Vùng xem thử render kéo được",
+  "en": "Interactive render region"
+ },
+ {
+  "id": "7-ren-create-preview",
+  "g": "Render và cửa sổ",
+  "k": "Alt+B",
+  "vi": "Làm bản xem thử chuyển động",
+  "en": "Create preview"
+ },
+ {
+  "id": "7-ren-object-manager",
+  "g": "Render và cửa sổ",
+  "k": "Shift+F1",
+  "vi": "Object Manager",
+  "en": "Object Manager"
+ },
+ {
+  "id": "7-ren-material-manager",
+  "g": "Render và cửa sổ",
+  "k": "Shift+F2",
+  "vi": "Material Manager",
+  "en": "Material Manager"
+ },
+ {
+  "id": "7-ren-node-editor",
+  "g": "Render và cửa sổ",
+  "k": "Shift+Alt+F2",
+  "vi": "Node Editor",
+  "en": "Node Editor",
+  "l": "L3.4"
+ },
+ {
+  "id": "7-ren-layer-manager",
+  "g": "Render và cửa sổ",
+  "k": "Shift+F4",
+  "vi": "Layer Manager",
+  "en": "Layer Manager"
+ },
+ {
+  "id": "7-ren-attribute-manager",
+  "g": "Render và cửa sổ",
+  "k": "Shift+F5",
+  "vi": "Attribute Manager",
+  "en": "Attribute Manager"
+ },
+ {
+  "id": "7-ren-picture-viewer",
+  "g": "Render và cửa sổ",
+  "k": "Shift+F6",
+  "vi": "Picture Viewer",
+  "en": "Picture Viewer"
+ },
+ {
+  "id": "7-ren-coordinates-manager",
+  "g": "Render và cửa sổ",
+  "k": "Shift+F7",
+  "vi": "Coordinates Manager",
+  "en": "Coordinates Manager"
+ },
+ {
+  "id": "7-ren-command-manager",
+  "g": "Render và cửa sổ",
+  "k": "Shift+F12",
+  "vi": "Bảng tra và đổi phím tắt (Command Manager)",
+  "en": "Command Manager"
+ }
+]
