@@ -277,13 +277,21 @@ def room(dd):
 fig("ptdiff")(lambda: [room(k) for k in (0, 2, 8)])
 def firef(cl):
     s = Sc(90); fl = s.m(base=(.5, .5, .5), rough=.9, spec=0); m = s.m(base=(.9, .9, .92), metal=1, rough=.12); a = s.m(base=(.8, .5, .3), rough=.7); s.cyc(fl); s.sph((-.9, .9, 0), .9, m); s.box((.95, .7, .1), .7, a, rot("y", D(20)), .06); s.cam((0, 2.2, 7), (0, .8, 0), 26); s.env(3, .1); s.light((-1.6, 2.6, 2.2), (-.5, .5, 0), .12, .12, (900, 880, 840)); s.o["cl"] = cl; return s
+def draw(s):
+    """Trả ảnh thực 0..255 của một cảnh; danh sách cảnh thì lấy trung bình (motion blur)."""
+    if isinstance(s, list): return np.mean([draw(x) for x in s], 0)
+    if hasattr(s, "f"): raw = s.f()
+    else:
+        p = subprocess.run([EXE], input=s.text().encode(), capture_output=True); assert p.returncode == 0, p.stderr[-300:]; raw = p.stdout
+    a = np.array(Image.open(io.BytesIO(raw))).astype(np.float32); return s.post(a) if hasattr(s, "post") else a
 if __name__ == "__main__":
+    sys.modules["figs"] = sys.modules["__main__"]; import figs2
     names = sys.argv[1:] or list(F)
     for n in names:
         t = time.time()
         for i, s in enumerate(F[n]()):
-            p = subprocess.run([EXE], input=s.text().encode(), capture_output=True); assert p.returncode == 0, (n, i, p.stderr[-300:])
-            im = np.array(Image.open(io.BytesIO(p.stdout)))
-            if n != 'ptspp': im = cv2.fastNlMeansDenoisingColored(im, None, 4.5, 6, 5, 15)
+            im = np.clip(draw(s) + .5, 0, 255).astype(np.uint8)
+            if n == 'denoise': im = cv2.fastNlMeansDenoisingColored(im, None, 14, 14, 5, 17) if s.den else im
+            elif n != 'ptspp' and not hasattr(s, 'f'): im = cv2.fastNlMeansDenoisingColored(im, None, 4.5, 6, 5, 15)
             Image.fromarray(im).save(OUT / f"{n}-{i}.webp", quality=82, method=6)
         print(n, i + 1, round(time.time() - t, 1), "s", flush=True)
