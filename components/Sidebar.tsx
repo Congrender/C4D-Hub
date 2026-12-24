@@ -3,9 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftClose, PanelLeftOpen, Settings } from "lucide-react";
 import type { Lang, Track } from "@/lib/types";
-import { HUB_MAIN, HUB_SUPPORT, type HubItem } from "@/lib/hub";
+import { HUB_MAIN, HUB_PROJECT, HUB_SUPPORT, type HubItem } from "@/lib/hub";
 import { t } from "@/lib/i18n";
 import { useHydrated, useStore } from "@/lib/store";
+import { useFeedback } from "@/lib/feedback";
 import { trackLessons } from "@/lib/path";
 import Icon from "./Icon";
 import ProgressBar from "./ProgressBar";
@@ -28,6 +29,8 @@ export default function Sidebar({ lang, lessons, tracks, collapsed, onNav }: { l
   const pct = mine.length ? Math.round((done / mine.length) * 100) : 0;
   const who = hydrated && profile ? WHO[profile.experience] : null;
   const onSettings = /^\/(vi|en)\/settings/.test(pathname);
+
+  const unsent = useFeedback((s) => s.notes.filter((n) => !n.sent).length);
 
   const item = (n: HubItem) => {
     const href = `/${lang}${n.path}`;
@@ -59,7 +62,8 @@ export default function Sidebar({ lang, lessons, tracks, collapsed, onNav }: { l
           className={`${base} ${active ? "bg-accent-soft font-semibold text-ink" : "text-ink/80 hover:bg-hover hover:text-ink"}`}
         >
           <Icon name={n.icon} size={20} className={`shrink-0 ${active ? "text-accent-ink" : "text-muted"}`} />
-          {collapsed ? <span className="sr-only">{label}</span> : <span className="truncate">{label}</span>}
+          {collapsed ? <span className="sr-only">{label}</span> : <span className="flex-1 truncate">{label}</span>}
+          {!collapsed && hydrated && n.id === "feedback" && unsent > 0 && <span className="rounded-sm bg-warning-soft px-1.5 font-mono text-[12px] leading-5 text-ink" title="Góp ý chưa gửi">{unsent}<span className="sr-only"> chưa gửi</span></span>}
         </Link>
       </li>
     );
@@ -81,6 +85,9 @@ export default function Sidebar({ lang, lessons, tracks, collapsed, onNav }: { l
         <p className={`mb-1 mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted ${collapsed ? "sr-only" : "px-3"}`}>{t(lang, "nav_support")}</p>
         {collapsed && <hr className="mx-2 my-3 border-line" />}
         <ul className="space-y-0.5">{HUB_SUPPORT.map(item)}</ul>
+        <p className={`mb-1 mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted ${collapsed ? "sr-only" : "px-3"}`}>{t(lang, "nav_project")}</p>
+        {collapsed && <hr className="mx-2 my-3 border-line" />}
+        <ul className="space-y-0.5">{HUB_PROJECT.map(item)}</ul>
       </nav>
       <div className={`space-y-2 border-t border-line ${collapsed ? "p-2" : "p-3"}`}>
         {collapsed ? (

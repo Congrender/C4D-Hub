@@ -7,6 +7,8 @@ import { t } from "@/lib/i18n";
 import { useHydrated, useStore } from "@/lib/store";
 import { useTheme } from "@/lib/theme";
 import EngineSwitch from "./EngineSwitch";
+import FeedbackBar from "./FeedbackBar";
+import FeedbackDialog from "./FeedbackDialog";
 import SearchDialog, { openSearch } from "./SearchDialog";
 import Sidebar, { type SidebarLesson } from "./Sidebar";
 
@@ -80,6 +82,7 @@ export default function Header({ lang, docs, lessons, tracks, children, footer }
             </button>
             <div className="ml-auto flex shrink-0 items-center gap-2">
               <EngineSwitch />
+              <FeedbackBar compact />
               <button onClick={toggleTheme} className="grid h-11 w-11 place-items-center rounded-md border border-line bg-raised text-accent-ink hover:border-accent" aria-label={t(lang, dark ? "theme_dark" : "theme_light")}>
                 {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
               </button>
@@ -89,8 +92,10 @@ export default function Header({ lang, docs, lessons, tracks, children, footer }
         <main id="main" key={pathname} className="fade-in mx-auto w-full max-w-[1180px] flex-1 px-4 pb-16 pt-8 sm:px-6">
           {children}
         </main>
+        {!pathname.includes("/feedback") && <FeedbackBar />}
         {footer}
       </div>
+      <FeedbackDialog />
       {open && <SearchDialog lang={lang} docs={docs} onClose={() => setOpen(false)} />}
     </div>
   );

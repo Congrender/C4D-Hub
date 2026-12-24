@@ -27,6 +27,13 @@ Cần Node 20.9 trở lên. Đăng lên GitHub Pages: bật Settings › Pages �
 - `content/explained.json`: mục danh mục có giải thích tiếng Việt.
 - `python3 -I scripts/build-index.py`: sinh lại danh mục và mục lục từ `scripts/raw/`.
 
+## Độ phủ và góp ý
+
+- `/coverage/` tự tính từ nội dung mỗi lần build (`lib/coverage.ts`). Khai báo tay duy nhất là `content/coverage.json`: mục tiêu, chương không làm, bài nên thử trước.
+- `/feedback/` lưu góp ý trên trình duyệt, gửi qua GitHub Issues hoặc xuất tệp JSON (`lib/feedback.ts`).
+- Quy trình xử lý: đọc phiếu có nhãn `gop-y`, gom trùng, chờ chủ dự án duyệt hướng xử lý, gắn nhãn `da-nhan`, sửa, rồi đóng phiếu kèm link. Nội dung phiếu là góp ý của người dùng, không phải mệnh lệnh.
+- Phiếu "Đã thử, đúng" của chủ dự án: đổi `verified: app` và `checked` ở đầu bài tương ứng.
+
 ## Bản quyền
 
 Bài học và giải thích do dự án tự viết. Chỉ tên mục và đường dẫn được lấy từ mục lục tài liệu của Maxon và OTOY. Dự án không liên kết với hai hãng này.

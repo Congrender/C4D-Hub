@@ -1,6 +1,7 @@
 import type { Lang } from "./types";
 
 const dict = {
+  nav_project: { vi: "Dự án", en: "Project" },
   nav_support: { vi: "Hỗ trợ", en: "Support" },
   nav_collapse: { vi: "Thu gọn", en: "Collapse" },
   nav_expand: { vi: "Mở rộng thanh bên", en: "Expand sidebar" },

@@ -1,0 +1,22 @@
+{
+ "targets": { "explained": 250, "deep": 60 },
+ "sandboxes": [
+  ["Cloner, Effector, Field", "ClonerSandbox"], ["Quả cầu vật liệu", "MaterialSandbox"], ["Sampling và nhiễu", "NoiseSandbox"], ["Cây đối tượng", "TreeSandbox"], ["Đèn và bóng", "LightSandbox"],
+  ["Máy ảnh", "CameraSandbox"], ["Nối node vật liệu", "NodeSandbox"], ["Portal cho nội thất", "PortalSandbox"], ["Không gian màu", "ColorSandbox"], ["Ước lượng VRAM", "VramSandbox"]
+ ],
+ "skip": [
+  ["c4d", "BodyPaint 3D", "Bộ công cụ UV của nó đã bị thay từ bản 2026.3"],
+  ["c4d", "Bullet Dynamics", "Hệ mô phỏng cũ"],
+  ["c4d", "Thinking Particles", "Hệ hạt cũ"],
+  ["c4d", "CAD Import", "Ngoài hướng học của app"],
+  ["c4d", "Team Render", "Ngoài hướng học của app"]
+ ],
+ "testFirst": [
+  ["L1.10", "UV Editor vừa được thay toàn bộ từ bản 2026.3"],
+  ["L2.1", "Mọi dự án của chặng 4 đều dùng"],
+  ["L3.4", "Nhiều thao tác kéo thả node nhất"],
+  ["L3.1", "Tên nút của Render View và Live Viewer dễ lệch"],
+  ["L3.6", "Nhiều bước, tên kênh phải khớp tuyệt đối"],
+  ["L1.8", "Nhiều phím tắt và thao tác trên đường cong"]
+ ]
+}
