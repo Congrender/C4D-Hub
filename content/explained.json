@@ -194,7 +194,8 @@
   "lessons": [
    "L1.6",
    "L2.2",
-   "L3.3"
+   "L3.3",
+   "L3.5"
   ],
   "name": "Standard Material"
  },
@@ -262,7 +263,8 @@
   "lessons": [
    "L1.6",
    "L2.2",
-   "L3.3"
+   "L3.3",
+   "L3.5"
   ],
   "name": "Universal Material"
  },
@@ -449,7 +451,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L2.3"
+   "L2.3",
+   "L3.8"
   ]
  },
  {
@@ -486,7 +489,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L2.3"
+   "L2.3",
+   "L3.8"
   ]
  },
  {
@@ -518,7 +522,8 @@
   ],
   "pair": "",
   "lessons": [
-   "L2.3"
+   "L2.3",
+   "L3.8"
   ]
  },
  {
@@ -1366,6 +1371,561 @@
   "pair": "",
   "lessons": [
    "L3.4"
+  ]
+ },
+ {
+  "id": "oc-specular-material",
+  "name": "Specular Material",
+  "what": "Vật liệu trong suốt của Octane: kính, nước, đá quý.",
+  "when": [
+   "Mọi thứ nhìn xuyên qua được."
+  ],
+  "params": [
+   [
+    "Index",
+    "Độ bẻ sáng. Nước 1.33, thủy tinh 1.5."
+   ],
+   [
+    "Medium",
+    "Bật để thêm màu hoặc tán xạ bên trong."
+   ],
+   [
+    "Fake Shadows",
+    "Cho ánh sáng xuyên qua bóng của kính. Nhanh, nhưng không có caustics thật."
+   ],
+   [
+    "Priority",
+    "Thứ tự ưu tiên khi hai chất trong suốt lồng nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bóng của kính đen đặc",
+    "Bật Fake Shadows, hoặc dùng Photon Tracing với Allow Caustics."
+   ],
+   [
+    "Nước trong ly hiện viền lạ",
+    "Đặt Priority khác nhau cho ly và nước."
+   ]
+  ],
+  "related": [
+   "oc-absorption-medium",
+   "oc-random-walk-medium",
+   "oc-photon-tracing"
+  ],
+  "pair": "rs-standard-material",
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "oc-absorption-medium",
+  "name": "Absorption Medium",
+  "what": "Làm ánh sáng mất màu khi đi qua vật.",
+  "when": [
+   "Kính màu, rượu, nước biển."
+  ],
+  "params": [
+   [
+    "Absorption",
+    "Màu bị hút đi, nên kết quả ra màu ngược lại."
+   ],
+   [
+    "Density",
+    "Càng cao thì màu càng đậm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ra màu ngược với màu đã chọn",
+    "Đúng nguyên lý. Chọn màu bù, hoặc bật tùy chọn đảo nếu có."
+   ]
+  ],
+  "related": [
+   "oc-specular-material",
+   "oc-scattering-medium"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "oc-scattering-medium",
+  "name": "Scattering Medium",
+  "what": "Làm ánh sáng tản ra khi đi qua vật, dùng cùng absorption.",
+  "when": [
+   "Sáp, sữa, lá cây."
+  ],
+  "params": [
+   [
+    "Scattering",
+    "Cao thì tản ngay khi vừa vào."
+   ],
+   [
+    "Phase",
+    "Số dương đi tiếp tới trước, số âm bật ngược lại."
+   ]
+  ],
+  "pitfalls": [],
+  "related": [
+   "oc-random-walk-medium",
+   "oc-absorption-medium"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "oc-random-walk-medium",
+  "name": "Random Walk Medium",
+  "what": "Kiểu tán xạ dưới bề mặt giống thật nhất của Octane.",
+  "when": [
+   "Da, sáp, ngọc bích, thức ăn."
+  ],
+  "params": [
+   [
+    "Albedo",
+    "Màu bạn muốn nhìn thấy."
+   ],
+   [
+    "Radius",
+    "Mỗi màu đi được bao xa. Da thì đỏ đi xa nhất."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy tán xạ",
+    "Đặt Transmission của vật liệu là trắng hoàn toàn, và kiểm tra vật có kín không."
+   ]
+  ],
+  "related": [
+   "oc-scattering-medium",
+   "oc-universal-material"
+  ],
+  "pair": "rs-standard-material",
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "rs-standard-volume-shader",
+  "name": "Standard Volume Shader",
+  "what": "Vật liệu cho khói, mây, lửa của Redshift.",
+  "when": [
+   "Pyro của Cinema 4D.",
+   "File VDB nạp qua Volume Object."
+  ],
+  "params": [
+   [
+    "Volume Channel",
+    "Tên kênh độ đặc, thường là density."
+   ],
+   [
+    "Emission Channel",
+    "Tên kênh phát sáng, thường là temperature."
+   ],
+   [
+    "Transparency",
+    "Chỉnh dày mỏng mà không ảnh hưởng thứ khác."
+   ],
+   [
+    "Anisotropy",
+    "Số dương hợp với mây, 0 hợp với khói."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render ra khoảng trống",
+    "Tên kênh phải khớp với tên trong file."
+   ],
+   [
+    "Mây tối",
+    "Tăng Volume Trace Depth trong Render Settings."
+   ]
+  ],
+  "related": [
+   "rs-volume-object",
+   "c4d-pyro-output"
+  ],
+  "pair": "oc-standard-volume-medium",
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "rs-volume-object",
+  "name": "Volume Object",
+  "what": "Đối tượng nạp file VDB vào Redshift.",
+  "when": [
+   "Khói, mây từ phần mềm khác."
+  ],
+  "params": [
+   [
+    "Information",
+    "Liệt kê tên các kênh có trong file."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khói vuông vức từng ô",
+    "Độ phân giải mô phỏng thấp. Phải mô phỏng lại dày hơn."
+   ]
+  ],
+  "related": [
+   "rs-standard-volume-shader"
+  ],
+  "pair": "oc-creating-loading-volumetrics",
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "rs-volumetric-scattering-and-fog",
+  "name": "Volumetric Scattering And Fog",
+  "what": "Sương phủ cả cảnh và tia sáng nhìn thấy trong không khí.",
+  "when": [
+   "Tia nắng qua cửa sổ.",
+   "Cảnh rộng cần cảm giác xa."
+  ],
+  "params": [
+   [
+    "Scattering",
+    "Mỗi mét tản bao nhiêu lần. Bắt đầu thật nhỏ."
+   ],
+   [
+    "Viewing Distance",
+    "Nhìn được bao xa trong sương, tính bằng mét."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả khung hình trắng xóa",
+    "Giảm mạnh Scattering."
+   ]
+  ],
+  "related": [
+   "rs-physical-light",
+   "rs-dome-light"
+  ],
+  "pair": "oc-analytic-fog",
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "oc-analytic-fog",
+  "name": "Analytic Fog",
+  "what": "Sương thêm nhanh sau khi render xong.",
+  "when": [
+   "Cần cảm giác xa mà không muốn render lâu."
+  ],
+  "params": [
+   [
+    "Fog Extinction Distance",
+    "Khoảng cách mà sương che kín."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhìn qua kính không thấy sương",
+    "Đây là hiệu ứng hậu kỳ. Cần thật thì dùng Fog Volume."
+   ]
+  ],
+  "related": [
+   "oc-creating-loading-volumetrics"
+  ],
+  "pair": "rs-volumetric-scattering-and-fog",
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "oc-standard-volume-medium",
+  "name": "Standard Volume Medium",
+  "what": "Vật liệu cho khói, mây, lửa của Octane.",
+  "when": [
+   "Pyro của Cinema 4D, file VDB, hoặc lưới đổi thành volume."
+  ],
+  "params": [
+   [
+    "Density Channel",
+    "Tên kênh độ đặc."
+   ],
+   [
+    "Volume Step Percent",
+    "Cỡ bước theo cỡ voxel. Nhỏ thì mịn mà chậm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khói vỡ thành mảng",
+    "Giảm Volume Step Percent."
+   ]
+  ],
+  "related": [
+   "oc-creating-loading-volumetrics",
+   "c4d-pyro-output"
+  ],
+  "pair": "rs-standard-volume-shader",
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "oc-creating-loading-volumetrics",
+  "name": "Creating/Loading Volumetrics",
+  "what": "Tạo Fog Volume hoặc nạp file VDB trong Octane.",
+  "when": [
+   "Sương trong một vùng, khói từ phần mềm khác."
+  ],
+  "params": [],
+  "pitfalls": [],
+  "related": [
+   "oc-standard-volume-medium"
+  ],
+  "pair": "rs-volume-object",
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "c4d-pyro-output",
+  "name": "Pyro Output",
+  "what": "Đối tượng chứa kết quả mô phỏng khói lửa Pyro.",
+  "when": [
+   "Gán vật liệu volume, cache mô phỏng."
+  ],
+  "params": [],
+  "pitfalls": [
+   [
+    "Khói nhảy khi tua timeline",
+    "Mô phỏng phải chạy từ đầu. Hãy cache trước khi chỉnh đèn."
+   ]
+  ],
+  "related": [
+   "c4d-pyro-simulation-introduction",
+   "rs-standard-volume-shader",
+   "oc-standard-volume-medium"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "rs-integrated-aovs",
+  "name": "Integrated AOVs",
+  "what": "Các lớp ánh sáng và lớp tiện ích có sẵn của Redshift.",
+  "when": [
+   "Chỉnh riêng phản chiếu, khúc xạ, tán xạ ở hậu kỳ."
+  ],
+  "params": [
+   [
+    "Specular Lighting",
+    "Chỉ phản chiếu của đèn."
+   ],
+   [
+    "Reflections",
+    "Phản chiếu của vật khác và môi trường."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cộng các lớp ra ảnh sai khi có sương",
+    "Nhân với Volume Fog Tint trước, rồi mới cộng hai lớp volume còn lại."
+   ]
+  ],
+  "related": [
+   "rs-light-group-aovs",
+   "rs-cryptomatte"
+  ],
+  "pair": "oc-render-aovs",
+  "lessons": [
+   "L3.7"
+  ]
+ },
+ {
+  "id": "rs-light-group-aovs",
+  "name": "Light Group AOVs",
+  "what": "Tách ảnh theo từng đèn hoặc nhóm đèn.",
+  "when": [
+   "Khách hay đổi ý về ánh sáng."
+  ],
+  "params": [
+   [
+    "AOV Light Group",
+    "Tên nhóm, đặt trên từng đèn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ánh sáng rơi vào nhóm other",
+    "GI kiểu điểm và caustics không tách theo đèn được. Dùng Brute Force."
+   ]
+  ],
+  "related": [
+   "rs-integrated-aovs",
+   "rs-physical-light"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.7"
+  ]
+ },
+ {
+  "id": "rs-cryptomatte",
+  "name": "Cryptomatte",
+  "what": "Mặt nạ tự động cho từng vật hoặc từng vật liệu.",
+  "when": [
+   "Đổi màu một vật ở hậu kỳ."
+  ],
+  "params": [
+   [
+    "ID Type",
+    "Tách theo tên vật, tên vật liệu, hoặc Object ID."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "File mở được nhưng không tách được",
+    "Phải xuất bằng Direct Output, không dùng Multi-Pass."
+   ]
+  ],
+  "related": [
+   "rs-integrated-aovs"
+  ],
+  "pair": "oc-cryptomatte",
+  "lessons": [
+   "L3.7"
+  ]
+ },
+ {
+  "id": "oc-render-aovs",
+  "name": "Render AOVs",
+  "what": "Các lớp ánh sáng và lớp tiện ích của Octane.",
+  "when": [
+   "Chỉnh riêng phản chiếu, tán xạ, từng đèn ở hậu kỳ."
+  ],
+  "params": [
+   [
+    "Diffuse Direct, Diffuse Indirect",
+    "Sáng trực tiếp và sáng nảy."
+   ],
+   [
+    "Light AOV",
+    "Phần sáng của một đèn."
+   ]
+  ],
+  "pitfalls": [],
+  "related": [
+   "oc-render-aov-manager",
+   "oc-cryptomatte"
+  ],
+  "pair": "rs-integrated-aovs",
+  "lessons": [
+   "L3.7"
+  ]
+ },
+ {
+  "id": "oc-render-aov-manager",
+  "name": "Render AOV Manager",
+  "what": "Bảng chọn lớp nào sẽ được xuất.",
+  "when": [
+   "Mỗi lần thiết lập xuất nhiều lớp."
+  ],
+  "params": [
+   [
+    "Presets",
+    "Lưu sẵn bộ lớp hay dùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thiếu lớp trong file",
+    "Lớp phải nằm trong danh sách Active."
+   ]
+  ],
+  "related": [
+   "oc-render-aovs"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.7"
+  ]
+ },
+ {
+  "id": "oc-cryptomatte",
+  "name": "Cryptomatte",
+  "what": "Mặt nạ tự động cho từng vật hoặc từng vật liệu.",
+  "when": [
+   "Đổi màu một vật ở hậu kỳ."
+  ],
+  "params": [],
+  "pitfalls": [
+   [
+    "Không tách được vật",
+    "Vật cần có Octane Object Tag, và file phải là EXR lưu từ Render AOV Manager."
+   ]
+  ],
+  "related": [
+   "oc-render-aov-manager"
+  ],
+  "pair": "rs-cryptomatte",
+  "lessons": [
+   "L3.7"
+  ]
+ },
+ {
+  "id": "oc-direct-lighting",
+  "name": "Direct Lighting",
+  "what": "Kernel nhanh của Octane, không hoàn toàn theo vật lý.",
+  "when": [
+   "Motion graphics, bản xem thử, đoạn phim dài."
+  ],
+  "params": [
+   [
+    "GI Mode",
+    "GI_DIFFUSE cho kết quả gần thật nhất trong kernel này."
+   ],
+   [
+    "Max Samples",
+    "Tài liệu gợi ý 500 đến 1000 cho phần lớn cảnh."
+   ]
+  ],
+  "pitfalls": [],
+  "related": [
+   "oc-path-tracing",
+   "oc-photon-tracing"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "oc-photon-tracing",
+  "name": "Photon Tracing",
+  "what": "Kernel của Octane cho caustics và đèn nhỏ.",
+  "when": [
+   "Ly nước, trang sức, ánh sáng xuyên kính."
+  ],
+  "params": [],
+  "pitfalls": [
+   [
+    "Bật rồi mà không có caustics",
+    "Bật Allow Caustics trong vật liệu và tắt Fake Shadows."
+   ]
+  ],
+  "related": [
+   "oc-path-tracing",
+   "oc-specular-material"
+  ],
+  "pair": "",
+  "lessons": [
+   "L3.5",
+   "L3.8"
   ]
  }
 ]

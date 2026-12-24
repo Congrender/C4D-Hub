@@ -558,12 +558,20 @@
     "title": "Standard Material"
    },
    {
+    "path": "rs:html/Caustics+-+Advanced.html",
+    "title": "Caustics - Production"
+   },
+   {
     "path": "oc:SpecularMaterial.html",
     "title": "Specular Material"
    },
    {
     "path": "oc:WhatareMediums.html",
     "title": "What are Mediums?"
+   },
+   {
+    "path": "oc:RandomWalkMedium.html",
+    "title": "Random Walk Medium"
    }
   ]
  },
@@ -578,12 +586,28 @@
   "tags": [],
   "sources": [
    {
+    "path": "rs:html/Material+Standard+Volume.html",
+    "title": "Standard Volume"
+   },
+   {
     "path": "rs:html/Volume+Object.html",
     "title": "Volume Object"
    },
    {
+    "path": "rs:html/Volumetric+Scattering+And+Fog.html",
+    "title": "Volumetric Scattering And Fog"
+   },
+   {
+    "path": "oc:StandardVolumeMedium.html",
+    "title": "Standard Volume Medium"
+   },
+   {
     "path": "oc:VolumeObjects.html",
     "title": "Volume Objects"
+   },
+   {
+    "path": "c4d:html/OPYRO.html",
+    "title": "Pyro Output"
    }
   ]
  },
@@ -602,8 +626,24 @@
     "title": "Intro to AOVs"
    },
    {
-    "path": "oc:AOVsandComposites.html",
-    "title": "AOVs and Composites"
+    "path": "rs:html/Integrated+AOVs.html",
+    "title": "Integrated AOVs"
+   },
+   {
+    "path": "rs:html/Cryptomatte.html",
+    "title": "Cryptomatte"
+   },
+   {
+    "path": "oc:RenderAOVManager.html",
+    "title": "Render AOV Manager"
+   },
+   {
+    "path": "oc:AOVClassifications.html",
+    "title": "AOV Classifications"
+   },
+   {
+    "path": "oc:Cryptomatte.html",
+    "title": "Cryptomatte (Octane)"
    }
   ]
  },
@@ -618,12 +658,24 @@
   "tags": [],
   "sources": [
    {
+    "path": "rs:html/Sampling+-+Advanced.html",
+    "title": "Sampling - Production"
+   },
+   {
     "path": "rs:html/Dealing+with+Out-Of-VRAM+situations.html",
     "title": "Dealing with Out-Of-VRAM situations"
    },
    {
     "path": "oc:OctaneSceneOptimization.html",
     "title": "Octane Scene Optimization"
+   },
+   {
+    "path": "oc:MaterialsandVRAM.html",
+    "title": "Materials and VRAM"
+   },
+   {
+    "path": "oc:PathTracing.html",
+    "title": "Path Tracing"
    }
   ]
  },

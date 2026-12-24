@@ -1,0 +1,91 @@
+---
+title: "Tối ưu: nhanh hơn, ít VRAM hơn"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Biết cảnh nặng vì đâu, cắt đúng chỗ, và rút thời gian render mà mắt không nhận ra khác biệt.
+
+## Xem
+
+Cảnh rừng này cần nhiều bộ nhớ hơn card 8 GB. Tìm cách đưa nó vào vừa, bắt đầu từ mảng màu dài nhất.
+
+<VramSandbox />
+
+## Hiểu
+
+Có hai loại chậm, và cách chữa khác hẳn nhau:
+
+| Dấu hiệu | Nguyên nhân | Cách chữa |
+| --- | --- | --- |
+| Báo hết VRAM, hoặc bỗng chậm gấp nhiều lần | **Bộ nhớ** tràn | Instance, giảm texture, tắt chương trình khác |
+| Chạy đều nhưng ảnh lâu sạch | **Quá nhiều mẫu** | Chỉnh ngưỡng nhiễu, denoise, sửa đèn |
+
+**Instance là món hời lớn nhất.** Bản sao thường lưu lại toàn bộ lưới. Instance chỉ lưu “đặt cái này ở đây”, nên 1.000 cây tốn gần bằng một cây.
+
+**Texture lớn gấp đôi thì nặng gấp bốn.** Ảnh 8K tốn bằng bốn ảnh 4K. Vật chỉ cao 200 pixel trên hình thì ảnh 1K đã dư.
+
+**Out-of-core** là khi renderer mượn RAM của máy vì VRAM đã đầy. Ảnh vẫn ra, nhưng chậm hơn nhiều. Đó là phao cứu sinh, không phải cách làm việc hằng ngày.
+
+**Thứ tự tối ưu nên theo:** đo trước, cắt thứ lớn nhất, đo lại. Đừng hạ chất lượng khắp nơi cùng lúc, vì bạn sẽ không biết cái nào có tác dụng.
+
+## Làm thử
+
+1. Với **Cloner**, đổi chế độ Instance sang **Render Instance**.
+2. Tìm vật ở xa đang dùng ảnh 4K hoặc 8K, thay bằng ảnh nhỏ hơn.
+3. Đóng trình duyệt và phần mềm 3D khác trước khi render ảnh cuối.
+
+<Engine name="redshift">
+
+4. Giữ **Automatic Sampling** bật. Khi đó chỉ còn một núm chỉnh chất lượng là **Threshold**. Mặc định 0.01 dùng được cho nhiều cảnh; ảnh cuối có thể hạ xuống khoảng 0.003.
+5. Theo ví dụ trong tài liệu, hạ Threshold từ 0.01 xuống 0.001 làm thời gian render dài gần bảy lần. Hãy thử từng nấc và dừng khi mắt không còn thấy khác.
+6. Ảnh cuối dùng chế độ **Bucket**. Progressive dành cho xem nhanh và bỏ qua một số tính năng.
+7. Bật **Show Samples** trong Render View. Chỗ trắng là chỗ tốn mẫu nhất, thường là đèn nhỏ quá sáng hoặc phản chiếu mờ.
+8. Redshift tự chuyển Cloner thành instance khi có thể. Đèn và volume thì vẫn là bản sao đầy đủ.
+
+</Engine>
+
+<Engine name="octane">
+
+4. Xem ô **VRAM** ở góc dưới Live Viewer: đang dùng, còn trống, và tổng.
+5. Chọn đúng kernel. **Direct Lighting** nhanh, hợp với motion graphics. **Path Tracing** đẹp và thật hơn. **Photon Tracing** cho caustics.
+6. Ảnh đen trắng: đặt Type là **Float**, bớt được khoảng hai phần ba bộ nhớ.
+7. Nhiều vật dùng chung một vật liệu thì gán cùng một cái, đừng nhân bản vật liệu. Lệnh **Remove Duplicated Materials** dọn giúp bạn.
+8. Làm mịn lưới bằng **Octane Object Tag** thay vì Subdivision Surface, để lưới gửi sang card nhẹ hơn.
+9. Đốm sáng lẻ tẻ: hạ **GI Clamp**, hoặc chỉnh **Hot Pixel Removal** ở Camera Imager.
+
+</Engine>
+
+<Callout type="tip" title="Tính trước thời gian cả đoạn phim">
+Render ba khung: đầu, giữa, cuối. Lấy trung bình rồi nhân với số khung hình. Một khung 2 phút, đoạn 10 giây ở 30 khung mỗi giây sẽ mất 10 tiếng.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Cảnh có 2.000 viên đá giống nhau và báo hết VRAM. Làm gì trước?
+<Option id="a">Chuyển sang Render Instance</Option>
+<Option id="b">Giảm độ phân giải ảnh render</Option>
+<Option id="c">Hạ số mẫu</Option>
+</Question>
+<Question kind="choice" answer="b">
+Đổi toàn bộ texture từ 4K xuống 2K. Bộ nhớ dành cho texture còn khoảng bao nhiêu?
+<Option id="a">Một nửa</Option>
+<Option id="b">Một phần tư</Option>
+<Option id="c">Ba phần tư</Option>
+</Question>
+<Question kind="choice" answer="c">
+VRAM còn trống nhiều nhưng mỗi khung vẫn lâu vì vùng bóng nhiều hạt. Hướng nào đúng?
+<Option id="a">Giảm texture</Option>
+<Option id="b">Xóa bớt vật ở xa</Option>
+<Option id="c">Chỉnh ngưỡng nhiễu, denoise, hoặc sửa đèn gây hạt</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

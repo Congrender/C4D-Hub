@@ -1,0 +1,95 @@
+---
+title: "Khói, lửa và volume"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Render được mây, khói, lửa và sương. Biết chỉnh gì để đẹp, và biết thông số nào làm render chậm.
+
+## Xem
+
+Chọn **Mây**, rồi đổi đèn sang **Phía sau**. Sau đó kéo thanh cỡ bước lên thật cao để thấy khói vỡ ra.
+
+<VolumeSandbox />
+
+## Hiểu
+
+Vật cứng có bề mặt để tính sáng. Khói thì không. Renderer phải **đi từng bước** qua khối khói, mỗi bước hỏi ba câu: ở đây đặc bao nhiêu, có bao nhiêu sáng tới, và nó có tự phát sáng không.
+
+| Tham số | Tác dụng | Giá trị quen thuộc |
+| --- | --- | --- |
+| **Density** | Đặc hay loãng | Sương rất thấp, khói đặc thì cao |
+| **Tán xạ** | Trắng thì sáng, đen thì tối | Mây gần trắng, khói cháy xám đậm |
+| **Hướng tán xạ** | Dương: sáng đi tiếp tới trước | Mây dương, khói khoảng 0 |
+| **Phát sáng** | Lửa, tia chớp | Lấy từ nhiệt độ |
+| **Cỡ bước** | Ngắn thì mịn mà chậm | Bắt đầu dài, rút ngắn dần |
+
+**Lưới voxel.** Khói mô phỏng được lưu thành ô nhỏ ba chiều, thường trong file **VDB**. Mỗi file có nhiều **kênh** mang tên riêng: `density` cho khói, `temperature` cho lửa, `velocity` cho motion blur. Gõ sai tên kênh thì render ra khoảng trống, và không có thông báo lỗi nào.
+
+**Vì sao mây trắng mà khói đen?** Giọt nước gần như không hút sáng, nên ánh sáng nảy hàng chục lần trong mây rồi mới ra. Muội than hút gần hết ngay lần đầu.
+
+<Callout type="tip" title="Đèn quan trọng hơn thông số">
+Khói chiếu thẳng từ phía máy ảnh trông như bông gòn phẳng. Dời đèn sang bên hoặc ra sau, khối khói hiện ngay ra chiều sâu.
+</Callout>
+
+## Làm thử
+
+**Khói từ Pyro của Cinema 4D**
+
+1. Chọn một vật và gán tag **Pyro Emitter** từ menu Simulate. Cinema 4D tự tạo đối tượng **Pyro Output**.
+2. Bấm Play để mô phỏng chạy từ khung đầu.
+
+<Engine name="redshift">
+
+3. Tạo vật liệu **Standard Volume** và gán thẳng vào **Pyro Output**. Không cần xuất VDB.
+4. Kiểm tra tên kênh: `density` ở Volume Channel, `temperature` ở Emission Channel.
+5. Muốn mỏng hoặc dày hơn, chỉnh **Transparency** trước khi đụng tới Density. Transparency chỉ đổi độ dày nhìn thấy, còn Density kéo theo mọi thứ khác.
+6. Mây tối và xám xịt? Tăng **Volume Trace Depth** trong Render Settings. Thông số này cần GI kiểu **Brute Force**.
+7. Khói từ file ngoài: tạo **Redshift Volume Object** và nạp VDB. Tên các kênh có trong mục Information.
+8. Sương phủ cả cảnh: tạo **Redshift Environment**. Bắt đầu với **Scattering** rất nhỏ, vì cả khung hình dễ trắng xóa.
+
+</Engine>
+
+<Engine name="octane">
+
+3. Dùng node **Standard Volume Medium**. Nó đọc được cả dữ liệu Pyro lẫn VDB. Chọn kênh `density` cho khói và `temperature` cho lửa.
+4. Khói từ file ngoài: trong Live Viewer, mở **Objects** và thêm **Octane VDB Volume**. Thông số nằm ở thẻ **Medium**.
+5. Bắt đầu với Density thấp và **Volume Step** dài, rồi chỉnh dần. Hai số này ảnh hưởng thời gian render nhiều nhất.
+6. Lửa không ra màu thật? Tắt **Normalize** trong node Blackbody Emission.
+7. Sương trong một vùng: thêm **Octane Fog Volume**. Sương nhanh cho cả cảnh: dùng **Analytic Fog**, nhưng nó không hiện khi nhìn qua kính và không có motion blur.
+
+</Engine>
+
+<Callout type="warning" title="Mô phỏng nhảy lung tung khi tua timeline?">
+Khói tính theo từng khung, nên phải chạy từ đầu. Trước khi chỉnh đèn và vật liệu, hãy cache mô phỏng lại để khung nào cũng cố định.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Bạn nạp VDB, gán vật liệu volume, nhưng render ra khoảng trống. Nghi ngờ gì đầu tiên?
+<Option id="a">Đèn quá mạnh</Option>
+<Option id="b">Tên kênh gõ không khớp với tên trong file</Option>
+<Option id="c">Thiếu UV</Option>
+</Question>
+<Question kind="choice" answer="a">
+Khói hiện thành từng mảng thô, mất chi tiết. Chỉnh gì?
+<Option id="a">Rút ngắn cỡ bước</Option>
+<Option id="b">Tăng Density</Option>
+<Option id="c">Đổi màu tán xạ sang trắng</Option>
+</Question>
+<Question kind="choice" answer="c">
+Mây của bạn xám và nặng nề dù màu tán xạ đã trắng. Cách nào hợp lý nhất?
+<Option id="a">Tăng độ mạnh của đèn gấp mười</Option>
+<Option id="b">Tăng Emission</Option>
+<Option id="c">Cho ánh sáng nảy nhiều lần hơn bên trong volume</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

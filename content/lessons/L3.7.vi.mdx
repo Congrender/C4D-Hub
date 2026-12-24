@@ -1,0 +1,94 @@
+---
+title: "AOV: tách lớp để hậu kỳ"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Xuất ảnh thành nhiều lớp để sửa màu, sửa đèn, tách vật mà không phải render lại. Biết chọn đúng vài lớp thay vì bật tất cả.
+
+## Xem
+
+Bấm con mắt để xem từng lớp. Sau đó tăng **Specular** hoặc **Reflections**, rồi thử tắt **Đèn phụ**.
+
+<AovSandbox />
+
+## Hiểu
+
+Renderer vốn đã tính riêng từng loại ánh sáng rồi mới cộng lại. **AOV** chỉ là bảo nó lưu các phần đó ra. Vì vậy các lớp ánh sáng **cộng** với nhau sẽ ra lại ảnh gốc.
+
+Có ba nhóm, dùng cho ba việc khác nhau:
+
+| Nhóm | Dùng để | Ví dụ |
+| --- | --- | --- |
+| **Lớp ánh sáng** | Chỉnh loại sáng: giảm phản chiếu, tăng tán xạ | Diffuse, GI, Reflection, Refraction, SSS, Emission |
+| **Theo từng đèn** | Đổi độ mạnh, màu của một đèn | Light Group, Light AOV |
+| **Lớp tiện ích** | Mặt nạ, độ sâu, chuyển động | Cryptomatte, Depth, Motion Vectors |
+
+**Lớp tiện ích không phải để cộng.** Depth và Cryptomatte là số liệu. Cộng chúng vào ảnh là sai.
+
+**Nên bật những gì?** Người mới chỉ cần: ảnh Beauty, **Cryptomatte**, và **light group** nếu cảnh có từ hai đèn trở lên. Bộ này xử lý được phần lớn yêu cầu sửa của khách. Lớp ánh sáng chi tiết chỉ bật khi bạn thật sự sẽ dùng.
+
+<Callout type="warning" title="Lưu EXR, không lưu PNG">
+Ảnh PNG cắt mọi giá trị sáng quá 1, nên cộng lại sẽ sai. Hãy lưu **OpenEXR** 16 bit, và không ghi view transform vào file. Riêng Cryptomatte và Depth nên dùng 32 bit.
+</Callout>
+
+## Làm thử
+
+Dùng cảnh sản phẩm có hai đèn ở bài 2.1.
+
+<Engine name="redshift">
+
+1. Đặt tên nhóm cho từng đèn: chọn đèn, tìm **Light Group › AOV Light Group**, gõ `key` và `fill`.
+2. Mở **AOV Manager** trong phần AOV của Render Settings.
+3. Bấm đúp **Beauty** và **Cryptomatte** để thêm vào danh sách. Ở Beauty, bật xuất theo tất cả light group.
+4. Với Cryptomatte, dùng **Direct Output**. Kiểu Multi-Pass tạo ra ảnh trông đúng nhưng không dùng được.
+5. Mở Redshift Render View và chọn từng AOV ở menu thả xuống để kiểm tra trước khi render.
+6. Muốn ghép từ các lớp ánh sáng, cộng: Diffuse Lighting, Global Illumination, Specular Lighting, Reflections, Refractions, Subsurface Scatter, Caustics và Emission.
+7. Cảnh có sương hoặc khói: **nhân** kết quả với Volume Fog Tint trước, rồi mới **cộng** Volume Lighting và Volume Fog Emission.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Mở Render Settings, vào **Octane Renderer › Render AOV Manager**.
+2. Bấm đúp vào AOV để đưa sang cột **Active**. Lớp không nằm trong cột này sẽ không được xuất.
+3. Thêm **Cryptomatte** với kiểu Material Node Name hoặc Object Node. Các vật cần tách nên có **Octane Object Tag**.
+4. Thêm **Light AOV** cho từng đèn, và gán Light Pass ID tương ứng cho đèn.
+5. Đặt định dạng là **EXR** và lưu bằng đường dẫn trong Render AOV Manager, không lưu bằng phần Save của Cinema 4D.
+6. Octane còn có **Output AOV**: ghép và chỉnh màu ngay trong Live Viewer như các layer của Photoshop.
+
+</Engine>
+
+<Callout type="tip" title="Tổng các lớp lệch nhẹ so với Beauty?">
+Hay gặp ở chỗ rất sáng, vì renderer cắt độ sáng của Beauty và của từng lớp theo cách khác nhau. Nâng mức giới hạn này lên, hoặc chấp nhận nếu mắt thường không thấy.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Khách muốn đèn viền xanh dịu đi một nửa. Bạn đã xuất light group. Làm gì?
+<Option id="a">Render lại với đèn yếu hơn</Option>
+<Option id="b">Giảm lớp của đèn đó trong phần mềm ghép</Option>
+<Option id="c">Giảm lớp Reflection</Option>
+</Question>
+<Question kind="choice" answer="a">
+Muốn đổi màu riêng chiếc nắp chai ở hậu kỳ, cần lớp nào?
+<Option id="a">Cryptomatte</Option>
+<Option id="b">Depth</Option>
+<Option id="c">Global Illumination</Option>
+</Question>
+<Question kind="choice" answer="c">
+Bạn cộng tất cả các lớp, kể cả Depth, và ảnh trắng xóa. Vì sao?
+<Option id="a">Thiếu lớp Emission</Option>
+<Option id="b">Depth phải cộng hai lần</Option>
+<Option id="c">Depth là số liệu khoảng cách, không phải ánh sáng</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

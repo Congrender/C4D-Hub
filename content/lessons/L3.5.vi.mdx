@@ -1,0 +1,97 @@
+---
+title: "Kính, chất lỏng và tán xạ dưới bề mặt"
+verified: docs
+checked: "2026-12-24"
+prerequisites: []
+---
+
+## Mục tiêu
+
+Dựng được kính, chất lỏng có màu, và chất liệu như da hay sáp. Hiểu vì sao cùng một vật liệu mà vật lớn và vật nhỏ trông khác nhau.
+
+## Xem
+
+Ba quả cầu dùng chung một vật liệu. Bấm **Mật ong**, rồi kéo thanh độ sâu. Sau đó chuyển sang **Tán xạ dưới bề mặt**.
+
+<GlassSandbox />
+
+## Hiểu
+
+Ánh sáng gặp vật trong suốt sẽ làm ba việc:
+
+| Việc | Tham số | Ví dụ |
+| --- | --- | --- |
+| **Bẻ gập** khi đi vào | IOR | Nước 1.33, thủy tinh 1.5, kim cương 2.4 |
+| **Mất màu** trên đường đi | Màu và độ sâu | Rượu vang, mật ong, nước biển |
+| **Đi lang thang** rồi thoát ra chỗ khác | Tán xạ | Da, sáp, sữa, ngọc bích |
+
+**Độ sâu tính bằng cm thật.** Một ly nước trà nhìn từ mép thì nhạt, nhìn xuyên giữa ly thì đậm. Vì vậy vật phải dựng đúng kích thước. Chai cao 2 mét sẽ có màu đậm gần như đen, dù thông số giống hệt chai thật.
+
+**Da đỏ ở vùng tối vì màu đỏ đi xa nhất.** Tham số **Radius** cho từng màu một quãng đường riêng. Đặt đỏ cao, lục và lam thấp là ra cảm giác da thịt. **Scale** nhân cả ba lên.
+
+<Callout type="warning" title="Kính cần bề dày thật">
+Dựng ly bằng một lớp mặt mỏng thì ánh sáng vào mà không bao giờ ra đúng cách. Hãy dùng **Thicken** hoặc dựng cả mặt trong lẫn mặt ngoài. Riêng bong bóng xà phòng hay cửa kính mỏng thì bật **Thin Walled** (Redshift) hoặc **Thin Wall** (Octane).
+</Callout>
+
+## Làm thử
+
+**Ly nước trà**
+
+<Engine name="redshift">
+
+1. Tạo **Standard Material**. Đặt **Transmission Weight** là 1, Metalness 0, Reflection Roughness 0, IOR 1.5. Đây là kính trong.
+2. Cho nước, tạo vật liệu thứ hai với IOR 1.33. Đặt **Transmission Color** màu hổ phách.
+3. Tăng **Depth** từ 0 lên khoảng 4 cm. Bằng 0 thì mọi chỗ cùng một màu; lớn hơn 0 thì chỗ dày mới đậm.
+4. Muốn nước cam hay sữa loãng, tăng **Scatter Color** từ đen lên xám. Phần này chỉ chạy khi Depth lớn hơn 0.
+5. Đốm sáng xuyên qua ly xuống bàn gọi là **caustics**, bật ở **Global Caustics**. Ảnh sẽ lâu và nhiều hạt hơn, nên chỉ bật khi cần.
+
+**Nến hoặc da**
+
+6. Tạo Standard Material mới. Đặt **Subsurface Weight** là 1 và chọn **Subsurface Color**.
+7. Đặt **Radius** thiên về đỏ. Chỉnh **Scale** theo cm: da người dưới 1, nến khoảng vài cm.
+8. Đặt một đèn phía sau vật. Tán xạ chỉ đẹp khi có sáng xuyên qua.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Tạo **Specular Material** với Index 1.5. Đây là kính trong và là cách nhanh nhất.
+2. Cho nước, tạo Specular thứ hai với Index 1.33. Bật **Medium** ở thẻ Basic, chọn **Absorption**.
+3. Màu trong Absorption là màu **bị hút đi**, nên kết quả ra màu ngược lại. Chỉnh **Density** để đổi độ đậm.
+4. Ly chứa nước là hai lớp chồng nhau. Đặt **Priority** khác nhau cho từng vật liệu để chỗ tiếp giáp tính đúng.
+5. Bóng của kính quá đen? Bật **Fake Shadows** ở thẻ Common. Muốn caustics thật thì tắt nó, bật Allow Caustics và dùng kernel **Photon Tracing**.
+
+**Nến hoặc da**
+
+6. Tạo **Universal Material**, hạ Metallic về 0, đặt Transmission là trắng và kiểu **Diffuse**.
+7. Bật Medium và chọn **Random Walk**. Đặt màu ở **Albedo**, quãng đường ở **Radius**.
+8. Dùng kernel **Path Tracing**. Vật phải kín, không có lỗ hở. Đặt một đèn phía sau.
+
+</Engine>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Chai rượu vang trông đen kịt dù màu bạn chọn là đỏ tươi. Kiểm tra gì trước?
+<Option id="a">Số lượng đèn trong cảnh</Option>
+<Option id="b">Độ ráp của bề mặt</Option>
+<Option id="c">Kích thước thật của chai và độ sâu đạt màu</Option>
+</Question>
+<Question kind="choice" answer="a">
+Tượng sáp trông như thạch, nhìn xuyên hết và mất khối. Sửa gì?
+<Option id="a">Giảm Scale của tán xạ</Option>
+<Option id="b">Tăng IOR</Option>
+<Option id="c">Thêm đèn phía trước</Option>
+</Question>
+<Question kind="choice" answer="b">
+Vì sao tai người đỏ rực khi có nắng phía sau?
+<Option id="a">Vì da phản chiếu bầu trời</Option>
+<Option id="b">Vì ánh đỏ đi xuyên thịt xa hơn các màu khác</Option>
+<Option id="c">Vì IOR của da rất cao</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
