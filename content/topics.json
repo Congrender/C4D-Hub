@@ -1,0 +1,1705 @@
+{
+ "groups": [
+  {
+   "id": "dung-hinh",
+   "name": "Dựng hình",
+   "icon": "Shapes"
+  },
+  {
+   "id": "chuyen-dong",
+   "name": "Chuyển động",
+   "icon": "Play"
+  },
+  {
+   "id": "render",
+   "name": "Ánh sáng và vật liệu",
+   "icon": "Aperture"
+  },
+  {
+   "id": "xuat",
+   "name": "Chất lượng và hậu kỳ",
+   "icon": "Layers"
+  }
+ ],
+ "topics": [
+  {
+   "id": "canh",
+   "group": "dung-hinh",
+   "icon": "Network",
+   "name": "Cảnh và cây đối tượng",
+   "sub": "Vì sao đặt sai chỗ trong cây thì công cụ không chạy",
+   "idea": [
+    "Cinema 4D đọc cảnh theo cây đối tượng. Generator tác động lên vật nằm **bên trong** nó. Deformer thì ngược lại, nó nằm **trong** vật cần uốn, hoặc nằm cạnh vật đó trong cùng một nhóm.",
+    "Nắm được hai chiều này thì phần lớn câu hỏi “sao không có gì xảy ra” tự có lời giải."
+   ],
+   "pick": [
+    {
+     "when": "Gom nhiều vật để di chuyển chung",
+     "use": "Null",
+     "to": "doc:c4d:html/ONULL.html"
+    },
+    {
+     "when": "Nhiều bản sao, sửa bản gốc thì tất cả đổi theo",
+     "use": "Instance",
+     "to": "doc:c4d:html/OINSTANCE.html"
+    },
+    {
+     "when": "Hàn nhiều mảnh rời thành một lưới liền",
+     "use": "Connect Object",
+     "to": "doc:c4d:html/OCONNECTOR.html"
+    }
+   ],
+   "keep": [
+    "Vật không đổi như ý? Nhìn vị trí trong cây trước khi nhìn thông số.",
+    "Đặt tên cho vật ngay khi tạo. Cảnh 50 vật tên “Cube” rất khó sửa.",
+    "Giữ vật ở dạng tham số càng lâu càng tốt, chỉ Make Editable khi cần sửa từng điểm."
+   ],
+   "lessons": [
+    "L1.1",
+    "L1.2"
+   ],
+   "tools": [],
+   "fix": [
+    "cong-cu-khong-chay"
+   ],
+   "terms": [
+    "object-manager",
+    "attribute-manager",
+    "null",
+    "generator",
+    "deformer",
+    "primitive",
+    "make-editable",
+    "tag"
+   ],
+   "docs": [
+    [
+     "c4d:html/5743.html",
+     "Object Manager"
+    ],
+    [
+     "c4d:html/ONULL.html",
+     "Null"
+    ]
+   ]
+  },
+  {
+   "id": "spline",
+   "group": "dung-hinh",
+   "icon": "PenTool",
+   "name": "Spline và generator",
+   "sub": "Từ nét vẽ thành khối, sửa nét là khối đổi theo",
+   "idea": [
+    "Spline là đường vẽ, tự nó không render thành khối. Generator lấy đường đó để tạo bề mặt: đùn thẳng, xoay tròn, kéo theo đường, hoặc phủ da qua nhiều lát cắt.",
+    "Lợi thế là sửa được mãi. Đổi một điểm trên spline, cả khối cập nhật."
+   ],
+   "pick": [
+    {
+     "when": "Logo, chữ, khối có bề dày đều",
+     "use": "Extrude",
+     "to": "c4d-extrude-object"
+    },
+    {
+     "when": "Chai, ly, lọ, vật tròn xoay",
+     "use": "Lathe",
+     "to": "c4d-lathe-object"
+    },
+    {
+     "when": "Dây, ống, khung tranh",
+     "use": "Sweep",
+     "to": "c4d-sweep-object"
+    },
+    {
+     "when": "Thân thuyền, vật đổi tiết diện dọc thân",
+     "use": "Loft",
+     "to": "c4d-loft-object"
+    },
+    {
+     "when": "Chữ 3D gõ trực tiếp",
+     "use": "MoText",
+     "to": "c4d-text"
+    },
+    {
+     "when": "Dây leo hoặc nét chữ tự mọc",
+     "use": "MoSpline",
+     "to": "doc:c4d:html/OMOSPLINE.html"
+    },
+    {
+     "when": "Vệt đường từ vật đang chạy",
+     "use": "Tracer",
+     "to": "doc:c4d:html/OMOGRAPH_TRACER.html"
+    }
+   ],
+   "keep": [
+    "Sweep cần hai spline: tiết diện nằm trên, đường dẫn nằm dưới.",
+    "Khối gãy khúc? Tăng số điểm trung gian của spline trước khi tăng độ mịn của generator."
+   ],
+   "lessons": [
+    "L1.3",
+    "L4.1"
+   ],
+   "tools": [
+    "c4d-extrude-object",
+    "c4d-lathe-object",
+    "c4d-sweep-object",
+    "c4d-loft-object",
+    "c4d-text"
+   ],
+   "fix": [
+    "gay-khuc"
+   ],
+   "terms": [
+    "spline",
+    "generator"
+   ],
+   "docs": [
+    [
+     "c4d:html/5420.html",
+     "Spline"
+    ]
+   ]
+  },
+  {
+   "id": "polygon",
+   "group": "dung-hinh",
+   "icon": "Box",
+   "name": "Dựng hình polygon",
+   "sub": "Vẽ mặt, bo cạnh, làm mịn và cắt gọt",
+   "idea": [
+    "Dựng polygon là làm việc trực tiếp với điểm, cạnh và mặt. Quy trình thường gặp: dựng khối thô ít mặt, giữ cạnh cứng bằng bevel, rồi làm mịn bằng Subdivision Surface.",
+    "Khi hình quá phức tạp để nối tay, có hai đường tắt: cắt gọt bằng Boolean, hoặc trộn khối bằng Volume rồi tạo lưới mới."
+   ],
+   "pick": [
+    {
+     "when": "Vẽ và nối mặt tự do",
+     "use": "Polygon Pen",
+     "to": "c4d-polygon-pen"
+    },
+    {
+     "when": "Bo cạnh trên lưới đã Make Editable",
+     "use": "Bevel Tool",
+     "to": "c4d-bevel-tool"
+    },
+    {
+     "when": "Bo cạnh mà vẫn sửa lại được",
+     "use": "Bevel Deformer",
+     "to": "doc:c4d:html/OBEVEL.html"
+    },
+    {
+     "when": "Làm mịn khối thô",
+     "use": "Subdivision Surface",
+     "to": "c4d-subdivision-surface"
+    },
+    {
+     "when": "Mặt đối xứng, chỉ dựng một nửa",
+     "use": "Symmetry",
+     "to": "doc:c4d:html/OSYMMETRYGENERATOR.html"
+    },
+    {
+     "when": "Khoét lỗ, cộng trừ khối",
+     "use": "Boolean Generator",
+     "to": "doc:c4d:html/OBOOLEANGENERATOR.html"
+    },
+    {
+     "when": "Trộn khối mềm mại như đất sét",
+     "use": "Volume Builder và Volume Mesher",
+     "to": "doc:c4d:html/OVOLUMEBUILDER.html"
+    },
+    {
+     "when": "Lưới rối sau khi cắt hoặc trộn",
+     "use": "Remesh",
+     "to": "doc:c4d:html/OREMESH.html"
+    },
+    {
+     "when": "Tấm mỏng cần bề dày thật",
+     "use": "Thicken",
+     "to": "doc:c4d:html/OSOLIDIFYGENERATOR.html"
+    }
+   ],
+   "keep": [
+    "Boole cũ chỉ cắt được hai vật một lần và được giữ lại cho cảnh cũ. Dự án mới dùng Boolean Generator.",
+    "Volume chỉ đúng khi vật là khối kín.",
+    "Không vật nào ngoài đời có cạnh sắc tuyệt đối. Bo nhẹ để cạnh bắt sáng."
+   ],
+   "lessons": [
+    "L1.4",
+    "L4.2"
+   ],
+   "tools": [
+    "c4d-polygon-pen",
+    "c4d-bevel-tool",
+    "c4d-subdivision-surface",
+    "rs-round-corners"
+   ],
+   "fix": [
+    "gay-khuc"
+   ],
+   "terms": [
+    "polygon",
+    "normal",
+    "phong-tag",
+    "subdivision-surface"
+   ],
+   "docs": [
+    [
+     "c4d:html/5664.html",
+     "Make Editable"
+    ],
+    [
+     "c4d:html/68782.html",
+     "Component Modes"
+    ]
+   ]
+  },
+  {
+   "id": "deformer",
+   "group": "dung-hinh",
+   "icon": "Wrench",
+   "name": "Deformer",
+   "sub": "Uốn, xoắn, bọc và ép mà không phá lưới gốc",
+   "idea": [
+    "Deformer đổi hình lúc hiển thị, lưới gốc còn nguyên. Tắt deformer là vật trở lại như cũ, nên thử thoải mái.",
+    "Deformer chỉ dời được các điểm đang có. Ít điểm thì uốn ra góc gãy."
+   ],
+   "pick": [
+    {
+     "when": "Uốn cong theo một hướng",
+     "use": "Bend",
+     "to": "c4d-bend-object"
+    },
+    {
+     "when": "Xoắn quanh trục",
+     "use": "Twist",
+     "to": "c4d-twist-object"
+    },
+    {
+     "when": "Chỉnh dáng tự do bằng khung lưới",
+     "use": "FFD",
+     "to": "doc:c4d:html/OFFD.html"
+    },
+    {
+     "when": "Cho vật chạy và uốn theo đường",
+     "use": "Spline Wrap",
+     "to": "doc:c4d:html/OMOGRAPH_SPLINEWRAP.html"
+    },
+    {
+     "when": "Dán nhãn, ốp tấm lên bề mặt cong",
+     "use": "Shrinkwrap",
+     "to": "doc:c4d:html/OSHRINKWRAPDEFORMER.html"
+    },
+    {
+     "when": "Lún xuống khi có vật chạm vào",
+     "use": "Collision Deformer",
+     "to": "doc:c4d:html/OCACOLLISIONDEFORMER.html"
+    },
+    {
+     "when": "Lồi lõm theo ảnh, thấy ngay trong khung nhìn",
+     "use": "Displacer",
+     "to": "doc:c4d:html/OMOGRAPH_DISPLACER.html"
+    },
+    {
+     "when": "Vuốt mượt bề mặt",
+     "use": "Smoothing",
+     "to": "doc:c4d:html/OCASMOOTHDEFORMER.html"
+    }
+   ],
+   "keep": [
+    "Uốn ra góc gãy? Tăng số đoạn chia của vật trước.",
+    "Thứ tự deformer trong cây đổi kết quả. Uốn rồi xoắn khác xoắn rồi uốn.",
+    "Lún dấu chân trong tuyết không cần mô phỏng, Collision Deformer là đủ."
+   ],
+   "lessons": [
+    "L1.5"
+   ],
+   "tools": [
+    "c4d-bend-object",
+    "c4d-twist-object"
+   ],
+   "fix": [
+    "cong-cu-khong-chay",
+    "gay-khuc"
+   ],
+   "terms": [
+    "deformer"
+   ],
+   "docs": [
+    [
+     "c4d:html/5460.html",
+     "Deformer"
+    ]
+   ]
+  },
+  {
+   "id": "uv",
+   "group": "dung-hinh",
+   "icon": "LayoutPanelLeft",
+   "name": "UV",
+   "sub": "Trải bề mặt 3D ra phẳng để dán ảnh đúng chỗ",
+   "idea": [
+    "UV là bản trải phẳng của bề mặt, giống vỏ hộp giấy mở ra. Texture dán theo bản trải này.",
+    "Không phải vật nào cũng cần trải tay. Vân đá, bê tông hay vết bẩn phủ khắp thường dùng triplanar, khỏi động tới UV."
+   ],
+   "pick": [
+    {
+     "when": "Nhãn, hoa văn cần nằm đúng chỗ",
+     "use": "Chọn seam rồi UV Unwrap",
+     "to": "doc:c4d:html/TOOLUVUNWRAP.html"
+    },
+    {
+     "when": "Vật đơn giản, cần nhanh",
+     "use": "Auto Unwrap",
+     "to": "doc:c4d:html/TOOLAUTOUNWRAP.html"
+    },
+    {
+     "when": "Hộp, trụ, cầu, tấm phẳng",
+     "use": "UV Projection",
+     "to": "doc:c4d:html/TOOLUVPROJECTION.html"
+    },
+    {
+     "when": "Xếp các mảnh cho gọn",
+     "use": "UV Packing",
+     "to": "doc:c4d:html/TOOLUVPACKING.html"
+    },
+    {
+     "when": "Vân phủ đều, không cần khớp vị trí",
+     "use": "Tri Planar",
+     "to": "rs-tri-planar",
+     "only": "redshift"
+    },
+    {
+     "when": "Vân phủ đều, không cần khớp vị trí",
+     "use": "Triplanar",
+     "to": "oc-triplanar",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "UV Projection không tính tới seam đã chọn. Muốn theo seam thì dùng UV Unwrap.",
+    "Kiểm tra bằng ảnh ô vuông: ô đều và vuông là UV tốt.",
+    "UV Editor đã làm lại toàn bộ từ bản 2026.3, giao diện khác nhiều video cũ."
+   ],
+   "lessons": [
+    "L1.10",
+    "L3.4"
+   ],
+   "tools": [
+    "rs-tri-planar",
+    "oc-triplanar",
+    "rs-uv-context-projection"
+   ],
+   "fix": [
+    "mat-texture"
+   ],
+   "terms": [
+    "uv",
+    "seam",
+    "triplanar"
+   ],
+   "docs": [
+    [
+     "c4d:html/UV_Editor_Overview.html",
+     "The UV Editor and Its Tools"
+    ]
+   ]
+  },
+  {
+   "id": "mograph",
+   "group": "chuyen-dong",
+   "icon": "Boxes",
+   "name": "MoGraph",
+   "sub": "Nhân bản, rải và làm vỡ, rồi điều khiển tất cả một lượt",
+   "idea": [
+    "MoGraph gồm ba phần. Một công cụ tạo nhiều bản sao. Effector nói bản sao **thay đổi thế nào**. Field nói thay đổi đó xảy ra **ở đâu**.",
+    "Tách ba phần ra rồi nghĩ lần lượt thì cảnh nghìn vật cũng chỉ còn vài thông số."
+   ],
+   "pick": [
+    {
+     "when": "Xếp lưới, vòng tròn, dọc theo đường",
+     "use": "Cloner",
+     "to": "c4d-cloner-object"
+    },
+    {
+     "when": "Rải cỏ, đá, cây lên địa hình",
+     "use": "Scatter Object",
+     "to": "doc:c4d:html/OMOGRAPH_FXSCATTER.html"
+    },
+    {
+     "when": "Chữ bay từng ký tự",
+     "use": "MoText",
+     "to": "c4d-text"
+    },
+    {
+     "when": "Điều khiển các mảnh có sẵn như clone",
+     "use": "Fracture",
+     "to": "c4d-fracture-object"
+    },
+    {
+     "when": "Vỡ một khối thành nhiều mảnh",
+     "use": "Voronoi Fracture",
+     "to": "doc:c4d:html/OMOGRAPH_FRACTUREVORONOI.html"
+    },
+    {
+     "when": "Vệt bản sao bám theo vật đang chạy",
+     "use": "MoInstance",
+     "to": "doc:c4d:html/OMOGRAPH_INSTANCE.html"
+    }
+   ],
+   "keep": [
+    "Dùng Delay hay mô phỏng trên clone thì gắn MoGraph Cache và bake trước khi render.",
+    "Số lượng lớn thì để Cloner ở dạng instance, nhẹ bộ nhớ hơn nhiều."
+   ],
+   "lessons": [
+    "L1.6",
+    "L1.7",
+    "L4.1",
+    "L4.4"
+   ],
+   "tools": [
+    "c4d-cloner-object",
+    "c4d-fracture-object",
+    "c4d-text",
+    "c4d-mograph-cache"
+   ],
+   "fix": [
+    "cong-cu-khong-chay",
+    "nhap-nhay"
+   ],
+   "terms": [
+    "cloner",
+    "fracture",
+    "instance"
+   ],
+   "docs": [
+    [
+     "c4d:html/OMOGRAPH_CLONER.html",
+     "Cloner Object"
+    ],
+    [
+     "c4d:html/OMOGRAPH_FXSCATTER.html",
+     "Scatter Object"
+    ]
+   ]
+  },
+  {
+   "id": "effector-field",
+   "group": "chuyen-dong",
+   "icon": "Target",
+   "name": "Effector và Field",
+   "sub": "Ai bị tác động, mạnh bao nhiêu, ở vùng nào",
+   "idea": [
+    "Effector đổi vị trí, xoay, cỡ hay màu của clone. Field là vùng ảnh hưởng: trong vùng tác động đủ, ngoài vùng không có gì, mép vùng chuyển dần.",
+    "Nhiều field chồng lên nhau như layer trong phần mềm ảnh. Field cũng dùng được cho deformer và vertex map, nên học một lần dùng nhiều chỗ."
+   ],
+   "pick": [
+    {
+     "when": "Mọi clone đổi giống nhau",
+     "use": "Plain Effector",
+     "to": "c4d-plain"
+    },
+    {
+     "when": "Lộn xộn tự nhiên",
+     "use": "Random Effector",
+     "to": "c4d-randomize"
+    },
+    {
+     "when": "Tăng dần từ clone đầu tới cuối",
+     "use": "Step Effector",
+     "to": "c4d-step"
+    },
+    {
+     "when": "Dừng mềm, nảy như lò xo",
+     "use": "Delay Effector",
+     "to": "c4d-delay-effectors"
+    },
+    {
+     "when": "Clone chồng lên nhau",
+     "use": "Push Apart",
+     "to": "doc:c4d:html/OEPUSHAPART.html"
+    },
+    {
+     "when": "Biến cách xếp này thành cách xếp khác",
+     "use": "Inheritance",
+     "to": "doc:c4d:html/OEINHERITANCE.html"
+    },
+    {
+     "when": "Vùng tròn lan ra",
+     "use": "Spherical Field",
+     "to": "c4d-spherical-field"
+    },
+    {
+     "when": "Quét từ trái sang phải",
+     "use": "Linear Field",
+     "to": "c4d-linear-field"
+    },
+    {
+     "when": "Điều khiển bằng ảnh hoặc noise",
+     "use": "Shader Field, Random Field",
+     "to": "doc:c4d:html/FSHADER.html"
+    },
+    {
+     "when": "Vùng đã quét qua thì giữ luôn",
+     "use": "Lớp Freeze trong danh sách field",
+     "to": "doc:c4d:html/FLPROXIMITY.html"
+    }
+   ],
+   "keep": [
+    "Có field nhưng không thấy gì đổi? Kiểm tra effector đã có giá trị khác 0 chưa.",
+    "Effector chạy từ trên xuống. Delay gần như luôn nằm cuối."
+   ],
+   "lessons": [
+    "L1.6",
+    "L1.7",
+    "L4.4"
+   ],
+   "tools": [
+    "c4d-plain",
+    "c4d-randomize",
+    "c4d-step",
+    "c4d-delay-effectors",
+    "c4d-spherical-field",
+    "c4d-linear-field",
+    "c4d-mograph-weightmap"
+   ],
+   "fix": [
+    "cong-cu-khong-chay"
+   ],
+   "terms": [
+    "effector",
+    "field",
+    "falloff",
+    "weightmap"
+   ],
+   "docs": [
+    [
+     "c4d:html/58455.html",
+     "Field Objects"
+    ],
+    [
+     "c4d:html/OEPLAIN.html",
+     "Plain"
+    ]
+   ]
+  },
+  {
+   "id": "hoat-hinh",
+   "group": "chuyen-dong",
+   "icon": "Film",
+   "name": "Hoạt hình và Timeline",
+   "sub": "Đặt key ít mà chuyển động vẫn có sức sống",
+   "idea": [
+    "Keyframe ghi giá trị tại một thời điểm, máy tự nội suy ở giữa. Đường F-Curve quyết định đoạn giữa đó nhanh chậm ra sao, và đó là chỗ tạo ra cảm giác nặng, nhẹ.",
+    "Nhiều chuyển động không cần key: bám đường, rung, nhìn theo vật đều có tag làm sẵn."
+   ],
+   "pick": [
+    {
+     "when": "Chuyển động có chủ ý",
+     "use": "Keyframe và F-Curve",
+     "to": "doc:c4d:html/10594.html"
+    },
+    {
+     "when": "Chạy dọc theo một đường",
+     "use": "Align to Spline",
+     "to": "doc:c4d:html/TALIGNTOSPLINE.html"
+    },
+    {
+     "when": "Luôn quay về phía một vật",
+     "use": "Target Tag",
+     "to": "c4d-target-expression"
+    },
+    {
+     "when": "Rung nhẹ, rung máy",
+     "use": "Vibrate",
+     "to": "doc:c4d:html/TVIBRATE.html"
+    },
+    {
+     "when": "Buộc vật này theo vật kia",
+     "use": "Constraint",
+     "to": "doc:c4d:html/TCACONSTRAINT.html"
+    },
+    {
+     "when": "Biến dần từ hình này sang hình khác",
+     "use": "Pose Morph",
+     "to": "doc:c4d:html/TCAPOSEMORPH.html"
+    }
+   ],
+   "keep": [
+    "Vật trôi quá điểm dừng? Xem F-Curve có vồng qua giá trị đích không.",
+    "Loop mượt: khung đầu và khung sau cuối giống nhau, và xuất thiếu đúng một khung đó.",
+    "Chuyển động nhanh nhờ bật Motion Blur, đừng thêm key."
+   ],
+   "lessons": [
+    "L1.8",
+    "L4.1",
+    "L4.4"
+   ],
+   "tools": [
+    "c4d-target-expression"
+   ],
+   "fix": [
+    "chuyen-dong-loi",
+    "nhap-nhay"
+   ],
+   "terms": [
+    "keyframe",
+    "f-curve",
+    "motion-blur"
+   ],
+   "docs": [
+    [
+     "c4d:html/10594.html",
+     "Animation Palette"
+    ],
+    [
+     "c4d:html/10616.html",
+     "Keys"
+    ]
+   ]
+  },
+  {
+   "id": "may-anh",
+   "group": "chuyen-dong",
+   "icon": "Aperture",
+   "name": "Máy ảnh",
+   "sub": "Khung hình, độ mờ và đường đi của máy",
+   "idea": [
+    "Tiêu cự quyết định cảm giác không gian: số nhỏ thì rộng và phóng đại phối cảnh, số lớn thì nén phẳng. Khẩu độ quyết định hậu cảnh mờ bao nhiêu.",
+    "Chuyển máy đẹp thường chỉ cần hai vị trí tốt và một đường cong êm giữa chúng."
+   ],
+   "pick": [
+    {
+     "when": "Quay bằng Redshift",
+     "use": "Redshift Camera",
+     "to": "rs-redshift-camera",
+     "only": "redshift"
+    },
+    {
+     "when": "Chỉnh độ mờ hậu cảnh trong Octane",
+     "use": "Thinlens",
+     "to": "oc-thinlens",
+     "only": "octane"
+    },
+    {
+     "when": "Phơi sáng, tông màu, khử nhiễu",
+     "use": "Camera Imager",
+     "to": "oc-camera-imager",
+     "only": "octane"
+    },
+    {
+     "when": "Bay mượt qua vài góc máy đặt sẵn",
+     "use": "Camera Morph",
+     "to": "c4d-camera-morph"
+    },
+    {
+     "when": "Luôn nhìn vào một vật",
+     "use": "Target Tag",
+     "to": "c4d-target-expression"
+    },
+    {
+     "when": "Máy chạy theo đường ray",
+     "use": "Align to Spline",
+     "to": "doc:c4d:html/TALIGNTOSPLINE.html"
+    },
+    {
+     "when": "Máy cầm tay",
+     "use": "Vibrate, tắt Regular Pulse",
+     "to": "doc:c4d:html/TVIBRATE.html"
+    }
+   ],
+   "keep": [
+    "Ảnh sản phẩm nên bắt đầu ở 70 đến 100 mm để vật không méo.",
+    "Độ mờ phụ thuộc kích thước thật. Dựng sai tỉ lệ thì vật to trông như mô hình.",
+    "Khóa máy khi đã chốt khung, để khỏi lỡ tay xoay mất."
+   ],
+   "lessons": [
+    "L1.9",
+    "L4.2"
+   ],
+   "tools": [
+    "rs-redshift-camera",
+    "oc-thinlens",
+    "oc-camera-imager",
+    "c4d-camera-morph",
+    "c4d-target-expression"
+   ],
+   "fix": [
+    "chay-trang"
+   ],
+   "terms": [
+    "focal-length",
+    "depth-of-field",
+    "bokeh",
+    "exposure"
+   ],
+   "docs": [
+    [
+     "c4d:html/ORSCAMERA.html",
+     "Redshift Camera"
+    ],
+    [
+     "oc:Thinlens1.html",
+     "Thinlens"
+    ]
+   ]
+  },
+  {
+   "id": "mo-phong",
+   "group": "chuyen-dong",
+   "icon": "Atom",
+   "name": "Mô phỏng",
+   "sub": "Rơi, vải, hạt, lửa và nước trong một hệ chung",
+   "idea": [
+    "Cinema 4D có một hệ mô phỏng chung cho vật cứng, vải, dây, hạt, khói lửa và chất lỏng. Chúng va chạm được với nhau. Bạn thường chỉ cần gắn đúng tag rồi bấm chạy.",
+    "Mô phỏng tính lần lượt từng khung. Muốn xem lại hay render, hãy lưu cache trước."
+   ],
+   "pick": [
+    {
+     "when": "Vật cứng rơi, va, đổ",
+     "use": "Rigid Body",
+     "to": "doc:c4d:html/TRIGIDBODY.html"
+    },
+    {
+     "when": "Vải, bóng bay, vật mềm",
+     "use": "Cloth, Balloon, Soft Body",
+     "to": "doc:c4d:html/CLOTHTAG.html"
+    },
+    {
+     "when": "Dây thừng, dây điện",
+     "use": "Rope",
+     "to": "doc:c4d:html/Simulation.html"
+    },
+    {
+     "when": "Vật đứng yên để thứ khác va vào",
+     "use": "Collider",
+     "to": "doc:c4d:html/Simulation.html"
+    },
+    {
+     "when": "Tia lửa, bụi, đàn hạt",
+     "use": "Particle Emitter",
+     "to": "c4d-particle-emitter"
+    },
+    {
+     "when": "Khói, lửa, nổ",
+     "use": "Pyro",
+     "to": "c4d-pyro-simulation-introduction"
+    },
+    {
+     "when": "Khói đẩy hạt đi theo",
+     "use": "Pyro Advect",
+     "to": "c4d-pyro-advect"
+    },
+    {
+     "when": "Nước, chất lỏng sánh",
+     "use": "Liquid",
+     "to": "doc:c4d:html/Liquid_Particles_Introduction.html"
+    },
+    {
+     "when": "Bọt và tia nước",
+     "use": "Liquid FX",
+     "to": "doc:c4d:html/Spray_Foam_Bubbles_Introduction.html"
+    }
+   ],
+   "keep": [
+    "Tua giữa chừng sẽ ra kết quả sai. Luôn chạy từ khung đầu, hoặc dùng cache.",
+    "Menu Bullet là hệ cũ. Video dạy Dynamics trong Bullet thì chuyển sang tag mới.",
+    "Cảnh sai tỉ lệ thì vật rơi như phim quay chậm. Dựng đúng kích thước thật."
+   ],
+   "lessons": [
+    "L4.5",
+    "L3.6"
+   ],
+   "tools": [
+    "c4d-particle-emitter",
+    "c4d-particle-groups",
+    "c4d-pyro-simulation-introduction",
+    "c4d-pyro-output",
+    "c4d-pyro-advect"
+   ],
+   "fix": [
+    "mo-phong-sai"
+   ],
+   "terms": [
+    "particle",
+    "pyro",
+    "voxel",
+    "vdb",
+    "cache"
+   ],
+   "docs": [
+    [
+     "c4d:html/Simulation.html",
+     "The Simulation System"
+    ],
+    [
+     "c4d:html/Particles_Introduction.html",
+     "Introduction to Particle Simulation"
+    ]
+   ]
+  },
+  {
+   "id": "anh-sang",
+   "group": "render",
+   "icon": "Lightbulb",
+   "name": "Ánh sáng",
+   "sub": "Chọn loại đèn, đặt ở đâu, sáng bao nhiêu",
+   "idea": [
+    "Hai câu hỏi quyết định gần hết: nguồn sáng **to hay nhỏ** so với vật, và **ở phía nào**. Nguồn to cho bóng mềm. Nguồn nhỏ cho bóng gắt.",
+    "Bắt đầu bằng một đèn chính. Thấy đủ rồi mới thêm đèn viền hay HDRI."
+   ],
+   "pick": [
+    {
+     "when": "Nền sáng và phản chiếu có sẵn",
+     "use": "Dome Light",
+     "to": "rs-dome-light",
+     "only": "redshift"
+    },
+    {
+     "when": "Đèn studio, softbox",
+     "use": "Area Light",
+     "to": "rs-physical-light",
+     "only": "redshift"
+    },
+    {
+     "when": "Nắng và trời",
+     "use": "Sun & Sky",
+     "to": "rs-sun-sky",
+     "only": "redshift"
+    },
+    {
+     "when": "Bảng neon, đèn hình lạ",
+     "use": "Mesh Light",
+     "to": "doc:rs:html/Mesh+Lights.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Đèn trần, đèn tường có mẫu sáng thật",
+     "use": "IES Light",
+     "to": "doc:rs:html/IES+Light.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Phòng kín, sáng từ cửa sổ",
+     "use": "Portal Light",
+     "to": "rs-portal-light",
+     "only": "redshift"
+    },
+    {
+     "when": "Nền sáng và phản chiếu có sẵn",
+     "use": "HDR/Texture Environment",
+     "to": "oc-hdr-texture-environment",
+     "only": "octane"
+    },
+    {
+     "when": "Đèn studio, softbox",
+     "use": "Octane Area Light",
+     "to": "oc-octane-area-targeted-area-light",
+     "only": "octane"
+    },
+    {
+     "when": "Nắng và trời",
+     "use": "Octane Daylight",
+     "to": "oc-octane-daylight-environment",
+     "only": "octane"
+    },
+    {
+     "when": "Đèn rọi, có thể thấy luồng sáng",
+     "use": "Octane Spot Light",
+     "to": "doc:oc:SpotLightsinOctane.html",
+     "only": "octane"
+    },
+    {
+     "when": "Phòng kín, sáng từ cửa sổ",
+     "use": "Portal Material",
+     "to": "oc-portal-material",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Ảnh phẳng thường do sáng từ phía máy ảnh. Dời đèn chính sang bên 45 độ.",
+    "Tối hoặc cháy thì xem phơi sáng của máy ảnh trước, rồi mới chỉnh đèn.",
+    "Kim loại và kính cần thứ để phản chiếu. Nền đen thì chúng cũng đen."
+   ],
+   "lessons": [
+    "L2.1",
+    "L3.2",
+    "L4.2",
+    "L4.3"
+   ],
+   "tools": [
+    "rs-dome-light",
+    "rs-physical-light",
+    "rs-sun-sky",
+    "rs-portal-light",
+    "rs-environment",
+    "oc-hdr-texture-environment",
+    "oc-octane-area-targeted-area-light",
+    "oc-octane-daylight-environment",
+    "oc-portal-material"
+   ],
+   "fix": [
+    "anh-den",
+    "chay-trang"
+   ],
+   "terms": [
+    "area-light",
+    "hdri",
+    "exposure",
+    "global-illumination",
+    "portal",
+    "rim-light"
+   ],
+   "docs": [
+    [
+     "rs:html/Physical+Light.html",
+     "Physical Light"
+    ],
+    [
+     "oc:OctaneLightTagIntroduction.html",
+     "Octane Light Tag Introduction"
+    ]
+   ]
+  },
+  {
+   "id": "vat-lieu",
+   "group": "render",
+   "icon": "Palette",
+   "name": "Vật liệu",
+   "sub": "Vài thông số tả được gần hết đồ vật quanh bạn",
+   "idea": [
+    "Hỏi theo thứ tự: có phải kim loại không, nhẵn hay ráp, rồi mới tới màu. Ba câu đó đã xong phần lớn vật liệu.",
+    "Hai renderer gọi tên khác nhau nhưng cùng nguyên lý. Trang Thuật ngữ có bảng đổi từng thông số."
+   ],
+   "pick": [
+    {
+     "when": "Hầu hết mọi thứ",
+     "use": "OpenPBR Material",
+     "to": "rs-openpbr-material",
+     "only": "redshift"
+    },
+    {
+     "when": "Theo video cũ hoặc sửa cảnh cũ",
+     "use": "Standard Material",
+     "to": "rs-standard-material",
+     "only": "redshift"
+    },
+    {
+     "when": "Chồng nhiều vật liệu, như lớp bẩn",
+     "use": "Material Blender",
+     "to": "doc:rs:html/Material+Blender.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Kiểu vẽ tay, hoạt hình",
+     "use": "Toon Material",
+     "to": "doc:rs:html/Material+Toon.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Hầu hết mọi thứ",
+     "use": "Universal Material",
+     "to": "oc-universal-material",
+     "only": "octane"
+    },
+    {
+     "when": "Nhựa, sơn, gỗ, cần nhanh",
+     "use": "Glossy Material",
+     "to": "oc-glossy-material",
+     "only": "octane"
+    },
+    {
+     "when": "Nhận vật liệu từ Redshift",
+     "use": "Standard Surface",
+     "to": "oc-standard-surface-material",
+     "only": "octane"
+    },
+    {
+     "when": "Trộn nhiều vật liệu",
+     "use": "Composite Material",
+     "to": "doc:oc:CompositeMaterial.html",
+     "only": "octane"
+    },
+    {
+     "when": "Kiểu vẽ tay, hoạt hình",
+     "use": "Toon Material",
+     "to": "doc:oc:ToonMaterial.html",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Metalness gần như luôn là 0 hoặc 1.",
+    "Đừng để roughness bằng 0 tuyệt đối. Vật thật luôn có chút nhám.",
+    "Mix Material của Octane đã lỗi thời. Video cũ dùng nó thì thay bằng Composite."
+   ],
+   "lessons": [
+    "L2.2",
+    "L3.3",
+    "L4.2"
+   ],
+   "tools": [
+    "rs-openpbr-material",
+    "rs-standard-material",
+    "rs-round-corners",
+    "oc-universal-material",
+    "oc-glossy-material",
+    "oc-standard-surface-material"
+   ],
+   "fix": [
+    "sai-be-mat"
+   ],
+   "terms": [
+    "pbr",
+    "roughness",
+    "metalness",
+    "ior",
+    "fresnel"
+   ],
+   "docs": [
+    [
+     "rs:html/Material+OpenPBR.html",
+     "OpenPBR Material"
+    ],
+    [
+     "oc:MaterialTypeOverview.html",
+     "Material Type Overview"
+    ]
+   ]
+  },
+  {
+   "id": "texture",
+   "group": "render",
+   "icon": "Brush",
+   "name": "Texture và node",
+   "sub": "Dán ảnh, tạo vân và nối dây cho đúng cổng",
+   "idea": [
+    "Texture thay một con số bằng một tấm ảnh: chỗ này nhám hơn, chỗ kia đậm hơn. Ảnh màu để sRGB. Ảnh mang số đo như roughness, normal, height để Raw.",
+    "Lỗi texture hay gặp nhất là sai không gian màu, không phải sai dây."
+   ],
+   "pick": [
+    {
+     "when": "Đưa ảnh vào vật liệu",
+     "use": "Texture Sampler",
+     "to": "rs-texture-sampler",
+     "only": "redshift"
+    },
+    {
+     "when": "Chỉnh cỡ cả bộ ảnh một lần",
+     "use": "UV Context Projection",
+     "to": "rs-uv-context-projection",
+     "only": "redshift"
+    },
+    {
+     "when": "Chi tiết nhỏ, chỉ cần đổ bóng giả",
+     "use": "Bump Map",
+     "to": "rs-bump-map",
+     "only": "redshift"
+    },
+    {
+     "when": "Lồi lõm thật, đổi cả viền và bóng đổ",
+     "use": "Displacement",
+     "to": "doc:rs:html/Displacement.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Vật không có UV",
+     "use": "Tri Planar",
+     "to": "rs-tri-planar",
+     "only": "redshift"
+    },
+    {
+     "when": "Đưa ảnh vào vật liệu",
+     "use": "Image Texture",
+     "to": "oc-image-texture",
+     "only": "octane"
+    },
+    {
+     "when": "Lồi lõm thật, nhanh",
+     "use": "Texture Displacement",
+     "to": "doc:oc:TextureDisplacement.html",
+     "only": "octane"
+    },
+    {
+     "when": "Bụi trong khe, mòn ở cạnh",
+     "use": "Dirt",
+     "to": "doc:oc:Dirt.html",
+     "only": "octane"
+    },
+    {
+     "when": "Vật không có UV",
+     "use": "Triplanar",
+     "to": "oc-triplanar",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Vật quá bóng lạ thường? Ảnh roughness đang để sRGB thay vì Raw.",
+    "Nhìn viền vật để phân biệt: bump không đổi viền, displacement thì có.",
+    "Texture 8K tốn bộ nhớ gấp 16 lần 2K. Chỉ dùng cho vật sát máy ảnh."
+   ],
+   "lessons": [
+    "L3.4",
+    "L1.10"
+   ],
+   "tools": [
+    "rs-texture-sampler",
+    "rs-bump-map",
+    "rs-tri-planar",
+    "rs-uv-context-projection",
+    "oc-image-texture",
+    "oc-triplanar"
+   ],
+   "fix": [
+    "mat-texture",
+    "sai-be-mat"
+   ],
+   "terms": [
+    "node",
+    "bump-map",
+    "normal-map",
+    "displacement",
+    "triplanar",
+    "raw"
+   ],
+   "docs": [
+    [
+     "rs:html/Texture+Sampler.html",
+     "Texture Sampler"
+    ],
+    [
+     "oc:DefiningDisplacementTypes.html",
+     "Defining Displacement Types"
+    ]
+   ]
+  },
+  {
+   "id": "kinh-sss",
+   "group": "render",
+   "icon": "Sparkles",
+   "name": "Kính, nước và da",
+   "sub": "Khi ánh sáng đi xuyên qua vật thay vì dội lại",
+   "idea": [
+    "Có hai kiểu xuyên. Kính và nước cho tia đi thẳng rồi bẻ cong. Da, sáp và sữa cho tia vào, tán loạn bên trong rồi thoát ra chỗ khác.",
+    "Cả hai đều cần vật có bề dày thật và cần ánh sáng từ phía sau mới đẹp."
+   ],
+   "pick": [
+    {
+     "when": "Kính, nước, đá",
+     "use": "Transmission của vật liệu chính",
+     "to": "rs-openpbr-material",
+     "only": "redshift"
+    },
+    {
+     "when": "Kính cửa mỏng, bong bóng",
+     "use": "Bật Thin Walled",
+     "to": "rs-openpbr-material",
+     "only": "redshift"
+    },
+    {
+     "when": "Da, sáp, sữa",
+     "use": "Subsurface của vật liệu chính",
+     "to": "rs-openpbr-material",
+     "only": "redshift"
+    },
+    {
+     "when": "Kính, nước, đá",
+     "use": "Specular Material",
+     "to": "oc-specular-material",
+     "only": "octane"
+    },
+    {
+     "when": "Nước trà, thủy tinh màu",
+     "use": "Absorption Medium",
+     "to": "oc-absorption-medium",
+     "only": "octane"
+    },
+    {
+     "when": "Sữa, khói trong ly",
+     "use": "Scattering Medium",
+     "to": "oc-scattering-medium",
+     "only": "octane"
+    },
+    {
+     "when": "Da, sáp",
+     "use": "Random Walk Medium",
+     "to": "oc-random-walk-medium",
+     "only": "octane"
+    },
+    {
+     "when": "Vệt sáng qua ly nước",
+     "use": "Kernel Photon Tracing",
+     "to": "oc-photon-tracing",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Kính đen thường do số lần tia được đi xuyên quá thấp, hoặc quanh nó không có gì để nhìn.",
+    "Màu nước đậm theo bề dày, đừng tô màu bề mặt.",
+    "Caustics phải tự bật và render lâu hơn. Chỉ bật khi vệt sáng là một phần của hình."
+   ],
+   "lessons": [
+    "L3.5"
+   ],
+   "tools": [
+    "rs-openpbr-material",
+    "oc-specular-material",
+    "oc-absorption-medium",
+    "oc-scattering-medium",
+    "oc-random-walk-medium",
+    "oc-photon-tracing"
+   ],
+   "fix": [
+    "kinh-den"
+   ],
+   "terms": [
+    "ior",
+    "fresnel",
+    "caustics",
+    "subsurface-scattering",
+    "trace-depth"
+   ],
+   "docs": [
+    [
+     "rs:html/Caustics+-+Advanced.html",
+     "Caustics - Production"
+    ],
+    [
+     "oc:WhatareMediums.html",
+     "What are Mediums?"
+    ]
+   ]
+  },
+  {
+   "id": "volume",
+   "group": "render",
+   "icon": "Layers",
+   "name": "Khói, sương và volume",
+   "sub": "Render thứ không có bề mặt",
+   "idea": [
+    "Volume là khối ô nhỏ, mỗi ô ghi độ đặc hoặc nhiệt độ. Renderer cho tia đi qua từng ô để tính sáng, nên volume tốn thời gian hơn bề mặt nhiều.",
+    "Phân biệt hai việc: **tạo** khói là mô phỏng Pyro, **tô** khói là vật liệu volume."
+   ],
+   "pick": [
+    {
+     "when": "Khói lửa từ Pyro",
+     "use": "Standard Volume",
+     "to": "rs-standard-volume-shader",
+     "only": "redshift"
+    },
+    {
+     "when": "File VDB có sẵn",
+     "use": "Volume Object",
+     "to": "rs-volume-object",
+     "only": "redshift"
+    },
+    {
+     "when": "Sương cả cảnh, tia nắng",
+     "use": "Volumetric Scattering and Fog",
+     "to": "rs-volumetric-scattering-and-fog",
+     "only": "redshift"
+    },
+    {
+     "when": "Khói lửa từ Pyro",
+     "use": "Standard Volume Medium",
+     "to": "oc-standard-volume-medium",
+     "only": "octane"
+    },
+    {
+     "when": "File VDB có sẵn",
+     "use": "Volume Object",
+     "to": "oc-creating-loading-volumetrics",
+     "only": "octane"
+    },
+    {
+     "when": "Sương cả cảnh",
+     "use": "Analytic Fog",
+     "to": "oc-analytic-fog",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Khói không hiện? Xem tên kênh trong vật liệu có khớp kênh đã xuất không.",
+    "Khói cần một đèn chiếu từ phía sau hoặc bên cạnh mới có khối.",
+    "Thử ở kích thước ô lớn trước. Giảm một nửa cỡ ô thì số ô tăng 8 lần."
+   ],
+   "lessons": [
+    "L3.6",
+    "L4.5"
+   ],
+   "tools": [
+    "rs-standard-volume-shader",
+    "rs-volume-object",
+    "rs-volumetric-scattering-and-fog",
+    "oc-standard-volume-medium",
+    "oc-creating-loading-volumetrics",
+    "oc-analytic-fog",
+    "c4d-pyro-output"
+   ],
+   "fix": [
+    "mo-phong-sai",
+    "render-lau"
+   ],
+   "terms": [
+    "volume",
+    "vdb",
+    "voxel",
+    "pyro"
+   ],
+   "docs": [
+    [
+     "rs:html/Material+Standard+Volume.html",
+     "Standard Volume Shader"
+    ],
+    [
+     "oc:VolumeObjects.html",
+     "Volume Objects"
+    ]
+   ]
+  },
+  {
+   "id": "nhieu",
+   "group": "xuat",
+   "icon": "SlidersHorizontal",
+   "name": "Nhiễu, sampling và GI",
+   "sub": "Vì sao ảnh có hạt và chỉnh núm nào trước",
+   "idea": [
+    "Renderer bắn tia ngẫu nhiên rồi lấy trung bình. Ít tia thì hạt, nhiều tia thì sạch và lâu. GI là phần ánh sáng nảy từ vật này sang vật khác, và là nguồn hạt lớn nhất trong nhà.",
+    "Trước khi tăng mẫu, hãy tìm nguồn gây hạt. Dời một chiếc đèn có khi nhanh hơn render gấp bốn."
+   ],
+   "pick": [
+    {
+     "when": "Chọn mức chất lượng chung",
+     "use": "Basic Render Settings",
+     "to": "rs-basic-render-settings",
+     "only": "redshift"
+    },
+    {
+     "when": "Ánh sáng nảy, mức khởi đầu nên dùng",
+     "use": "Brute Force lần đầu, Irradiance Point Cloud lần sau",
+     "to": "doc:rs:html/GI+Engines.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Phim bị nhấp nháy vì GI",
+     "use": "Brute Force cho cả hai lần",
+     "to": "doc:rs:html/GI+Engines.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Xem nháp, clip phong cách",
+     "use": "Direct Lighting",
+     "to": "oc-direct-lighting",
+     "only": "octane"
+    },
+    {
+     "when": "Hầu hết cảnh thật",
+     "use": "Path Tracing",
+     "to": "oc-path-tracing",
+     "only": "octane"
+    },
+    {
+     "when": "Có caustics",
+     "use": "Photon Tracing",
+     "to": "oc-photon-tracing",
+     "only": "octane"
+    },
+    {
+     "when": "Chính xác nhất, chậm nhất",
+     "use": "PMC",
+     "to": "doc:oc:PMC.html",
+     "only": "octane"
+    },
+    {
+     "when": "Dọn phần hạt mịn cuối cùng",
+     "use": "Denoiser",
+     "to": "oc-denoiser",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Hạt giảm một nửa cần khoảng 4 lần số mẫu.",
+    "Đốm sáng lẻ không hết khi tăng mẫu. Tìm vật nhỏ quá sáng hoặc hạ giới hạn cường độ.",
+    "Denoiser dọn được hạt mịn, không cứu được ảnh thiếu sáng."
+   ],
+   "lessons": [
+    "L2.3",
+    "L3.1",
+    "L3.8"
+   ],
+   "tools": [
+    "rs-basic-render-settings",
+    "oc-path-tracing",
+    "oc-direct-lighting",
+    "oc-photon-tracing",
+    "oc-denoiser"
+   ],
+   "fix": [
+    "nhieu-hat",
+    "dom-sang",
+    "nhap-nhay",
+    "khac-xem-truoc"
+   ],
+   "terms": [
+    "sample",
+    "noise",
+    "denoiser",
+    "firefly",
+    "global-illumination",
+    "kernel",
+    "bucket"
+   ],
+   "docs": [
+    [
+     "rs:html/GI+Engines.html",
+     "GI Engines"
+    ],
+    [
+     "rs:html/Sampling+-+Advanced.html",
+     "Sampling - Production"
+    ],
+    [
+     "oc:PathTracing.html",
+     "Path Tracing"
+    ]
+   ]
+  },
+  {
+   "id": "mau",
+   "group": "xuat",
+   "icon": "Eye",
+   "name": "Quản lý màu",
+   "sub": "Để ảnh lưu ra giống ảnh lúc xem",
+   "idea": [
+    "Máy tính ánh sáng bằng số thực, sáng gấp nghìn lần màn hình hiện được. View transform nén dải đó lại cho mắt xem. ACES là một bộ quy ước phổ biến cho việc này.",
+    "Cần nhớ ba chỗ: ảnh vào khai đúng loại, tính ở giữa, ảnh ra chọn có áp view hay không."
+   ],
+   "pick": [
+    {
+     "when": "Đăng mạng, gửi khách xem",
+     "use": "PNG hoặc JPG, có áp view",
+     "to": "L2.4"
+    },
+    {
+     "when": "Đưa sang phần mềm hậu kỳ",
+     "use": "EXR, không áp view",
+     "to": "L4.6"
+    },
+    {
+     "when": "Ảnh màu tải về",
+     "use": "Để sRGB",
+     "to": "L3.4"
+    },
+    {
+     "when": "Roughness, normal, height",
+     "use": "Để Raw",
+     "to": "L3.4"
+    }
+   ],
+   "keep": [
+    "Màu bệt hoặc quá gắt khi mở file? Ảnh đang bị áp view hai lần, hoặc chưa lần nào.",
+    "Từ bản 2027.0, mặc định là ACES 2.0, dịu tương phản hơn. So với ảnh cũ thì khác là đúng."
+   ],
+   "lessons": [
+    "L2.4",
+    "L4.6"
+   ],
+   "tools": [
+    "oc-camera-imager"
+   ],
+   "fix": [
+    "lech-mau",
+    "chay-trang"
+   ],
+   "terms": [
+    "aces",
+    "color-space",
+    "raw",
+    "view-transform",
+    "exr"
+   ],
+   "docs": [
+    [
+     "rs:html/Color+Management+-+OCIO+ACES.html",
+     "Color Management - OCIO ACES"
+    ],
+    [
+     "oc:ColorManagementTab.html",
+     "Color Management Tab"
+    ]
+   ]
+  },
+  {
+   "id": "aov",
+   "group": "xuat",
+   "icon": "BookOpenText",
+   "name": "AOV và hậu kỳ",
+   "sub": "Tách ảnh thành lớp để sửa mà không render lại",
+   "idea": [
+    "Một ảnh render là tổng của nhiều phần: khuếch tán, phản chiếu, tự phát sáng. AOV lưu riêng từng phần. Cộng lại thì ra đúng ảnh gốc, nên chỉnh từng phần rất an toàn.",
+    "Lớp ánh sáng thì cộng. Lớp dữ liệu như depth hay mặt nạ thì dùng để chọn vùng, không cộng."
+   ],
+   "pick": [
+    {
+     "when": "Chỉnh phản chiếu, khuếch tán riêng",
+     "use": "Integrated AOVs",
+     "to": "rs-integrated-aovs",
+     "only": "redshift"
+    },
+    {
+     "when": "Đổi độ sáng từng đèn sau khi render",
+     "use": "Light Group AOVs",
+     "to": "rs-light-group-aovs",
+     "only": "redshift"
+    },
+    {
+     "when": "Chọn riêng một vật hoặc vật liệu",
+     "use": "Cryptomatte",
+     "to": "rs-cryptomatte",
+     "only": "redshift"
+    },
+    {
+     "when": "Chỉnh phản chiếu, khuếch tán riêng",
+     "use": "Render AOVs",
+     "to": "oc-render-aovs",
+     "only": "octane"
+    },
+    {
+     "when": "Quản lý mọi lớp ở một chỗ",
+     "use": "Render AOV Manager",
+     "to": "oc-render-aov-manager",
+     "only": "octane"
+    },
+    {
+     "when": "Ghép lớp ngay trong Octane",
+     "use": "Output AOVs",
+     "to": "oc-output-aovs",
+     "only": "octane"
+    },
+    {
+     "when": "Chọn riêng một vật hoặc vật liệu",
+     "use": "Cryptomatte",
+     "to": "oc-cryptomatte",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Lưu EXR. PNG làm mất phần sáng hơn trắng, cộng lại sẽ không khớp.",
+    "Chỉ bật lớp sẽ dùng. Mỗi lớp thêm dung lượng và bộ nhớ.",
+    "Luôn giữ ảnh Beauty để đối chiếu kết quả ghép."
+   ],
+   "lessons": [
+    "L3.7",
+    "L4.6"
+   ],
+   "tools": [
+    "rs-integrated-aovs",
+    "rs-light-group-aovs",
+    "rs-cryptomatte",
+    "oc-render-aovs",
+    "oc-render-aov-manager",
+    "oc-output-aovs",
+    "oc-cryptomatte"
+   ],
+   "fix": [
+    "lech-mau"
+   ],
+   "terms": [
+    "aov",
+    "beauty",
+    "cryptomatte",
+    "exr",
+    "alpha"
+   ],
+   "docs": [
+    [
+     "rs:html/Intro+to+AOVs.html",
+     "Intro to AOVs"
+    ],
+    [
+     "oc:AOVsandComposites.html",
+     "AOVs and Composites"
+    ]
+   ]
+  },
+  {
+   "id": "toi-uu",
+   "group": "xuat",
+   "icon": "Rocket",
+   "name": "Tối ưu và bộ nhớ",
+   "sub": "Render nhanh hơn và không hết VRAM",
+   "idea": [
+    "Có hai nút thắt khác nhau: **thời gian** do số tia, và **bộ nhớ** do lưới và texture. Xác định đang kẹt cái nào rồi mới chỉnh.",
+    "Mẹo rẻ nhất luôn là bớt thứ khán giả không thấy: vật ngoài khung, texture quá lớn, chi tiết ở xa."
+   ],
+   "pick": [
+    {
+     "when": "Nhiều vật giống nhau",
+     "use": "Instance",
+     "to": "doc:c4d:html/OINSTANCE.html"
+    },
+    {
+     "when": "Model rất nặng, đặt nhiều chỗ",
+     "use": "Redshift Proxy",
+     "to": "doc:rs:html/Intro+to+Proxies.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Mịn khi render mà cảnh vẫn nhẹ",
+     "use": "Subdivision lúc render",
+     "to": "doc:rs:html/Tessellation+And+Displacement.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Hết bộ nhớ card",
+     "use": "Trang xử lý Out-of-VRAM",
+     "to": "doc:rs:html/Dealing+with+Out-Of-VRAM+situations.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Cảnh có rất nhiều đèn",
+     "use": "AI Light",
+     "to": "doc:oc:AILight.html",
+     "only": "octane"
+    },
+    {
+     "when": "Hết bộ nhớ card",
+     "use": "Trang tối ưu cảnh của Octane",
+     "to": "doc:oc:OctaneSceneOptimization.html",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Giảm nửa cạnh texture thì bộ nhớ còn một phần tư.",
+    "Đổi từng thứ một và ghi thời gian. Đổi năm thứ cùng lúc thì không biết cái nào có tác dụng.",
+    "Render vài khung rải đều trước khi chạy cả phim."
+   ],
+   "lessons": [
+    "L3.8",
+    "L2.3"
+   ],
+   "tools": [
+    "rs-basic-render-settings",
+    "oc-direct-lighting",
+    "oc-denoiser",
+    "c4d-mograph-cache"
+   ],
+   "fix": [
+    "het-vram",
+    "render-lau"
+   ],
+   "terms": [
+    "vram",
+    "out-of-core",
+    "instance",
+    "trace-depth"
+   ],
+   "docs": [
+    [
+     "rs:html/Dealing+with+Out-Of-VRAM+situations.html",
+     "Dealing with Out-Of-VRAM situations"
+    ],
+    [
+     "oc:OctaneSceneOptimization.html",
+     "Octane Scene Optimization"
+    ]
+   ]
+  }
+ ]
+}

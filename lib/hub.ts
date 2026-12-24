@@ -19,7 +19,7 @@ export interface HubItem {
 export const HUB_MAIN: HubItem[] = [
   { id: "overview", path: "/", icon: "LayoutDashboard", label: { vi: "Tổng quan", en: "Overview" }, ready: true },
   { id: "path", path: "/path/", icon: "Route", label: { vi: "Lộ trình", en: "Learning path" }, ready: true, match: ["/lessons/"] },
-  { id: "topics", path: "/topics/", icon: "GraduationCap", label: { vi: "Kiến thức", en: "Topics" }, ready: false },
+  { id: "topics", path: "/topics/", icon: "GraduationCap", label: { vi: "Kiến thức", en: "Topics" }, ready: true },
   // Catalog: object, generator, deformer, effector, field, tag of Cinema 4D plus materials, lights, AOVs of Redshift and Octane.
   { id: "catalog", path: "/catalog/", icon: "Boxes", label: { vi: "Danh mục", en: "Catalog" }, ready: true },
   { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: true },

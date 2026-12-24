@@ -5,6 +5,7 @@ import { CornerDownLeft, ExternalLink, Search } from "lucide-react";
 import Icon from "./Icon";
 import diagnose from "@/content/diagnose.json";
 import news from "@/content/news.json";
+import topics from "@/content/topics.json";
 import keys from "@/content/shortcuts.json";
 import glossary from "@/content/glossary.json";
 import explainedJson from "@/content/explained.json";
@@ -19,6 +20,7 @@ type Hit = { group: string; id: string; title: string; sub: string; href: string
 const WHAT = Object.fromEntries(explainedJson.map((e) => [e.id, e.what]));
 const GROUP: Record<string, { icon: string; label: string; limit: number }> = {
   lesson: { icon: "BookOpen", label: "Bài học", limit: 5 },
+  topic: { icon: "GraduationCap", label: "Kiến thức", limit: 3 },
   key: { icon: "Keyboard", label: "Phím tắt", limit: 4 },
   help: { icon: "LifeBuoy", label: "Gỡ rối", limit: 4 },
   catalog: { icon: "Boxes", label: "Danh mục", limit: 10 },
@@ -58,6 +60,7 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
       if (s) out.push({ group: "catalog", id, title: name, sub: `${SOURCES[src].name} · ${WHAT[id] ?? crumb}`, href: WHAT[id] ? `/${lang}/catalog/${id}/` : docUrl(src, path), score: s + (WHAT[id] ? 12 : 0) });
     }
     for (const d of diagnose) { const s = Math.max(score(d.name, `${d.kw} ${d.sub}`, words, k), d.kw.includes(k) ? 45 : 0); if (s) out.push({ group: "help", id: d.id, title: d.name, sub: d.sub, href: `/${lang}/help/#${d.id}`, score: s }); }
+    for (const x of topics.topics) { const s = score(x.name, `${x.sub} ${x.pick.map((p) => `${p.when} ${p.use}`).join(" ")}`, words, k); if (s) out.push({ group: "topic", id: x.id, title: x.name, sub: x.sub, href: `/${lang}/topics/${x.id}/`, score: s }); }
     for (const g of glossary.terms) { const s = score(g.term, g.vi, words, k); if (s) out.push({ group: "term", id: g.id, title: g.term, sub: g.def, href: `/${lang}/glossary/#${g.id}`, score: s }); }
     for (const s of keys) { const p = score(s.vi, s.en, words, k); if (p) out.push({ group: "key", id: s.id, title: `${s.k.replaceAll(" / ", " hoặc ").replaceAll("Drag", "kéo chuột").replaceAll("Create", "tạo đối tượng")}: ${s.vi}`, sub: `${s.en} · ${s.g}`, href: `/${lang}/shortcuts/`, score: p }); }
     for (const n of [...news.new, ...news.old]) { const p = score(n.t, "d" in n ? n.d : `${n.was} ${n.now}`, words, k); if (p) out.push({ group: "news", id: n.t, title: n.t, sub: "d" in n ? n.d : n.now, href: `/${lang}/whats-new/`, score: p }); }
