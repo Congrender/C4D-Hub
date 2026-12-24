@@ -744,8 +744,7 @@
   ],
   "related": [
    "c4d-step",
-   "c4d-randomize",
-   "c4d-delay"
+   "c4d-randomize"
   ],
   "pair": "",
   "lessons": [
@@ -2401,6 +2400,2059 @@
   "pair": "",
   "lessons": [
    "L4.6"
+  ]
+ },
+ {
+  "id": "c4d-null",
+  "name": "Null",
+  "what": "Đối tượng rỗng, không render ra gì. Dùng làm thư mục hoặc làm tay cầm.",
+  "when": [
+   "Gom nhiều vật để di chuyển, ẩn hiện chung.",
+   "Làm điểm ngắm cho máy ảnh hoặc tâm xoay."
+  ],
+  "params": [
+   [
+    "Shape",
+    "Hình hiện trong khung nhìn, để dễ chọn."
+   ],
+   [
+    "Radius",
+    "Cỡ của hình đó, không ảnh hưởng ảnh render."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Xoay nhóm mà nó quay quanh chỗ lạ",
+    "Tâm xoay là vị trí của Null. Dời trục Null về đúng tâm trước."
+   ]
+  ],
+  "related": [
+   "c4d-target-expression",
+   "c4d-connect-object"
+  ],
+  "lessons": [
+   "L1.2"
+  ]
+ },
+ {
+  "id": "c4d-instance-object",
+  "name": "Instance Object",
+  "what": "Bản sao luôn đi theo vật gốc. Sửa gốc một lần, mọi bản sao đổi theo.",
+  "when": [
+   "Đèn đường, cửa sổ, ốc vít lặp lại nhiều lần.",
+   "Cảnh đông vật cần nhẹ bộ nhớ."
+  ],
+  "params": [
+   [
+    "Reference Object",
+    "Vật gốc. Kéo từ Object Manager vào."
+   ],
+   [
+    "Instance Mode",
+    "Instance tốn bộ nhớ như vật gốc. Render Instance và Multi-Instance nhẹ hơn nhiều, Multi-Instance nhẹ nhất."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Deformer không uốn được bản sao",
+    "Render Instance là bản chép y nguyên nên không biến dạng được. Chuyển Instance Mode về Instance."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "rs-redshift-proxy"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "c4d-connect-object",
+  "name": "Connect Object",
+  "what": "Hàn điểm của nhiều vật thành một lưới liền, mà vẫn sửa được từng vật.",
+  "when": [
+   "Làm mịn bằng Subdivision Surface qua chỗ ghép của nhiều mảnh.",
+   "Nối các bản sao của Cloner thành một dải liền."
+  ],
+  "params": [
+   [
+    "Weld",
+    "Bật để hàn các điểm nằm gần nhau."
+   ],
+   [
+    "Tolerance",
+    "Khoảng cách tối đa để hai điểm được hàn."
+   ],
+   [
+    "Phong Mode",
+    "Cách làm mượt bóng khi các vật có thiết lập khác nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt bóng loang lổ sau khi nối",
+    "Tolerance quá lớn nên hàn nhầm điểm trong cùng một vật. Giảm xuống."
+   ]
+  ],
+  "related": [
+   "c4d-subdivision-surface",
+   "c4d-cloner-object",
+   "c4d-boolean-generator"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-symmetry-object",
+  "name": "Symmetry Object",
+  "what": "Soi gương hình khối theo mặt phẳng. Bạn chỉ dựng một nửa.",
+  "when": [
+   "Khuôn mặt, xe, nhân vật, vật đối xứng.",
+   "Bánh xe, hoa văn lặp quanh tâm, bằng kiểu Radial."
+  ],
+  "params": [
+   [
+    "Type",
+    "Planar là soi gương. Radial là chia thành các lát quanh trục."
+   ],
+   [
+    "X, Y, Z",
+    "Chiều soi: từ nửa nào sang nửa nào."
+   ],
+   [
+    "Weld, Tolerance",
+    "Hàn hai nửa ở đường giữa, trong khoảng cách cho phép."
+   ],
+   [
+    "Keep Parametric",
+    "Bật thì giữ nguyên dạng tham số, nhưng không hàn và không cắt phần thừa."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Có khe hở ở giữa",
+    "Dời điểm về đúng mặt phẳng bằng Cut Along Plane, rồi tăng nhẹ Tolerance."
+   ],
+   [
+    "Không thấy mục Weld",
+    "Keep Parametric đang bật. Tắt đi."
+   ]
+  ],
+  "related": [
+   "c4d-polygon-pen",
+   "c4d-subdivision-surface"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-boolean-generator",
+  "name": "Boolean Generator",
+  "what": "Cộng, trừ, lấy phần chung của nhiều khối. Có từ bản 2025.1, thay cho Boole cũ.",
+  "when": [
+   "Khoét lỗ, tạo hốc, ghép khối.",
+   "Thử hình nhanh trước khi dựng lưới sạch."
+  ],
+  "params": [
+   [
+    "Operation",
+    "Union cộng, Subtract trừ, Intersect lấy phần chung, Without khoét mà để hở."
+   ],
+   [
+    "Resolve Self-Intersections",
+    "Bật khi vật tự cắt vào chính nó hoặc các vật con chồng nhau."
+   ],
+   [
+    "High Quality Normals",
+    "Bật khi bóng ở mép cắt bị loang."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trừ ngược, còn lại vật cắt",
+    "Vật nằm trên cùng là vật gốc. Đổi thứ tự trong cây."
+   ],
+   [
+    "Mỗi vật cần một phép khác nhau",
+    "Gắn Boolean Tag cho vật đó để đặt phép riêng."
+   ]
+  ],
+  "related": [
+   "c4d-volume-builder",
+   "c4d-remesh",
+   "c4d-bevel-deformer"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-volume-builder",
+  "name": "Volume Builder",
+  "what": "Đổi vật thành khối ô nhỏ (voxel) để trộn với nhau mềm mại như đất sét.",
+  "when": [
+   "Khối hữu cơ, vật chảy dính vào nhau.",
+   "Ghép nhiều khối phức tạp mà Boolean cho lưới xấu."
+  ],
+  "params": [
+   [
+    "Voxel Size",
+    "Cỡ ô. Nhỏ thì nét hơn nhưng chậm hơn rất nhiều."
+   ],
+   [
+    "Volume Type",
+    "Signed Distance Field để dựng hình. Fog để làm khói, mây."
+   ],
+   [
+    "Mode trong danh sách",
+    "Cộng, trừ, lấy phần chung giữa các vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render không thấy gì",
+    "Volume Builder chỉ tạo ô. Đặt nó vào Volume Mesher để có bề mặt."
+   ],
+   [
+    "Máy đứng hình",
+    "Voxel Size quá nhỏ. Bắt đầu lớn, giảm dần."
+   ],
+   [
+    "Hình bị rỗng hoặc méo",
+    "Lưới vật con phải khép kín."
+   ]
+  ],
+  "related": [
+   "c4d-volume-mesher",
+   "c4d-boolean-generator",
+   "c4d-remesh"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-volume-mesher",
+  "name": "Volume Mesher",
+  "what": "Phủ bề mặt polygon lên khối voxel, để render và chỉnh tiếp được.",
+  "when": [
+   "Bước cuối sau Volume Builder.",
+   "Tạo bề mặt từ hạt hoặc file VDB."
+  ],
+  "params": [
+   [
+    "Voxel Range Threshold",
+    "Vị trí bề mặt giữa lớp ô trong và ngoài."
+   ],
+   [
+    "Adaptive",
+    "Giảm số polygon. Để 0 thì toàn mặt bốn cạnh, tăng lên thì có tam giác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chi tiết nhỏ biến mất",
+    "Giảm Voxel Size ở Volume Builder, không phải ở đây."
+   ]
+  ],
+  "related": [
+   "c4d-volume-builder",
+   "c4d-remesh"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-remesh",
+  "name": "Remesh",
+  "what": "Dựng lại lưới mới, đều và sạch, bám theo hình cũ.",
+  "when": [
+   "Sau Boolean, Volume, sculpt hoặc file quét 3D.",
+   "Cần giảm số polygon mà giữ dáng."
+  ],
+  "params": [
+   [
+    "Algorithm",
+    "ZRemesher cho kết quả tốt hơn, chạy lâu hơn. Instant Mesh là loại cũ."
+   ],
+   [
+    "Mesh Density",
+    "Mật độ so với lưới gốc. 100% là gần bằng."
+   ],
+   [
+    "Polygon Count",
+    "Số mặt mong muốn, kết quả chỉ xấp xỉ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cạnh cứng bị tròn đi",
+    "Bật Keep Creases, tăng mật độ. Thuật toán không giữ được mọi cạnh."
+   ],
+   [
+    "Mất chi tiết nhỏ",
+    "Mật độ quá thấp so với gốc. Tăng Mesh Density."
+   ]
+  ],
+  "related": [
+   "c4d-volume-mesher",
+   "c4d-boolean-generator",
+   "c4d-subdivision-surface"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-thicken",
+  "name": "Thicken",
+  "what": "Cho tấm mỏng một bề dày thật.",
+  "when": [
+   "Vỏ hộp, áo, cánh hoa, vật in 3D.",
+   "Vật cần kính hoặc tán xạ dưới bề mặt, vốn đòi hỏi bề dày."
+  ],
+  "params": [
+   [
+    "Thickness",
+    "Bề dày."
+   ],
+   [
+    "Position",
+    "-100% dày vào trong, 100% ra ngoài, 0% đều hai phía."
+   ],
+   [
+    "Mode",
+    "Basic nhanh. Advanced chính xác hơn cho hình phức tạp."
+   ],
+   [
+    "Thickness Map",
+    "Vertex map để mỗi chỗ dày mỏng khác nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Gai nhọn mọc ở góc gắt",
+    "Chuyển sang Advanced rồi giảm Clamp."
+   ]
+  ],
+  "related": [
+   "c4d-symmetry-object",
+   "c4d-extrude-object"
+  ],
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "c4d-mospline",
+  "name": "MoSpline",
+  "what": "Generator tạo đường cong mọc dần, xoắn, phân nhánh.",
+  "when": [
+   "Dây leo, hoa văn mọc, nét chữ tự vẽ."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Simple tự tạo nhánh, Spline dùng đường có sẵn, Turtle mọc theo luật như cây."
+   ],
+   [
+    "Length",
+    "Độ dài nhánh."
+   ],
+   [
+    "Curve, Bend, Twist",
+    "Độ cong, gập và xoắn dọc nhánh."
+   ],
+   [
+    "Width",
+    "Độ dày khi đặt trong Sweep."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không render ra gì",
+    "Nó chỉ là đường. Đặt vào Sweep cùng một tiết diện."
+   ]
+  ],
+  "related": [
+   "c4d-sweep-object",
+   "c4d-tracer",
+   "c4d-spline-wrap"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-tracer",
+  "name": "Tracer",
+  "what": "Vẽ lại đường đi của vật, clone hoặc hạt thành spline.",
+  "when": [
+   "Vệt sáng, chữ ký, quỹ đạo.",
+   "Nối nhiều vật thành một dây."
+  ],
+  "params": [
+   [
+    "Trace Link",
+    "Vật cần theo dõi. Kéo từ Object Manager vào."
+   ],
+   [
+    "Tracing Mode",
+    "Trace Paths vẽ vệt chạy. Connect All Objects nối các vật với nhau."
+   ],
+   [
+    "Sample Step",
+    "Bao nhiêu khung thì đặt một điểm. 1 là mịn nhất."
+   ],
+   [
+    "Trace Vertices",
+    "Bật thì theo từng điểm, tắt thì chỉ theo tâm vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ra hàng trăm đường rối mắt",
+    "Trace Vertices đang bật. Tắt đi để chỉ lấy tâm vật."
+   ],
+   [
+    "Vệt trống khi tua",
+    "Vệt dựng dần theo thời gian. Phát từ khung đầu."
+   ]
+  ],
+  "related": [
+   "c4d-sweep-object",
+   "c4d-particle-groups",
+   "c4d-moinstance"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-bevel-deformer",
+  "name": "Bevel Deformer",
+  "what": "Bo cạnh dưới dạng deformer, sửa lại lúc nào cũng được.",
+  "when": [
+   "Bo cạnh vật còn ở dạng tham số.",
+   "Cần thử nhiều độ bo khác nhau."
+  ],
+  "params": [
+   [
+    "Component Mode",
+    "Bo điểm, cạnh hay mặt."
+   ],
+   [
+    "Use Angle, Angle Threshold",
+    "Chỉ bo những cạnh gập đủ gắt. Cách nhanh nhất để không bo cả vật."
+   ],
+   [
+    "Offset",
+    "Độ rộng đường bo."
+   ],
+   [
+    "Subdivision",
+    "0 là vát phẳng, cao hơn thì tròn hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi cạnh đều bị bo",
+    "Bật Use Angle, hoặc kéo tag chọn cạnh vào danh sách."
+   ],
+   [
+    "Tag chọn không có tác dụng",
+    "Loại tag phải khớp Component Mode: tag cạnh đi với Edges."
+   ]
+  ],
+  "related": [
+   "c4d-bevel-tool",
+   "c4d-boolean-generator",
+   "rs-round-corners"
+  ],
+  "lessons": [
+   "L1.4",
+   "L4.2"
+  ]
+ },
+ {
+  "id": "c4d-ffd-object",
+  "name": "FFD Object",
+  "what": "Khung lưới bao quanh vật. Kéo điểm trên khung thì vật cong theo.",
+  "when": [
+   "Nắn dáng tổng thể, biến dạng kiểu hoạt hình."
+  ],
+  "params": [
+   [
+    "Grid Points X, Y, Z",
+    "Số điểm điều khiển mỗi chiều. Bắt đầu với 3."
+   ],
+   [
+    "Fit to Parent",
+    "Tự ôm vừa vật cha."
+   ],
+   [
+    "Reset",
+    "Đưa khung về hình hộp ban đầu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo điểm không được",
+    "FFD chỉ sửa ở chế độ Points."
+   ],
+   [
+    "Một phần vật không cong theo",
+    "Phần đó nằm ngoài khung. Bấm Fit to Parent."
+   ]
+  ],
+  "related": [
+   "c4d-bend-object",
+   "c4d-smoothing-deformer"
+  ],
+  "lessons": [
+   "L1.5"
+  ]
+ },
+ {
+  "id": "c4d-spline-wrap",
+  "name": "Spline Wrap",
+  "what": "Uốn vật theo một đường và cho nó chạy dọc đường đó.",
+  "when": [
+   "Dây xích, cáp, ruy băng, chữ chạy theo đường.",
+   "Tàu, rắn, mũi tên lượn cong."
+  ],
+  "params": [
+   [
+    "Spline",
+    "Đường dẫn."
+   ],
+   [
+    "Axis",
+    "Chiều dài của vật đang nằm theo trục nào."
+   ],
+   [
+    "Mode",
+    "Fit Spline kéo vật dài hết đường. Keep Length giữ nguyên độ dài."
+   ],
+   [
+    "Offset",
+    "Vị trí trên đường. Đặt key ở đây để vật chạy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật bị bẹp hoặc nằm ngang",
+    "Sai Axis. Thử lần lượt X, Y, Z."
+   ],
+   [
+    "Uốn gãy khúc",
+    "Vật thiếu đoạn chia. Tăng số đoạn dọc chiều dài, và tăng điểm nội suy của spline."
+   ]
+  ],
+  "related": [
+   "c4d-bend-object",
+   "c4d-sweep-object",
+   "c4d-align-to-spline-expression"
+  ],
+  "lessons": [
+   "L1.5"
+  ]
+ },
+ {
+  "id": "c4d-shrinkwrap-deformer",
+  "name": "Shrinkwrap Deformer",
+  "what": "Ép vật này áp sát lên bề mặt vật kia.",
+  "when": [
+   "Dán nhãn lên chai, ốp giáp, băng dán."
+  ],
+  "params": [
+   [
+    "Target Object",
+    "Vật được ốp lên."
+   ],
+   [
+    "Mode",
+    "Along Normals bắn theo hướng mặt. Hai kiểu kia bắn về tâm của vật đích hoặc vật nguồn."
+   ],
+   [
+    "Maximum Distance",
+    "Chỉ kéo những điểm nằm trong khoảng này."
+   ],
+   [
+    "Strength",
+    "0 đến 100%, đặt key được để dán dần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhãn lẫn vào trong, nhấp nháy",
+    "Hai bề mặt trùng nhau. Đẩy nhãn ra một chút, ví dụ bằng Thicken."
+   ],
+   [
+    "Nhãn không cong theo",
+    "Nhãn thiếu điểm. Tăng đoạn chia."
+   ]
+  ],
+  "related": [
+   "c4d-spline-wrap",
+   "c4d-thicken"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-collision-deformer",
+  "name": "Collision Deformer",
+  "what": "Làm bề mặt lún xuống hoặc phồng lên khi vật khác chạm vào.",
+  "when": [
+   "Dấu chân trên tuyết, ngón tay ấn vào đệm.",
+   "Muốn hiệu ứng va chạm mà không chạy mô phỏng."
+  ],
+  "params": [
+   [
+    "Colliders",
+    "Danh sách vật gây lún, trong tab cùng tên."
+   ],
+   [
+    "Solver",
+    "Vật va nằm bên trong hay bên ngoài bề mặt."
+   ],
+   [
+    "Restore Shape",
+    "0% để lại dấu mãi. Dưới 100% thì phồng lại từ từ."
+   ],
+   [
+    "Falloff, Distance",
+    "Phần viền quanh chỗ lún rộng bao nhiêu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo vật vào mà không có dấu",
+    "Kết quả chỉ hiện khi phát lại hoạt hình."
+   ],
+   [
+    "Lún sai phía",
+    "Normal đang quay ngược. Cho tất cả hướng ra ngoài."
+   ]
+  ],
+  "related": [
+   "c4d-displacer-object",
+   "c4d-collider-tag"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-displacer-object",
+  "name": "Displacer Object",
+  "what": "Làm lồi lõm theo ảnh hoặc noise, thấy ngay trong khung nhìn.",
+  "when": [
+   "Địa hình, vải nhăn, mặt nước.",
+   "Muốn đặt vật khác lên đúng bề mặt lồi lõm."
+  ],
+  "params": [
+   [
+    "Shader, trong tab Shading",
+    "Ảnh hoặc noise điều khiển độ cao."
+   ],
+   [
+    "Height",
+    "Độ cao tối đa."
+   ],
+   [
+    "Direction",
+    "Đẩy theo hướng mặt, tỏa cầu, hay một trục."
+   ],
+   [
+    "Fields",
+    "Giới hạn vùng có tác dụng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt lởm chởm",
+    "Lưới quá thưa. Displacer chỉ dời điểm có sẵn."
+   ],
+   [
+    "Khung nhìn chậm",
+    "Dùng displacement của renderer, lưới chỉ dày lúc render."
+   ]
+  ],
+  "related": [
+   "c4d-collision-deformer",
+   "rs-displacement",
+   "oc-texture-displacement"
+  ],
+  "lessons": [
+   "L1.5"
+  ]
+ },
+ {
+  "id": "c4d-smoothing-deformer",
+  "name": "Smoothing Deformer",
+  "what": "Vuốt phẳng bề mặt gồ ghề, bỏ ra là trở lại như cũ.",
+  "when": [
+   "Làm dịu lưới sau quét 3D, Volume hoặc cache vải."
+  ],
+  "params": [
+   [
+    "Type",
+    "Smooth mượt nhưng teo khối. Stretch mượt mà giữ khối. Relax cho cảm giác như vải."
+   ],
+   [
+    "Iterations",
+    "Số lần lặp. Tăng từ từ, cao quá máy sẽ đứng."
+   ],
+   [
+    "Strength",
+    "Độ mạnh tổng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật teo lại",
+    "Đổi Type từ Smooth sang Stretch."
+   ]
+  ],
+  "related": [
+   "c4d-remesh",
+   "c4d-ffd-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-scatter-object",
+  "name": "Scatter Object",
+  "what": "Rải cỏ, đá, cây lên bề mặt, có lọc theo độ cao và độ dốc. Có từ bản 2027.0.",
+  "when": [
+   "Địa hình, thảm cỏ, rải đồ vật tự nhiên.",
+   "Thay cho bộ Cloner, Effector và Field khi chỉ cần rải."
+  ],
+  "params": [
+   [
+    "Distribution",
+    "Vật làm mặt đất, và kiểu rải. Area Weighted cho cảm giác tự nhiên nhất."
+   ],
+   [
+    "Max Count",
+    "Số bản sao tối đa. Thực tế có thể ít hơn vì bộ lọc."
+   ],
+   [
+    "Filter: Altitude, Slope",
+    "Chỉ mọc trong khoảng độ cao, hoặc bỏ chỗ quá dốc."
+   ],
+   [
+    "Breakup",
+    "Làm mờ ranh giới của bộ lọc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ một loại cây xuất hiện",
+    "Các cây phải nằm rời ngay dưới Scatter, đừng gom vào Null."
+   ],
+   [
+    "Thưa hơn số đã đặt",
+    "Bộ lọc hoặc vùng chọn đang loại bớt. Tắt thử từng cái."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "c4d-push-apart",
+   "c4d-instance-object"
+  ],
+  "lessons": [
+   "L1.6"
+  ]
+ },
+ {
+  "id": "c4d-voronoi-fracture",
+  "name": "Voronoi Fracture",
+  "what": "Đập một khối thành nhiều mảnh. Mỗi mảnh là một clone, dùng được với Effector và mô phỏng.",
+  "when": [
+   "Kính vỡ, tường sập, logo ghép lại từ mảnh."
+  ],
+  "params": [
+   [
+    "Sources",
+    "Các điểm sinh mảnh. Nhiều điểm ở đâu thì vỡ vụn ở đó."
+   ],
+   [
+    "Offset Fragments",
+    "Khe hở giữa các mảnh."
+   ],
+   [
+    "Colorize Fragments",
+    "Tô mỗi mảnh một màu để dễ nhìn. Tắt trước khi render."
+   ],
+   [
+    "Hull Only",
+    "Chỉ vỡ lớp vỏ, bên trong rỗng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Các mảnh nổ tung ngay khung đầu",
+    "Mảnh chạm nhau từ đầu. Tăng nhẹ Offset Fragments."
+   ],
+   [
+    "Chỉ vỡ vỏ dù không bật Hull Only",
+    "Lưới chưa khép kín. Bật Optimize and Close Holes."
+   ]
+  ],
+  "related": [
+   "c4d-fracture-object",
+   "c4d-rigid-body",
+   "c4d-plain"
+  ],
+  "lessons": [
+   "L1.6"
+  ]
+ },
+ {
+  "id": "c4d-moinstance",
+  "name": "MoInstance",
+  "what": "Để lại một chuỗi bản sao tại các vị trí vừa đi qua.",
+  "when": [
+   "Vệt tàn ảnh, đường chuyển động kiểu đồ họa."
+  ],
+  "params": [
+   [
+    "Object Reference",
+    "Vật được nhân ra."
+   ],
+   [
+    "History Depth",
+    "Nhớ lại bao nhiêu khung, cũng là số bản sao."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật chạy mà không có vệt",
+    "Phải đặt key cho chính MoInstance, không phải vật gốc."
+   ]
+  ],
+  "related": [
+   "c4d-tracer",
+   "c4d-step"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-push-apart",
+  "name": "Push Apart",
+  "what": "Đẩy các clone ra để không chồng lên nhau.",
+  "when": [
+   "Rải nhiều vật to nhỏ khác nhau.",
+   "Clone phóng to theo nhịp và cần tự nhường chỗ."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Push Apart đẩy ra. Scale Apart thu nhỏ. Hide ẩn bớt."
+   ],
+   [
+    "Radius",
+    "Bán kính vùng riêng của mỗi clone."
+   ],
+   [
+    "Iterations",
+    "Số lần thử. Cao thì chính xác và chậm hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vẫn còn chồng nhau",
+    "Tăng Radius trước, rồi tăng Iterations."
+   ],
+   [
+    "Cả nhóm phình to ra",
+    "Quá nhiều clone trong một chỗ. Giảm số lượng hoặc dùng Hide."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "c4d-scatter-object",
+   "c4d-randomize"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-inheritance",
+  "name": "Inheritance",
+  "what": "Cho clone lấy vị trí hoặc chuyển động từ vật khác, kể cả từ một Cloner khác.",
+  "when": [
+   "Biến lưới clone thành hình chữ, hình logo.",
+   "Truyền một chuyển động cho cả đàn, lần lượt từng con."
+  ],
+  "params": [
+   [
+    "Object",
+    "Nguồn để lấy theo."
+   ],
+   [
+    "Inheritance Mode",
+    "Direct lấy vị trí hiện tại. Animation lấy cả chuyển động."
+   ],
+   [
+    "Morph Motion Object",
+    "Bật khi nguồn là một Cloner khác, để biến từ cách xếp này sang cách xếp kia."
+   ],
+   [
+    "Falloff Based",
+    "Vùng field quyết định clone nào đổi trước."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khi biến hình có clone nằm lẻ",
+    "Hai Cloner nên có số clone gần bằng nhau."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "c4d-delay-effectors",
+   "c4d-linear-field"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-shader-field",
+  "name": "Shader Field",
+  "what": "Biến ảnh hoặc shader thành vùng ảnh hưởng: chỗ sáng mạnh, chỗ tối yếu.",
+  "when": [
+   "Clone nhô lên theo hình logo hoặc video.",
+   "Dùng noise động làm sóng."
+  ],
+  "params": [
+   [
+    "Channel",
+    "Lấy qua Material tag, hoặc Custom để chọn shader trực tiếp. Material tag không chạy với vật liệu node."
+   ],
+   [
+    "Offset, Length",
+    "Dời và phóng ảnh khi dùng Custom."
+   ],
+   [
+    "Use",
+    "Lấy giá trị từ alpha hay từ độ xám."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh không khớp vị trí",
+    "Dùng cách Material tag để kéo chỉnh hình chiếu ngay trong khung nhìn."
+   ]
+  ],
+  "related": [
+   "c4d-random-field",
+   "c4d-plain"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-random-field",
+  "name": "Random Field",
+  "what": "Giá trị ngẫu nhiên hoặc noise, dùng như một field.",
+  "when": [
+   "Phá vẻ đều đặn của field khác.",
+   "Chuyển động gợn liên tục không cần key."
+  ],
+  "params": [
+   [
+    "Random Mode",
+    "Random là ngẫu nhiên hẳn. Noise thì mảng liền và mượt."
+   ],
+   [
+    "Scale",
+    "Cỡ mảng noise."
+   ],
+   [
+    "Animation Speed",
+    "Noise đổi nhanh hay chậm."
+   ],
+   [
+    "Loop Period",
+    "Số khung để noise lặp lại, dùng cho clip loop."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Clip loop bị giật ở chỗ nối",
+    "Đặt Loop Period đúng bằng độ dài clip."
+   ],
+   [
+    "Nhìn vẫn lộn xộn, không thành mảng",
+    "Chuyển sang Noise rồi tăng Scale."
+   ]
+  ],
+  "related": [
+   "c4d-shader-field",
+   "c4d-randomize",
+   "c4d-freeze"
+  ],
+  "lessons": [
+   "L1.7",
+   "L4.1"
+  ]
+ },
+ {
+  "id": "c4d-freeze",
+  "name": "Freeze",
+  "what": "Lớp trong danh sách field, ghi nhớ giá trị đã có và cho nó lan dần.",
+  "when": [
+   "Rêu, gỉ, lửa lan trên bề mặt.",
+   "Vùng đã quét qua thì giữ nguyên."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Grow để lan ra. Các kiểu khác lấy lớn nhất, nhỏ nhất, trung bình."
+   ],
+   [
+    "Radius",
+    "Mỗi khung lan xa bao nhiêu."
+   ],
+   [
+    "Auto-Update",
+    "Bật để cập nhật mỗi khung."
+   ],
+   [
+    "Clear",
+    "Xóa phần đã nhớ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không lan",
+    "Radius nhỏ hơn khoảng cách giữa các điểm. Tăng Radius hoặc chia lưới dày hơn."
+   ],
+   [
+    "Lan tròn đều quá",
+    "Đặt một Random Field kiểu Noise vào ô con Radius."
+   ]
+  ],
+  "related": [
+   "c4d-random-field",
+   "c4d-spherical-field"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-align-to-spline-expression",
+  "name": "Align to Spline Expression",
+  "what": "Gắn vật lên một đường. Chỉ cần đặt key cho một số phần trăm.",
+  "when": [
+   "Máy ảnh bay theo đường, xe chạy, tàu lượn."
+  ],
+  "params": [
+   [
+    "Spline Path",
+    "Đường dẫn."
+   ],
+   [
+    "Position",
+    "0% là đầu đường, 100% là cuối."
+   ],
+   [
+    "Tangential",
+    "Bật để vật quay đầu theo hướng đi."
+   ],
+   [
+    "Rail Path",
+    "Đường thứ hai để giữ vật không lật nghiêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật lật nhào ở khúc cua",
+    "Chép spline, dời lên một chút rồi đặt vào Rail Path."
+   ],
+   [
+    "Chạy nhanh chậm không đều",
+    "Đổi F-Curve sang tuyến tính, và đặt spline về kiểu nội suy đều (Uniform)."
+   ]
+  ],
+  "related": [
+   "c4d-target-expression",
+   "c4d-camera-morph",
+   "c4d-spline-wrap"
+  ],
+  "lessons": [
+   "L1.9"
+  ]
+ },
+ {
+  "id": "c4d-vibrate-expression",
+  "name": "Vibrate Expression",
+  "what": "Rung hoặc lắc vật mà không cần key.",
+  "when": [
+   "Máy ảnh cầm tay, xe nổ máy, vật lơ lửng."
+  ],
+  "params": [
+   [
+    "Regular Pulse",
+    "Bật là lắc đều như con lắc. Tắt là rung ngẫu nhiên."
+   ],
+   [
+    "Amplitude",
+    "Rung mạnh bao nhiêu."
+   ],
+   [
+    "Frequency",
+    "Rung nhanh bao nhiêu."
+   ],
+   [
+    "Relative",
+    "Bật để cộng thêm vào chuyển động đã có."
+   ],
+   [
+    "Seed",
+    "Đổi số để hai vật không rung y hệt nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chuyển động đã đặt key biến mất",
+    "Bật Relative."
+   ],
+   [
+    "Máy ảnh rung như động đất",
+    "Giảm Amplitude xoay xuống dưới 1 độ, Frequency khoảng 1."
+   ]
+  ],
+  "related": [
+   "c4d-align-to-spline-expression",
+   "c4d-target-expression"
+  ],
+  "lessons": [
+   "L1.9"
+  ]
+ },
+ {
+  "id": "c4d-constraint",
+  "name": "Constraint",
+  "what": "Buộc vật này vào vật khác: đi theo, nhìn theo, bám bề mặt, nảy theo.",
+  "when": [
+   "Tay cầm rồi thả đồ vật.",
+   "Vật trượt trên bề mặt hoặc dọc spline.",
+   "Máy móc có khớp nối."
+  ],
+  "params": [
+   [
+    "Parent",
+    "Theo như con theo cha, đổi cha giữa chừng được."
+   ],
+   [
+    "Clamp",
+    "Bám vào bề mặt, trục hoặc spline của vật khác."
+   ],
+   [
+    "Aim",
+    "Luôn hướng về đích."
+   ],
+   [
+    "Spring",
+    "Theo sau có độ nảy."
+   ],
+   [
+    "Strength",
+    "Đặt key để bật tắt dần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật nhảy chỗ ngay khi gắn",
+    "Bật Maintain Original để vật giữ khoảng cách ban đầu với đích."
+   ],
+   [
+    "Bám sai khi vật đích đang biến dạng",
+    "Tăng Priority trong tab Basic để chạy sau deformer."
+   ]
+  ],
+  "related": [
+   "c4d-target-expression",
+   "c4d-align-to-spline-expression"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-pose-morph",
+  "name": "Pose Morph",
+  "what": "Lưu nhiều dáng của cùng một vật rồi trộn bằng thanh trượt.",
+  "when": [
+   "Biểu cảm khuôn mặt, nắp hộp mở, hình này sang hình khác."
+  ],
+  "params": [
+   [
+    "Mode: Edit",
+    "Tạo và sửa từng dáng."
+   ],
+   [
+    "Mode: Animate",
+    "Kéo thanh trượt và đặt key."
+   ],
+   [
+    "Poses",
+    "Base Pose là dáng gốc. Chọn dáng khác rồi nắn vật để ghi vào dáng đó."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa vật mà dáng gốc đổi theo",
+    "Bạn đang chọn Base Pose. Chọn đúng dáng trước khi sửa."
+   ],
+   [
+    "Không trộn được hai vật khác nhau",
+    "Hai dáng phải cùng số điểm và cùng thứ tự điểm."
+   ]
+  ],
+  "related": [
+   "c4d-constraint"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-rigid-body",
+  "name": "Rigid Body",
+  "what": "Tag biến vật thành vật cứng: biết rơi, va, đổ, lăn.",
+  "when": [
+   "Đồ vật rơi, domino, mảnh vỡ.",
+   "Rải đồ tự nhiên bằng cách thả rơi rồi dừng lại."
+  ],
+  "params": [
+   [
+    "Friction",
+    "Ma sát. Vật kia để 0 thì vẫn trượt."
+   ],
+   [
+    "Bounciness",
+    "Độ nảy. Tăng từ từ, cao quá thì cảnh nổ tung."
+   ],
+   [
+    "Mass",
+    "Chọn khối lượng riêng hoặc theo mật độ."
+   ],
+   [
+    "MoGraph Selection",
+    "Chỉ cho một phần clone rơi, có thể dùng field để thả dần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật rơi xuyên sàn",
+    "Sàn chưa có Collider Tag."
+   ],
+   [
+    "Vẫn xuyên khi rơi nhanh",
+    "Tăng Substeps trong Project › Simulation."
+   ],
+   [
+    "Chồng đồ vật rung mãi không yên",
+    "Giảm Bounciness về gần 0."
+   ]
+  ],
+  "related": [
+   "c4d-collider-tag",
+   "c4d-voronoi-fracture",
+   "c4d-cloner-object"
+  ],
+  "lessons": [
+   "L4.5"
+  ]
+ },
+ {
+  "id": "c4d-collider-tag",
+  "name": "Collider Tag",
+  "what": "Đánh dấu vật đứng yên để thứ khác va vào.",
+  "when": [
+   "Sàn, tường, tay cầm, bất cứ thứ gì chặn mô phỏng."
+  ],
+  "params": [
+   [
+    "Gắn từ Tags › Simulation Tags",
+    "Dùng được cho cả vật tham số, Cloner và Instance, không cần Make Editable."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vải hoặc vật rơi lọt qua",
+    "Vật chặn di chuyển quá nhanh. Tăng Substeps."
+   ],
+   [
+    "Có khe hở giữa hai vật",
+    "Đó là khoảng an toàn, chỉnh ở Thickness của vải hoặc Search Radius của vật cứng."
+   ]
+  ],
+  "related": [
+   "c4d-rigid-body",
+   "c4d-cloth-tag",
+   "c4d-rope"
+  ],
+  "lessons": [
+   "L4.5"
+  ]
+ },
+ {
+  "id": "c4d-cloth-tag",
+  "name": "Cloth tag",
+  "what": "Một tag cho ba thứ: vải, bóng bay và vật mềm. Chọn loại nào thì các ô đã đặt sẵn cho loại đó.",
+  "when": [
+   "Cờ, rèm, khăn trải bàn.",
+   "Gối phồng, bóng bay, thạch rung."
+  ],
+  "params": [
+   [
+    "Bendiness",
+    "Dễ gập đến đâu. Thấp như tôn, cao như khăn."
+   ],
+   [
+    "Stretchiness",
+    "Dễ giãn đến đâu. Vải thật để thấp."
+   ],
+   [
+    "Thickness",
+    "Khoảng cách bắt đầu va chạm, quan trọng nhất để vải không xuyên qua nhau."
+   ],
+   [
+    "Balloon, Overpressure",
+    "Bơm phồng. 1 là giữ nguyên, 2 là gấp đôi thể tích."
+   ],
+   [
+    "Soft Body",
+    "Thêm thanh chống bên trong để vật giữ dáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vải trông như tấm nhựa",
+    "Lưới quá thưa, hoặc Bendiness thấp. Lưu ý Substeps cao cũng làm vải cứng hơn."
+   ],
+   [
+    "Vải xuyên qua vật",
+    "Tăng Thickness, rồi tăng Substeps."
+   ],
+   [
+    "Bóng nổ tung khi bơm",
+    "Tăng Expansion Time để phồng từ từ."
+   ]
+  ],
+  "related": [
+   "c4d-collider-tag",
+   "c4d-rope",
+   "c4d-rigid-body"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-rope",
+  "name": "Rope",
+  "what": "Tag cho spline biết rủ, đung đưa và va chạm.",
+  "when": [
+   "Dây cáp, dây xích, dây chuyền, ăng ten."
+  ],
+  "params": [
+   [
+    "Bendiness",
+    "Dễ gập đến đâu."
+   ],
+   [
+    "Stretchiness",
+    "Dễ giãn đến đâu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dây gãy thành vài khúc thẳng",
+    "Tăng điểm nội suy (Subdivision) của spline. Mô phỏng chạy trên các điểm đó."
+   ],
+   [
+    "Dây rơi hết xuống",
+    "Cần cố định một đầu bằng Rope Belt Tag."
+   ],
+   [
+    "Render không thấy dây",
+    "Đặt spline vào Sweep cùng một tiết diện."
+   ]
+  ],
+  "related": [
+   "c4d-cloth-tag",
+   "c4d-sweep-object",
+   "c4d-collider-tag"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-liquid-fill-emitter",
+  "name": "Liquid Fill Emitter",
+  "what": "Đổ đầy ngay một vật chứa bằng hạt chất lỏng.",
+  "when": [
+   "Ly nước đầy sẵn, hồ bơi, bể cá."
+  ],
+  "params": [
+   [
+    "Vật chứa",
+    "Khối kín cho biết vùng cần lấp đầy."
+   ],
+   [
+    "Liquify Modifier",
+    "Đổi hạt thường thành hạt chất lỏng, chỉnh độ sánh và sức căng bề mặt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn vòi nước chảy liên tục",
+    "Loại này chỉ đổ một lần. Dùng Liquid Flow Emitter hoặc Basic Emitter."
+   ],
+   [
+    "Render ra từng hạt tròn",
+    "Hạt chưa phải bề mặt nước. Tạo bề mặt bằng Liquid Mesh."
+   ]
+  ],
+  "related": [
+   "c4d-particle-groups",
+   "c4d-volume-mesher",
+   "c4d-collider-tag"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-uv-unwrap-and-relax",
+  "name": "UV Unwrap and Relax",
+  "what": "Trải UV theo đường cắt bạn chọn, rồi nới cho đỡ méo.",
+  "when": [
+   "Vật cần hoa văn hoặc nhãn nằm đúng chỗ."
+  ],
+  "params": [
+   [
+    "Seam",
+    "Đánh dấu trước bằng Seam Selection. Đường cắt nên nằm chỗ khuất."
+   ],
+   [
+    "Pin",
+    "Ghim điểm không muốn xê dịch."
+   ],
+   [
+    "Biểu tượng bánh răng",
+    "Mở phần thiết lập trước khi chạy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh vẫn bị kéo giãn",
+    "Thiếu seam. Thêm một đường cắt ở chỗ cong nhiều."
+   ],
+   [
+    "Chỉ trải một phần",
+    "Đang chọn vài polygon. Bỏ chọn để trải cả vật."
+   ]
+  ],
+  "related": [
+   "c4d-automatic-uv",
+   "c4d-uv-packing"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "c4d-automatic-uv",
+  "name": "Automatic UV",
+  "what": "Trải UV tự động trong một lần bấm, không chồng nhau.",
+  "when": [
+   "Vật phụ, vật ở xa, cần bake nhanh."
+  ],
+  "params": [
+   [
+    "Chọn trước polygon",
+    "Chỉ trải phần đang chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đường cắt nằm lung tung",
+    "Lệnh này bỏ qua seam và pin. Cần kiểm soát thì dùng UV Unwrap and Relax."
+   ]
+  ],
+  "related": [
+   "c4d-uv-unwrap-and-relax",
+   "c4d-uv-packing"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "c4d-uv-packing",
+  "name": "UV Packing",
+  "what": "Xếp lại các mảnh UV cho đỡ phí chỗ, không trải lại.",
+  "when": [
+   "Bước cuối sau khi trải.",
+   "Gom nhiều vật vào chung một texture."
+  ],
+  "params": [
+   [
+    "Geometric",
+    "Kín nhất, chậm nhất."
+   ],
+   [
+    "Rasterized",
+    "Nhanh khi có rất nhiều mảnh, đôi khi làm biến dạng mảnh."
+   ],
+   [
+    "Bounding Box",
+    "Rất nhanh, phí chỗ hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Báo lỗi rồi dừng",
+    "Geometric không chịu mảnh tự chồng lên nhau. Trải lại phần đó trước."
+   ]
+  ],
+  "related": [
+   "c4d-uv-unwrap-and-relax",
+   "c4d-automatic-uv"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "rs-mesh-lights",
+  "name": "Mesh Lights",
+  "what": "Biến một vật polygon thành đèn.",
+  "when": [
+   "Bảng neon, đèn hình lạ.",
+   "Gộp nhiều đèn chữ nhật nhỏ thành một để render nhanh hơn."
+  ],
+  "params": [
+   [
+    "Area Shape: Mesh",
+    "Tạo Area Light rồi đổi hình sang Mesh."
+   ],
+   [
+    "Mesh",
+    "Ô để kéo vật vào."
+   ],
+   [
+    "Texture",
+    "Gắn ảnh lên đèn được, vật cần có UV."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhiều hạt",
+    "Tăng samples của chính đèn này, và bật GI."
+   ]
+  ],
+  "related": [
+   "rs-physical-light",
+   "rs-ies-light"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "rs-ies-light",
+  "name": "IES Light",
+  "what": "Đèn dùng file đo thật của nhà sản xuất, cho vệt sáng đặc trưng trên tường.",
+  "when": [
+   "Đèn âm trần, đèn hắt tường trong nội thất."
+  ],
+  "params": [
+   [
+    "IES Profile",
+    "File .ies, nhiều hãng đèn cho tải miễn phí."
+   ],
+   [
+    "Mode",
+    "From IES File giữ độ sáng ghi trong file. Override để tự đặt."
+   ],
+   [
+    "Intensity Multiplier, Exposure",
+    "Tăng giảm khi đang dùng độ sáng của file."
+   ],
+   [
+    "Softness",
+    "Làm mềm mép bóng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đèn sáng quá yếu",
+    "Độ sáng thật của bóng đèn rất nhỏ so với nắng. Chỉnh phơi sáng máy ảnh trước."
+   ]
+  ],
+  "related": [
+   "rs-physical-light",
+   "rs-mesh-lights"
+  ],
+  "lessons": [
+   "L4.3"
+  ]
+ },
+ {
+  "id": "rs-material-blender",
+  "name": "Material Blender",
+  "what": "Chồng tối đa sáu lớp vật liệu lên một lớp nền.",
+  "when": [
+   "Bụi trên sơn, gỉ trên kim loại, sơn tróc."
+  ],
+  "params": [
+   [
+    "Base Material",
+    "Lớp nền."
+   ],
+   [
+    "Layer Material Color",
+    "Vật liệu của lớp chồng."
+   ],
+   [
+    "Blend Color",
+    "Trắng là thấy lớp trên, đen là thấy lớp dưới. Gắn mặt nạ vào đây."
+   ],
+   [
+    "Additive",
+    "Cộng thay vì trộn, không còn đúng vật lý."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lớp trên che kín lớp dưới",
+    "Blend Color đang trắng hết. Gắn ảnh mặt nạ đen trắng."
+   ],
+   [
+    "Vật sáng bất thường",
+    "Tắt Additive."
+   ]
+  ],
+  "related": [
+   "rs-openpbr-material",
+   "rs-texture-sampler"
+  ],
+  "pair": "oc-composite-material",
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "rs-toon-material",
+  "name": "Toon Material",
+  "what": "Vật liệu kiểu vẽ tay, tách sáng tối thành mảng.",
+  "when": [
+   "Hoạt hình 2D giả, minh họa, đồ họa phẳng."
+  ],
+  "params": [
+   [
+    "Base Color",
+    "Màu chính. Để trắng nếu muốn màu lấy hết từ Tonemap."
+   ],
+   [
+    "Tonemap",
+    "Nối một Ramp vào. Nội suy kiểu bậc thang thì ra mảng rõ."
+   ],
+   [
+    "Tonemap Mode",
+    "Cách tô ở vùng bóng đổ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật đen thui",
+    "Đèn chưa đủ sáng, hoặc Area Light quá mềm. Thử Point hoặc Infinite Light."
+   ],
+   [
+    "Các mảng dịch chuyển khi đổi đèn",
+    "Đúng bản chất: mảng màu đi theo độ sáng. Khóa cường độ đèn trước khi chỉnh Ramp."
+   ]
+  ],
+  "related": [
+   "rs-physical-light",
+   "rs-material-blender"
+  ],
+  "pair": "oc-toon-material",
+  "lessons": []
+ },
+ {
+  "id": "rs-displacement",
+  "name": "Displacement",
+  "what": "Đẩy bề mặt theo ảnh, đổi cả viền và bóng đổ.",
+  "when": [
+   "Gạch, đá, vỏ cây nhìn gần.",
+   "Chi tiết từ ZBrush."
+  ],
+  "params": [
+   [
+    "TexMap",
+    "Ảnh độ cao, đọc ở chế độ Raw."
+   ],
+   [
+    "Scale",
+    "Độ cao theo đơn vị cảnh."
+   ],
+   [
+    "Map Encoding",
+    "Height Field cho ảnh đen trắng. Vector cho ảnh màu từ ZBrush."
+   ],
+   [
+    "New Range",
+    "Đặt từ -0.5 đến 0.5 để đẩy đều vào và ra."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy lồi lõm",
+    "Lưới quá thưa. Bật subdivision cho vật. Ảnh vector còn phải tự đặt Maximum Displacement."
+   ],
+   [
+    "Bề mặt bị xé hoặc cắt cụt",
+    "Maximum Displacement đặt tay đang nhỏ hơn độ cao thật. Tăng lên."
+   ]
+  ],
+  "related": [
+   "rs-bump-map",
+   "rs-texture-sampler",
+   "c4d-displacer-object"
+  ],
+  "pair": "oc-texture-displacement",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-gi-engines",
+  "name": "GI Engines",
+  "what": "Cách tính ánh sáng nảy. Có một bộ cho lần nảy đầu, một bộ cho các lần sau.",
+  "when": [
+   "Nội thất và mọi cảnh có sáng gián tiếp."
+  ],
+  "params": [
+   [
+    "Primary: Brute Force",
+    "Chính xác, không nhấp nháy trong phim."
+   ],
+   [
+    "Secondary: Irradiance Point Cloud",
+    "Nhanh và sạch hơn cho các lần nảy sau. Chỉ dùng được ở vị trí này."
+   ],
+   [
+    "Number of GI Bounces",
+    "Tài liệu gợi ý bắt đầu ở 2 hoặc 3."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phim nhấp nháy hoặc loang ở góc tường",
+    "Đổi Secondary sang Brute Force."
+   ],
+   [
+    "Góc phòng tối bết",
+    "Tăng số lần nảy lên một hoặc hai."
+   ]
+  ],
+  "related": [
+   "rs-basic-render-settings",
+   "rs-portal-light"
+  ],
+  "pair": "oc-path-tracing",
+  "lessons": [
+   "L2.3",
+   "L4.3"
+  ]
+ },
+ {
+  "id": "rs-redshift-proxy",
+  "name": "Redshift Proxy",
+  "what": "File đóng gói vật và vật liệu, chỉ nạp vào bộ nhớ khi tia sáng chạm tới.",
+  "when": [
+   "Cây, xe, tòa nhà nặng đặt nhiều chỗ.",
+   "Cảnh lớn mở và chuyển sang render quá lâu."
+  ],
+  "params": [
+   [
+    "File › Export › Redshift Proxy",
+    "Xuất cả cảnh hoặc vật đang chọn ra file .rs."
+   ],
+   [
+    "File Path",
+    "Trỏ đối tượng Redshift Proxy tới file."
+   ],
+   [
+    "Preview",
+    "Chỉ hiện hộp bao cho nhẹ khung nhìn."
+   ],
+   [
+    "Materials From",
+    "Dùng vật liệu trong file hay trong cảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không sửa được hình bên trong",
+    "Proxy không đổi ngược thành lưới. Luôn giữ file gốc."
+   ],
+   [
+    "Không có motion blur",
+    "Phải bật motion blur trong Render Settings trước khi xuất."
+   ]
+  ],
+  "related": [
+   "c4d-instance-object",
+   "c4d-cloner-object"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "oc-spot-lights-in-octane",
+  "name": "Spot Lights in Octane",
+  "what": "Đèn rọi có luồng sáng nhìn thấy được, hoặc Area Light có góc chiếu hẹp.",
+  "when": [
+   "Đèn sân khấu, đèn pha trong sương.",
+   "Rọi điểm nhấn vào sản phẩm."
+  ],
+  "params": [
+   [
+    "Octane Spotlight",
+    "Có sẵn luồng sáng và cánh chắn, render nhanh."
+   ],
+   [
+    "Spotlight Distribution",
+    "Gắn vào ô Distribution của Area Light. Đẹp thật hơn, lâu hơn, và cần sương mới thấy luồng."
+   ],
+   [
+    "Cone Angle",
+    "Góc mở."
+   ],
+   [
+    "Hardness",
+    "Mép sáng gắt hay mềm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Luồng sáng đặc như sữa",
+    "Mật độ mặc định quá cao. Giảm density xuống dưới 1."
+   ],
+   [
+    "Hình lạ khi máy ảnh đi vào luồng",
+    "Octane Spotlight không cho đặt máy trong luồng sáng. Dùng cách Area Light."
+   ]
+  ],
+  "related": [
+   "oc-octane-area-targeted-area-light",
+   "oc-analytic-fog"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-composite-material",
+  "name": "Composite Material",
+  "what": "Trộn nhiều vật liệu bằng mặt nạ. Thay cho Mix Material cũ.",
+  "when": [
+   "Sơn tróc, bụi, hai chất liệu trên một vật."
+  ],
+  "params": [
+   [
+    "Number of Materials",
+    "Số vật liệu cần trộn."
+   ],
+   [
+    "Sub material",
+    "Mỗi ô phải là sub material, không nhận vật liệu thường."
+   ],
+   [
+    "Mask",
+    "Ảnh đen trắng quyết định chỗ nào hiện lớp nào."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không kéo được vật liệu vào",
+    "Tạo từ Node Editor › Create › Sub material."
+   ],
+   [
+    "Cảnh cũ dùng Mix Material",
+    "Chọn nó rồi chạy Materials › Convert Materials trong Live Viewer."
+   ]
+  ],
+  "related": [
+   "oc-universal-material",
+   "oc-dirt"
+  ],
+  "pair": "rs-material-blender",
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "oc-toon-material",
+  "name": "Toon Material",
+  "what": "Vật liệu kiểu hoạt hình, có mảng màu và viền.",
+  "when": [
+   "Phong cách anime, truyện tranh."
+  ],
+  "params": [
+   [
+    "Lighting Mode",
+    "Toon lights dùng đèn riêng. Camera lights chiếu theo góc máy."
+   ],
+   [
+    "Add Diffuse Toon Ramp",
+    "Dải màu cho các mảng sáng tối. Đặt Diffuse float bằng 1 và bỏ màu RGB."
+   ],
+   [
+    "Outline color, thickness",
+    "Màu và độ dày viền."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật không ăn đèn thường",
+    "Loại này cần Toon Light, hoặc đổi sang Camera lights."
+   ]
+  ],
+  "related": [
+   "oc-octane-area-targeted-area-light",
+   "oc-glossy-material"
+  ],
+  "pair": "rs-toon-material",
+  "lessons": []
+ },
+ {
+  "id": "oc-texture-displacement",
+  "name": "Texture Displacement",
+  "what": "Lồi lõm thật từ ảnh độ cao, rất nhanh và không cần lưới dày.",
+  "when": [
+   "Gạch, đá, vỏ cây nhìn gần."
+  ],
+  "params": [
+   [
+    "Height",
+    "Độ cao."
+   ],
+   [
+    "Mid Level",
+    "Đặt 0.5 khi màu xám giữa nghĩa là không đẩy."
+   ],
+   [
+    "Level of Detail",
+    "Độ phân giải tính toán. Nên khớp với cỡ ảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hết VRAM",
+    "Cách này ăn bộ nhớ rất nhanh. Giảm Level of Detail, hoặc dùng normal map cho vật ở xa."
+   ],
+   [
+    "Có bậc thang trên chỗ chuyển dần",
+    "Ảnh 8 bit không đủ. Dùng ảnh 16 hoặc 32 bit."
+   ]
+  ],
+  "related": [
+   "oc-image-texture",
+   "c4d-displacer-object"
+  ],
+  "pair": "rs-displacement",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-dirt",
+  "name": "Dirt",
+  "what": "Tạo mặt nạ đen trắng theo khe và góc của vật.",
+  "when": [
+   "Bụi trong khe, cạnh sờn, bám rêu.",
+   "Làm mask cho Composite Material."
+  ],
+  "params": [
+   [
+    "Strength",
+    "Độ đậm."
+   ],
+   [
+    "Radius",
+    "Lan ra từ khe bao xa."
+   ],
+   [
+    "Details",
+    "Lan khỏi góc nhiều hay ít."
+   ],
+   [
+    "Tolerance",
+    "Che bớt vệt lộ hình polygon."
+   ],
+   [
+    "Dirt Map",
+    "Gắn noise vào để viền bẩn đỡ đều."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thấy rõ đường polygon",
+    "Tăng Tolerance."
+   ],
+   [
+    "Muốn dùng để tạo displacement theo điểm",
+    "Không được. Dirt chỉ tính lúc render, sau khi hình đã dựng xong."
+   ]
+  ],
+  "related": [
+   "oc-composite-material",
+   "oc-image-texture"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-pmc",
+  "name": "PMC",
+  "what": "Kernel chính xác nhất của Octane, và thường chậm nhất.",
+  "when": [
+   "Ảnh tĩnh có caustics phức tạp, khi thời gian không gấp."
+  ],
+  "params": [
+   [
+    "Exploration Strength",
+    "Thấp thì nhiều hạt, cao thì loang đốm."
+   ],
+   [
+    "Direct Light Importance",
+    "Giảm để vùng sáng gián tiếp được chăm nhiều hơn."
+   ],
+   [
+    "Max. Rejects",
+    "Thấp thì nhanh nhưng kém chính xác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render mãi không sạch",
+    "Thử Photon Tracing. Tài liệu ghi nó dựng caustics nhanh hơn rất nhiều."
+   ]
+  ],
+  "related": [
+   "oc-photon-tracing",
+   "oc-path-tracing"
+  ],
+  "lessons": [
+   "L2.3"
   ]
  }
 ]

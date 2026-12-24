@@ -36,17 +36,17 @@
     {
      "when": "Gom nhiều vật để di chuyển chung",
      "use": "Null",
-     "to": "doc:c4d:html/ONULL.html"
+     "to": "c4d-null"
     },
     {
      "when": "Nhiều bản sao, sửa bản gốc thì tất cả đổi theo",
      "use": "Instance",
-     "to": "doc:c4d:html/OINSTANCE.html"
+     "to": "c4d-instance-object"
     },
     {
      "when": "Hàn nhiều mảnh rời thành một lưới liền",
      "use": "Connect Object",
-     "to": "doc:c4d:html/OCONNECTOR.html"
+     "to": "c4d-connect-object"
     }
    ],
    "keep": [
@@ -58,7 +58,11 @@
     "L1.1",
     "L1.2"
    ],
-   "tools": [],
+   "tools": [
+    "c4d-null",
+    "c4d-instance-object",
+    "c4d-connect-object"
+   ],
    "fix": [
     "cong-cu-khong-chay"
    ],
@@ -122,12 +126,12 @@
     {
      "when": "Dây leo hoặc nét chữ tự mọc",
      "use": "MoSpline",
-     "to": "doc:c4d:html/OMOSPLINE.html"
+     "to": "c4d-mospline"
     },
     {
      "when": "Vệt đường từ vật đang chạy",
      "use": "Tracer",
-     "to": "doc:c4d:html/OMOGRAPH_TRACER.html"
+     "to": "c4d-tracer"
     }
    ],
    "keep": [
@@ -143,7 +147,9 @@
     "c4d-lathe-object",
     "c4d-sweep-object",
     "c4d-loft-object",
-    "c4d-text"
+    "c4d-text",
+    "c4d-mospline",
+    "c4d-tracer"
    ],
    "fix": [
     "gay-khuc"
@@ -183,7 +189,7 @@
     {
      "when": "Bo cạnh mà vẫn sửa lại được",
      "use": "Bevel Deformer",
-     "to": "doc:c4d:html/OBEVEL.html"
+     "to": "c4d-bevel-deformer"
     },
     {
      "when": "Làm mịn khối thô",
@@ -193,27 +199,27 @@
     {
      "when": "Mặt đối xứng, chỉ dựng một nửa",
      "use": "Symmetry",
-     "to": "doc:c4d:html/OSYMMETRYGENERATOR.html"
+     "to": "c4d-symmetry-object"
     },
     {
      "when": "Khoét lỗ, cộng trừ khối",
      "use": "Boolean Generator",
-     "to": "doc:c4d:html/OBOOLEANGENERATOR.html"
+     "to": "c4d-boolean-generator"
     },
     {
      "when": "Trộn khối mềm mại như đất sét",
-     "use": "Volume Builder và Volume Mesher",
-     "to": "doc:c4d:html/OVOLUMEBUILDER.html"
+     "use": "Volume Builder, rồi Volume Mesher",
+     "to": "c4d-volume-builder"
     },
     {
      "when": "Lưới rối sau khi cắt hoặc trộn",
      "use": "Remesh",
-     "to": "doc:c4d:html/OREMESH.html"
+     "to": "c4d-remesh"
     },
     {
      "when": "Tấm mỏng cần bề dày thật",
      "use": "Thicken",
-     "to": "doc:c4d:html/OSOLIDIFYGENERATOR.html"
+     "to": "c4d-thicken"
     }
    ],
    "keep": [
@@ -229,7 +235,14 @@
     "c4d-polygon-pen",
     "c4d-bevel-tool",
     "c4d-subdivision-surface",
-    "rs-round-corners"
+    "rs-round-corners",
+    "c4d-symmetry-object",
+    "c4d-boolean-generator",
+    "c4d-volume-builder",
+    "c4d-volume-mesher",
+    "c4d-remesh",
+    "c4d-thicken",
+    "c4d-bevel-deformer"
    ],
    "fix": [
     "gay-khuc"
@@ -275,32 +288,32 @@
     {
      "when": "Chỉnh dáng tự do bằng khung lưới",
      "use": "FFD",
-     "to": "doc:c4d:html/OFFD.html"
+     "to": "c4d-ffd-object"
     },
     {
      "when": "Cho vật chạy và uốn theo đường",
      "use": "Spline Wrap",
-     "to": "doc:c4d:html/OMOGRAPH_SPLINEWRAP.html"
+     "to": "c4d-spline-wrap"
     },
     {
      "when": "Dán nhãn, ốp tấm lên bề mặt cong",
      "use": "Shrinkwrap",
-     "to": "doc:c4d:html/OSHRINKWRAPDEFORMER.html"
+     "to": "c4d-shrinkwrap-deformer"
     },
     {
      "when": "Lún xuống khi có vật chạm vào",
      "use": "Collision Deformer",
-     "to": "doc:c4d:html/OCACOLLISIONDEFORMER.html"
+     "to": "c4d-collision-deformer"
     },
     {
      "when": "Lồi lõm theo ảnh, thấy ngay trong khung nhìn",
      "use": "Displacer",
-     "to": "doc:c4d:html/OMOGRAPH_DISPLACER.html"
+     "to": "c4d-displacer-object"
     },
     {
      "when": "Vuốt mượt bề mặt",
      "use": "Smoothing",
-     "to": "doc:c4d:html/OCASMOOTHDEFORMER.html"
+     "to": "c4d-smoothing-deformer"
     }
    ],
    "keep": [
@@ -313,7 +326,13 @@
    ],
    "tools": [
     "c4d-bend-object",
-    "c4d-twist-object"
+    "c4d-twist-object",
+    "c4d-ffd-object",
+    "c4d-spline-wrap",
+    "c4d-shrinkwrap-deformer",
+    "c4d-collision-deformer",
+    "c4d-displacer-object",
+    "c4d-smoothing-deformer"
    ],
    "fix": [
     "cong-cu-khong-chay",
@@ -343,12 +362,12 @@
     {
      "when": "Nhãn, hoa văn cần nằm đúng chỗ",
      "use": "Chọn seam rồi UV Unwrap",
-     "to": "doc:c4d:html/TOOLUVUNWRAP.html"
+     "to": "c4d-uv-unwrap-and-relax"
     },
     {
      "when": "Vật đơn giản, cần nhanh",
-     "use": "Auto Unwrap",
-     "to": "doc:c4d:html/TOOLAUTOUNWRAP.html"
+     "use": "Automatic UV",
+     "to": "c4d-automatic-uv"
     },
     {
      "when": "Hộp, trụ, cầu, tấm phẳng",
@@ -358,7 +377,7 @@
     {
      "when": "Xếp các mảnh cho gọn",
      "use": "UV Packing",
-     "to": "doc:c4d:html/TOOLUVPACKING.html"
+     "to": "c4d-uv-packing"
     },
     {
      "when": "Vân phủ đều, không cần khớp vị trí",
@@ -385,7 +404,10 @@
    "tools": [
     "rs-tri-planar",
     "oc-triplanar",
-    "rs-uv-context-projection"
+    "rs-uv-context-projection",
+    "c4d-uv-unwrap-and-relax",
+    "c4d-automatic-uv",
+    "c4d-uv-packing"
    ],
    "fix": [
     "mat-texture"
@@ -421,7 +443,7 @@
     {
      "when": "Rải cỏ, đá, cây lên địa hình",
      "use": "Scatter Object",
-     "to": "doc:c4d:html/OMOGRAPH_FXSCATTER.html"
+     "to": "c4d-scatter-object"
     },
     {
      "when": "Chữ bay từng ký tự",
@@ -436,12 +458,12 @@
     {
      "when": "Vỡ một khối thành nhiều mảnh",
      "use": "Voronoi Fracture",
-     "to": "doc:c4d:html/OMOGRAPH_FRACTUREVORONOI.html"
+     "to": "c4d-voronoi-fracture"
     },
     {
      "when": "Vệt bản sao bám theo vật đang chạy",
      "use": "MoInstance",
-     "to": "doc:c4d:html/OMOGRAPH_INSTANCE.html"
+     "to": "c4d-moinstance"
     }
    ],
    "keep": [
@@ -458,7 +480,10 @@
     "c4d-cloner-object",
     "c4d-fracture-object",
     "c4d-text",
-    "c4d-mograph-cache"
+    "c4d-mograph-cache",
+    "c4d-scatter-object",
+    "c4d-voronoi-fracture",
+    "c4d-moinstance"
    ],
    "fix": [
     "cong-cu-khong-chay",
@@ -514,12 +539,12 @@
     {
      "when": "Clone chồng lên nhau",
      "use": "Push Apart",
-     "to": "doc:c4d:html/OEPUSHAPART.html"
+     "to": "c4d-push-apart"
     },
     {
      "when": "Biến cách xếp này thành cách xếp khác",
      "use": "Inheritance",
-     "to": "doc:c4d:html/OEINHERITANCE.html"
+     "to": "c4d-inheritance"
     },
     {
      "when": "Vùng tròn lan ra",
@@ -533,13 +558,18 @@
     },
     {
      "when": "Điều khiển bằng ảnh hoặc noise",
-     "use": "Shader Field, Random Field",
-     "to": "doc:c4d:html/FSHADER.html"
+     "use": "Shader Field",
+     "to": "c4d-shader-field"
+    },
+    {
+     "when": "Gợn sóng, lộn xộn có kiểm soát",
+     "use": "Random Field",
+     "to": "c4d-random-field"
     },
     {
      "when": "Vùng đã quét qua thì giữ luôn",
      "use": "Lớp Freeze trong danh sách field",
-     "to": "doc:c4d:html/FLPROXIMITY.html"
+     "to": "c4d-freeze"
     }
    ],
    "keep": [
@@ -558,7 +588,12 @@
     "c4d-delay-effectors",
     "c4d-spherical-field",
     "c4d-linear-field",
-    "c4d-mograph-weightmap"
+    "c4d-mograph-weightmap",
+    "c4d-push-apart",
+    "c4d-inheritance",
+    "c4d-shader-field",
+    "c4d-random-field",
+    "c4d-freeze"
    ],
    "fix": [
     "cong-cu-khong-chay"
@@ -599,7 +634,7 @@
     {
      "when": "Chạy dọc theo một đường",
      "use": "Align to Spline",
-     "to": "doc:c4d:html/TALIGNTOSPLINE.html"
+     "to": "c4d-align-to-spline-expression"
     },
     {
      "when": "Luôn quay về phía một vật",
@@ -609,17 +644,17 @@
     {
      "when": "Rung nhẹ, rung máy",
      "use": "Vibrate",
-     "to": "doc:c4d:html/TVIBRATE.html"
+     "to": "c4d-vibrate-expression"
     },
     {
      "when": "Buộc vật này theo vật kia",
      "use": "Constraint",
-     "to": "doc:c4d:html/TCACONSTRAINT.html"
+     "to": "c4d-constraint"
     },
     {
      "when": "Biến dần từ hình này sang hình khác",
      "use": "Pose Morph",
-     "to": "doc:c4d:html/TCAPOSEMORPH.html"
+     "to": "c4d-pose-morph"
     }
    ],
    "keep": [
@@ -633,7 +668,11 @@
     "L4.4"
    ],
    "tools": [
-    "c4d-target-expression"
+    "c4d-target-expression",
+    "c4d-align-to-spline-expression",
+    "c4d-vibrate-expression",
+    "c4d-constraint",
+    "c4d-pose-morph"
    ],
    "fix": [
     "chuyen-dong-loi",
@@ -697,12 +736,12 @@
     {
      "when": "Máy chạy theo đường ray",
      "use": "Align to Spline",
-     "to": "doc:c4d:html/TALIGNTOSPLINE.html"
+     "to": "c4d-align-to-spline-expression"
     },
     {
      "when": "Máy cầm tay",
      "use": "Vibrate, tắt Regular Pulse",
-     "to": "doc:c4d:html/TVIBRATE.html"
+     "to": "c4d-vibrate-expression"
     }
    ],
    "keep": [
@@ -719,7 +758,9 @@
     "oc-thinlens",
     "oc-camera-imager",
     "c4d-camera-morph",
-    "c4d-target-expression"
+    "c4d-target-expression",
+    "c4d-align-to-spline-expression",
+    "c4d-vibrate-expression"
    ],
    "fix": [
     "chay-trang"
@@ -755,22 +796,22 @@
     {
      "when": "Vật cứng rơi, va, đổ",
      "use": "Rigid Body",
-     "to": "doc:c4d:html/TRIGIDBODY.html"
+     "to": "c4d-rigid-body"
     },
     {
      "when": "Vải, bóng bay, vật mềm",
      "use": "Cloth, Balloon, Soft Body",
-     "to": "doc:c4d:html/CLOTHTAG.html"
+     "to": "c4d-cloth-tag"
     },
     {
      "when": "Dây thừng, dây điện",
      "use": "Rope",
-     "to": "doc:c4d:html/Simulation.html"
+     "to": "c4d-rope"
     },
     {
      "when": "Vật đứng yên để thứ khác va vào",
-     "use": "Collider",
-     "to": "doc:c4d:html/Simulation.html"
+     "use": "Collider Tag",
+     "to": "c4d-collider-tag"
     },
     {
      "when": "Tia lửa, bụi, đàn hạt",
@@ -788,9 +829,9 @@
      "to": "c4d-pyro-advect"
     },
     {
-     "when": "Nước, chất lỏng sánh",
-     "use": "Liquid",
-     "to": "doc:c4d:html/Liquid_Particles_Introduction.html"
+     "when": "Nước đầy sẵn trong ly, bể",
+     "use": "Liquid Fill Emitter",
+     "to": "c4d-liquid-fill-emitter"
     },
     {
      "when": "Bọt và tia nước",
@@ -812,7 +853,12 @@
     "c4d-particle-groups",
     "c4d-pyro-simulation-introduction",
     "c4d-pyro-output",
-    "c4d-pyro-advect"
+    "c4d-pyro-advect",
+    "c4d-rigid-body",
+    "c4d-collider-tag",
+    "c4d-cloth-tag",
+    "c4d-rope",
+    "c4d-liquid-fill-emitter"
    ],
    "fix": [
     "mo-phong-sai"
@@ -867,13 +913,13 @@
     {
      "when": "Bảng neon, đèn hình lạ",
      "use": "Mesh Light",
-     "to": "doc:rs:html/Mesh+Lights.html",
+     "to": "rs-mesh-lights",
      "only": "redshift"
     },
     {
      "when": "Đèn trần, đèn tường có mẫu sáng thật",
      "use": "IES Light",
-     "to": "doc:rs:html/IES+Light.html",
+     "to": "rs-ies-light",
      "only": "redshift"
     },
     {
@@ -903,7 +949,7 @@
     {
      "when": "Đèn rọi, có thể thấy luồng sáng",
      "use": "Octane Spot Light",
-     "to": "doc:oc:SpotLightsinOctane.html",
+     "to": "oc-spot-lights-in-octane",
      "only": "octane"
     },
     {
@@ -933,7 +979,10 @@
     "oc-hdr-texture-environment",
     "oc-octane-area-targeted-area-light",
     "oc-octane-daylight-environment",
-    "oc-portal-material"
+    "oc-portal-material",
+    "rs-mesh-lights",
+    "rs-ies-light",
+    "oc-spot-lights-in-octane"
    ],
    "fix": [
     "anh-den",
@@ -984,13 +1033,13 @@
     {
      "when": "Chồng nhiều vật liệu, như lớp bẩn",
      "use": "Material Blender",
-     "to": "doc:rs:html/Material+Blender.html",
+     "to": "rs-material-blender",
      "only": "redshift"
     },
     {
      "when": "Kiểu vẽ tay, hoạt hình",
      "use": "Toon Material",
-     "to": "doc:rs:html/Material+Toon.html",
+     "to": "rs-toon-material",
      "only": "redshift"
     },
     {
@@ -1014,13 +1063,13 @@
     {
      "when": "Trộn nhiều vật liệu",
      "use": "Composite Material",
-     "to": "doc:oc:CompositeMaterial.html",
+     "to": "oc-composite-material",
      "only": "octane"
     },
     {
      "when": "Kiểu vẽ tay, hoạt hình",
      "use": "Toon Material",
-     "to": "doc:oc:ToonMaterial.html",
+     "to": "oc-toon-material",
      "only": "octane"
     }
    ],
@@ -1040,7 +1089,11 @@
     "rs-round-corners",
     "oc-universal-material",
     "oc-glossy-material",
-    "oc-standard-surface-material"
+    "oc-standard-surface-material",
+    "rs-material-blender",
+    "rs-toon-material",
+    "oc-composite-material",
+    "oc-toon-material"
    ],
    "fix": [
     "sai-be-mat"
@@ -1095,7 +1148,7 @@
     {
      "when": "Lồi lõm thật, đổi cả viền và bóng đổ",
      "use": "Displacement",
-     "to": "doc:rs:html/Displacement.html",
+     "to": "rs-displacement",
      "only": "redshift"
     },
     {
@@ -1113,13 +1166,13 @@
     {
      "when": "Lồi lõm thật, nhanh",
      "use": "Texture Displacement",
-     "to": "doc:oc:TextureDisplacement.html",
+     "to": "oc-texture-displacement",
      "only": "octane"
     },
     {
      "when": "Bụi trong khe, mòn ở cạnh",
      "use": "Dirt",
-     "to": "doc:oc:Dirt.html",
+     "to": "oc-dirt",
      "only": "octane"
     },
     {
@@ -1144,7 +1197,10 @@
     "rs-tri-planar",
     "rs-uv-context-projection",
     "oc-image-texture",
-    "oc-triplanar"
+    "oc-triplanar",
+    "rs-displacement",
+    "oc-texture-displacement",
+    "oc-dirt"
    ],
    "fix": [
     "mat-texture",
@@ -1373,13 +1429,13 @@
     {
      "when": "Ánh sáng nảy, mức khởi đầu nên dùng",
      "use": "Brute Force lần đầu, Irradiance Point Cloud lần sau",
-     "to": "doc:rs:html/GI+Engines.html",
+     "to": "rs-gi-engines",
      "only": "redshift"
     },
     {
      "when": "Phim bị nhấp nháy vì GI",
      "use": "Brute Force cho cả hai lần",
-     "to": "doc:rs:html/GI+Engines.html",
+     "to": "rs-gi-engines",
      "only": "redshift"
     },
     {
@@ -1403,7 +1459,7 @@
     {
      "when": "Chính xác nhất, chậm nhất",
      "use": "PMC",
-     "to": "doc:oc:PMC.html",
+     "to": "oc-pmc",
      "only": "octane"
     },
     {
@@ -1428,7 +1484,9 @@
     "oc-path-tracing",
     "oc-direct-lighting",
     "oc-photon-tracing",
-    "oc-denoiser"
+    "oc-denoiser",
+    "rs-gi-engines",
+    "oc-pmc"
    ],
    "fix": [
     "nhieu-hat",
@@ -1632,12 +1690,12 @@
     {
      "when": "Nhiều vật giống nhau",
      "use": "Instance",
-     "to": "doc:c4d:html/OINSTANCE.html"
+     "to": "c4d-instance-object"
     },
     {
      "when": "Model rất nặng, đặt nhiều chỗ",
      "use": "Redshift Proxy",
-     "to": "doc:rs:html/Intro+to+Proxies.html",
+     "to": "rs-redshift-proxy",
      "only": "redshift"
     },
     {
@@ -1678,7 +1736,9 @@
     "rs-basic-render-settings",
     "oc-direct-lighting",
     "oc-denoiser",
-    "c4d-mograph-cache"
+    "c4d-mograph-cache",
+    "rs-redshift-proxy",
+    "c4d-instance-object"
    ],
    "fix": [
     "het-vram",

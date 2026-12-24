@@ -7,7 +7,7 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 # Tab lặp lại của mỗi đối tượng: vẫn có trong mục lục, không thành mục Danh mục.
 TABS = {"Basic", "Basic Properties", "Coordinates", "Coord", "Object Properties", "Object", "Inputs", "Outputs", "Preview", "Parameters",
         "Options", "Base", "Node Properties", "Tag Properties", "Shader Properties", "Context", "Tool", "Fields", "Fields General", "Presets", "Settings"}
-FIX = {"Loft Objec": "Loft Object"}  # lỗi gõ trong mục lục gốc
+FIX = {"Loft Objec": "Loft Object", "The UV Editor: Pain Tools Menu": "The UV Editor: Paint Tools Menu", "Intro to Proxies": "Redshift Proxy"}  # lỗi gõ trong mục lục gốc
 C, S, O = "c4d", "rs", "oc"
 SB = ["Simulate Menu", "The Simulation System"]
 # (nguồn, loại, đường dẫn cha trong mục lục, số cấp bên dưới)
@@ -29,7 +29,9 @@ RULES = [
   (O, "light", ["Using Octane Lights", "Octane Light Tag/Regular Lights"], 1), (O, "light", ["Using Octane Lights", "Octane Light Tag/Environment Lights"], 1),
   (O, "light", ["Using Octane Lights", "Analytic Lights"], 1), (O, "camera", ["Using Octane Camera", "Camera Types"], 1), (O, "camera", ["Using Octane Camera", "Octane Camera Tag"], 1),
   (O, "volume", ["Using Mediums"], 1), (O, "volume", ["Volumetrics", "Volume Objects"], 1), (O, "render", ["Rendering", "Render Kernels"], 1), (O, "aov", ["AOVs and Compositing"], 1),
+  (C, "sim", SB + ["The various Simulation Tags"], 1), (C, "sim", SB + ["Particle Emitter"], 1), (C, "generator", ["Volumes"], 1), (C, "tool", ["The UV Editor and Its Tools"], 1), (S, "render", ["Redshift Proxies"], 1),
 ]
+ONLY = {"html/ONULL.html": "generator", "html/Intro+to+Proxies.html": "render"}  # mục lẻ không theo nhóm nào
 man = collections.defaultdict(list); cat = {}; st = []; cur = None
 for src, d, title, path in rows:
     d = int(d)
@@ -37,7 +39,7 @@ for src, d, title, path in rows:
     st = st[:d] + [title]; path = path.lstrip("/")
     man[src].append([title, d, path])
     if title in TABS or title.startswith("Introduction") or not path: continue
-    for s, typ, pre, depth in RULES:
+    for s, typ, pre, depth in RULES + ([(src, ONLY[path], st[:-1], 1)] if path in ONLY else []):
         if s == src and len(st) == len(pre) + depth and st[:len(pre)] == pre:
             title = FIX.get(title, title); k = f"{src}-{'node-' if typ == 'node' else ''}{slug(title)}"
             if k in cat and cat[k][5] != path: k += "-" + slug(st[-2])
