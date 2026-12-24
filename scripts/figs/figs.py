@@ -285,7 +285,7 @@ def draw(s):
         p = subprocess.run([EXE], input=s.text().encode(), capture_output=True); assert p.returncode == 0, p.stderr[-300:]; raw = p.stdout
     a = np.array(Image.open(io.BytesIO(raw))).astype(np.float32); return s.post(a) if hasattr(s, "post") else a
 if __name__ == "__main__":
-    sys.modules["figs"] = sys.modules["__main__"]; import figs2, figs3
+    sys.modules["figs"] = sys.modules["__main__"]; import figs2, figs3, figs4
     names = sys.argv[1:] or list(F)
     for n in names:
         t = time.time()

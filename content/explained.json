@@ -1279,7 +1279,16 @@
     "Bật để dùng một ảnh cho cả ba phía."
    ]
   ],
-  "pitfalls": [],
+  "pitfalls": [
+   [
+    "Ảnh trượt trên vật khi vật di chuyển",
+    "Projection Space Type đang là World. Đổi sang Object, hoặc Reference nếu vật có biến dạng."
+   ],
+   [
+    "Thấy vệt mờ chồng hai ảnh ở chỗ cong",
+    "Giảm Blend Amount, hoặc tăng Blend Curve."
+   ]
+  ],
   "related": [
    "rs-uv-context-projection",
    "rs-texture-sampler"
