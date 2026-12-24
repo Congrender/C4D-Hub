@@ -829,7 +829,10 @@
     "c4d-align-to-spline-expression",
     "c4d-vibrate-expression",
     "c4d-look-at-camera-expression",
-    "c4d-motion-camera"
+    "c4d-motion-camera",
+    "rs-photographic-exposure",
+    "oc-motion-blur",
+    "oc-post-processing"
    ],
    "fix": [
     "chay-trang"
@@ -1064,7 +1067,13 @@
     "oc-portal-material",
     "rs-mesh-lights",
     "rs-ies-light",
-    "oc-spot-lights-in-octane"
+    "oc-spot-lights-in-octane",
+    "rs-the-brute-force-gi-engine",
+    "rs-light-shadow-linking",
+    "rs-incandescent",
+    "rs-photon-mapping-for-caustics",
+    "oc-ies-light",
+    "oc-octane-light-tag-introduction"
    ],
    "fix": [
     "anh-den",
@@ -1176,7 +1185,12 @@
     "rs-toon-material",
     "oc-composite-material",
     "oc-toon-material",
-    "c4d-redshift-object-tag"
+    "c4d-redshift-object-tag",
+    "rs-car-paint",
+    "rs-principled-hair",
+    "oc-metallic-material",
+    "oc-layered-material",
+    "oc-hair-material"
    ],
    "fix": [
     "sai-be-mat"
@@ -1283,7 +1297,28 @@
     "oc-triplanar",
     "rs-displacement",
     "oc-texture-displacement",
-    "oc-dirt"
+    "oc-dirt",
+    "rs-ambient-occlusion",
+    "rs-curvature",
+    "rs-maxon-noise",
+    "rs-ramp",
+    "rs-bump-blender",
+    "rs-jitter",
+    "rs-color-user-data",
+    "rs-color-correct",
+    "rs-color-layer",
+    "rs-sprite-node",
+    "oc-octane-noise",
+    "oc-curvature",
+    "oc-falloff",
+    "oc-random-color",
+    "oc-octane-gradient-map",
+    "oc-color-correction",
+    "oc-composite-texture",
+    "oc-chaos-texture",
+    "oc-decal-texture",
+    "oc-baking-texture",
+    "oc-image-tiles-udims"
    ],
    "fix": [
     "mat-texture",
@@ -1382,7 +1417,8 @@
     "oc-absorption-medium",
     "oc-scattering-medium",
     "oc-random-walk-medium",
-    "oc-photon-tracing"
+    "oc-photon-tracing",
+    "rs-photon-mapping-for-caustics"
    ],
    "fix": [
     "kinh-den"
@@ -1470,7 +1506,8 @@
     "oc-creating-loading-volumetrics",
     "oc-analytic-fog",
     "c4d-pyro-output",
-    "c4d-volume-loader"
+    "c4d-volume-loader",
+    "oc-vdb-loader"
    ],
    "fix": [
     "mo-phong-sai",
@@ -1570,7 +1607,8 @@
     "oc-photon-tracing",
     "oc-denoiser",
     "rs-gi-engines",
-    "oc-pmc"
+    "oc-pmc",
+    "rs-the-brute-force-gi-engine"
    ],
    "fix": [
     "nhieu-hat",
@@ -1643,7 +1681,10 @@
     "L4.6"
    ],
    "tools": [
-    "oc-camera-imager"
+    "oc-camera-imager",
+    "rs-color-management-ocio-aces",
+    "rs-photographic-exposure",
+    "oc-post-processing"
    ],
    "fix": [
     "lech-mau",
@@ -1737,7 +1778,9 @@
     "oc-render-aovs",
     "oc-render-aov-manager",
     "oc-output-aovs",
-    "oc-cryptomatte"
+    "oc-cryptomatte",
+    "rs-custom-aovs",
+    "oc-shadow-catcher-material"
    ],
    "fix": [
     "lech-mau"
@@ -1824,7 +1867,9 @@
     "rs-redshift-proxy",
     "c4d-instance-object",
     "c4d-polygon-reduction-generator",
-    "c4d-lod"
+    "c4d-lod",
+    "rs-redshift-live",
+    "rs-sprite-node"
    ],
    "fix": [
     "het-vram",

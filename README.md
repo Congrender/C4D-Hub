@@ -32,6 +32,16 @@ Cần Node 20.9 trở lên. Đăng lên GitHub Pages: bật Settings › Pages �
 - `content/news.json`: trang Mới trong 2027, sinh từ `scripts/build-news.py`.
 - `python3 -I scripts/build-index.py`: sinh lại danh mục và mục lục từ `scripts/raw/`.
 
+## Kiểm tra trước khi đăng
+
+`npm run build && npm test`. `scripts/check.mjs` soát dữ liệu, ảnh, mọi liên kết và mục trong `out/`. Workflow chạy cùng lệnh này: có lỗi thì không đăng, trang đang chạy giữ nguyên.
+
+## Tiếp cận và đọc khi mất mạng
+
+- Cỡ chữ, chuyển động: `lib/comfort.ts`, CSS ở `app/globals.css`, áp dụng trước khi vẽ trong `app/layout.tsx`.
+- `components/Compare.tsx`: thanh kéo so hai ảnh. Ảnh nào dùng thanh kéo khai ở `SLIDE` trong `components/DeepView.tsx`.
+- `public/sw.js` và `lib/offline.ts`: trang luôn lấy từ mạng trước. Kho lưu đổi tên theo mã bản nên bản mới tự thay bản cũ. `scripts/offline.mjs` ghi danh sách tệp sau mỗi lần build.
+
 ## Độ phủ và góp ý
 
 - `/coverage/` tự tính từ nội dung mỗi lần build (`lib/coverage.ts`). Khai báo tay duy nhất là `content/coverage.json`: mục tiêu, chương không làm, bài nên thử trước.

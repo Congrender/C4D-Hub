@@ -130,7 +130,15 @@ MORE = dict(
     "mo-phong": "c4d-wind-object-forces c4d-turbulence-object c4d-attractor-object c4d-field-force-object c4d-simulation-scene c4d-connector c4d-mesh-emitter c4d-spline-emitter c4d-belt-tag c4d-rope-belt-tag c4d-pyro-emitter-tag c4d-liquid-mesh c4d-follow-spline",
     "toi-uu": "c4d-polygon-reduction-generator c4d-lod", "vat-lieu": "c4d-redshift-object-tag"},
  volume="c4d-volume-loader")
-for k, v in MORE.items(): t = next(t for t in T if t["id"] == k); t["tools"] += [x for x in v.split() if x not in t["tools"]]
+MORE_RENDER = {
+ "anh-sang": "rs-the-brute-force-gi-engine rs-light-shadow-linking rs-incandescent rs-photon-mapping-for-caustics oc-ies-light oc-octane-light-tag-introduction",
+ "vat-lieu": "rs-car-paint rs-principled-hair oc-metallic-material oc-layered-material oc-hair-material",
+ "texture": "rs-ambient-occlusion rs-curvature rs-maxon-noise rs-ramp rs-bump-blender rs-jitter rs-color-user-data rs-color-correct rs-color-layer rs-sprite-node oc-octane-noise oc-curvature oc-falloff oc-random-color oc-octane-gradient-map oc-color-correction oc-composite-texture oc-chaos-texture oc-decal-texture oc-baking-texture oc-image-tiles-udims",
+ "volume": "oc-vdb-loader", "nhieu": "rs-the-brute-force-gi-engine", "kinh-sss": "rs-photon-mapping-for-caustics",
+ "may-anh": "rs-photographic-exposure oc-motion-blur oc-post-processing",
+ "mau": "rs-color-management-ocio-aces rs-photographic-exposure oc-post-processing",
+ "aov": "rs-custom-aovs oc-shadow-catcher-material", "toi-uu": "rs-redshift-live rs-sprite-node"}
+for k, v in [*MORE.items(), *MORE_RENDER.items()]: t = next(t for t in T if t["id"] == k); t["tools"] += [x for x in v.split() if x not in t["tools"]]
 for t in T:
     for l in t["lessons"]: assert l in L, (t["id"], l)
     for e in t["tools"]: assert e in EXP, (t["id"], e)

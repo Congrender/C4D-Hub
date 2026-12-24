@@ -7952,5 +7952,1737 @@
   "lessons": [
    "L4.5"
   ]
+ },
+ {
+  "id": "rs-redshift-live",
+  "name": "Redshift Live",
+  "what": "Chế độ xem nhanh nhất của Redshift, gần như tức thì, đổi lại thiếu vài tính năng.",
+  "when": [
+   "Đặt đèn, chọn góc máy, phối màu vật liệu.",
+   "Trình bày trực tiếp với khách."
+  ],
+  "params": [
+   [
+    "Rendering Mode",
+    "Đổi giữa Live và Production ở đầu Render Settings."
+   ],
+   [
+    "Không có trong Live",
+    "SSS, tóc, volume, AOV, motion blur, light linking, Toon và Contour."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Da, khói hoặc tóc biến mất",
+    "Live không hỗ trợ. Chuyển về Production để xem đúng."
+   ],
+   [
+    "Ảnh cuối khác lúc xem",
+    "Luôn kiểm tra lại bằng Production trước khi render phim."
+   ]
+  ],
+  "related": [
+   "rs-basic-render-settings",
+   "rs-gi-engines"
+  ],
+  "lessons": [
+   "L3.1"
+  ]
+ },
+ {
+  "id": "rs-color-management-ocio-aces",
+  "name": "Color Management - OCIO ACES",
+  "what": "Quyết định màu được đọc vào, tính toán và hiện ra thế nào.",
+  "when": [
+   "Bắt đầu dự án mới.",
+   "Màu trong khung xem khác màu khi mở file."
+  ],
+  "params": [
+   [
+    "Rendering Color Space",
+    "Mặc định ACEScg, dải màu rộng."
+   ],
+   [
+    "Display, View",
+    "Màn hình và kiểu hiện. Bản mới dùng ACES 2.0, dịu và ít cháy hơn ACES 1.0."
+   ],
+   [
+    "Color Space của ảnh",
+    "Ảnh màu là sRGB, ảnh số liệu như roughness là Raw."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh xuất ra nhạt hoặc tối",
+    "View transform chưa được ghi vào file PNG, JPG. EXR thì để hậu kỳ lo."
+   ],
+   [
+    "Cảnh cũ đổi màu ở bản mới",
+    "View đã đổi sang ACES 2.0. Chọn lại ACES 1.0 nếu cần giống hệt."
+   ]
+  ],
+  "related": [
+   "rs-texture-sampler",
+   "rs-photographic-exposure",
+   "rs-integrated-aovs"
+  ],
+  "pair": "oc-camera-imager",
+  "lessons": [
+   "L2.4"
+  ]
+ },
+ {
+  "id": "rs-the-brute-force-gi-engine",
+  "name": "The Brute-Force GI Engine",
+  "what": "Cách tính ánh sáng nảy chính xác nhất, chỉ có một thông số.",
+  "when": [
+   "Phim, vì không nhấp nháy.",
+   "Primary GI trong hầu hết cảnh."
+  ],
+  "params": [
+   [
+    "Number of Rays",
+    "Nhiều thì sạch, và lâu hơn. 16 khi thử, 64 đến 256 khi xuất."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vùng tối bị hạt",
+    "Tăng Number of Rays. Nếu cảnh chỉ có một đèn nhỏ rất mạnh, thêm đèn phụ sẽ hiệu quả hơn."
+   ]
+  ],
+  "related": [
+   "rs-gi-engines",
+   "rs-basic-render-settings"
+  ],
+  "pair": "oc-path-tracing",
+  "lessons": [
+   "L2.3",
+   "L3.8"
+  ]
+ },
+ {
+  "id": "rs-photon-mapping-for-caustics",
+  "name": "Photon Mapping for Caustics",
+  "what": "Tạo vệt sáng hội tụ sau kính, nước, kim loại.",
+  "when": [
+   "Ly nước trên bàn, đáy bể bơi, trang sức."
+  ],
+  "params": [
+   [
+    "Bật caustics ở ba nơi",
+    "Trong GI, trên đèn, và trên vật tạo caustics."
+   ],
+   [
+    "Photons của đèn",
+    "Nhiều thì vệt nét hơn, tốn VRAM hơn."
+   ],
+   [
+    "Search Radius",
+    "Nhỏ thì nét nhưng lốm đốm, lớn thì mềm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy vệt sáng",
+    "Thiếu một trong ba chỗ bật, hoặc đèn quá to. Đèn nhỏ cho caustics rõ."
+   ],
+   [
+    "Vệt lấm tấm",
+    "Tăng số photon trước, rồi mới tăng Search Radius."
+   ]
+  ],
+  "related": [
+   "rs-gi-engines",
+   "rs-physical-light"
+  ],
+  "pair": "oc-photon-tracing",
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "rs-photographic-exposure",
+  "name": "Photographic Exposure",
+  "what": "Chỉnh sáng tối như máy ảnh thật: ISO, tốc độ, khẩu độ.",
+  "when": [
+   "Cảnh dùng Sun & Sky, đèn IES bị cháy trắng.",
+   "Đổi độ sáng cả ảnh mà không đụng từng đèn."
+  ],
+  "params": [
+   [
+    "Exposure (EV)",
+    "Cách nhanh nhất: mỗi nấc là gấp đôi hoặc giảm nửa."
+   ],
+   [
+    "ISO, Shutter, F-Stop",
+    "ISO cao thì sáng. F-Stop lớn thì tối."
+   ],
+   [
+    "Whitepoint",
+    "Khử ám màu."
+   ],
+   [
+    "Vignetting",
+    "Tối dần ở góc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trắng xóa khi bật mặt trời",
+    "Exposure đang tắt. Bật lên, hoặc hạ xuống vài nấc."
+   ],
+   [
+    "Tìm ở đâu",
+    "Từ Cinema 4D 2023, các ô này nằm trong Redshift Camera, không còn ở tag riêng."
+   ]
+  ],
+  "related": [
+   "rs-redshift-camera",
+   "rs-sun-sky",
+   "rs-color-management-ocio-aces"
+  ],
+  "pair": "oc-camera-imager",
+  "lessons": [
+   "L2.1"
+  ]
+ },
+ {
+  "id": "rs-light-shadow-linking",
+  "name": "Light & Shadow Linking",
+  "what": "Chọn đèn nào chiếu vật nào, vật nào đổ bóng.",
+  "when": [
+   "Thêm vệt sáng cho riêng sản phẩm.",
+   "Bỏ một bóng đổ khó chịu."
+  ],
+  "params": [
+   [
+    "Project: Mode",
+    "Include chỉ chiếu vật trong danh sách. Exclude thì ngược lại."
+   ],
+   [
+    "Nút cạnh mỗi vật",
+    "Tách riêng phần chiếu sáng, phần bóng, và áp cho vật con."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khói không nghe theo",
+    "Volume không dùng được light linking."
+   ],
+   [
+    "Ảnh trông giả",
+    "Mỗi lần tách là đi lệch vật lý. Dùng một, hai chỗ thôi."
+   ]
+  ],
+  "related": [
+   "rs-physical-light",
+   "rs-light-group-aovs"
+  ],
+  "lessons": [
+   "L3.2",
+   "L4.2"
+  ]
+ },
+ {
+  "id": "rs-principled-hair",
+  "name": "Principled Hair",
+  "what": "Vật liệu tóc và lông thú của Redshift.",
+  "when": [
+   "Tóc, lông mi, lông thú, cỏ dạng sợi."
+  ],
+  "params": [
+   [
+    "Melanin",
+    "0 là bạc trắng, 1 là đen."
+   ],
+   [
+    "Melanin Redness",
+    "Độ hung đỏ."
+   ],
+   [
+    "Roughness",
+    "Tóc bóng hay khô."
+   ],
+   [
+    "Trace Depth",
+    "Tóc sáng màu cần nhiều lần nảy hơn tóc đen."
+   ],
+   [
+    "Nhóm Variation",
+    "Mỗi sợi lệch màu, lệch độ bóng một chút."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tóc vàng trông xỉn và tối",
+    "Tăng Trace Depth trong chính vật liệu này."
+   ],
+   [
+    "Render không thấy tóc",
+    "Thêm hiệu ứng Hair Render trong Render Settings."
+   ]
+  ],
+  "related": [
+   "rs-standard-material",
+   "c4d-redshift-object-tag"
+  ],
+  "pair": "oc-hair-material",
+  "lessons": []
+ },
+ {
+  "id": "rs-car-paint",
+  "name": "Car Paint",
+  "what": "Sơn xe ba lớp: màu nền, vảy kim loại, lớp bóng.",
+  "when": [
+   "Xe, mũ bảo hiểm, đàn điện, thiết bị sơn nhũ."
+  ],
+  "params": [
+   [
+    "Pigment Color",
+    "Màu nền. Để đen thì vảy cũng mất."
+   ],
+   [
+    "Edge Falloff Color",
+    "Màu ở góc nghiêng, thường tối hơn."
+   ],
+   [
+    "Metallic Flakes",
+    "Mật độ, cỡ và màu của vảy."
+   ],
+   [
+    "Clear Coat",
+    "Lớp bóng trên cùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vảy to như hạt cát",
+    "Giảm cỡ vảy theo cỡ thật của xe."
+   ],
+   [
+    "Vảy nhấp nháy trong phim",
+    "Tăng mẫu khử răng cưa, hoặc giảm độ mạnh của vảy."
+   ]
+  ],
+  "related": [
+   "rs-openpbr-material",
+   "rs-standard-material",
+   "rs-dome-light"
+  ],
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "rs-incandescent",
+  "name": "Incandescent",
+  "what": "Vật liệu tự phát sáng.",
+  "when": [
+   "Màn hình, chữ neon, dải LED.",
+   "Nền phẳng một màu, không chịu ánh sáng."
+  ],
+  "params": [
+   [
+    "Color, Temperature",
+    "Màu, hoặc nhiệt độ theo Kelvin."
+   ],
+   [
+    "Radiance",
+    "Độ sáng."
+   ],
+   [
+    "Double-Sided",
+    "Phát sáng cả hai mặt."
+   ],
+   [
+    "Apply Camera Exposure Compensation",
+    "Giữ nguyên độ sáng dù đổi phơi sáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phát sáng mà không chiếu lên vật bên cạnh",
+    "Nó chỉ chiếu qua GI. Bật GI, hoặc dùng Mesh Light cho sạch hơn."
+   ],
+   [
+    "Đốm sáng li ti khắp cảnh",
+    "Vật phát sáng quá nhỏ và quá mạnh. Thay bằng đèn thật."
+   ]
+  ],
+  "related": [
+   "rs-mesh-lights",
+   "rs-gi-engines"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "rs-sprite-node",
+  "name": "Sprite Node",
+  "what": "Cắt lá, tán cây theo ảnh, nhanh hơn Opacity rất nhiều.",
+  "when": [
+   "Rừng cây, bụi cỏ, lưới sắt làm bằng tấm phẳng."
+  ],
+  "params": [
+   [
+    "Stencil",
+    "Ảnh đen trắng hoặc alpha."
+   ],
+   [
+    "Opacity Threshold",
+    "Ngưỡng cắt giữa thấy và không thấy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mép lá bị gắt",
+    "Sprite không có nửa trong suốt. Cần mép mềm thì dùng Opacity."
+   ],
+   [
+    "Hết VRAM",
+    "Ảnh cắt không đẩy ra ngoài card được. Giảm cỡ ảnh."
+   ]
+  ],
+  "related": [
+   "rs-texture-sampler",
+   "rs-standard-material"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "rs-ambient-occlusion",
+  "name": "Ambient Occlusion",
+  "what": "Tô tối khe và góc khuất, dùng làm mặt nạ bẩn hoặc lớp riêng.",
+  "when": [
+   "Mặt nạ rêu, bụi trong khe.",
+   "Lớp AO để tăng tương phản ở hậu kỳ."
+  ],
+  "params": [
+   [
+    "Max Distance",
+    "Khe xa bao nhiêu thì còn tính, theo đơn vị cảnh."
+   ],
+   [
+    "Spread",
+    "Thấp thì gọn, cao thì loang."
+   ],
+   [
+    "Samples",
+    "Tăng khi lấm tấm."
+   ],
+   [
+    "Bright Color, Dark Color",
+    "Màu ở chỗ thoáng và chỗ khuất."
+   ],
+   [
+    "Invert Normal",
+    "Đảo ngược: tô cạnh lồi thay vì khe."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả vật xám đều",
+    "Max Distance quá lớn. Giảm xuống."
+   ],
+   [
+    "Nhân AO vào ảnh thì bẩn",
+    "GI đã có phần tối này rồi. Chỉ dùng nhẹ, hoặc bỏ."
+   ]
+  ],
+  "related": [
+   "rs-curvature",
+   "rs-material-blender",
+   "rs-custom-aovs"
+  ],
+  "pair": "oc-dirt",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-curvature",
+  "name": "Curvature",
+  "what": "Tìm cạnh lồi hoặc khe lõm để làm mặt nạ.",
+  "when": [
+   "Xước sơn ở cạnh, bẩn trong khe."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Convex cho cạnh, Concave cho khe."
+   ],
+   [
+    "Radius",
+    "Bề rộng vùng tìm. Nhỏ thì vệt mảnh."
+   ],
+   [
+    "Num Samples",
+    "Tăng khi lấm tấm."
+   ],
+   [
+    "Remap: Contrast",
+    "Siết mặt nạ cho rõ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vệt xước đều tăm tắp, trông giả",
+    "Nhân thêm Maxon Noise."
+   ],
+   [
+    "Hiện cả đường polygon",
+    "Vật ít mặt. Bo cạnh hoặc thêm Subdivision."
+   ]
+  ],
+  "related": [
+   "rs-ambient-occlusion",
+   "rs-maxon-noise",
+   "rs-material-blender"
+  ],
+  "pair": "oc-curvature",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-maxon-noise",
+  "name": "Maxon Noise",
+  "what": "Hơn 30 kiểu noise của Cinema 4D, chạy trên GPU.",
+  "when": [
+   "Vân, vết loang, bump, mặt nạ, mây trong sương."
+  ],
+  "params": [
+   [
+    "Type",
+    "FBM và Turbulence cho loang tự nhiên, Voronoi cho tế bào, Cell Noise cho ô màu."
+   ],
+   [
+    "Overall Scale",
+    "Cỡ hoa văn."
+   ],
+   [
+    "Octaves",
+    "Số lớp chi tiết nhỏ."
+   ],
+   [
+    "Low Clip, High Clip",
+    "Cắt bớt hai đầu để tăng tương phản."
+   ],
+   [
+    "Coordinate Source",
+    "Object để noise đi theo vật và không cần UV."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Noise trượt khi vật di chuyển",
+    "Đang dùng World. Đổi sang Object."
+   ],
+   [
+    "Vật bóng bỗng thành mờ",
+    "Noise quá mịn trong bump. Tăng Scale hoặc giảm Height."
+   ]
+  ],
+  "related": [
+   "rs-ramp",
+   "rs-bump-map",
+   "rs-curvature"
+  ],
+  "pair": "oc-octane-noise",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-ramp",
+  "name": "Ramp",
+  "what": "Đổi một giá trị xám thành dải màu, hoặc siết lại tương phản.",
+  "when": [
+   "Tô màu cho noise.",
+   "Chuyển màu theo chiều cao, làm mặt nạ gắt."
+  ],
+  "params": [
+   [
+    "Source, Alt Input",
+    "Nối noise hoặc ảnh xám vào Alt Input."
+   ],
+   [
+    "Mapping",
+    "Vertical, Horizontal, Circular khi dùng theo UV."
+   ],
+   [
+    "Các chốt màu",
+    "Hai chốt sát nhau thì mép gắt."
+   ],
+   [
+    "Noise Amount",
+    "Làm mép chuyển bớt thẳng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Màu không theo noise đã nối",
+    "Source đang là UV Map. Đổi sang Alt hoặc Auto."
+   ],
+   [
+    "Cần số chứ không cần màu",
+    "Dùng Scalar Ramp cho roughness và các ô số."
+   ]
+  ],
+  "related": [
+   "rs-maxon-noise",
+   "rs-material-blender",
+   "rs-color-correct"
+  ],
+  "pair": "oc-octane-gradient-map",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-bump-blender",
+  "name": "Bump Blender",
+  "what": "Trộn tới bốn lớp bump, normal và Round Corners.",
+  "when": [
+   "Vân lớn cộng xước nhỏ.",
+   "Bo cạnh ảo trên vật đã có bump."
+  ],
+  "params": [
+   [
+    "Base Input",
+    "Lớp nền."
+   ],
+   [
+    "Layer 0, 1, 2",
+    "Các lớp chồng, mỗi lớp một Weight."
+   ],
+   [
+    "Additive Mode",
+    "Bật: các lớp cộng vào nhau. Tắt: lớp trên che lớp dưới."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lớp dưới biến mất",
+    "Bật Additive Mode."
+   ],
+   [
+    "Chỉ trộn ảnh độ cao",
+    "Trộn ảnh trước bằng Color Layer, rồi dùng một Bump Map sẽ chính xác hơn."
+   ]
+  ],
+  "related": [
+   "rs-bump-map",
+   "rs-round-corners",
+   "rs-color-layer"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-jitter",
+  "name": "Jitter",
+  "what": "Tự đổi màu hoặc số cho từng vật, chỉ với một vật liệu.",
+  "when": [
+   "Gạch, lá, viên bi mỗi cái lệch màu một chút.",
+   "Clone khác nhau mà không cần nhiều vật liệu."
+  ],
+  "params": [
+   [
+    "Input ID Mode",
+    "Cách phân biệt các vật."
+   ],
+   [
+    "Hue, Saturation, Value Variation",
+    "Mức lệch màu."
+   ],
+   [
+    "Float, Integer",
+    "Lệch roughness hoặc chọn texture."
+   ],
+   [
+    "Seed",
+    "Xáo lại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi clone cùng một màu",
+    "Cloner đang dùng Render Instance hoặc Multi-Instance. Đặt Input ID Mode là User Data, nối Integer User Data với tên RSMGID."
+   ],
+   [
+    "Lòe loẹt",
+    "Giữ Hue Variation trong vài độ, chỉ lệch độ sáng nhiều hơn."
+   ]
+  ],
+  "related": [
+   "rs-color-user-data",
+   "c4d-cloner-object",
+   "rs-color-correct"
+  ],
+  "pair": "oc-random-color",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-color-user-data",
+  "name": "Color User Data",
+  "what": "Đọc màu từ MoGraph, hạt hoặc vật vào vật liệu.",
+  "when": [
+   "Clone đổi màu theo Effector.",
+   "Hạt đổi màu theo tuổi."
+  ],
+  "params": [
+   [
+    "Presets",
+    "Chọn nhanh: MoGraph Color, Particle Color, Object Color."
+   ],
+   [
+    "Attribute Name",
+    "Tên dữ liệu, phải đúng từng chữ."
+   ],
+   [
+    "Default",
+    "Màu hiện ra khi không tìm thấy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi clone đều trắng",
+    "Effector chưa bật Color Mode, hoặc sai Attribute Name."
+   ],
+   [
+    "Không chạy với khói",
+    "User Data không dùng được trong volume."
+   ]
+  ],
+  "related": [
+   "rs-jitter",
+   "c4d-plain",
+   "c4d-cloner-object"
+  ],
+  "lessons": [
+   "L3.4",
+   "L4.1"
+  ]
+ },
+ {
+  "id": "rs-color-correct",
+  "name": "Color Correct",
+  "what": "Chỉnh sáng, tương phản, sắc độ của một texture.",
+  "when": [
+   "Ảnh hơi tối, hơi đậm.",
+   "Một ảnh dùng cho nhiều tông màu."
+  ],
+  "params": [
+   [
+    "Gamma",
+    "Dưới 1 thì tối, trên 1 thì sáng."
+   ],
+   [
+    "Contrast",
+    "0.5 là giữ nguyên."
+   ],
+   [
+    "Hue Shift",
+    "Đổi tông màu."
+   ],
+   [
+    "Saturation Scale, Level Scale",
+    "Độ đậm và độ sáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đặt Contrast về 0 thì ảnh xám bệt",
+    "Mức trung tính của ô này là 0.5, không phải 0."
+   ],
+   [
+    "Chỉnh roughness ra số lạ",
+    "Ảnh số liệu nên dùng Ramp để kiểm soát hai đầu."
+   ]
+  ],
+  "related": [
+   "rs-texture-sampler",
+   "rs-ramp",
+   "rs-color-layer"
+  ],
+  "pair": "oc-color-correction",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-color-layer",
+  "name": "Color Layer",
+  "what": "Chồng nhiều ảnh lên nhau như layer Photoshop.",
+  "when": [
+   "Đề can, nhãn, vết bẩn trên một nền."
+  ],
+  "params": [
+   [
+    "Base Layer",
+    "Ảnh nền."
+   ],
+   [
+    "Layer 1 đến 7",
+    "Mỗi lớp có Color, Mask và Blend Mode."
+   ],
+   [
+    "Blend Mode",
+    "Normal, Multiply, Screen, Overlay như Photoshop."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lớp trên che kín",
+    "Chưa nối Mask, hoặc lớp chưa có alpha."
+   ],
+   [
+    "Viền trắng quanh đề can",
+    "Sai thiết lập Premultiplied Alpha của ảnh."
+   ]
+  ],
+  "related": [
+   "rs-material-blender",
+   "rs-texture-sampler",
+   "rs-color-correct"
+  ],
+  "pair": "oc-composite-texture",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-custom-aovs",
+  "name": "Custom AOVs",
+  "what": "Lớp render do bạn tự định nghĩa.",
+  "when": [
+   "Mặt nạ riêng cho một vật liệu.",
+   "Lớp AO, lớp lưới cho cả cảnh."
+  ],
+  "params": [
+   [
+    "Default Shader",
+    "Gắn một texture hay AO vào đây để áp cho mọi vật."
+   ],
+   [
+    "Store Color, Scalar To AOV",
+    "Node trong vật liệu, gửi giá trị ra lớp này."
+   ],
+   [
+    "Apply Color Processing",
+    "Tắt để giữ dữ liệu thô."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lớp ra đen",
+    "Tên trong node Store phải trùng tên AOV."
+   ],
+   [
+    "Gắn Standard Material vào không được",
+    "Chỉ nhận texture và shader tiện ích, không nhận vật liệu."
+   ]
+  ],
+  "related": [
+   "rs-integrated-aovs",
+   "rs-cryptomatte",
+   "rs-ambient-occlusion"
+  ],
+  "pair": "oc-render-aovs",
+  "lessons": [
+   "L3.7",
+   "L4.6"
+  ]
+ },
+ {
+  "id": "oc-metallic-material",
+  "name": "Metallic Material",
+  "what": "Kim loại đúng vật lý, màu lấy từ chỉ số khúc xạ thật.",
+  "when": [
+   "Vàng, đồng, nhôm, thép, trang sức."
+  ],
+  "params": [
+   [
+    "Specular",
+    "Màu kim loại khi để IOR Mode là Artistic."
+   ],
+   [
+    "IOR Mode",
+    "Artistic chọn màu tay. RGB IOR nhập n, k thật của từng kim loại."
+   ],
+   [
+    "Roughness",
+    "Bóng gương hay mờ."
+   ],
+   [
+    "BRDF Model",
+    "Chọn GGX hoặc Beckmann, tránh kiểu Octane cũ."
+   ],
+   [
+    "Anisotropy",
+    "Vệt sáng kéo dài của kim loại xước."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kim loại đen thui",
+    "Không có gì để phản chiếu. Thêm HDRI hoặc tấm đèn lớn."
+   ],
+   [
+    "Tìm số n, k ở đâu",
+    "Trang refractiveindex.info có sẵn cho từng kim loại."
+   ]
+  ],
+  "related": [
+   "oc-universal-material",
+   "oc-glossy-material",
+   "oc-hdr-texture-environment"
+  ],
+  "pair": "rs-standard-material",
+  "lessons": [
+   "L3.3",
+   "L4.2"
+  ]
+ },
+ {
+  "id": "oc-shadow-catcher-material",
+  "name": "Shadow Catcher Material",
+  "what": "Mặt phẳng tàng hình, chỉ giữ lại bóng đổ.",
+  "when": [
+   "Ghép vật 3D vào ảnh chụp.",
+   "Xuất sản phẩm nền trong suốt còn bóng."
+  ],
+  "params": [
+   [
+    "Enabled",
+    "Bật chức năng bắt bóng."
+   ],
+   [
+    "Opacity",
+    "Độ đậm của bóng."
+   ],
+   [
+    "Kernel: Alpha Channel",
+    "Bật, đồng thời tắt Keep Environment."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có bóng",
+    "Không chạy với Daylight. Dùng HDRI hoặc đèn vùng."
+   ],
+   [
+    "Bóng bị cắt ngang",
+    "Mặt phẳng quá nhỏ. Phóng to cho chứa hết bóng."
+   ]
+  ],
+  "related": [
+   "oc-path-tracing",
+   "oc-render-aovs",
+   "oc-hdr-texture-environment"
+  ],
+  "lessons": [
+   "L4.6"
+  ]
+ },
+ {
+  "id": "oc-layered-material",
+  "name": "Layered Material",
+  "what": "Chồng tới tám lớp phản chiếu, kim loại, khuếch tán lên một vật liệu nền.",
+  "when": [
+   "Kính điện thoại có vân tay.",
+   "Giọt nước trên kính, sơn trên đá."
+  ],
+  "params": [
+   [
+    "Base Material",
+    "Vật liệu nền, loại nào cũng được."
+   ],
+   [
+    "Add Layer",
+    "Diffuse, Specular, Metallic hoặc Sheen."
+   ],
+   [
+    "Layer Opacity",
+    "Gắn mặt nạ vào đây."
+   ],
+   [
+    "Bump, Normal của từng lớp",
+    "Lớp nước gợn mà mặt kính vẫn phẳng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Texture không ăn",
+    "Đừng dùng shader của Cinema 4D ở đây. Dùng node Octane hoặc OSL."
+   ],
+   [
+    "Chỉ cần trộn hai vật liệu",
+    "Composite Material đơn giản hơn."
+   ]
+  ],
+  "related": [
+   "oc-composite-material",
+   "oc-universal-material",
+   "oc-dirt"
+  ],
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "oc-hair-material",
+  "name": "Hair Material",
+  "what": "Vật liệu cho tóc và lông dạng sợi.",
+  "when": [
+   "Tóc, lông thú, sợi vải."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Melanin cho tóc thật, Albedo cho tóc nhuộm và sợi nhân tạo."
+   ],
+   [
+    "Melanin, Pheomelanin",
+    "Đậm nhạt, và độ hung đỏ."
+   ],
+   [
+    "Longitudinal, Azimuthal Roughness",
+    "Bóng hay xơ theo hai hướng."
+   ],
+   [
+    "Random Frequency",
+    "Màu lệch nhau giữa các sợi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi Pheomelanin không thấy gì",
+    "Melanin đang bằng 0."
+   ],
+   [
+    "Gán cho lưới thường thì sai",
+    "Chỉ dành cho sợi. Dáng xoăn, rối chỉnh ở Hair Material của Cinema 4D."
+   ]
+  ],
+  "related": [
+   "oc-universal-material"
+  ],
+  "pair": "rs-principled-hair",
+  "lessons": []
+ },
+ {
+  "id": "oc-octane-noise",
+  "name": "Octane Noise",
+  "what": "Noise có sẵn của Octane, nhẹ và không cần ảnh.",
+  "when": [
+   "Loang màu, bump, mặt nạ."
+  ],
+  "params": [
+   [
+    "Type",
+    "Perlin, Turbulence, Circular, Chips."
+   ],
+   [
+    "Octaves, Omega",
+    "Số lớp chi tiết và độ gắt của chi tiết."
+   ],
+   [
+    "Transform",
+    "Cỡ, xoay, dời."
+   ],
+   [
+    "Contrast, Gamma",
+    "Siết lại hai đầu."
+   ],
+   [
+    "Projection",
+    "XYZ to UVW để không phụ thuộc UV."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Noise bị kéo giãn",
+    "Đang chiếu theo UV. Đổi Projection sang XYZ hoặc Triplanar."
+   ],
+   [
+    "Nối vào Texture Displacement không chạy",
+    "Phải đi qua Baking Texture."
+   ]
+  ],
+  "related": [
+   "oc-octane-gradient-map",
+   "oc-baking-texture",
+   "oc-dirt"
+  ],
+  "pair": "rs-maxon-noise",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-curvature",
+  "name": "Curvature",
+  "what": "Tìm cạnh lồi và khe lõm để làm mặt nạ.",
+  "when": [
+   "Xước cạnh, bẩn trong khe."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Convex cho cạnh, Concave cho khe, All cho cả hai."
+   ],
+   [
+    "Radius",
+    "Bề rộng vùng tìm."
+   ],
+   [
+    "Radius Map",
+    "Gắn noise để vệt đứt quãng tự nhiên."
+   ],
+   [
+    "Strength",
+    "Độ đậm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vệt đều tăm tắp",
+    "Gắn noise vào Radius Map."
+   ],
+   [
+    "Muốn đẩy displacement theo nó",
+    "Không được, vì nó chỉ tính lúc render."
+   ]
+  ],
+  "related": [
+   "oc-dirt",
+   "oc-composite-material",
+   "oc-octane-gradient-map"
+  ],
+  "pair": "rs-curvature",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-falloff",
+  "name": "Falloff",
+  "what": "Trả về trắng đen theo góc nhìn, hoặc theo hướng mặt.",
+  "when": [
+   "Nhung, vải có viền sáng.",
+   "Bụi hoặc tuyết phủ lên mặt hướng lên trên."
+  ],
+  "params": [
+   [
+    "Mode: Normal vs. Eye Ray",
+    "Giữa khác, rìa khác."
+   ],
+   [
+    "Mode: Normal vs. Vector 90°, 180°",
+    "Theo hướng cố định, ví dụ hướng lên."
+   ],
+   [
+    "Falloff Skew Factor",
+    "Dồn hiệu ứng ra rìa hay vào giữa."
+   ],
+   [
+    "Falloff Direction",
+    "Hướng dùng cho hai kiểu Vector."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dùng để làm phản chiếu rìa",
+    "Không cần. Index của vật liệu đã tự làm đúng hơn."
+   ],
+   [
+    "Tuyết phủ cả mặt dưới",
+    "Đổi sang Vector 180°, hướng Y dương."
+   ]
+  ],
+  "related": [
+   "oc-composite-material",
+   "oc-dirt",
+   "oc-octane-gradient-map"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-random-color",
+  "name": "Random Color",
+  "what": "Mỗi bản sao một giá trị ngẫu nhiên.",
+  "when": [
+   "Clone, lá cây, gạch lệch màu nhau."
+  ],
+  "params": [
+   [
+    "Random Seed",
+    "Xáo lại."
+   ],
+   [
+    "Nối qua Gradient",
+    "Tự nó chỉ ra xám. Đi qua Gradient Map để có màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi clone giống nhau",
+    "Cloner phải để Instance Mode là Render Instance hoặc Multi-Instance."
+   ],
+   [
+    "Vật rời nhau không đổi",
+    "Chỉ chạy với instance, không chạy với các vật riêng lẻ."
+   ]
+  ],
+  "related": [
+   "oc-octane-gradient-map",
+   "c4d-cloner-object"
+  ],
+  "pair": "rs-jitter",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-octane-gradient-map",
+  "name": "Octane Gradient Map",
+  "what": "Đổi giá trị xám thành dải màu.",
+  "when": [
+   "Tô màu cho noise, Falloff, Random Color.",
+   "Siết tương phản mặt nạ."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Nguồn xám để tra màu. Bắt buộc phải nối."
+   ],
+   [
+    "Mode: Simple, Complex",
+    "Simple hai màu, Complex nhiều chốt."
+   ],
+   [
+    "Interpolation",
+    "Constant cho mép gắt, Linear cho mượt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi màu mà ảnh không đổi",
+    "Ô Texture chưa nối gì."
+   ],
+   [
+    "Cần dải màu theo UV",
+    "Dùng Gradient Generator, không phải node này."
+   ]
+  ],
+  "related": [
+   "oc-octane-noise",
+   "oc-falloff",
+   "oc-random-color"
+  ],
+  "pair": "rs-ramp",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-color-correction",
+  "name": "Color Correction",
+  "what": "Chỉnh sáng, tông, độ đậm của một texture.",
+  "when": [
+   "Ảnh gỗ hơi vàng, hơi tối.",
+   "Biến ảnh màu thành ảnh roughness."
+  ],
+  "params": [
+   [
+    "Brightness, Contrast",
+    "Sáng và tương phản."
+   ],
+   [
+    "Hue, Saturation",
+    "Tông và độ đậm. Saturation 0 cho ảnh xám."
+   ],
+   [
+    "Gamma",
+    "Độ sáng vùng giữa."
+   ],
+   [
+    "Invert",
+    "Đảo ngược."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Màu bị bệt",
+    "Đừng tăng Brightness quá nhiều. Màu bề mặt không nên vượt 0.85."
+   ]
+  ],
+  "related": [
+   "oc-image-texture",
+   "oc-octane-gradient-map"
+  ],
+  "pair": "rs-color-correct",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-composite-texture",
+  "name": "Composite Texture",
+  "what": "Chồng nhiều texture như layer Photoshop.",
+  "when": [
+   "Nhãn, vết bẩn trên một nền.",
+   "Cần Multiply, Screen, Overlay."
+  ],
+  "params": [
+   [
+    "Các lớp",
+    "Xếp từ dưới lên, mỗi lớp một Composite Texture Layer."
+   ],
+   [
+    "Blend Mode",
+    "Kiểu hòa màu."
+   ],
+   [
+    "Opacity",
+    "Gắn mặt nạ vào đây."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không xuất được alpha",
+    "Kết quả luôn đặc trên nền đen. Alpha phải đi đường riêng."
+   ],
+   [
+    "Cần trộn cả độ bóng",
+    "Trộn ở mức vật liệu bằng Composite Material."
+   ]
+  ],
+  "related": [
+   "oc-composite-material",
+   "oc-image-texture",
+   "oc-color-correction"
+  ],
+  "pair": "rs-color-layer",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-chaos-texture",
+  "name": "Chaos Texture",
+  "what": "Rải ngẫu nhiên một ảnh để không thấy chỗ lặp.",
+  "when": [
+   "Mặt đường, cỏ, tường rộng.",
+   "Ảnh chưa làm liền mép."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Ảnh nguồn."
+   ],
+   [
+    "Grid Scale",
+    "Cỡ các mảng được xáo."
+   ],
+   [
+    "Coverage",
+    "Lấy bao nhiêu phần của ảnh. Giảm khi thấy mép ảnh."
+   ],
+   [
+    "Enable Random Transformation",
+    "Xoay ngẫu nhiên từng mảng."
+   ],
+   [
+    "Blending Exponent",
+    "Mép giữa các mảng gắt hay mềm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Gạch, ván gỗ bị vỡ hình",
+    "Chỉ hợp với hoa văn không có hướng, như đất, bê tông."
+   ],
+   [
+    "Màu bị nhạt ở chỗ giáp",
+    "Bật Histogram Invariant Blending."
+   ]
+  ],
+  "related": [
+   "oc-image-texture",
+   "oc-triplanar"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-decal-texture",
+  "name": "Decal Texture",
+  "what": "Chiếu hình dán lên bề mặt mà không cần sửa UV.",
+  "when": [
+   "Tem, vết nứt, vệt bẩn đặt bằng tay."
+  ],
+  "params": [
+   [
+    "Decal Object",
+    "Hộp chiếu trong cảnh, dời và xoay để đặt hình."
+   ],
+   [
+    "Decal Texture node",
+    "Phải có trong vật liệu của vật nhận hình."
+   ],
+   [
+    "Priority",
+    "Hình nào nằm trên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy hình dán",
+    "Vật liệu chưa có node Decal Texture, hoặc hộp chiếu chưa ôm vào bề mặt."
+   ],
+   [
+    "Lỗi khi nhiều hình chồng nhau",
+    "Tối đa bốn hình chồng ở một chỗ."
+   ],
+   [
+    "Vật đi mà hình đứng lại",
+    "Đặt Decal Object làm con của vật."
+   ]
+  ],
+  "related": [
+   "oc-composite-texture",
+   "oc-image-texture"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-baking-texture",
+  "name": "Baking Texture",
+  "what": "Đổi hoa văn tính bằng công thức thành ảnh.",
+  "when": [
+   "Đưa noise vào Texture Displacement."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Node cần nướng."
+   ],
+   [
+    "Resolution",
+    "Cỡ ảnh. Lớn thì tốn VRAM."
+   ],
+   [
+    "Type",
+    "HDR 32 bit cho displacement, tránh bậc thang."
+   ],
+   [
+    "Samples per Pixel",
+    "Tăng khi ảnh lấm tấm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dirt, Curvature, Falloff ra đen",
+    "Chỉ nướng được hoa văn phẳng, không nướng được node cần hình 3D."
+   ],
+   [
+    "Displacement có bậc",
+    "Đang để LDR. Đổi sang HDR."
+   ]
+  ],
+  "related": [
+   "oc-texture-displacement",
+   "oc-octane-noise"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-image-tiles-udims",
+  "name": "Image Tiles (UDIMs)",
+  "what": "Dùng bộ ảnh UDIM, mỗi ô UV một ảnh.",
+  "when": [
+   "Nhân vật, sản phẩm vẽ trong Substance, Mari."
+  ],
+  "params": [
+   [
+    "Chọn ảnh đầu tiên",
+    "Thường là 1001."
+   ],
+   [
+    "Grid Size",
+    "Số ô ngang và dọc."
+   ],
+   [
+    "Setup the Image Tiles",
+    "Bấm để tự tìm các ảnh còn lại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thiếu ô, sai chỗ",
+    "Tên file phải dạng ten_1001.exr, đánh số liền mạch."
+   ],
+   [
+    "Tốn VRAM",
+    "Ô không thấy trong khung hình có thể dùng ảnh nhỏ hơn."
+   ]
+  ],
+  "related": [
+   "oc-image-texture",
+   "c4d-uv-packing"
+  ],
+  "lessons": [
+   "L1.10",
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-motion-blur",
+  "name": "Motion Blur",
+  "what": "Nhòe theo chuyển động của máy và của vật.",
+  "when": [
+   "Phim có vật chạy nhanh.",
+   "Chuyển động nhìn giật dù đủ khung hình."
+  ],
+  "params": [
+   [
+    "Camera tag: Motion Blur",
+    "Bật và đặt thời gian mở màn trập. 180° là chuẩn phim."
+   ],
+   [
+    "Object tag",
+    "Mọi vật chuyển động đều cần Octane Object Tag."
+   ],
+   [
+    "Object Motion Blur",
+    "Transform cho vật dời, xoay. Transform/Vertex cho vật biến dạng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật đứng yên bị kéo vệt lạ",
+    "Vật đó thiếu Octane Object Tag. Gắn cho mọi vật."
+   ],
+   [
+    "Clone không nhòe",
+    "Lưu MoGraph Cache trước."
+   ]
+  ],
+  "related": [
+   "oc-camera-imager",
+   "c4d-mograph-cache"
+  ],
+  "pair": "rs-redshift-camera",
+  "lessons": [
+   "L4.1"
+  ]
+ },
+ {
+  "id": "oc-post-processing",
+  "name": "Post Processing",
+  "what": "Hào quang, tia lóa quanh chỗ sáng, thêm sau khi tính.",
+  "when": [
+   "Đèn neon, nắng, kim loại lấp lánh."
+  ],
+  "params": [
+   [
+    "Enable",
+    "Mặc định tắt."
+   ],
+   [
+    "Cutoff",
+    "Chỉ chỗ sáng hơn mức này mới có hào quang."
+   ],
+   [
+    "Bloom Power",
+    "Quầng sáng mềm."
+   ],
+   [
+    "Glare Power, Ray Count",
+    "Tia lóa và số tia."
+   ],
+   [
+    "Scale with Film",
+    "Bật để ảnh nhỏ và ảnh lớn giống nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả ảnh mờ như sương",
+    "Tăng Cutoff, giảm Bloom Power."
+   ],
+   [
+    "Ảnh cuối khác lúc xem",
+    "Bật Scale with Film."
+   ]
+  ],
+  "related": [
+   "oc-camera-imager",
+   "oc-render-aovs"
+  ],
+  "lessons": [
+   "L4.6"
+  ]
+ },
+ {
+  "id": "oc-ies-light",
+  "name": "IES Light",
+  "what": "Đèn có hình tỏa sáng đo từ đèn thật.",
+  "when": [
+   "Đèn trần, đèn hắt tường trong nội thất."
+  ],
+  "params": [
+   [
+    "Distribution",
+    "File IES đặt trong Image Texture."
+   ],
+   [
+    "Projection",
+    "Spherical."
+   ],
+   [
+    "Position",
+    "Normal Space."
+   ],
+   [
+    "Cỡ đèn",
+    "Thu nhỏ như bóng thật thì hình tỏa mới rõ."
+   ],
+   [
+    "Power",
+    "Độ sáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy hình tỏa",
+    "Đèn quá to, hoặc Projection chưa phải Spherical."
+   ],
+   [
+    "Không sáng",
+    "IES chưa chạy với kernel Photon Tracing. Dùng Path Tracing."
+   ]
+  ],
+  "related": [
+   "oc-spot-lights-in-octane",
+   "oc-octane-area-targeted-area-light"
+  ],
+  "pair": "rs-ies-light",
+  "lessons": [
+   "L3.2",
+   "L4.3"
+  ]
+ },
+ {
+  "id": "oc-octane-light-tag-introduction",
+  "name": "Octane Light Tag Introduction",
+  "what": "Tag chứa mọi thông số của đèn Octane.",
+  "when": [
+   "Chỉnh sáng, màu, độ hiện của từng đèn."
+  ],
+  "params": [
+   [
+    "Power",
+    "Theo Watt. Bóng LED nhà ở khoảng 4 đến 20."
+   ],
+   [
+    "Temperature",
+    "Màu theo Kelvin: 3000 ấm, 5500 trung tính, 7000 lạnh."
+   ],
+   [
+    "Surface Brightness",
+    "Tắt: đèn to vẫn cùng tổng sáng. Bật: đèn to thì sáng thêm."
+   ],
+   [
+    "Visibility",
+    "Ẩn đèn khỏi máy quay, hoặc khỏi phản chiếu."
+   ],
+   [
+    "Light Pass ID",
+    "Đánh số để tách đèn ra lớp riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phóng to đèn thì cảnh cháy sáng",
+    "Tắt Surface Brightness."
+   ],
+   [
+    "Thấy tấm đèn trắng trong khung hình",
+    "Tắt Camera Visibility."
+   ]
+  ],
+  "related": [
+   "oc-octane-area-targeted-area-light",
+   "oc-ies-light",
+   "oc-render-aovs"
+  ],
+  "pair": "rs-physical-light",
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-vdb-loader",
+  "name": "VDB Loader",
+  "what": "Nạp file khói, lửa, mây dạng VDB vào Octane.",
+  "when": [
+   "Mô phỏng từ Houdini, EmberGen.",
+   "Thư viện mây mua sẵn."
+  ],
+  "params": [
+   [
+    "File",
+    "Chọn một file trong chuỗi, bấm Calculate để tìm đủ khung."
+   ],
+   [
+    "Grid Mapping",
+    "Gắn kênh trong file vào Density, Temperature, Velocity."
+   ],
+   [
+    "Scale cạnh mỗi kênh",
+    "Tăng giảm độ đậm, độ nóng."
+   ],
+   [
+    "Voxel Display",
+    "Tắt khi khung nhìn chậm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nạp được mà không thấy khói",
+    "Tên thư mục có dấu tiếng Việt. Octane chỉ đọc đường dẫn chữ không dấu."
+   ],
+   [
+    "Chỉ thấy khối đen",
+    "Chưa gắn Medium cho volume, hoặc Density quá cao."
+   ]
+  ],
+  "related": [
+   "oc-standard-volume-medium",
+   "oc-creating-loading-volumetrics",
+   "c4d-volume-loader"
+  ],
+  "pair": "rs-volume-object",
+  "lessons": [
+   "L3.6"
+  ]
  }
 ]

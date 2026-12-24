@@ -133,6 +133,14 @@ body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; -webki
   html { scroll-behavior: auto; }
 }
 
+/* Cài đặt › Cỡ chữ và Chuyển động (lib/comfort.ts). Phóng cả phần nội dung để chữ, nút và khoảng cách giữ đúng tỉ lệ. */
+html[data-text="lg"] #main { zoom: 1.125; }
+html[data-text="xl"] #main { zoom: 1.25; }
+html[data-motion="off"], html[data-motion="off"] * { scroll-behavior: auto !important; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+/* Compare: chạm dọc vẫn cuộn trang, chạm ngang thì kéo vạch. */
+.compare-range { touch-action: pan-y; }
+
 /* Lesson prose (MDX output) */
 .prose-tt { max-width: 72ch; }
 .prose-tt h2 { font-size: 22px; line-height: 30px; font-weight: 700; margin: 40px 0 12px; scroll-margin-top: 80px; }

@@ -1,0 +1,66 @@
+// Kiểm tra trước khi đăng: dữ liệu trong content/, rồi trang đã build trong out/.
+// Chạy: npm run build && npm test. Có BASE_PATH thì dùng đúng giá trị lúc build.
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const base = process.env.BASE_PATH || "";
+const errs = [];
+const bad = (where, what) => errs.push(`${where}: ${what}`);
+const json = (f) => JSON.parse(readFileSync(`content/${f}.json`, "utf8"));
+const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
+
+// 1. Dữ liệu
+const exp = json("explained"), deep = json("deep"), deepIds = json("deep-ids"), topics = json("topics").topics;
+const list = Array.isArray(exp) ? exp : Object.entries(exp).map(([id, v]) => ({ id, ...v }));
+const ids = new Set(list.map((e) => e.id));
+const lessons = new Set(json("lessons").map((l) => l.id));
+if (ids.size !== list.length) bad("explained", "có mã bị trùng");
+for (const e of list) {
+  if (!/^(c4d|rs|oc)-/.test(e.id)) bad(e.id, "mã phải bắt đầu bằng c4d-, rs- hoặc oc-");
+  for (const r of e.related ?? []) { if (!ids.has(r)) bad(e.id, `liên quan tới mục không có: ${r}`); if (r === e.id) bad(e.id, "liên quan tới chính nó"); }
+  for (const l of e.lessons ?? []) if (!lessons.has(l)) bad(e.id, `bài không có: ${l}`);
+  if (e.pair && !ids.has(e.pair)) bad(e.id, `cặp không có: ${e.pair}`);
+}
+const inTopic = new Set(topics.flatMap((t) => t.tools));
+for (const id of ids) if (!inTopic.has(id)) bad(id, "chưa thuộc chủ đề nào");
+for (const id of deepIds) { if (!deep[id]) bad(id, "có trong deep-ids nhưng không có nội dung"); if (!ids.has(id)) bad(id, "đào sâu nhưng chưa có mục giải thích"); }
+for (const [id, d] of Object.entries(deep)) for (const g of d.groups) for (const x of g.items)
+  if (x.f && !x.f.startsWith("svg:")) x.c.forEach((_, i) => { const f = `public/fig/${x.f}-${i}.webp`; if (!existsSync(f)) bad(id, `thiếu ảnh ${f}`); });
+
+// 2. Trang đã build
+const idsIn = (x) => Array.isArray(x) ? x.flatMap(idsIn) : x && typeof x === "object" ? [...(typeof x.id === "string" ? [x.id] : []), ...Object.values(x).flatMap(idsIn)] : [];
+const known = { help: new Set(idsIn(json("diagnose"))), glossary: new Set([...idsIn(json("glossary")), "terms", "renderer", "software"]), catalog: new Set(json("catalog-types").types?.map?.((t) => t.id) ?? idsIn(json("catalog-types"))) };
+let pages = 0, links = 0;
+if (!existsSync("out")) bad("out", "chưa build, hãy chạy npm run build");
+else {
+  const html = walk("out").filter((f) => f.endsWith(".html"));
+  const anchors = new Map(), text = new Map();
+  for (const f of html) {
+    const s = readFileSync(f, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, (m) => m.slice(0, m.indexOf(">") + 1));
+    const seen = new Set();
+    for (const [, id] of s.matchAll(/\sid="([^"]+)"/g)) { if (seen.has(id)) bad(f, `id trùng: ${id}`); seen.add(id); }
+    anchors.set(f, seen); text.set(f, s);
+  }
+  const target = (p) => { const f = join("out", decodeURIComponent(p)); if (existsSync(f)) return statSync(f).isDirectory() ? join(f, "index.html") : f; return null; };
+  for (const [f, s] of text) {
+    pages++;
+    if (!/<title>[^<]+<\/title>/.test(s)) bad(f, "không có tiêu đề");
+    for (const [tag] of s.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(tag)) bad(f, "ảnh không có chữ thay thế");
+    for (const [, raw] of s.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      const u = raw.replaceAll("&amp;", "&");
+      if (/^(https?:|mailto:|data:|\/\/)/.test(u)) continue;
+      links++;
+      const [path, hash] = u.split("#"), p = path.split("?")[0];
+      if (p && base && p !== base && !p.startsWith(`${base}/`)) { bad(f, `link thiếu ${base}: ${u}`); continue; }
+      const t = p ? target(p.slice(base.length)) : f;
+      if (!t || !existsSync(t)) { bad(f, `link hỏng: ${u}`); continue; }
+      if (hash) {
+        // Gỡ rối và Thuật ngữ mở mục bằng mã sau dấu #, nên so thêm với mã trong dữ liệu.
+        const h = decodeURIComponent(hash), page = t.split("/").at(-2);
+        if (!anchors.get(t)?.has(h) && !(known[page]?.has(h))) bad(f, `mục không có: ${u}`);
+      }
+    }
+  }
+}
+if (errs.length) { console.error(`${errs.length} lỗi:\n` + [...new Set(errs)].slice(0, 80).join("\n")); process.exit(1); }
+console.log(`Ổn: ${list.length} mục giải thích, ${deepIds.length} mục đào sâu, ${topics.length} chủ đề, ${pages} trang, ${links} liên kết.`);
