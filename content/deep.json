@@ -4399,5 +4399,2326 @@
     "note": ""
    }
   ]
+ },
+ "c4d-volume-builder": {
+  "start": "Đặt Volume Builder vào trong Volume Mesher trước. Xếp vật vào danh sách, chỉnh Voxel Size lớn cho nhẹ, ưng hình rồi mới hạ xuống.",
+  "groups": [
+   {
+    "t": "Độ mịn",
+    "items": [
+     {
+      "n": "Voxel Size",
+      "d": "Cỡ ô. Giảm một nửa thì số ô tăng nhiều lần, máy chậm theo.",
+      "v": "Bằng khoảng 1/50 bề ngang vật khi dựng, 1/150 khi hoàn thiện.",
+      "f": "vbvox",
+      "c": [
+       "Lớn",
+       "Vừa",
+       "Nhỏ"
+      ]
+     },
+     {
+      "n": "Interior, Exterior Voxel Range",
+      "d": "Số lớp ô ở trong và ngoài bề mặt. Tăng thì filter có chỗ để làm việc, nhưng nặng hơn.",
+      "v": "Để mặc định. Chỉ tăng khi filter bị cắt cụt."
+     }
+    ]
+   },
+   {
+    "t": "Trộn vật",
+    "items": [
+     {
+      "n": "Mode",
+      "d": "Union cộng lại. Subtract khoét đi. Intersect giữ phần chung.",
+      "v": "Xếp vật nền ở dưới cùng, vật khoét ở trên.",
+      "f": "vbmode",
+      "c": [
+       "Union",
+       "Subtract",
+       "Intersect"
+      ]
+     },
+     {
+      "n": "Radius",
+      "d": "Cột nhỏ trong danh sách, bo mềm chỗ hai vật gặp nhau. Đây là lý do chính để dùng volume thay Boolean.",
+      "v": "5% đến 15% bề ngang vật.",
+      "f": "vbrad",
+      "c": [
+       "0",
+       "Vừa",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Thứ tự trong danh sách",
+      "d": "Tính từ dưới lên, giống layer trong Photoshop.",
+      "v": "Kéo thả để đổi thứ tự khi khoét sai chỗ."
+     },
+     {
+      "n": "Folder",
+      "d": "Gom vài vật lại để filter chỉ tác động lên nhóm đó.",
+      "v": "Mỗi nhóm một Folder khi có hơn năm vật."
+     }
+    ]
+   },
+   {
+    "t": "Làm mịn và thêm chi tiết",
+    "items": [
+     {
+      "n": "Volume Filter: SDF Smooth",
+      "d": "Mài tròn cả khối, như gọt đất sét. Filter tác động lên những gì nằm dưới nó.",
+      "v": "Đặt trên cùng danh sách."
+     },
+     {
+      "n": "Field trong danh sách",
+      "d": "Kéo Random Field vào để gặm bề mặt bằng noise.",
+      "v": "Subtract một Random Field cho đá, san hô."
+     }
+    ]
+   },
+   {
+    "t": "Loại volume",
+    "items": [
+     {
+      "n": "Volume Type",
+      "d": "Signed Distance Field để dựng hình. Fog để làm khói, mây. Vector để điều khiển lực.",
+      "v": "Signed Distance Field."
+     },
+     {
+      "n": "Radius của spline và hạt",
+      "d": "Spline và hạt không có bề dày, nên mỗi điểm được bọc một quả cầu. Số này là cỡ quả cầu.",
+      "v": "Lớn hơn Voxel Size ít nhất hai lần."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Khối hữu cơ",
+    "s": [
+     [
+      "Mode",
+      "Union"
+     ],
+     [
+      "Radius",
+      "10% bề ngang"
+     ],
+     [
+      "Filter",
+      "SDF Smooth"
+     ]
+    ],
+    "note": "Remesh sau cùng nếu cần lưới sạch."
+   },
+   {
+    "n": "Đá bị ăn mòn",
+    "s": [
+     [
+      "Nền",
+      "Cube"
+     ],
+     [
+      "Khoét",
+      "Random Field, Subtract"
+     ],
+     [
+      "Filter",
+      "SDF Smooth nhẹ"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Chất lỏng từ hạt",
+    "s": [
+     [
+      "Vật",
+      "Particle Group"
+     ],
+     [
+      "Radius",
+      "Lớn hơn khoảng cách hạt"
+     ],
+     [
+      "Filter",
+      "SDF Smooth"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-voronoi-fracture": {
+  "start": "Thả vật vào Voronoi Fracture là đã vỡ. Việc còn lại là đặt điểm: nơi nào nhiều điểm, nơi đó vụn.",
+  "groups": [
+   {
+    "t": "Điểm sinh mảnh (tab Sources)",
+    "items": [
+     {
+      "n": "Point Amount",
+      "d": "Số điểm, cũng là số mảnh.",
+      "v": "30 đến 80 khi dựng, tăng sau.",
+      "f": "vfcount",
+      "c": [
+       "8",
+       "40",
+       "200"
+      ]
+     },
+     {
+      "n": "Distribution Type",
+      "d": "Uniform rải đều. Normal dồn vào giữa nguồn điểm: vụn ở tâm, to dần ra ngoài.",
+      "v": "Normal đặt đúng chỗ va chạm.",
+      "f": "vfdist",
+      "c": [
+       "Uniform",
+       "Normal, dồn một chỗ"
+      ]
+     },
+     {
+      "n": "Kéo vật vào danh sách",
+      "d": "Spline, nhóm hạt, Matrix hay vật bất kỳ đều làm nguồn điểm được.",
+      "v": "Vẽ spline để vỡ dọc theo vết nứt."
+     },
+     {
+      "n": "Seed",
+      "d": "Đổi cách vỡ mà giữ nguyên số mảnh.",
+      "v": "Thử vài số cho tới khi mảnh phía trước đẹp."
+     }
+    ]
+   },
+   {
+    "t": "Hình dáng mảnh (tab Object)",
+    "items": [
+     {
+      "n": "Offset Fragments",
+      "d": "Khe giữa các mảnh. Mỗi bên lùi vào đúng số này, nên khe thật rộng gấp đôi.",
+      "v": "0.01 đến 0.1 cm khi dùng với mô phỏng.",
+      "f": "vfoff",
+      "c": [
+       "0",
+       "Nhỏ",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Scale Cells",
+      "d": "Kéo dài hoặc ép dẹt mảnh theo một chiều.",
+      "v": "Một trục 5 đến 10 cho dăm gỗ.",
+      "f": "vfscale",
+      "c": [
+       "1, 1, 1",
+       "Kéo dài theo Y"
+      ]
+     },
+     {
+      "n": "Hull Only, Thickness",
+      "d": "Chỉ vỡ lớp vỏ. Thickness cho vỏ một bề dày.",
+      "v": "Vỏ trứng, bình gốm."
+     },
+     {
+      "n": "Optimize and Close Holes",
+      "d": "Tự vá lỗ rồi mới đập. Tắt khi lưới đã kín để đỡ tốn thời gian.",
+      "v": "Bật nếu mảnh bị rỗng ruột."
+     },
+     {
+      "n": "Colorize Fragments",
+      "d": "Tô màu ngẫu nhiên để dễ nhìn.",
+      "v": "Tắt trước khi render."
+     }
+    ]
+   },
+   {
+    "t": "Mặt gãy (tab Detailing)",
+    "items": [
+     {
+      "n": "Enable Detailing",
+      "d": "Làm nhám mặt gãy. Mặt phẳng lì trông như phô mai cắt.",
+      "v": "Bật ở bước cuối, vì khá nặng.",
+      "f": "vfdet",
+      "c": [
+       "Tắt",
+       "Bật"
+      ]
+     },
+     {
+      "n": "Maximum Edge Length",
+      "d": "Mặt gãy được chia nhỏ tới cỡ này.",
+      "v": "Bằng khoảng 1/50 bề ngang vật."
+     },
+     {
+      "n": "Noise Strength",
+      "d": "Độ gồ ghề của mặt gãy.",
+      "v": "1% đến 3% bề ngang vật."
+     },
+     {
+      "n": "Activate in Viewport",
+      "d": "Tắt để khung nhìn chạy nhanh. Render vẫn đủ chi tiết.",
+      "v": "Tắt khi đang chỉnh chuyển động."
+     }
+    ]
+   },
+   {
+    "t": "Vật liệu và ghép mảnh",
+    "items": [
+     {
+      "n": "Selections: Inside Faces",
+      "d": "Tạo vùng chọn cho mặt trong. Kéo vào ô Selection của tag vật liệu.",
+      "v": "Mặt trong một vật liệu nhám hơn, sẫm hơn."
+     },
+     {
+      "n": "Geometry Glue",
+      "d": "Dán vài mảnh lại thành mảnh to, cho bớt đều cỡ.",
+      "v": "Cluster. Tránh dùng khi có mô phỏng, vì mảnh lõm rất chậm."
+     },
+     {
+      "n": "Sorting",
+      "d": "Đánh số lại các mảnh theo hướng, để Step hay Delay chạy có trật tự.",
+      "v": "Sort Result by Y khi ghép từ dưới lên."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Tường sập",
+    "s": [
+     [
+      "Point Amount",
+      "80"
+     ],
+     [
+      "Offset Fragments",
+      "0.05 cm"
+     ],
+     [
+      "Thêm",
+      "Rigid Body tag"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Logo ghép từ mảnh",
+    "s": [
+     [
+      "Effector",
+      "Random, dời và xoay"
+     ],
+     [
+      "Field",
+      "Linear, đặt key"
+     ],
+     [
+      "Offset Fragments",
+      "0"
+     ]
+    ],
+    "note": "Offset 0 để khép kín, không thấy khe."
+   },
+   {
+    "n": "Kính vỡ",
+    "s": [
+     [
+      "Distribution Type",
+      "Normal, tại điểm va chạm"
+     ],
+     [
+      "Vật",
+      "Tấm mỏng, khép kín"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-spline-wrap": {
+  "start": "Chia lưới đủ dày trước, rồi chọn đúng Axis. Hai việc này gây ra hầu hết lỗi.",
+  "groups": [
+   {
+    "t": "Đặt vật lên đường",
+    "items": [
+     {
+      "n": "Axis",
+      "d": "Chiều dài của vật đang nằm theo trục nào.",
+      "v": "+X cho chữ. Vật bẹp dí là sai trục."
+     },
+     {
+      "n": "Mode",
+      "d": "Fit Spline kéo vật dài hết đường. Keep Length giữ nguyên chiều dài.",
+      "v": "Keep Length cho vật chạy, Fit Spline cho dây.",
+      "f": "wrmode",
+      "c": [
+       "Chưa uốn",
+       "Fit Spline",
+       "Keep Length"
+      ]
+     },
+     {
+      "n": "Số đoạn của vật",
+      "d": "Spline Wrap chỉ dời điểm có sẵn. Ít đoạn thì gãy khúc.",
+      "v": "40 đoạn trở lên theo chiều dài.",
+      "f": "wrseg",
+      "c": [
+       "5 đoạn",
+       "12 đoạn",
+       "120 đoạn"
+      ]
+     },
+     {
+      "n": "Điểm nội suy của spline",
+      "d": "Đường dẫn thô thì vật cũng gãy, dù lưới đã dày.",
+      "v": "Uniform hoặc Subdivided."
+     }
+    ]
+   },
+   {
+    "t": "Cho vật chạy",
+    "items": [
+     {
+      "n": "Offset",
+      "d": "Vị trí trên đường. Đây là ô để đặt key.",
+      "v": "Đi từ 0% đến quá 100% để vật ra khỏi đường.",
+      "f": "wroff",
+      "c": [
+       "0%",
+       "Ở giữa",
+       "Gần cuối"
+      ]
+     },
+     {
+      "n": "From, To",
+      "d": "Đoạn đường được dùng.",
+      "v": "To từ 0% đến 100% cho dây mọc dài ra."
+     },
+     {
+      "n": "End Mode",
+      "d": "Clamp: vật dồn lại ở cuối đường. Extend: vật đi thẳng tiếp.",
+      "v": "Extend khi vật cần bay ra khỏi khung hình.",
+      "f": "wrend",
+      "c": [
+       "Clamp",
+       "Extend"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "To nhỏ và xoắn",
+    "items": [
+     {
+      "n": "Size",
+      "d": "Đồ thị cỡ dọc theo thân vật, đi theo vật khi vật chạy.",
+      "v": "Kéo hai đầu xuống 0 cho nét cọ.",
+      "f": "wrsize",
+      "c": [
+       "Đều",
+       "Nhỏ dần về đuôi",
+       "Thon hai đầu"
+      ]
+     },
+     {
+      "n": "Spline Size",
+      "d": "Cũng là cỡ, nhưng gắn với đường. Vật đi qua chỗ hẹp thì thắt lại.",
+      "v": "Dùng cho vật chui qua ống."
+     },
+     {
+      "n": "Rotation, Rotation Strength",
+      "d": "Xoắn thân vật quanh trục dài.",
+      "v": "Đồ thị đi từ 0 lên 1, Strength tăng dần.",
+      "f": "wrrot",
+      "c": [
+       "Không xoắn",
+       "Nửa vòng",
+       "Hai vòng"
+      ]
+     },
+     {
+      "n": "Banking",
+      "d": "Xoay đều cả vật quanh trục dài.",
+      "v": "Chỉnh khi chữ bị nghiêng."
+     },
+     {
+      "n": "Rail",
+      "d": "Spline thứ hai để giữ hướng mặt vật, chống tự xoay lung tung.",
+      "v": "Bản sao của đường chính, dời lên trên."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Mũi tên lượn",
+    "s": [
+     [
+      "Mode",
+      "Keep Length"
+     ],
+     [
+      "Offset",
+      "Key 0% đến 100%"
+     ],
+     [
+      "End Mode",
+      "Extend"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Dây leo mọc",
+    "s": [
+     [
+      "Mode",
+      "Fit Spline"
+     ],
+     [
+      "To",
+      "Key 0% đến 100%"
+     ],
+     [
+      "Size",
+      "Nhỏ dần về ngọn"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Chữ chạy theo đường",
+    "s": [
+     [
+      "Axis",
+      "+X"
+     ],
+     [
+      "Rail",
+      "Bản sao dời lên"
+     ],
+     [
+      "Vật",
+      "MoText, mặt chữ chia lưới dày"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-displacer-object": {
+  "start": "Đặt Displacer làm con của vật, vào tab Shading chọn Custom Shader rồi gắn Noise. Height để sau cùng.",
+  "groups": [
+   {
+    "t": "Nguồn lồi lõm (tab Shading)",
+    "items": [
+     {
+      "n": "Channel",
+      "d": "Custom Shader là cách dùng với Redshift và Octane.",
+      "v": "Custom Shader, rồi gắn Noise."
+     },
+     {
+      "n": "Scale của Noise",
+      "d": "Nằm trong chính shader Noise. Quyết định mảng to hay nhỏ.",
+      "v": "Tăng tới khi thấy ba đến năm gò trên vật."
+     },
+     {
+      "n": "Use",
+      "d": "Đọc theo độ xám, theo kênh màu hay alpha.",
+      "v": "Gray."
+     }
+    ]
+   },
+   {
+    "t": "Độ cao và hướng",
+    "items": [
+     {
+      "n": "Height",
+      "d": "Độ cao tối đa. Số âm thì lõm vào.",
+      "v": "5% đến 10% bề ngang vật.",
+      "f": "dpheight",
+      "c": [
+       "0",
+       "Thấp",
+       "Cao"
+      ]
+     },
+     {
+      "n": "Strength",
+      "d": "Phần trăm của Height. Đặt key ở đây tiện hơn.",
+      "v": "0% đến 100%"
+     },
+     {
+      "n": "Direction",
+      "d": "Vertex Normal đẩy theo hướng mặt. Spherical tỏa từ tâm Displacer. Planar đẩy theo một trục.",
+      "v": "Planar cho địa hình, Vertex Normal cho khối.",
+      "f": "dpdir",
+      "c": [
+       "Chưa đẩy",
+       "Vertex Normal",
+       "Spherical",
+       "Planar, +Y"
+      ]
+     },
+     {
+      "n": "Type",
+      "d": "Intensity chỉ đẩy ra ngoài. Loại có chữ Centered đẩy cả hai phía, nên khối không phình to.",
+      "v": "Centered khi cần giữ cỡ vật."
+     }
+    ]
+   },
+   {
+    "t": "Lưới và vùng",
+    "items": [
+     {
+      "n": "Số đoạn của vật",
+      "d": "Displacer không thêm điểm. Lưới thưa thì hình gãy.",
+      "v": "Đủ dày để mỗi gò có từ tám đoạn trở lên.",
+      "f": "dpseg",
+      "c": [
+       "6 đoạn",
+       "20 đoạn",
+       "120 đoạn"
+      ]
+     },
+     {
+      "n": "Fields",
+      "d": "Chỉ cho phép lồi lõm trong một vùng.",
+      "v": "Spherical Field cho cục u di chuyển.",
+      "f": "dpfield",
+      "c": [
+       "Cả vật",
+       "Trong Spherical Field"
+      ]
+     },
+     {
+      "n": "Subdivision Surface đặt ngoài",
+      "d": "Để làm mịn sau khi đã đẩy.",
+      "v": "Mức 1 hoặc 2."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Đồi núi",
+    "s": [
+     [
+      "Vật",
+      "Plane 200 × 200 đoạn"
+     ],
+     [
+      "Direction",
+      "Planar, +Y"
+     ],
+     [
+      "Noise",
+      "Scale lớn, nhiều Octaves"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Khối thở nhẹ",
+    "s": [
+     [
+      "Direction",
+      "Vertex Normal"
+     ],
+     [
+      "Noise",
+      "Animation Speed thấp"
+     ],
+     [
+      "Height",
+      "3% bề ngang"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Mặt nước",
+    "s": [
+     [
+      "Direction",
+      "Planar, +Y"
+     ],
+     [
+      "Height",
+      "Rất nhỏ"
+     ],
+     [
+      "Noise",
+      "Space World, có Animation Speed"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-random-field": {
+  "start": "Hiếm khi dùng một mình. Đặt nó trên một field khác, chuyển sang Multiply hoặc Add để phá mép đều.",
+  "groups": [
+   {
+    "t": "Kiểu ngẫu nhiên",
+    "items": [
+     {
+      "n": "Random Mode",
+      "d": "Random: mỗi vật một số. Noise: vật gần nhau thì giống nhau. Sorted: không số nào lặp lại.",
+      "v": "Noise trong đa số trường hợp.",
+      "f": "rmode",
+      "c": [
+       "Random",
+       "Noise, Scale nhỏ",
+       "Noise, Scale lớn"
+      ]
+     },
+     {
+      "n": "Noise Type",
+      "d": "Hình dạng vân noise.",
+      "v": "Perlin cho mềm, Voronoi cho mảng tế bào."
+     },
+     {
+      "n": "Scale",
+      "d": "Cỡ mảng. Nhỏ quá thì trông như Random.",
+      "v": "Tăng dần cho tới khi thấy mảng rõ."
+     },
+     {
+      "n": "Seed",
+      "d": "Đổi số để có mẫu khác.",
+      "v": "Thử năm số."
+     },
+     {
+      "n": "Space",
+      "d": "Global: noise đứng yên, vật đi xuyên qua nó. Field: noise đi theo field.",
+      "v": "Field khi cả cụm đang di chuyển."
+     }
+    ]
+   },
+   {
+    "t": "Chuyển động",
+    "items": [
+     {
+      "n": "Animation Speed",
+      "d": "Noise tự đổi theo thời gian, không cần key.",
+      "v": "10% đến 40%."
+     },
+     {
+      "n": "Loop Period",
+      "d": "Số khung để noise trở về đúng như đầu.",
+      "v": "Bằng đúng độ dài clip."
+     }
+    ]
+   },
+   {
+    "t": "Trộn với field khác",
+    "items": [
+     {
+      "n": "Blending",
+      "d": "Multiply: chỉ ngẫu nhiên trong vùng của field dưới. Add: cộng thêm. Overlay: phá mép mà giữ giữa.",
+      "v": "Multiply với Spherical Field.",
+      "f": "rfmul",
+      "c": [
+       "Chỉ Spherical",
+       "Chỉ Random",
+       "Multiply"
+      ]
+     },
+     {
+      "n": "Opacity của lớp",
+      "d": "Giảm để chỉ hơi lộn xộn.",
+      "v": "20% đến 50%."
+     }
+    ]
+   },
+   {
+    "t": "Tăng tương phản (tab Remapping)",
+    "items": [
+     {
+      "n": "Min, Max",
+      "d": "Noise thường nằm quanh mức giữa, nên hiệu ứng nhạt. Kéo giãn ra thì thấy ngay.",
+      "v": "Dùng Contour Mode: Curve với đường chữ S.",
+      "f": "rfmap",
+      "c": [
+       "Noise gốc",
+       "Đã giãn",
+       "Step"
+      ]
+     },
+     {
+      "n": "Contour Mode: Step",
+      "d": "Đổi mảng mềm thành từng bậc.",
+      "v": "2 đến 4 bậc."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Mép tan không đều",
+    "s": [
+     [
+      "Dưới",
+      "Linear Field"
+     ],
+     [
+      "Trên",
+      "Random Field, Noise, Overlay"
+     ],
+     [
+      "Opacity",
+      "50%"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Sóng lặp liền mạch",
+    "s": [
+     [
+      "Random Mode",
+      "Noise"
+     ],
+     [
+      "Animation Speed",
+      "20%"
+     ],
+     [
+      "Loop Period",
+      "Bằng độ dài clip"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Lốm đốm bật tắt",
+    "s": [
+     [
+      "Contour Mode",
+      "Step"
+     ],
+     [
+      "Steps",
+      "2"
+     ],
+     [
+      "Effector",
+      "Plain, Scale -1"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-rope": {
+  "start": "Tăng điểm nội suy của spline, gắn Rope tag, rồi cố định đầu dây bằng Rope Belt Tag. Đủ ba bước thì dây mới ra dây.",
+  "groups": [
+   {
+    "t": "Chất dây",
+    "items": [
+     {
+      "n": "Điểm nội suy của spline",
+      "d": "Dây gập được ở mỗi điểm. Ít điểm thì thành vài khúc thẳng.",
+      "v": "Uniform hoặc Subdivided, mỗi 1 đến 2 cm một điểm.",
+      "f": "rpseg",
+      "c": [
+       "4 đoạn",
+       "10 đoạn",
+       "60 đoạn"
+      ]
+     },
+     {
+      "n": "Bendiness",
+      "d": "Dễ gập tới đâu. Thấp như que cứng, cao như dây xích.",
+      "v": "Thấp cho ăng ten, cao cho dây thừng.",
+      "f": "rpbend",
+      "c": [
+       "Thấp",
+       "Vừa",
+       "Cao"
+      ]
+     },
+     {
+      "n": "Stretchiness",
+      "d": "Dễ giãn tới đâu. Dây thật gần như không giãn.",
+      "v": "Gần 0 cho cáp, cao cho dây thun.",
+      "f": "rpstr",
+      "c": [
+       "Gần 0",
+       "Cao"
+      ]
+     },
+     {
+      "n": "Curly",
+      "d": "Giữ dây khỏi tự xoắn, để lò xo vẫn ra lò xo.",
+      "v": "Bật cho dây điện thoại xoắn."
+     }
+    ]
+   },
+   {
+    "t": "Chiều dài",
+    "items": [
+     {
+      "n": "Target Length",
+      "d": "Chiều dài dây muốn đạt, tính theo phần trăm lúc đầu. Đặt key được.",
+      "v": "Dưới 100% để kéo căng dần.",
+      "f": "rplen",
+      "c": [
+       "Ngắn hơn 100%",
+       "100%",
+       "Dài hơn 100%"
+      ]
+     },
+     {
+      "n": "Tearing, Tear Past",
+      "d": "Cho phép đứt khi giãn quá mức. Dây đứt tại điểm của spline.",
+      "v": "Tear Past 120% đến 150%."
+     }
+    ]
+   },
+   {
+    "t": "Va chạm",
+    "items": [
+     {
+      "n": "Radius",
+      "d": "Bề dày dùng để tính va chạm, không phải bề dày nhìn thấy.",
+      "v": "Bằng bán kính tiết diện trong Sweep."
+     },
+     {
+      "n": "Friction",
+      "d": "Dây trượt hay bám trên vật khác.",
+      "v": "Tăng khi dây quấn quanh trụ cứ tuột."
+     },
+     {
+      "n": "Stickiness",
+      "d": "Chạm vào là dính.",
+      "v": "Cho mạng nhện, dây keo."
+     }
+    ]
+   },
+   {
+    "t": "Cố định và ổn định",
+    "items": [
+     {
+      "n": "Rope Belt Tag",
+      "d": "Chọn điểm đầu dây, kéo vật vào ô Object rồi bấm Set. Điểm đó sẽ đi theo vật.",
+      "v": "Influence 100%."
+     },
+     {
+      "n": "Damping",
+      "d": "Hãm dao động. Bật Override để chỉnh riêng cho dây này.",
+      "v": "Tăng khi dây rung mãi không dừng."
+     },
+     {
+      "n": "Substeps",
+      "d": "Nằm trong Project, phần Simulation. Tăng thì chính xác hơn, nhưng dây cũng cứng hơn.",
+      "v": "Tăng khi dây xuyên qua vật."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Cáp treo",
+    "s": [
+     [
+      "Hai đầu",
+      "Rope Belt Tag"
+     ],
+     [
+      "Stretchiness",
+      "Gần 0"
+     ],
+     [
+      "Sweep",
+      "Circle nhỏ"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Dây thun",
+    "s": [
+     [
+      "Stretchiness",
+      "Cao"
+     ],
+     [
+      "Target Length",
+      "Key xuống 60%"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Dây chuyền trang sức",
+    "s": [
+     [
+      "Mô phỏng",
+      "Rope trên spline"
+     ],
+     [
+      "Mắt xích",
+      "Cloner, Mode Object, trỏ vào spline"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "c4d-symmetry-object": {
+  "start": "Dựng một nửa, đặt vào Symmetry, chọn trục. Giữ các điểm ở giữa nằm đúng trên mặt phẳng soi.",
+  "groups": [
+   {
+    "t": "Soi gương (Type: Planar)",
+    "items": [
+     {
+      "n": "X, Y, Z",
+      "d": "Chọn hướng soi cho từng trục. + to -: nửa dương được chép sang nửa âm.",
+      "v": "X, + to - cho mặt người và xe.",
+      "f": "syplanar",
+      "c": [
+       "Nửa đã dựng",
+       "Sau khi soi"
+      ]
+     },
+     {
+      "n": "Nhiều trục cùng lúc",
+      "d": "Bật hai trục thì chỉ cần dựng một phần tư.",
+      "v": "X và Z cho bàn, ghế."
+     }
+    ]
+   },
+   {
+    "t": "Lặp quanh tâm (Type: Radial)",
+    "items": [
+     {
+      "n": "Slice Count",
+      "d": "Số lát.",
+      "v": "Hoa 5 đến 8, mâm xe 5 đến 12.",
+      "f": "syslice",
+      "c": [
+       "Một lát",
+       "5",
+       "12"
+      ]
+     },
+     {
+      "n": "Mirror",
+      "d": "Soi thêm một lần trong mỗi lát.",
+      "v": "Bật cho hoa văn kiểu vạn hoa."
+     },
+     {
+      "n": "Source Slice",
+      "d": "Lát nào được dùng làm mẫu.",
+      "v": "Đổi khi kết quả trống trơn."
+     }
+    ]
+   },
+   {
+    "t": "Đường nối",
+    "items": [
+     {
+      "n": "Weld",
+      "d": "Hàn hai nửa thành một. Không hàn thì Subdivision Surface để lại rãnh ở giữa.",
+      "v": "On.",
+      "f": "syweld",
+      "c": [
+       "Off",
+       "On"
+      ]
+     },
+     {
+      "n": "Tolerance",
+      "d": "Điểm cách mặt phẳng dưới số này sẽ bị hút vào.",
+      "v": "0.01 đến 0.1 cm. Cao quá thì điểm gần giữa cũng bị hút."
+     },
+     {
+      "n": "Cut Along Plane, Remove Outside",
+      "d": "Tự cắt và bỏ phần thừa ở phía bên kia.",
+      "v": "Bật khi vật đã có sẵn cả hai nửa."
+     },
+     {
+      "n": "Keep Parametric",
+      "d": "Giữ nguyên vật tham số bên trong, nhưng mất Weld.",
+      "v": "Tắt khi dựng lưới liền."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Khuôn mặt",
+    "s": [
+     [
+      "Type",
+      "Planar"
+     ],
+     [
+      "X",
+      "+ to -"
+     ],
+     [
+      "Weld",
+      "On"
+     ]
+    ],
+    "note": "Đặt Subdivision Surface ở ngoài cùng."
+   },
+   {
+    "n": "Mâm xe",
+    "s": [
+     [
+      "Type",
+      "Radial"
+     ],
+     [
+      "Slice Count",
+      "5"
+     ],
+     [
+      "Mirror",
+      "Bật"
+     ]
+    ],
+    "note": "Chỉ cần dựng nửa nan hoa."
+   },
+   {
+    "n": "Tách trang trí hai bên",
+    "s": [
+     [
+      "Weld",
+      "Off"
+     ],
+     [
+      "Keep Parametric",
+      "Bật"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "rs-standard-material": {
+  "start": "Chỉnh theo thứ tự: màu, Metalness, Roughness. Ba thứ này đúng thì vật liệu đã đúng chín phần.",
+  "groups": [
+   {
+    "t": "Thân vật (Base)",
+    "items": [
+     {
+      "n": "Color",
+      "d": "Màu thân. Với kim loại, đây là màu phản chiếu.",
+      "v": "Tránh trắng và đen tuyệt đối."
+     },
+     {
+      "n": "Metalness",
+      "d": "0 là phi kim, 1 là kim loại.",
+      "v": "Chọn hẳn một đầu.",
+      "f": "metal",
+      "c": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "n": "Diffuse Model, Diffuse Roughness",
+      "d": "Làm bề mặt khô và phẳng sáng hơn, như đất, vải thô.",
+      "v": "0 cho nhựa, 0.5 trở lên cho đất, thạch cao."
+     }
+    ]
+   },
+   {
+    "t": "Phản chiếu (Reflection)",
+    "items": [
+     {
+      "n": "Roughness",
+      "d": "Bóng hay mờ. Gắn ảnh vào đây để có vết tay, vết xước.",
+      "v": "Nhựa bóng 0.2, nhựa mờ 0.45, cao su 0.7.",
+      "f": "rough",
+      "c": [
+       "0.05",
+       "0.3",
+       "0.6"
+      ]
+     },
+     {
+      "n": "IOR",
+      "d": "Độ mạnh của phản chiếu ở phi kim.",
+      "v": "1.5 cho phần lớn vật.",
+      "f": "ior",
+      "c": [
+       "1.2",
+       "1.5",
+       "2.2"
+      ]
+     },
+     {
+      "n": "Anisotropy",
+      "d": "Kéo dài vệt sáng. Cần Roughness trên 0.",
+      "v": "0.5 đến 0.8 cho kim loại xước.",
+      "f": "aniso",
+      "c": [
+       "0",
+       "0.5",
+       "0.9"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Trong và mờ đục",
+    "items": [
+     {
+      "n": "Transmission: Weight",
+      "d": "1 là trong suốt. Vật cần có bề dày.",
+      "v": "1, Roughness 0."
+     },
+     {
+      "n": "Transmission: Depth",
+      "d": "Tia đi bao xa thì đủ màu. 0 là màu như nhau ở mọi chỗ.",
+      "v": "Bằng bề dày vật, tính theo cm.",
+      "f": "tdepth",
+      "c": [
+       "0",
+       "Nhỏ hơn vật",
+       "Lớn hơn vật"
+      ]
+     },
+     {
+      "n": "Subsurface: Weight, Radius, Scale",
+      "d": "Ánh sáng chui vào rồi thoát ra. Quãng đường thật là Radius nhân Scale.",
+      "v": "Da: đỏ đi xa nhất, xanh dương gần nhất.",
+      "f": "sssr",
+      "c": [
+       "Rất nhỏ",
+       "Vừa",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Thin Walled",
+      "d": "Coi vật như tờ giấy. Dùng cho lá, rèm, bong bóng dựng bằng một mặt.",
+      "v": "Bật khi vật không có bề dày."
+     }
+    ]
+   },
+   {
+    "t": "Lớp phủ ngoài",
+    "items": [
+     {
+      "n": "Coat: Weight, Roughness",
+      "d": "Lớp sơn bóng nằm trên cùng.",
+      "v": "1 cho sơn xe và gỗ đánh vecni.",
+      "f": "coat",
+      "c": [
+       "Không phủ",
+       "Phủ bóng",
+       "Phủ mờ"
+      ]
+     },
+     {
+      "n": "Sheen: Weight, Roughness",
+      "d": "Lông tơ bắt sáng ở rìa.",
+      "v": "0.3 đến 1 cho nhung.",
+      "f": "fuzz",
+      "c": [
+       "0",
+       "0.5",
+       "1"
+      ]
+     },
+     {
+      "n": "Thin Film",
+      "d": "Màu cầu vồng của xà phòng, váng dầu.",
+      "v": "Thickness 300 đến 600 nm."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nhựa mờ",
+    "s": [
+     [
+      "Metalness",
+      "0"
+     ],
+     [
+      "Roughness",
+      "0.4"
+     ],
+     [
+      "IOR",
+      "1.5"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Vàng",
+    "s": [
+     [
+      "Metalness",
+      "1"
+     ],
+     [
+      "Color",
+      "Vàng cam"
+     ],
+     [
+      "Roughness",
+      "0.15"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Sơn xe",
+    "s": [
+     [
+      "Metalness",
+      "0.6"
+     ],
+     [
+      "Roughness",
+      "0.5"
+     ],
+     [
+      "Coat",
+      "1, Roughness 0"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "rs-displacement": {
+  "start": "Bump đủ dùng cho vật ở xa. Chỉ dùng displacement khi đường viền và bóng đổ phải lồi lõm thật.",
+  "groups": [
+   {
+    "t": "Điều kiện để chạy",
+    "items": [
+     {
+      "n": "Lưới đủ dày",
+      "d": "Displacement cần điểm để đẩy. Gắn Redshift Object tag và bật Tessellation để lưới tự chia lúc render.",
+      "v": "Maximum Subdivisions 4 đến 6.",
+      "f": "rdsub",
+      "c": [
+       "Quá thưa",
+       "Vừa",
+       "Đủ dày"
+      ]
+     },
+     {
+      "n": "Tự bật displacement",
+      "d": "Bản mới tự bật khi vật liệu có node Displacement. Bản cũ phải bật tay trong Redshift Object tag.",
+      "v": "Không thấy gì thì kiểm tra tag trước."
+     },
+     {
+      "n": "Maximum Displacement",
+      "d": "Trong Redshift Object tag. Trần của độ cao, thấp hơn độ cao thật thì hình bị cắt.",
+      "v": "Cao hơn Scale một chút."
+     }
+    ]
+   },
+   {
+    "t": "Node Displacement",
+    "items": [
+     {
+      "n": "TexMap",
+      "d": "Ảnh độ cao. Đọc ở Raw, nên dùng 16 bit trở lên để không bị bậc.",
+      "v": "EXR hoặc TIFF 16 bit."
+     },
+     {
+      "n": "Scale",
+      "d": "Độ cao theo đơn vị cảnh, nên cùng một số mà vật to vật nhỏ ra khác nhau.",
+      "v": "Đo ngoài đời: rãnh gạch khoảng 1 cm.",
+      "f": "rdscale",
+      "c": [
+       "0",
+       "Vừa",
+       "Lớn"
+      ]
+     },
+     {
+      "n": "Map Encoding",
+      "d": "Height Field cho ảnh đen trắng. Vector cho ảnh màu, đẩy được cả ngang nên làm được tai, nấm.",
+      "v": "Height Field."
+     },
+     {
+      "n": "New Range Min, Max",
+      "d": "0 đến 1: chỉ đẩy ra, vật phình lên. -0.5 đến 0.5: đẩy cả hai phía, giữ cỡ.",
+      "v": "-0.5 và 0.5 khi xám giữa là mức gốc.",
+      "f": "rdrange",
+      "c": [
+       "Chưa đẩy",
+       "0 đến 1",
+       "-0.5 đến 0.5"
+      ]
+     },
+     {
+      "n": "Space Type",
+      "d": "Chỉ cho Vector. Tangent cho vật chuyển động hoặc biến dạng.",
+      "v": "Tangent."
+     }
+    ]
+   },
+   {
+    "t": "Dùng cùng bump",
+    "items": [
+     {
+      "n": "Chia việc",
+      "d": "Displacement lo hình lớn, bump lo vân nhỏ. Nhanh hơn nhiều so với đẩy hết.",
+      "v": "Cùng một ảnh cho cả hai cũng được.",
+      "f": "bumpvs",
+      "c": [
+       "Chỉ bump",
+       "Displacement"
+      ]
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Tường gạch",
+    "s": [
+     [
+      "Scale",
+      "1 cm"
+     ],
+     [
+      "Maximum Subdivisions",
+      "5"
+     ],
+     [
+      "Bump",
+      "Cùng ảnh, nhẹ"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Chi tiết từ ZBrush",
+    "s": [
+     [
+      "Map Encoding",
+      "Vector"
+     ],
+     [
+      "Space Type",
+      "Tangent"
+     ],
+     [
+      "Ảnh",
+      "EXR 32 bit, Raw"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Mặt đất",
+    "s": [
+     [
+      "Noise",
+      "Maxon Noise thay cho ảnh"
+     ],
+     [
+      "New Range",
+      "-0.5 đến 0.5"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "rs-bump-map": {
+  "start": "Chọn đúng Input Map Type trước. Ảnh đen trắng là Height-Field, ảnh tím xanh là Tangent-Space Normal.",
+  "groups": [
+   {
+    "t": "Chọn loại ảnh",
+    "items": [
+     {
+      "n": "Input Map Type",
+      "d": "Sai loại thì bề mặt sáng tối lung tung.",
+      "v": "Tangent-Space Normal cho ảnh tải theo bộ."
+     },
+     {
+      "n": "Color Space của ảnh",
+      "d": "Đặt ở Texture Sampler. Ảnh normal và ảnh độ cao đều phải đọc thô.",
+      "v": "Raw."
+     },
+     {
+      "n": "Flip Normal Y",
+      "d": "Ảnh kiểu DirectX có chiều dọc ngược với Redshift. Tên file thường có chữ DX hoặc GL.",
+      "v": "Bật cho ảnh DX.",
+      "f": "bmflip",
+      "c": [
+       "Đúng: gạch lồi",
+       "Sai: gạch lõm"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Mức độ",
+    "items": [
+     {
+      "n": "Height Scale",
+      "d": "Độ nổi. Mặc định 0.01. Đây là trò đánh lừa mắt, đẩy quá thì mất thật.",
+      "v": "Tăng tới khi vừa thấy, rồi lùi lại một chút.",
+      "f": "bmh",
+      "c": [
+       "0",
+       "Vừa",
+       "Cao"
+      ]
+     },
+     {
+      "n": "Số âm",
+      "d": "Đổi lồi thành lõm.",
+      "v": "Khi ảnh có trắng là chỗ sâu."
+     },
+     {
+      "n": "New Range, Old Range",
+      "d": "Chỉ dùng cho Height-Field: bỏ bớt phần sáng tối quá mức.",
+      "v": "Để mặc định."
+     },
+     {
+      "n": "Affected By Object Scale",
+      "d": "Phóng to vật thì vân cũng nổi theo.",
+      "v": "Tắt khi trộn nhiều bump."
+     }
+    ]
+   },
+   {
+    "t": "Giới hạn",
+    "items": [
+     {
+      "n": "Đường viền không đổi",
+      "d": "Bump chỉ đổi cách bắt sáng. Nhìn ở rìa là lộ ngay.",
+      "v": "Cận cảnh thì chuyển sang Displacement.",
+      "f": "bumpvs",
+      "c": [
+       "Bump: viền tròn",
+       "Displacement: viền gồ ghề"
+      ]
+     },
+     {
+      "n": "Ánh sáng lướt",
+      "d": "Bump chỉ nổi khi đèn chiếu xiên. Đèn thẳng mặt thì gần như mất.",
+      "v": "Thêm một đèn chếch trước khi tăng Height Scale."
+     },
+     {
+      "n": "Hai lớp vân",
+      "d": "Dùng Bump Blender để chồng vân lớn và vân nhỏ.",
+      "v": "Vân nhỏ yếu hơn vân lớn."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Da, cao su",
+    "s": [
+     [
+      "Ảnh",
+      "Noise hạt nhỏ"
+     ],
+     [
+      "Height Scale",
+      "Rất thấp"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Bộ ảnh tải về",
+    "s": [
+     [
+      "Input Map Type",
+      "Tangent-Space Normal"
+     ],
+     [
+      "Color Space",
+      "Raw"
+     ],
+     [
+      "Flip Normal Y",
+      "Theo DX hay GL"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Kim loại dập nổi",
+    "s": [
+     [
+      "Bump Blender",
+      "Hoa văn cộng xước mịn"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "rs-volumetric-scattering-and-fog": {
+  "start": "Tạo Redshift Environment, đặt Scattering thật nhỏ, rồi tăng từng chút. Khung hình trắng xóa là do số quá lớn.",
+  "groups": [
+   {
+    "t": "Độ dày",
+    "items": [
+     {
+      "n": "Scattering (1/m)",
+      "d": "Mỗi mét không khí tản bao nhiêu ánh sáng. Số nhỏ xíu cũng thấy rõ.",
+      "v": "Bắt đầu 0.001, mỗi lần tăng gấp đôi.",
+      "f": "fgscat",
+      "c": [
+       "0",
+       "Vừa",
+       "Dày"
+      ]
+     },
+     {
+      "n": "Viewing Distance (m)",
+      "d": "Khoảng cách mà 90% ánh sáng đã bị nuốt. Số nhỏ là sương dày.",
+      "v": "Bằng khoảng cách tới vật xa nhất còn cần thấy.",
+      "f": "fgview",
+      "c": [
+       "Rất xa",
+       "Vừa",
+       "Gần"
+      ]
+     },
+     {
+      "n": "Tint",
+      "d": "Nhuộm màu cho ánh sáng trong sương.",
+      "v": "Màu rất nhạt."
+     }
+    ]
+   },
+   {
+    "t": "Hướng tản",
+    "items": [
+     {
+      "n": "Anisotropy",
+      "d": "Dương: sáng rực khi nhìn về phía đèn. Âm: sáng khi đèn ở sau lưng máy.",
+      "v": "0.3 đến 0.6 cho nắng ngược.",
+      "f": "fgani",
+      "c": [
+       "-0.5",
+       "0",
+       "0.6"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Sương là là mặt đất",
+    "items": [
+     {
+      "n": "Height",
+      "d": "0 là sương khắp nơi. Khác 0 thì sương chỉ dày tới độ cao đó, theo đơn vị cảnh.",
+      "v": "Ngang đầu gối cho sương sớm.",
+      "f": "fgheight",
+      "c": [
+       "0",
+       "Thấp",
+       "Cao"
+      ]
+     },
+     {
+      "n": "Horizon Blur",
+      "d": "Làm mềm vệt cắt giữa sương và chân trời.",
+      "v": "Tăng nhẹ cho cảnh rộng."
+     },
+     {
+      "n": "Use Transform",
+      "d": "Dời và xoay lớp sương bằng chính vật Environment.",
+      "v": "Bật cho dễ chỉnh."
+     }
+    ]
+   },
+   {
+    "t": "Tia sáng",
+    "items": [
+     {
+      "n": "Đèn hẹp, vật cản",
+      "d": "Tia chỉ hiện khi có chỗ sáng cạnh chỗ tối. Cửa sổ, lá cây, rèm đều tạo được.",
+      "v": "Đèn mạnh từ ngoài vào, phòng tối."
+     },
+     {
+      "n": "Contribution: Volume của từng đèn",
+      "d": "Đèn đó rọi vào sương mạnh bao nhiêu. Nằm trong thông số của đèn.",
+      "v": "0 cho đèn phụ, để tia chính rõ hơn."
+     },
+     {
+      "n": "Ray Contribution Scales: GI",
+      "d": "Mặc định tắt. Bật thì dễ nhiễu và bạc màu.",
+      "v": "Giữ tắt."
+     },
+     {
+      "n": "Noise trong sương",
+      "d": "Nối Maxon Noise vào cổng Volume rồi gắn vật liệu lên Environment.",
+      "v": "Độ tương phản thấp, Scale lớn."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nắng qua cửa sổ",
+    "s": [
+     [
+      "Scattering",
+      "0.005 đến 0.02"
+     ],
+     [
+      "Anisotropy",
+      "0.3"
+     ],
+     [
+      "Đèn",
+      "Mạnh, từ ngoài vào"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Sương sớm",
+    "s": [
+     [
+      "Height",
+      "Thấp"
+     ],
+     [
+      "Viewing Distance",
+      "Xa"
+     ],
+     [
+      "Horizon Blur",
+      "Bật nhẹ"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Chiều sâu cảnh rộng",
+    "s": [
+     [
+      "Scattering",
+      "Rất nhỏ"
+     ],
+     [
+      "Viewing Distance",
+      "Vài trăm mét"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "oc-octane-daylight-environment": {
+  "start": "Xoay mặt trời trước, vì góc nắng quyết định cả bóng lẫn màu trời. Các ô khác chỉ là tinh chỉnh.",
+  "groups": [
+   {
+    "t": "Mặt trời",
+    "items": [
+     {
+      "n": "Xoay đèn",
+      "d": "Xoay trong khung nhìn hoặc tab Coord. Trục B không có tác dụng.",
+      "v": "Thấp 10° đến 20° cho nắng chiều.",
+      "f": "ssalt",
+      "c": [
+       "4°",
+       "20°",
+       "60°"
+      ]
+     },
+     {
+      "n": "Sun tag: Latitude, Longitude",
+      "d": "Đặt nắng theo nơi và giờ thật. Tag này bị tắt sẵn, phải bật Enable.",
+      "v": "Dùng khi làm kiến trúc."
+     },
+     {
+      "n": "North Offset",
+      "d": "Xoay hướng bắc cho khớp bản vẽ.",
+      "v": "Theo mặt bằng."
+     },
+     {
+      "n": "Sun Size",
+      "d": "Mặt trời to thì mép bóng mềm.",
+      "v": "1 là thật. 5 đến 10 cho bóng dịu.",
+      "f": "ssdisk",
+      "c": [
+       "Nhỏ",
+       "Vừa",
+       "To"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Bầu trời",
+    "items": [
+     {
+      "n": "Daylight Model",
+      "d": "Hosek Wilkie chi tiết và đẹp ở chân trời. Nishita theo vật lý, không đổi màu được. Preetham là kiểu cũ.",
+      "v": "Octane Daylight hoặc Hosek Wilkie."
+     },
+     {
+      "n": "Turbidity",
+      "d": "Độ đục của không khí. Cao thì trời bạc, nắng yếu, bóng tản.",
+      "v": "2 đến 3 cho trời trong, 6 trở lên cho trời mù.",
+      "f": "ssturb",
+      "c": [
+       "2",
+       "5",
+       "10"
+      ]
+     },
+     {
+      "n": "Sky Color, Sun Color",
+      "d": "Đổi màu trời và nắng. Không dùng được với Nishita.",
+      "v": "Chỉnh nhẹ, đổi góc nắng trước."
+     },
+     {
+      "n": "Power",
+      "d": "Độ sáng cả trời lẫn nắng.",
+      "v": "Giữ 1, chỉnh Exposure ở camera.",
+      "f": "lev",
+      "c": [
+       "Một nửa",
+       "1",
+       "Gấp đôi"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Dùng cùng HDRI",
+    "items": [
+     {
+      "n": "Mix Sky Texture",
+      "d": "Daylight luôn đè lên HDRI. Bật ô này để hai thứ cộng lại.",
+      "v": "Bật, rồi xoay HDRI cho mặt trời trùng nhau."
+     },
+     {
+      "n": "Đặt Daylight làm con của HDRI",
+      "d": "Sau khi khớp hướng, hai thứ sẽ xoay cùng nhau.",
+      "v": "Làm ngay sau khi khớp."
+     },
+     {
+      "n": "Type: Visible Environment",
+      "d": "Tách phần nhìn thấy khỏi phần chiếu sáng.",
+      "v": "Khi cần nền khác với ánh sáng."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nắng chiều",
+    "s": [
+     [
+      "Góc nắng",
+      "10°"
+     ],
+     [
+      "Turbidity",
+      "4"
+     ],
+     [
+      "Sun Size",
+      "2"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Trưa trong",
+    "s": [
+     [
+      "Góc nắng",
+      "60°"
+     ],
+     [
+      "Turbidity",
+      "2"
+     ],
+     [
+      "Sun Size",
+      "1"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Ngoại thất có mây",
+    "s": [
+     [
+      "HDRI",
+      "Trời nhiều mây"
+     ],
+     [
+      "Mix Sky Texture",
+      "Bật"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "oc-glossy-material": {
+  "start": "Dùng cho vật bóng không trong suốt. Cần kim loại thật thì sang Metal hoặc Universal.",
+  "groups": [
+   {
+    "t": "Cơ bản",
+    "items": [
+     {
+      "n": "Diffuse",
+      "d": "Màu thân.",
+      "v": "Tránh trắng và đen tuyệt đối."
+     },
+     {
+      "n": "Specular",
+      "d": "Độ mạnh phản chiếu. Gắn ảnh để chỗ bóng chỗ không.",
+      "v": "1, chỉnh bằng Index sẽ thật hơn.",
+      "f": "gsspec",
+      "c": [
+       "0",
+       "0.4",
+       "1"
+      ]
+     },
+     {
+      "n": "Roughness",
+      "d": "Bóng hay mờ. Mặc định 0 là quá hoàn hảo.",
+      "v": "Từ 0.05 trở lên.",
+      "f": "rough",
+      "c": [
+       "Thấp",
+       "Vừa",
+       "Cao"
+      ]
+     },
+     {
+      "n": "Index",
+      "d": "Phản chiếu theo góc nhìn: rìa mạnh hơn giữa.",
+      "v": "1.3 đến 1.6 cho nhựa, gốm, gỗ.",
+      "f": "ior",
+      "c": [
+       "1.2",
+       "1.5",
+       "2.2"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Kiểu phản chiếu",
+    "items": [
+     {
+      "n": "BRDF Model",
+      "d": "Octane là kiểu cũ, không đúng vật lý. GGX có vệt sáng kéo đuôi mềm.",
+      "v": "GGX."
+     },
+     {
+      "n": "Anisotropy, Rotation",
+      "d": "Kéo dài vệt sáng. Cần Roughness trên 0, và BRDF không phải kiểu Octane.",
+      "v": "0.5 đến 0.8.",
+      "f": "aniso",
+      "c": [
+       "0",
+       "0.5",
+       "0.9"
+      ]
+     },
+     {
+      "n": "Sheen",
+      "d": "Viền sáng của vải. Không chạy với BRDF kiểu Octane.",
+      "v": "Màu nhạt, Roughness vừa.",
+      "f": "fuzz",
+      "c": [
+       "0",
+       "Vừa",
+       "Cao"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Hiệu ứng",
+    "items": [
+     {
+      "n": "Film Width, Film Index",
+      "d": "Lớp màng mỏng cho màu cầu vồng. Film Width là bề dày, đổi một chút là đổi màu.",
+      "v": "Gắn ảnh xám vào Film Width cho loang tự nhiên.",
+      "f": "gsfilm",
+      "c": [
+       "0",
+       "Mỏng",
+       "Dày hơn"
+      ]
+     },
+     {
+      "n": "Bump, Normal",
+      "d": "Vân nhỏ. Mỗi loại một ô riêng.",
+      "v": "Ảnh normal đặt vào ô Normal, không phải Bump."
+     },
+     {
+      "n": "Allow Caustics",
+      "d": "Nằm trong Index. Chỉ chạy với kernel Photon Tracing.",
+      "v": "Để tắt."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nhựa đồ chơi",
+    "s": [
+     [
+      "Roughness",
+      "0.1"
+     ],
+     [
+      "Index",
+      "1.5"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Gốm tráng men",
+    "s": [
+     [
+      "Roughness",
+      "0.03"
+     ],
+     [
+      "Index",
+      "1.6"
+     ],
+     [
+      "Bump",
+      "Noise lớn, rất nhẹ"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Vỏ bọ cánh cứng",
+    "s": [
+     [
+      "Diffuse",
+      "Gần đen"
+     ],
+     [
+      "Film Width",
+      "Gắn noise"
+     ],
+     [
+      "Film Index",
+      "Khoảng 1.5 đến 2.2"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "oc-scattering-medium": {
+  "start": "Medium chỉ chạy khi ánh sáng lọt được vào trong: vật liệu phải có Transmission. Chỉnh Density trước mọi thứ khác.",
+  "groups": [
+   {
+    "t": "Lượng tán xạ",
+    "items": [
+     {
+      "n": "Density",
+      "d": "Độ đặc của chất bên trong. Phụ thuộc cỡ vật: đổi cỡ vật thì phải chỉnh lại.",
+      "v": "Tăng gấp đôi mỗi lần cho tới khi không nhìn xuyên được.",
+      "f": "sssr",
+      "c": [
+       "Đặc",
+       "Vừa",
+       "Loãng"
+      ]
+     },
+     {
+      "n": "Scattering",
+      "d": "Cao: tản ngay khi vừa vào, trông đục. Thấp: đi sâu rồi mới tản, trông trong.",
+      "v": "Float Texture cho sữa, RGB cho da và lá."
+     },
+     {
+      "n": "Màu của Scattering",
+      "d": "Màu bạn nhập là màu bị tản nhiều nhất.",
+      "v": "Nhập màu bạn muốn thấy ở chỗ dày."
+     }
+    ]
+   },
+   {
+    "t": "Màu bên trong",
+    "items": [
+     {
+      "n": "Absorption",
+      "d": "Màu bị nuốt khi đi xa. Thiếu nó thì vật trắng đục như sữa.",
+      "v": "Giá trị nhỏ, chỉnh cùng Density."
+     },
+     {
+      "n": "Invert Absorption",
+      "d": "Cho phép nhập màu muốn thấy thay vì màu bị nuốt.",
+      "v": "Bật cho dễ nghĩ."
+     }
+    ]
+   },
+   {
+    "t": "Hướng",
+    "items": [
+     {
+      "n": "Phase",
+      "d": "Dương: sáng đi tiếp về phía trước, vật có đèn sau lưng rực lên. Âm: sáng bật ngược lại phía đèn.",
+      "v": "0 cho sáp, 0.5 đến 0.8 cho da và lá."
+     }
+    ]
+   },
+   {
+    "t": "Để hiệu ứng hiện rõ",
+    "items": [
+     {
+      "n": "Đèn phía sau",
+      "d": "Tán xạ chỉ thấy rõ khi có đèn xuyên qua vật.",
+      "v": "Một đèn viền mạnh phía sau."
+     },
+     {
+      "n": "Kernel",
+      "d": "Path Tracing cho kết quả đúng hơn Direct Lighting. Scatter Depth thấp thì vật bị tối ở giữa.",
+      "v": "Path Tracing."
+     },
+     {
+      "n": "Random Walk Medium",
+      "d": "Cách nhanh hơn cho da và vật đục.",
+      "v": "Thử nó trước nếu chỉ cần da, sáp."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Nến",
+    "s": [
+     [
+      "Scattering",
+      "Cao"
+     ],
+     [
+      "Absorption",
+      "Cam nhạt, rất thấp"
+     ],
+     [
+      "Đèn",
+      "Gần ngọn nến"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Sữa",
+    "s": [
+     [
+      "Scattering",
+      "Cao, trắng"
+     ],
+     [
+      "Absorption",
+      "Gần 0"
+     ],
+     [
+      "Phase",
+      "0"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Ngọc bích",
+    "s": [
+     [
+      "Density",
+      "Vừa"
+     ],
+     [
+      "Absorption",
+      "Giữ lại màu lục"
+     ],
+     [
+      "Roughness",
+      "0.05"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "oc-thinlens": {
+  "start": "Chọn tiêu cự ở tab Object của camera, đặt điểm nét, rồi mới mở Aperture. Tắt Auto Focus trước khi chọn nét tay.",
+  "groups": [
+   {
+    "t": "Độ nét",
+    "items": [
+     {
+      "n": "Auto Focus",
+      "d": "Luôn nét vào vật ở giữa khung hình.",
+      "v": "Tắt khi chủ thể lệch tâm."
+     },
+     {
+      "n": "Focal Depth",
+      "d": "Khoảng cách tới mặt phẳng nét, tính bằng mét. Trong Live Viewer: Ctrl và nút giữa chuột để chọn điểm.",
+      "v": "Đặt vào mắt nhân vật.",
+      "f": "focus",
+      "c": [
+       "Khối đỏ",
+       "Khối vàng",
+       "Khối xa"
+      ]
+     },
+     {
+      "n": "Aperture, F-Stop",
+      "d": "Hai ô nối với nhau. Aperture lớn hoặc F-Stop nhỏ thì mờ nhiều. Aperture 0 thì nét hết.",
+      "v": "F-Stop 2.8 cho chân dung, 8 cho sản phẩm.",
+      "f": "fstop",
+      "c": [
+       "F-Stop nhỏ",
+       "Vừa",
+       "F-Stop lớn"
+      ]
+     },
+     {
+      "n": "Tỉ lệ cảnh",
+      "d": "Cảnh dựng sai cỡ thật thì mờ sai: phòng dựng to gấp mười sẽ gần như không mờ.",
+      "v": "Dựng đúng cỡ thật."
+     }
+    ]
+   },
+   {
+    "t": "Hình bokeh",
+    "items": [
+     {
+      "n": "Aperture Edge",
+      "d": "Dồn sáng ra mép đốm mờ. Cao thì đốm thành vòng nhẫn.",
+      "v": "1 đến 2.",
+      "f": "tledge",
+      "c": [
+       "Thấp",
+       "Cao"
+      ]
+     },
+     {
+      "n": "Bokeh Side Count, Roundedness",
+      "d": "Số cạnh của đốm. Roundedness mặc định 1 nên luôn tròn, hạ xuống mới thấy cạnh.",
+      "v": "6 cạnh, Roundedness 0.3.",
+      "f": "blade",
+      "c": [
+       "Roundedness 1",
+       "6 cạnh, Roundedness 0"
+      ]
+     },
+     {
+      "n": "Aperture Aspect Ratio",
+      "d": "Kéo dẹt đốm mờ như ống kính anamorphic.",
+      "v": "Lệch khỏi 1 một chút."
+     }
+    ]
+   },
+   {
+    "t": "Phối cảnh",
+    "items": [
+     {
+      "n": "Tiêu cự của camera",
+      "d": "Ngắn thì rộng và méo, dài thì dồn hậu cảnh lại gần.",
+      "v": "35 cho nội thất, 50 đến 85 cho sản phẩm.",
+      "f": "focal",
+      "c": [
+       "20 mm",
+       "50 mm",
+       "135 mm"
+      ]
+     },
+     {
+      "n": "Perspective Correction",
+      "d": "Giữ các đường đứng thẳng đứng khi ngước máy lên.",
+      "v": "Bật cho kiến trúc.",
+      "f": "tlpers",
+      "c": [
+       "Tắt",
+       "Bật"
+      ]
+     },
+     {
+      "n": "Lens Shift",
+      "d": "Dời khung hình mà không ngước máy.",
+      "v": "Kết hợp với máy đặt ngang tầm mắt."
+     },
+     {
+      "n": "Near Clip Depth",
+      "d": "Cắt bỏ vật nằm sát máy. Bóng và phản chiếu của chúng vẫn còn.",
+      "v": "Đặt máy ngoài phòng, cắt qua bức tường."
+     }
+    ]
+   }
+  ],
+  "recipes": [
+   {
+    "n": "Chân dung",
+    "s": [
+     [
+      "Tiêu cự",
+      "85 mm"
+     ],
+     [
+      "F-Stop",
+      "2"
+     ],
+     [
+      "Focal Depth",
+      "Vào mắt"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Sản phẩm",
+    "s": [
+     [
+      "Tiêu cự",
+      "70 mm"
+     ],
+     [
+      "F-Stop",
+      "8"
+     ],
+     [
+      "Auto Focus",
+      "Tắt"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "n": "Tòa nhà",
+    "s": [
+     [
+      "Tiêu cự",
+      "24 mm"
+     ],
+     [
+      "Aperture",
+      "0"
+     ],
+     [
+      "Perspective Correction",
+      "Bật"
+     ]
+    ],
+    "note": ""
+   }
+  ]
  }
 }

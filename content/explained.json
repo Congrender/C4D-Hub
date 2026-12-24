@@ -1135,7 +1135,16 @@
     "GGX, Beckmann và Ward theo đúng vật lý."
    ]
   ],
-  "pitfalls": [],
+  "pitfalls": [
+   [
+    "Trông như nhựa dù muốn làm kim loại",
+    "Glossy không làm kim loại thật được. Chuyển sang Metal hoặc Universal."
+   ],
+   [
+    "Anisotropy hoặc Sheen không có tác dụng",
+    "Đổi BRDF Model khỏi kiểu Octane, và tăng Roughness lên trên 0."
+   ]
+  ],
   "related": [
    "oc-universal-material"
   ],
@@ -1429,7 +1438,16 @@
     "Số dương đi tiếp tới trước, số âm bật ngược lại."
    ]
   ],
-  "pitfalls": [],
+  "pitfalls": [
+   [
+    "Vật vẫn đặc, không thấy tán xạ",
+    "Vật liệu cần có Transmission để ánh sáng lọt vào trong. Sau đó giảm Density."
+   ],
+   [
+    "Đổi cỡ vật thì vật liệu đổi hẳn",
+    "Density phụ thuộc cỡ vật. Chốt cỡ trước rồi mới chỉnh."
+   ]
+  ],
   "related": [
    "oc-random-walk-medium",
    "oc-absorption-medium"
