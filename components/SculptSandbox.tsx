@@ -1,0 +1,35 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import type * as THREE from "three";
+import { nf } from "@/lib/app";
+import { makeStage, type Stage } from "@/lib/stage";
+import { NoGL, Range, Seg } from "./sandbox-ui";
+import { Mini, useWon } from "./mini";
+/** Nặn trên quả cầu: mức chia nhỏ quyết định nét cọ nhỏ tới đâu. Nét cọ được giữ lại khi đổi mức. */
+const R = 100, DET: Record<string, number> = { "1": 7, "2": 18, "3": 40 };
+interface Stroke { x: number; y: number; z: number; r: number; k: "draw" | "dig" | "smooth" }
+interface G { dir: Float32Array; h: Float32Array; ix: number[]; nb: number[][] }
+export default function SculptSandbox() {
+  const el = useRef<HTMLDivElement>(null), st = useRef<Stage | null>(null), mesh = useRef<THREE.Mesh | null>(null), geo = useRef<G | null>(null), strokes = useRef<Stroke[]>([]), hold = useRef<"" | "brush" | "turn">(""), last = useRef([0, 0]);
+  const [lv, setLv] = useState("1"), [br, setBr] = useState("draw"), [size, setSize] = useState(16), [ok, setOk] = useState(false), [fail, setFail] = useState(false), [done, setDone] = useState({ fine: 0, smooth: 0 });
+  const cur = useRef({ br, size, lv }); cur.current = { br, size, lv };
+  const apply = (s: Stroke) => { const g = geo.current!, c = Math.cos(s.r * 1.02), n = g.h.length, o = s.k === "smooth" ? g.h.slice() : null; for (let i = 0; i < n; i++) { const d = g.dir[i * 3] * s.x + g.dir[i * 3 + 1] * s.y + g.dir[i * 3 + 2] * s.z; if (d < c) continue; const t = Math.acos(Math.min(1, d)) / s.r, f = t >= 1 ? 0 : (1 - t * t) ** 2; if (o) { let a = 0; for (const j of g.nb[i]) a += o[j]; g.h[i] += (a / g.nb[i].length - g.h[i]) * f * 0.8; } else g.h[i] = Math.max(-30, Math.min(38, g.h[i] + (s.k === "draw" ? 1 : -1) * f * s.r * 15)); } };
+  const show = () => { const m = mesh.current, g = geo.current; if (!m || !g || !st.current) return; const a = m.geometry.getAttribute("position") as THREE.BufferAttribute, p = a.array as Float32Array; for (let i = 0; i < g.h.length; i++) { const r = R + g.h[i]; p[i * 3] = g.dir[i * 3] * r; p[i * 3 + 1] = g.dir[i * 3 + 1] * r; p[i * 3 + 2] = g.dir[i * 3 + 2] * r; } a.needsUpdate = true; m.geometry.computeVertexNormals(); st.current.render(); };
+  const build = (l: string) => {
+    const s = st.current; if (!s) return; const { T } = s, src = new T.IcosahedronGeometry(1, DET[l]).getAttribute("position"), map = new Map<string, number>(), dir: number[] = [], ix: number[] = [];
+    for (let i = 0; i < src.count; i++) { const v = [src.getX(i), src.getY(i), src.getZ(i)], k = v.map((q) => Math.round(q * 1e4)).join(); let j = map.get(k); if (j === undefined) { j = dir.length / 3; map.set(k, j); dir.push(...v); } ix.push(j); }
+    const nb = Array.from({ length: dir.length / 3 }, () => new Set<number>()); for (let i = 0; i < ix.length; i += 3) for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) { nb[ix[i + a]].add(ix[i + b]); nb[ix[i + b]].add(ix[i + a]); }
+    geo.current = { dir: Float32Array.from(dir), h: new Float32Array(dir.length / 3), ix, nb: nb.map((x) => [...x]) }; strokes.current.forEach(apply);
+    const rot = mesh.current?.rotation.clone(); if (mesh.current) { s.scene.remove(mesh.current); mesh.current.geometry.dispose(); }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(new Float32Array(dir.length), 3)); g.setIndex(ix); mesh.current = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0xc98a66, roughness: 0.75, flatShading: false })); if (rot) mesh.current.rotation.copy(rot); s.scene.add(mesh.current); show();
+  };
+  useEffect(() => { let dead = false; makeStage(el.current!, { pos: [0, 60, 420], orbit: false, floor: -135 }).then((s) => { if (dead) return s.dispose(); st.current = s; const l = new s.T.DirectionalLight(0xffe0c0, 2); l.position.set(-500, 200, 200); s.scene.add(l); setOk(true); build(cur.current.lv); }).catch(() => setFail(true)); return () => { dead = true; st.current?.dispose(); st.current = null; mesh.current = null; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const hit = (e: React.PointerEvent): Stroke | null => { const s = st.current, m = mesh.current; if (!s || !m) return null; const b = e.currentTarget.getBoundingClientRect(), rc = new s.T.Raycaster(); rc.setFromCamera(new s.T.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2), s.cam); const p = rc.ray.intersectSphere(new s.T.Sphere(new s.T.Vector3(), R + 4), new s.T.Vector3()); if (!p) return null; m.worldToLocal(p).normalize(); const c = cur.current; return { x: p.x, y: p.y, z: p.z, r: (c.size * Math.PI) / 180, k: c.br as Stroke["k"] }; };
+  const dab = (s: Stroke) => { strokes.current.push(s); if (strokes.current.length > 1500) strokes.current.shift(); apply(s); show(); setDone((d) => ({ fine: d.fine + (cur.current.lv === "3" && s.k !== "smooth" && cur.current.size <= 10 ? 1 : 0), smooth: d.smooth + (s.k === "smooth" ? 1 : 0) })); };
+  const [won, clear] = useWon([done.fine > 12, done.smooth > 12]), faces = 20 * (DET[lv] + 1) ** 2;
+  return <Mini view={<div className="relative"><div ref={el} role="img" aria-label="Quả cầu đất sét để nặn" className="h-[360px] w-full cursor-crosshair touch-none overflow-hidden" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); last.current = [e.clientX, e.clientY]; const s = hit(e); hold.current = s ? "brush" : "turn"; if (s) dab(s); }} onPointerMove={(e) => { if (!hold.current) return; const dx = e.clientX - last.current[0], dy = e.clientY - last.current[1]; if (hold.current === "turn") { mesh.current!.rotation.y += dx * 0.01; mesh.current!.rotation.x = Math.max(-1.2, Math.min(1.2, mesh.current!.rotation.x + dy * 0.01)); st.current!.render(); last.current = [e.clientX, e.clientY]; return; } if (Math.hypot(dx, dy) < 5) return; last.current = [e.clientX, e.clientY]; const s = hit(e); if (s) dab(s); }} onPointerUp={() => (hold.current = "")} onPointerCancel={() => (hold.current = "")} />{!ok && !fail && <p className="absolute inset-0 !m-0 grid place-items-center text-sm text-white/70">Đang mở khung 3D…</p>}<NoGL show={fail} /></div>}
+    side={<><Seg label="Mức chia nhỏ" opts={[["1", "Thấp"], ["2", "Vừa"], ["3", "Cao"]]} value={lv} onChange={(v) => { setLv(v); setTimeout(() => build(v)); }} /><p className="!mb-0 !mt-1 text-[13px] text-muted">{nf(faces)} mặt.</p><Seg label="Cọ" opts={[["draw", "Draw, nổi lên"], ["dig", "Draw đảo chiều, lõm xuống"], ["smooth", "Smooth"]]} value={br} onChange={setBr} /><Range id="su-s" label="Size" hint="cỡ cọ" value={size} min={5} max={40} onChange={setSize} /></>}
+    status="Kéo trên quả cầu để nặn, kéo ở nền để xoay. Vẽ xong thử đổi mức chia nhỏ: nét cọ vẫn còn."
+    tasks={[{ t: "Vẽ nét mảnh ở mức Cao, cọ từ 10 trở xuống", done: won[0] }, { t: "Dùng Smooth làm dịu một nét", done: won[1] }]}
+    onReset={() => { strokes.current = []; setBr("draw"); setSize(16); setLv("1"); setDone({ fine: 0, smooth: 0 }); clear(); setTimeout(() => build("1")); }} foot="Bản rút gọn, chỉ đẩy điểm ra vào theo phương bán kính." />;
+}

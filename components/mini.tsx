@@ -7,7 +7,7 @@ export function Mini({ view, side, tasks, foot, onReset, status }: { view: React
   return (
     <figure className="my-6 overflow-hidden rounded-lg border border-line bg-raised">
       <div className="grid md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <div className="bg-[#0e1117]">{view}</div>
+        <div className="flex min-w-0 flex-col justify-center bg-[#0e1117]">{view}</div>
         <div className="space-y-4 border-t border-line p-4 md:border-l md:border-t-0">{side}</div>
       </div>
       {status && <p role="status" className="!m-0 border-t border-line bg-accent-soft px-4 py-3 text-sm">{status}</p>}

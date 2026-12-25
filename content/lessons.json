@@ -1038,5 +1038,129 @@
     "title": "Liquid Mesh"
    }
   ]
+ },
+ {
+  "id": "L5.6",
+  "module": "M5",
+  "title": {
+   "vi": "Volume Builder và Remesh: dựng hình như trộn đất sét",
+   "en": "Volume Builder và Remesh: dựng hình như trộn đất sét"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OVOLUMEBUILDER.html",
+    "title": "Volume Builder"
+   },
+   {
+    "path": "c4d:html/OVOLUMETOMESH.html",
+    "title": "Volume Mesher"
+   },
+   {
+    "path": "c4d:html/OREMESH.html",
+    "title": "Remesh"
+   }
+  ]
+ },
+ {
+  "id": "L5.7",
+  "module": "M5",
+  "title": {
+   "vi": "Rải cây, cỏ, đá với Scatter",
+   "en": "Rải cây, cỏ, đá với Scatter"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OMOGRAPH_FXSCATTER.html",
+    "title": "Scatter Object"
+   },
+   {
+    "path": "c4d:html/TFXSCATTEROVERRIDE.html",
+    "title": "Scatter Tag"
+   }
+  ]
+ },
+ {
+  "id": "L5.8",
+  "module": "M5",
+  "title": {
+   "vi": "Điêu khắc: nặn thêm chi tiết bằng cọ",
+   "en": "Điêu khắc: nặn thêm chi tiết bằng cọ"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/49923.html",
+    "title": "Sculpting"
+   },
+   {
+    "path": "c4d:html/49928.html",
+    "title": "Sculpt Menu"
+   },
+   {
+    "path": "c4d:html/49925.html",
+    "title": "Sculpting Layer Manager"
+   },
+   {
+    "path": "c4d:html/49938.html",
+    "title": "Baking Sculpt Objects"
+   }
+  ]
+ },
+ {
+  "id": "L5.9",
+  "module": "M5",
+  "title": {
+   "vi": "Asset Browser, Take và giữ file gọn gàng",
+   "en": "Asset Browser, Take và giữ file gọn gàng"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/54507.html",
+    "title": "The Take Manager"
+   },
+   {
+    "path": "c4d:html/79839.html",
+    "title": "The Asset Browser"
+   },
+   {
+    "path": "c4d:html/68600.html",
+    "title": "The Project Asset Inspector"
+   }
+  ]
+ },
+ {
+  "id": "L5.10",
+  "module": "M5",
+  "title": {
+   "vi": "Nhập và xuất: FBX, Alembic, USD",
+   "en": "Nhập và xuất: FBX, Alembic, USD"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/5310.html",
+    "title": "FBX Import / Export"
+   },
+   {
+    "path": "c4d:html/50804.html",
+    "title": "Alembic"
+   },
+   {
+    "path": "c4d:html/78533.html",
+    "title": "USD"
+   },
+   {
+    "path": "c4d:html/5596.html",
+    "title": "Export"
+   }
+  ]
  }
 ]

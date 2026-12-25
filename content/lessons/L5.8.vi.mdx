@@ -1,0 +1,85 @@
+---
+title: "Điêu khắc: nặn thêm chi tiết bằng cọ"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.4"]
+---
+
+## Mục tiêu
+
+Nặn một hình hữu cơ đơn giản, như hòn đá hoặc quả bí, và đưa chi tiết đó lên một lưới nhẹ để render.
+
+## Xem
+
+Kéo trên quả cầu để nặn. Vẽ vài nét ở mức **Thấp**, rồi đổi lên **Cao** để thấy cùng nét cọ rõ hơn hẳn.
+
+<SculptSandbox />
+
+## Hiểu
+
+**Cọ chỉ đẩy các điểm đang có.** Nét cọ mảnh hơn khoảng cách giữa hai điểm thì không hiện ra được. Vì vậy phải chia nhỏ trước, và mỗi lần chia thì số mặt tăng bốn lần.
+
+**Từ to tới nhỏ.** Đây là luật quan trọng nhất của điêu khắc:
+
+| Mức | Làm gì | Cọ hay dùng |
+| --- | --- | --- |
+| Thấp | Dáng tổng thể | **Grab** |
+| Vừa | Khối phụ, nếp lớn | **Draw**, **Wax**, **Flatten** |
+| Cao | Vết nứt, lỗ, vân | **Knife**, **Pinch**, kèm Stamp |
+
+Lên mức cao quá sớm thì hình sần sùi mà vẫn sai dáng.
+
+**Nét cọ nằm trên layer.** Như Photoshop: mỗi layer giữ một phần chỉnh sửa, giảm độ mạnh hoặc tắt lúc nào cũng được. Chi tiết ở mức cao vẫn còn khi bạn quay về mức thấp để sửa dáng.
+
+<Callout type="warning" title="Có Sculpt Tag thì không dựng polygon được nữa">
+Khi vật đã vào chế độ điêu khắc, các công cụ như Extrude hay Loop Cut không dùng được trên nó. Dựng khối thô cho xong rồi hãy nặn.
+</Callout>
+
+## Làm thử
+
+**Hòn đá**
+
+1. Chọn layout **Sculpt** ở góc trên bên phải.
+2. Tạo **Cube**, chia 4 × 4 × 4 rồi Make Editable. Các ô vuông đều nhau thì nặn mới đều tay.
+3. Bấm **Subdivide** vài lần tới khoảng 5.000 mặt.
+4. Dùng **Grab** cỡ lớn kéo méo khối, phá sự cân đối.
+5. Chia thêm hai lần. Dùng **Flatten** quét các mảng phẳng như đá bị vỡ. Giữ **Ctrl** để đảo chiều cọ, giữ **Shift** để làm mịn tạm thời.
+6. Trong **Sculpting Layer Manager**, thêm layer mới tên “nứt”. Chia thêm lần nữa rồi dùng **Knife** rạch vài đường.
+7. Thấy vết nứt gắt quá thì giảm **Strength** của layer đó, không cần vẽ lại.
+
+**Đưa về lưới nhẹ**
+
+8. Chọn **Bake Sculpt Objects**. Chọn mức nguồn cao nhất, mức đích thấp.
+9. Bật **Displacement** cho thay đổi lớn, **Normals** cho chi tiết nhỏ. Vật chưa có UV thì chọn kiểu **Optimal Mapping** là Cubic.
+10. Bấm **Bake**. Bạn có một vật ít mặt kèm texture, dùng được trong cảnh có hàng trăm hòn đá.
+
+<Callout type="note" title="Khi nào nên dùng phần mềm khác?">
+Bộ cọ trong Cinema 4D hợp với đá, đồ vật, chỉnh dáng. Nhân vật nhiều chi tiết thường làm trong ZBrush, rồi đưa về đây để ánh sáng và render.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Vẽ nét rất mảnh mà chỉ thấy một mảng phồng to. Vì sao?
+<Option id="a">Cọ bị đảo chiều</Option>
+<Option id="b">Lưới chưa đủ mịn cho nét đó</Option>
+<Option id="c">Thiếu vật liệu</Option>
+</Question>
+<Question kind="choice" answer="a">
+Nên chỉnh dáng tổng thể ở mức chia nào?
+<Option id="a">Mức thấp</Option>
+<Option id="b">Mức cao nhất</Option>
+<Option id="c">Mức nào cũng như nhau</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao cần Bake trước khi đặt 200 hòn đá vào cảnh?
+<Option id="a">Để đổi màu được</Option>
+<Option id="b">Để đá có bóng</Option>
+<Option id="c">Để giữ chi tiết trên lưới ít mặt, nhẹ bộ nhớ</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,80 @@
+---
+title: "Nhập và xuất: FBX, Alembic, USD"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L5.9"]
+---
+
+## Mục tiêu
+
+Chọn đúng định dạng khi trao đổi với Blender, Houdini, Unreal hay ZBrush, và xử lý lỗi vật nhập vào to hoặc nhỏ gấp trăm lần.
+
+## Xem
+
+Đánh dấu những thứ cần chuyển để xem nên dùng định dạng nào. Sau đó sửa đơn vị cho khối vàng về đúng 1 m.
+
+<ExportSandbox />
+
+## Hiểu
+
+**Hỏi trước: bên kia cần sửa tiếp, hay chỉ cần phát lại?**
+
+- **FBX** giữ cấu trúc: xương, skin, keyframe, camera. Bên kia sửa tiếp được. Hợp với game và nhân vật.
+- **Alembic** giữ kết quả: vị trí từng điểm ở từng khung. Vải, chất lỏng, mọi thứ đã mô phỏng đều đi được, nhưng bên kia chỉ phát lại, khó sửa.
+- **USD** mô tả cả cảnh. Đang thành chuẩn chung, nhưng phần hỗ trợ trong Cinema 4D vẫn đang mở rộng. Tài liệu hiện nêu rõ: hình khối, vật liệu, vị trí, xoay, cỡ, đèn, camera và xương có keyframe.
+- **OBJ, STL** chỉ có khối tĩnh. Đơn giản, phần mềm nào cũng đọc được.
+
+**Không định dạng nào mang theo mọi thứ.** Generator, Deformer, Effector và node vật liệu là đồ riêng của Cinema 4D. Xuất ra thì chúng thành lưới, và vật liệu phức tạp phải dựng lại.
+
+**Đơn vị là con số trần trụi.** File chỉ ghi “100”. Bên xuất nghĩ là 100 cm, bên nhập đọc thành 100 m, thế là to gấp trăm lần. Ô **Scale** có ở cả hai bảng xuất và nhập để sửa việc này.
+
+## Làm thử
+
+**Xuất tấm vải đã mô phỏng**
+
+1. Cache mô phỏng trước, như ở bài Vải và dây.
+2. Đang chọn vật, vào **File › Export › Alembic**. Bật **Selection Only** để không kéo theo cả cảnh.
+3. Vật nằm trong **Subdivision Surface**? Bật ô cùng tên thì xuất lưới thưa để bên kia tự làm mịn. Tắt thì xuất lưới đã mịn sẵn, nặng hơn.
+4. Đặt đúng khoảng khung hình cần xuất.
+
+**Xuất nhân vật cho game**
+
+5. Chọn **FBX**. Bật các mục cần: Cameras, Lights, Splines. Tắt thứ không dùng.
+6. Phiên bản trong **File Format** chọn theo phần mềm nhận. Bên kia báo không đọc được thì thử bản cũ hơn.
+
+**Nhập vào Cinema 4D**
+
+7. Chọn **File › Open** hoặc **Merge Project** để đưa vào cảnh đang có. Ở bảng FBX, đặt **Target** là Redshift để vật liệu, đèn và camera ra đúng loại.
+8. Tạo ngay một **Cube** 170 cm đứng cạnh để so cỡ. Sai thì nhập lại với Scale khác, đừng phóng bằng tay.
+9. File Alembic phải đi kèm với .c4d. Vật chỉ là đường dẫn tới file, mất file là đứng hình.
+
+<Callout type="tip" title="Kiểm tra nhanh trước khi gửi">
+Tự mở lại file vừa xuất trong một cảnh trống. Hai phút này đỡ cả buổi hỏi qua hỏi lại.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Đưa cảnh nước đã mô phỏng sang phần mềm khác để render. Dùng gì?
+<Option id="a">OBJ</Option>
+<Option id="b">FBX</Option>
+<Option id="c">Alembic</Option>
+</Question>
+<Question kind="choice" answer="a">
+Vật nhập vào nhỏ hơn đúng 100 lần. Nguyên nhân?
+<Option id="a">Hai bên hiểu đơn vị khác nhau, cm và m</Option>
+<Option id="b">Lưới bị hỏng</Option>
+<Option id="c">Thiếu texture</Option>
+</Question>
+<Question kind="choice" answer="b">
+Vì sao không gửi Alembic khi bên kia cần sửa dáng nhân vật?
+<Option id="a">File quá nặng</Option>
+<Option id="b">Nó chỉ giữ chuyển động của từng điểm, không giữ xương</Option>
+<Option id="c">Nó không có màu</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

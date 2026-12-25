@@ -1,0 +1,80 @@
+---
+title: "Rải cây, cỏ, đá với Scatter"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.6"]
+---
+
+## Mục tiêu
+
+Phủ một địa hình bằng hàng nghìn cây mà trông tự nhiên: không mọc trên vách đá, không chắn đường, có đám dày đám thưa.
+
+## Xem
+
+Địa hình nhìn từ trên xuống. Kéo **Altitude To** và **Slope**, bật **Proximity** và **Cluster**, xem cây nào biến mất.
+
+<ScatterSandbox />
+
+## Hiểu
+
+**Rải trước, lọc sau.** Scatter đặt cây khắp nơi rồi bỏ những cây không hợp lệ. Vì vậy số cây thật luôn ít hơn **Max Count**. Lọc càng gắt thì càng phải tăng Max Count.
+
+**Thiên nhiên có luật.** Mỗi bộ lọc là một luật ngoài đời:
+
+| Ngoài đời | Bộ lọc |
+| --- | --- |
+| Trên cao lạnh, cây không sống | **Altitude** |
+| Vách dốc không giữ được đất | **Slope** |
+| Người ta phát quang lề đường | **Proximity**, với spline của con đường |
+| Hạt rơi gần cây mẹ | **Cluster** |
+| Cây non, cây già | **Scale** ngẫu nhiên trong **Variation** |
+
+**Scatter hay Cloner?** Cloner cho cách xếp có trật tự và chuyển động. Scatter, có từ bản 2027, dành cho việc phủ bề mặt, có sẵn các bộ lọc trên. Cả hai đều nhận Effector.
+
+## Làm thử
+
+1. Tạo **Landscape** rộng 200 m, hoặc dùng địa hình có sẵn.
+2. Lấy hai, ba mẫu cây từ **Asset Browser**. Xếp chúng rời nhau, đừng gom vào Null.
+3. Tạo **Scatter** trong menu **MoGraph**. Kéo các cây vào làm con. Kéo Landscape vào ô **Object** ở tab **Distribution**.
+4. Để **Mode** là **Area Weighted**, **Max Count** khoảng 500.
+5. Tab **Filter**: bật **Altitude**, đặt To khoảng 60%. Bật **Slope**, giữ tới khoảng 30°. Tăng **Breakup** lên 20% để ranh giới không thành một đường kẻ.
+6. Vẽ con đường bằng spline khép kín nhìn từ trên, kéo vào danh sách của **Proximity**, chọn **Mask** và **Mask Projection** là Along Y. Cây trong vùng đó biến mất.
+7. Bật **Cluster** với Count nhỏ, 2 hoặc 3, để có đám lớn.
+8. Tab **Variation**: xoay ngẫu nhiên 0° đến 360° quanh trục đứng, cỡ lệch 20% đến 30%.
+9. Để **Align to Normal** 0% cho cây, vì cây mọc thẳng lên trời. Đá và rêu thì để 100%.
+
+**Nhiều lớp**
+
+10. Tạo Scatter thứ hai cho cỏ. Kéo Scatter của cây hoặc đá vào Proximity của nó, để cỏ chừa chỗ.
+11. Loại cây hiếm hơn thì gắn **Scatter Tag** cho riêng mẫu đó và giảm tỉ lệ.
+
+<Callout type="tip" title="Khung nhìn chậm">
+Giữ Max Count thấp khi dựng, chỉ tăng khi render. Cây ở rất xa có thể thay bằng tấm ảnh phẳng, bật **Look At** để tấm luôn quay về máy quay.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Đặt Max Count 1000 mà chỉ thấy 300 cây. Vì sao?
+<Option id="a">Bộ lọc đã bỏ bớt những cây không hợp lệ</Option>
+<Option id="b">Máy hết bộ nhớ</Option>
+<Option id="c">Cây bị trùng tên</Option>
+</Question>
+<Question kind="choice" answer="b">
+Cây trên sườn dốc nghiêng theo mặt đất, trông như sắp đổ. Sửa gì?
+<Option id="a">Giảm Slope</Option>
+<Option id="b">Đặt Align to Normal về 0%</Option>
+<Option id="c">Tắt Cluster</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn cỏ không mọc xuyên qua các tảng đá đã rải?
+<Option id="a">Xóa tay từng bụi</Option>
+<Option id="b">Tăng Breakup</Option>
+<Option id="c">Kéo Scatter của đá vào Proximity của Scatter cỏ</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

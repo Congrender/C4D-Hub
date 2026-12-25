@@ -1,0 +1,85 @@
+---
+title: "Volume Builder và Remesh: dựng hình như trộn đất sét"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.4"]
+---
+
+## Mục tiêu
+
+Trộn nhiều khối thành một hình mềm liền mạch mà không phải nối từng cạnh, rồi biến nó thành lưới sạch để dùng tiếp.
+
+## Xem
+
+Đây là lát cắt ngang của hai khối. Đổi phép ghép, rồi so Voxel Size 24 với 4. Kéo để dời cái hộp.
+
+<VolBuildSandbox />
+
+## Hiểu
+
+**Voxel là pixel trong không gian.** Thay vì nhớ từng mặt, Cinema 4D chia không gian thành các ô nhỏ. Mỗi ô nhớ nó cách bề mặt bao xa. Ghép hai hình lúc này chỉ là so các con số, nên cắt kiểu gì cũng không hỏng lưới.
+
+**Ba bước, ba công cụ**
+
+| Bước | Công cụ | Việc của nó |
+| --- | --- | --- |
+| 1 | **Volume Builder** | Đổi vật thành voxel, cộng trừ, làm mịn |
+| 2 | **Volume Mesher** | Phủ bề mặt polygon lên voxel |
+| 3 | **Remesh** | Xếp lại thành lưới ô vuông đều đẹp |
+
+**Danh sách được tính từ dưới lên trên.** Ngược với Effector ở Cloner, dòng dưới cùng tính trước, dòng trên nhận kết quả rồi làm tiếp. Vậy vật dùng để khoét phải nằm **trên** vật bị khoét.
+
+**Voxel Size quyết định mọi thứ.** Giảm một nửa thì số ô quanh bề mặt tăng khoảng bốn lần, và máy chậm hẳn. Mẹo: chi tiết nhỏ nhất cần giữ nên rộng ít nhất bốn voxel.
+
+<Callout type="warning" title="Cạnh sắc không phải sở trường">
+Volume hợp với hình mềm, hữu cơ. Vỏ điện thoại, máy móc cần cạnh chuẩn thì dùng **Boolean Generator** hoặc dựng polygon.
+</Callout>
+
+## Làm thử
+
+**Tay cầm nối liền thân ấm**
+
+1. Tạo **Sphere** làm thân. Vẽ spline chữ C làm quai, đưa vào **Sweep** cùng Circle.
+2. Tạo **Volume Builder** trong menu **Volume**, kéo cả hai vật vào làm con. Để **Volume Type** là **Signed Distance Field**.
+3. Đặt **Voxel Size** khoảng 1/50 chiều rộng cái ấm. Bắt đầu to, giảm dần.
+4. Tạo **Volume Mesher** và đặt Volume Builder vào trong. Giờ mới có bề mặt để render.
+5. Trong danh sách của Volume Builder, thêm lớp **Smooth** lên trên hai vật. Chỗ quai gặp thân tan vào nhau.
+6. Khoét lòng ấm: thêm một Sphere nhỏ hơn, đổi Mode của nó thành **Subtract**.
+7. Muốn quai mềm mà miệng ấm vẫn sắc, đặt lớp Smooth **dưới** vật khoét miệng, để phần khoét được tính sau.
+
+**Dọn lưới**
+
+8. Đặt Volume Mesher vào trong **Remesh**. Chọn thuật toán **ZRemesher**.
+9. Giảm **Mesh Density** tới khi lưới thưa nhất mà dáng vẫn đúng.
+10. Đưa tất cả vào **Subdivision Surface** để mặt mịn. Cây lúc này có bốn tầng, và sửa quai ở tầng dưới cùng thì mọi tầng tự cập nhật.
+
+<Callout type="tip" title="Chữ phồng, slime, kem">
+Đưa MoText, Cloner hay hạt vào Volume Builder đều được. Thêm Smooth mạnh là các chữ dính vào nhau như kẹo chảy.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Volume Builder có đủ vật nhưng ảnh render trống. Thiếu gì?
+<Option id="a">Volume Mesher bọc bên ngoài</Option>
+<Option id="b">Vật liệu volume</Option>
+<Option id="c">Remesh</Option>
+</Question>
+<Question kind="choice" answer="b">
+Chi tiết nhỏ trên vật bị mất sau khi qua volume. Chỉnh gì?
+<Option id="a">Tăng Mesh Density của Remesh</Option>
+<Option id="b">Giảm Voxel Size của Volume Builder</Option>
+<Option id="c">Thêm lớp Smooth</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn khoét một lỗ sắc trên khối đã làm mịn?
+<Option id="a">Đặt vật khoét dưới lớp Smooth</Option>
+<Option id="b">Tăng Voxel Size</Option>
+<Option id="c">Cho vật khoét được tính sau lớp Smooth</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

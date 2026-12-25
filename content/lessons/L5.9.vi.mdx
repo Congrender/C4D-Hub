@@ -1,0 +1,82 @@
+---
+title: "Asset Browser, Take và giữ file gọn gàng"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.2"]
+---
+
+## Mục tiêu
+
+Làm nhiều phiên bản trong một file duy nhất, và chuyển dự án sang máy khác mà không mất texture.
+
+## Xem
+
+Bốn ảnh dưới đây đều từ một cảnh. Chọn từng take, đổi thuộc tính, và xem ảnh nào thay đổi theo.
+
+<TakeSandbox />
+
+## Hiểu
+
+**Take chỉ ghi phần khác đi.** **Main** giữ cảnh gốc. Mỗi take con ghi đè vài thông số, còn lại lấy theo take cha. Sửa cái bàn ở Main thì mọi phiên bản có bàn mới, không phải mở năm file để sửa năm lần.
+
+Override màu ở take con thì từ đó nó không theo Main nữa, **chỉ riêng màu**. Các thứ khác vẫn theo.
+
+**File .c4d không chứa texture.** Nó chỉ nhớ đường dẫn. Chép riêng file đó sang máy khác thì texture mất, vì máy kia không có thư mục ấy.
+
+| Tình huống | Dùng gì |
+| --- | --- |
+| Gửi cho người khác, lưu trữ | **Save Project with Assets** |
+| Kiểm tra cái gì đang thiếu | **Project Asset Inspector** |
+| Dùng lại vật, vật liệu ở nhiều dự án | Lưu vào **Asset Browser** |
+
+## Làm thử
+
+**Năm màu sản phẩm, một lần bấm render**
+
+1. Dựng xong cảnh, đèn, máy ảnh. Đây là Main.
+2. Mở **Take Manager**, nằm cạnh Object Manager. Bấm **New Take**, đặt tên theo màu.
+3. Chọn take đó. Chọn vật liệu, bấm phải vào **Color** và chọn **Override**. Đổi màu.
+4. Lặp lại cho các màu khác. Muốn góc máy khác thì gán camera riêng ngay ở dòng của take.
+5. Trong Render Settings › **Save**, đặt tên file là `chai_$take`. Cinema 4D tự thay `$take` bằng tên từng take.
+6. Đánh dấu các take cần render, rồi chọn lệnh render các take đã đánh dấu.
+
+<Callout type="warning" title="Sửa mà không ăn, hoặc sửa nhầm chỗ">
+Luôn nhìn xem take nào đang mở trước khi sửa. Tắt **Auto Take** khi không cần, vì khi bật, mọi thay đổi tự thành Override.
+</Callout>
+
+**Bàn giao dự án**
+
+7. Mở **Project Asset Inspector**. Dòng nào thiếu file thì chọn **Edit › Select Missing Assets**, rồi **Assets › Relink Assets** và trỏ tới thư mục đúng.
+8. Chọn **File › Save Project with Assets**. Bạn có một thư mục gồm file .c4d và mọi texture.
+
+**Asset Browser**
+
+9. Gõ vào ô tìm, ví dụ “tree” hay “fabric”, rồi kéo thẳng vật ra cảnh. Vật liệu thì kéo lên vật.
+10. Đồ của riêng bạn: kéo vật từ Object Manager vào một database của bạn. Lần sau tìm lại được, kể cả ở phiên bản Cinema 4D khác.
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Khách muốn đổi cái bàn trong cả sáu phiên bản màu. Làm ở đâu?
+<Option id="a">Đổi một lần ở Main</Option>
+<Option id="b">Đổi ở từng take</Option>
+<Option id="c">Tạo sáu file mới</Option>
+</Question>
+<Question kind="choice" answer="b">
+Gửi file .c4d cho bạn, bên đó mở lên mất hết texture. Lần sau làm gì?
+<Option id="a">Lưu bằng tên khác</Option>
+<Option id="b">Dùng Save Project with Assets rồi gửi cả thư mục</Option>
+<Option id="c">Nén file .c4d lại</Option>
+</Question>
+<Question kind="choice" answer="c">
+Đặt tên file xuất là san-pham_$take. Kết quả là gì?
+<Option id="a">Mọi ảnh cùng tên, ghi đè nhau</Option>
+<Option id="b">Lỗi khi render</Option>
+<Option id="c">Mỗi ảnh mang tên take của nó</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
