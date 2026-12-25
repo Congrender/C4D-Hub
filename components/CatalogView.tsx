@@ -45,7 +45,7 @@ export default function CatalogView({ lang }: { lang: Lang }) {
   return (
     <div>
       <PageHead eyebrow="Danh mục" title="Mọi công cụ, vật liệu và node">
-        {rows ? `${nf(pool.length)} mục của Cinema 4D ${engine === "both" ? ", Redshift và Octane" : `và ${eng.label}`}. `.replace(" ,", ",") : ""}Tìm được bằng cả tên tiếng Anh lẫn tiếng Việt. Mục viền đứt chưa có tiếng Việt, bấm vào sẽ mở trang gốc.
+        {rows ? `${nf(pool.length)} mục của Cinema 4D ${engine === "both" ? ", Redshift và Octane" : `và ${eng.label}`}. `.replace(" ,", ",") : ""}Tìm được bằng cả tên tiếng Anh lẫn tiếng Việt. Mọi mục đều có phần tiếng Việt, mục hay dùng có thêm giải thích và Đào sâu.
       </PageHead>
       <div className="mt-6 grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
         <nav aria-label="Loại mục" className="hidden self-start rounded-lg border border-line bg-raised p-2 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">

@@ -1,5 +1,5 @@
 {
- "targets": { "summary": 1500, "explained": 885, "deep": 90 },
+ "targets": { "summary": 1563, "explained": 885, "deep": 90 },
  "sandboxes": [
   ["Cloner, Effector, Field", "ClonerSandbox"], ["Quả cầu vật liệu", "MaterialSandbox"], ["Sampling và nhiễu", "NoiseSandbox"], ["Cây đối tượng", "TreeSandbox"], ["Đèn và bóng", "LightSandbox"],
   ["Máy ảnh", "CameraSandbox"], ["Nối node vật liệu", "NodeSandbox"], ["Portal cho nội thất", "PortalSandbox"], ["Không gian màu", "ColorSandbox"], ["Ước lượng VRAM", "VramSandbox"]
