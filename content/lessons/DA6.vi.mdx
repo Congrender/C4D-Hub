@@ -1,0 +1,84 @@
+---
+title: "Vật vỡ trong cảnh quay thật"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["VX2", "L5.3", "MP1", "L4.5"]
+---
+
+## Mục tiêu
+
+Giao một đoạn phim 5 đến 8 giây: một vật 3D đứng trên mặt bàn thật, bị quả bóng đập vỡ, mảnh văng ra và bụi bay lên.
+
+## Hiểu
+
+Dự án có bốn lớp chồng lên nhau. Làm xong lớp nào chốt lớp đó.
+
+| Lớp | Nội dung | Chốt khi |
+| --- | --- | --- |
+| 1 | Máy quay và mặt bàn | Khối thử đứng yên suốt đoạn phim |
+| 2 | Va chạm và vỡ | Nhịp đúng, chưa cần đẹp |
+| 3 | Bụi và mảnh vụn | Có nhưng không che mất hành động chính |
+| 4 | Ánh sáng và ghép | Người lạ không hỏi “cái này 3D à” |
+
+**Chọn vật nhỏ và giòn:** ly, gạch, tượng thạch cao. Mảnh vỡ của chúng dễ tin. Tránh vải, nước và người ở lần đầu.
+
+**Vỡ thật diễn ra rất nhanh.** Từ lúc chạm tới lúc mảnh văng chỉ 2 đến 4 khung hình. Muốn người xem kịp thấy thì quay chậm, tức là đổi tốc độ mô phỏng, đừng kéo giãn phim.
+
+## Làm thử
+
+**Chặng A. Quay và track**
+
+1. Dán vài mẩu băng keo lên bàn. Khóa phơi sáng. Quay 8 giây, bước ngang chậm. Chụp thêm cảnh trống để xóa băng keo.
+2. Track và căn chỉnh theo bài VX1. Đặt kích thước thật theo chiều dài cạnh bàn.
+3. Đặt khối thử, xem hết đoạn. Trượt thì quay lại sửa, **đừng đi tiếp**.
+
+**Chặng B. Va chạm**
+
+4. Dựng vật. Đưa vào **Voronoi Fracture**, dồn nhiều mảnh nhỏ quanh chỗ sẽ bị đập, mảnh to ở xa.
+5. Thêm **Rigid Body** và liên kết giữa các mảnh như bài L5.3. Mặt bàn dựng bằng Plane có tag **Collider**.
+6. Cho quả bóng bay bằng keyframe tới khi chạm, sau đó để mô phỏng lo.
+7. Chỉnh lực và độ bền liên kết tới khi vật vỡ ở đúng khung bạn muốn. **Cache.**
+
+**Chặng C. Bụi**
+
+8. Thêm **Mesh Emitter** phát hạt từ mặt cắt, chỉ trong 5 đến 8 khung sau va chạm.
+9. Dùng Condition: hạt chậm lại thì giảm cỡ và biến mất. Thêm Turbulence nhẹ.
+10. Muốn có làn bụi mờ thì phát **Pyro** từ các hạt đó, mật độ thấp, không lửa. Cache.
+
+**Chặng D. Render và ghép**
+
+11. Bật bắt bóng trên mặt bàn. Đặt đèn theo cảnh quay. Bật motion blur, vì mảnh vỡ bay rất nhanh.
+12. Xuất ba nhóm riêng: vật và mảnh, bụi, bóng. Kèm Cryptomatte.
+13. Ghép theo thứ tự: nền, bóng, vật, bụi. Cân màu, thêm hạt nhiễu, thêm rung máy một hai khung đúng lúc va chạm.
+14. Thêm tiếng vỡ. Âm thanh làm hiệu ứng thuyết phục hơn mọi chỉnh sửa hình ảnh.
+
+<Callout type="note" title="Bản rút gọn trong một buổi">
+Đặt máy trên chân máy, không di chuyển. Khỏi track. Dùng **Camera Calibrator** với một ảnh nền là đủ.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Khối thử trượt nhẹ trên mặt bàn. Nên làm gì?
+<Option id="a">Làm tiếp, sửa khi ghép</Option>
+<Option id="b">Dừng lại sửa track và căn chỉnh trước</Option>
+<Option id="c">Tăng motion blur để che</Option>
+</Question>
+<Question kind="choice" answer="a">
+Va chạm quá nhanh, không kịp thấy. Cách tốt nhất?
+<Option id="a">Làm chậm mô phỏng ở đoạn đó</Option>
+<Option id="b">Kéo giãn phim đã render</Option>
+<Option id="c">Giảm số mảnh vỡ</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao nên cho mảnh nhỏ tập trung quanh điểm va?
+<Option id="a">Để mô phỏng nhanh hơn</Option>
+<Option id="b">Để dễ gán vật liệu</Option>
+<Option id="c">Vì vật thật vỡ vụn ở chỗ bị đập và nứt lớn ở xa</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

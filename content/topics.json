@@ -1015,7 +1015,8 @@
    "lessons": [
     "L1.9",
     "L4.2",
-    "L5.14"
+    "L5.14",
+    "VX1"
    ],
    "tools": [
     "rs-redshift-camera",
@@ -1119,7 +1120,9 @@
     "L5.1",
     "L5.2",
     "L5.3",
-    "L5.5"
+    "L5.5",
+    "MP1",
+    "DA6"
    ],
    "tools": [
     "c4d-particle-emitter",
@@ -2092,6 +2095,69 @@
     [
      "oc:OctaneSceneOptimization.html",
      "Octane Scene Optimization"
+    ]
+   ]
+  },
+  {
+   "id": "vfx",
+   "group": "xuat",
+   "icon": "Target",
+   "name": "Ghép với cảnh quay",
+   "sub": "Đặt vật 3D vào phim thật mà không ai nhận ra",
+   "idea": [
+    "Ghép tốt là chuyện của ba thứ khớp nhau: **máy quay**, **ánh sáng** và **chất ảnh**. Sai một thứ là mắt nhận ra, dù mô hình đẹp đến đâu.",
+    "Làm theo thứ tự: dựng lại máy quay, đặt vật và bóng, đặt đèn, rồi mới chỉnh màu và thêm hạt."
+   ],
+   "pick": [
+    {
+     "when": "Phim có máy di chuyển",
+     "use": "Motion Tracker",
+     "to": "doc:c4d:html/52788.html"
+    },
+    {
+     "when": "Ảnh tĩnh hoặc máy đặt chân",
+     "use": "Camera Calibrator",
+     "to": "doc:c4d:html/TCAMERAMAPPING.html"
+    },
+    {
+     "when": "Dán đồ lên vật đang chuyển động",
+     "use": "Object Tracker",
+     "to": "doc:c4d:html/OPHTRACKEDOBJECT.html"
+    },
+    {
+     "when": "Giữ bóng, giấu mặt đất",
+     "use": "Matte Options",
+     "to": "doc:rs:html/Matte+Options.html",
+     "only": "redshift"
+    },
+    {
+     "when": "Giữ bóng, giấu mặt đất",
+     "use": "Shadow Catcher Material",
+     "to": "doc:oc:ShadowCatcherMaterial.html",
+     "only": "octane"
+    }
+   ],
+   "keep": [
+    "Khối thử còn trượt thì chưa làm bước tiếp theo.",
+    "Vật lơ lửng? Thiếu bóng tiếp xúc.",
+    "Thêm hạt nhiễu sau cùng, chỉ lên phần 3D."
+   ],
+   "lessons": [
+    "L3.7",
+    "L4.6",
+    "VX1",
+    "VX2",
+    "DA6"
+   ],
+   "tools": [],
+   "fix": [
+    "lech-mau"
+   ],
+   "terms": [],
+   "docs": [
+    [
+     "c4d:html/52788.html",
+     "Motion Tracker"
     ]
    ]
   }

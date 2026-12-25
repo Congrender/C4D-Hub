@@ -1,0 +1,86 @@
+---
+title: "Hạt nâng cao: nhóm, điều kiện và Modifier"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L5.1"]
+---
+
+## Mục tiêu
+
+Làm hạt có “hành vi”: đổi màu khi già, biến mất khi ra khỏi vùng, chuyển từ rơi sang bay theo gió.
+
+## Xem
+
+Đài phun này có một Condition và một Modifier. Chọn điều kiện, chọn việc cần làm, rồi bấm Phát.
+
+<ParticleRuleSandbox />
+
+## Hiểu
+
+**Ba câu hỏi cho mọi hiệu ứng hạt**
+
+| Câu hỏi | Công cụ |
+| --- | --- |
+| Hạt **nào**? | **Condition** lọc theo tuổi, tốc độ, vị trí, vùng Field, thời gian |
+| **Làm gì** với chúng? | **Modifier**: đổi màu, cỡ, tốc độ, Kill, Switch Group |
+| Áp dụng cho **đám** nào? | **Particle Group** |
+
+**Vị trí trong cây là phạm vi.** Modifier nằm trong Condition chỉ chạm vào hạt đã lọc. Nằm trong Group chỉ chạm vào hạt của nhóm đó. Nằm ngoài cùng thì chạm vào **mọi hạt trong cảnh**.
+
+**Nhóm là giai đoạn của đời hạt.** Tuyết đang rơi là một nhóm. Tuyết đã chạm đất là nhóm khác, đứng yên và tan dần. **Switch Group** chuyển hạt từ giai đoạn này sang giai đoạn kia. Mỗi nhóm có lực và luật riêng.
+
+**Age Percentage cần có tuổi thọ.** Nó so tuổi hiện tại với **Lifetime**. Hạt sống mãi thì phần trăm này không có nghĩa. Đặt Lifetime ở emitter trước.
+
+**Data Mapper là bộ đổi tỉ lệ của hạt.** Lấy một thuộc tính để điều khiển thuộc tính khác, ví dụ hạt càng nhanh càng to. Nó giống Range Mapper trong XPresso.
+
+## Làm thử
+
+**Tia lửa nguội dần**
+
+1. Tạo **Basic Emitter**. Đặt **Lifetime** 90 khung, có biến thiên. Một Particle Group được tạo kèm theo.
+2. Kéo **Gravity** vào trong nhóm. Tia lửa rơi xuống.
+3. Thêm **Data Mapper** trong nhóm: lấy tuổi phần trăm, đưa ra màu, từ vàng trắng sang đỏ sẫm.
+4. Thêm một Data Mapper nữa: tuổi phần trăm ra bán kính, nhỏ dần về 0.
+
+**Tuyết chạm đất**
+
+5. Tạo emitter dạng mặt phẳng ở trên cao. Đổi tên nhóm thành `Roi`. Tạo nhóm thứ hai tên `NamYen`.
+6. Trong `Roi`, thêm **Turbulence** nhẹ và một **Condition**. Chọn **Position**, trục Y, nhỏ hơn 1 cm.
+7. Trong Condition đó, thêm **Switch Group** trỏ tới `NamYen`.
+8. Trong `NamYen`, đặt tốc độ về 0, rồi thêm Condition theo tuổi và **Kill** để tuyết tan.
+
+**Render**
+
+9. Thêm **Redshift Object** tag vào từng nhóm để chọn dạng vẽ, hoặc kéo nhóm vào Cloner để thay hạt bằng vật thật.
+10. Cache trước khi render.
+
+<Callout type="tip" title="Tách màu từng nhóm khi đang làm">
+Cho mỗi nhóm một màu riêng trong khung nhìn. Nhìn là biết hạt nào đang ở giai đoạn nào, và hạt nào không chuyển nhóm.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Modifier đổi màu tác động lên mọi hạt dù đã có Condition. Vì sao?
+<Option id="a">Condition chỉ chạy khi render</Option>
+<Option id="b">Modifier đang nằm ngoài Condition</Option>
+<Option id="c">Emitter chưa có Lifetime</Option>
+</Question>
+<Question kind="choice" answer="a">
+Condition theo Age Percentage không có tác dụng. Kiểm tra gì?
+<Option id="a">Emitter đã đặt Lifetime chưa</Option>
+<Option id="b">Hạt đã có vật liệu chưa</Option>
+<Option id="c">Đã bật Motion Blur chưa</Option>
+</Question>
+<Question kind="choice" answer="c">
+Tuyết rơi xuống rồi nằm yên trên đất. Cách gọn nhất?
+<Option id="a">Hai emitter khác nhau</Option>
+<Option id="b">Đặt key cho lực gió</Option>
+<Option id="c">Switch Group sang một nhóm có luật riêng</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

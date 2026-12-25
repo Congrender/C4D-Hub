@@ -1,0 +1,101 @@
+---
+title: "Ghép 3D vào cảnh quay"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["VX1", "L3.2"]
+---
+
+## Mục tiêu
+
+Làm cho vật 3D trông như có mặt lúc quay: có bóng trên đất, đúng hướng nắng, đúng màu và đúng độ nhiễu.
+
+## Xem
+
+Thùng bên trái là thật. Chỉnh thùng bên phải cho giống nó. Sửa từng thứ một.
+
+<PlateSandbox />
+
+## Hiểu
+
+**Mắt người bắt lỗi theo thứ tự này**
+
+| Thứ tự | Dấu hiệu | Sửa bằng |
+| --- | --- | --- |
+| 1 | Vật lơ lửng | Bóng tiếp xúc, bắt bóng trên mặt đất |
+| 2 | Sáng sai phía | Hướng đèn chính |
+| 3 | Bóng sắc hoặc mềm khác cảnh | Cỡ của nguồn sáng |
+| 4 | Lạc màu | Nhiệt độ màu của đèn, HDRI chụp tại chỗ |
+| 5 | Vùng tối đen kịt | Nâng vùng tối trong hậu kỳ |
+| 6 | Quá sạch, quá nét | Hạt nhiễu, độ nhòe, motion blur |
+
+**Shadow catcher là vật tàng hình chỉ giữ lại bóng.** Bạn dựng mặt đất đơn giản đúng chỗ, bảo renderer giấu nó đi, chỉ xuất phần bóng. Bóng đó phủ lên cảnh quay.
+
+**Đọc hướng nắng từ cảnh quay.** Tìm một vật thẳng đứng, như cột hoặc người. Bóng của nó chỉ ra hướng. Bóng dài gấp đôi vật là mặt trời thấp, bóng ngắn là gần trưa.
+
+**Ghép ở hậu kỳ, đừng render chung với nền.** Xuất vật và bóng riêng, nền giữ nguyên bản gốc. Nền mà đi qua tone mapping của renderer lần nữa sẽ sai màu.
+
+## Làm thử
+
+**Chuẩn bị**
+
+1. Mở cảnh đã track ở bài trước. Tạo một **Plane** trùng mặt bàn, thêm vài khối đơn giản cho những thứ vật 3D sẽ chạm hoặc bị che.
+2. Lúc quay, chụp thêm một quả cầu xám và một ảnh HDRI tại chỗ nếu được.
+
+<Engine name="redshift">
+
+3. Thêm tag **Redshift Object** cho Plane, vào tab **Matte**. Bật **Override** và **Enable**, rồi bật phần bắt bóng.
+4. Mặt đất bóng, có ảnh phản chiếu: cho Plane một vật liệu có phản xạ giống thật. Matte dùng chính vật liệu này để biết phản xạ ra sao.
+5. Vật chỉ để che khuất: bật Matte, tắt phần bóng.
+
+</Engine>
+
+<Engine name="octane">
+
+3. Gán **Shadow Catcher Material** cho Plane.
+4. Bật **Alpha Channel** ở phần Kernel để nền trong suốt. Bóng được ghi vào kênh alpha.
+5. Vật chỉ để che khuất: dùng Object Tag với **Render Layer** riêng.
+
+</Engine>
+
+**Ánh sáng**
+
+6. Đặt HDRI làm sáng nền, thêm một đèn mặt trời đúng hướng bóng trong cảnh.
+7. Đổi cỡ nguồn sáng tới khi mép bóng giống bóng thật.
+8. Bật motion blur nếu máy quay hoặc vật chạy nhanh.
+
+**Ghép**
+
+9. Xuất EXR có alpha. Thêm **Cryptomatte** để chỉnh riêng từng vật.
+10. Trong Nuke, Fusion hoặc After Effects: đặt nền ở dưới, lớp 3D lên trên. Cân vùng tối, rồi vùng sáng, rồi màu.
+11. Thêm hạt nhiễu **sau cùng**, chỉ lên phần 3D. Soi từng kênh đỏ, lục, lam: kênh lam thường nhiều hạt nhất.
+
+<Callout type="tip" title="Mẹo kiểm tra">
+Lật ngang khung hình, hoặc xem đen trắng. Mắt mất thói quen nên lỗi độ sáng lộ ra ngay.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Vật ghép vào trông lơ lửng. Sửa gì trước?
+<Option id="a">Bóng ở chỗ tiếp xúc với đất</Option>
+<Option id="b">Hạt nhiễu</Option>
+<Option id="c">Độ phân giải texture</Option>
+</Question>
+<Question kind="choice" answer="b">
+Trong cảnh, bóng người mềm và nhạt vì trời nhiều mây. Đèn của bạn nên thế nào?
+<Option id="a">Nhỏ và mạnh</Option>
+<Option id="b">To và dịu</Option>
+<Option id="c">Tắt hẳn bóng</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao không nên render nền chung với vật 3D?
+<Option id="a">Vì nền làm máy treo</Option>
+<Option id="b">Vì Motion Tracker không cho phép</Option>
+<Option id="c">Vì nền bị xử lý màu thêm lần nữa, và mất khả năng chỉnh riêng</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

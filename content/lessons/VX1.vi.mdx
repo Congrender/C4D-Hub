@@ -1,0 +1,88 @@
+---
+title: "Motion Tracker: dựng lại máy quay thật"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.9"]
+---
+
+## Mục tiêu
+
+Từ một đoạn phim quay bằng điện thoại, có được một máy quay 3D chuyển động y hệt, để vật thêm vào đứng yên trên mặt đất.
+
+## Xem
+
+Máy phải theo dõi các điểm trong cảnh. Chọn những điểm đáng tin, rồi bấm Phát để kiểm tra.
+
+<TrackSandbox />
+
+## Hiểu
+
+**Vật gần chạy nhanh, vật xa chạy chậm.** Ngồi trên xe nhìn ra: hàng rào vụt qua, núi gần như đứng yên. Cinema 4D đo sự chênh lệch đó để tính mỗi điểm cách máy bao xa. Hiện tượng này gọi là **thị sai**.
+
+Vì vậy máy **chỉ xoay tại chỗ** thì không đo được khoảng cách. Quay phim để ghép đồ 3D thì nên bước đi hoặc trượt máy.
+
+**Điểm tốt và điểm xấu**
+
+| Tốt | Xấu |
+| --- | --- |
+| Góc rõ nét, tương phản cao | Giữa một cạnh dài, trên mặt trơn |
+| Nằm trên vật đứng yên | Trên người, xe, lá cây, mây |
+| Thấy được lâu | Vệt chói, ảnh phản chiếu |
+| Có cả gần, giữa và xa | Chỗ hai vật ở xa nhau cắt qua nhau |
+
+Loại cuối cùng dễ lừa nhất. Trên ảnh nó là một góc sắc, nhưng ngoài đời không có gì ở đó.
+
+**Ba bước của Motion Tracker**
+
+1. **2D Track**: đi theo các điểm trên hình phẳng.
+2. **3D Solve**: từ đường đi của các điểm, tính ra máy quay và một đám điểm trong không gian.
+3. **Căn chỉnh**: nói cho máy biết đâu là mặt đất, đâu là hướng, một đoạn dài bao nhiêu. Chưa có bước này thì cảnh nghiêng ngả và không có kích thước thật.
+
+**Quay cho dễ track:** khóa phơi sáng và lấy nét, tốc độ màn trập nhanh để ít nhòe, đừng đổi tiêu cự, dán vài mẩu băng keo lên mặt sàn trơn.
+
+## Làm thử
+
+1. Quay một đoạn 5 đến 8 giây, vừa quay vừa bước ngang quanh cái bàn. Xuất thành chuỗi ảnh PNG hoặc JPG.
+2. Đặt tốc độ khung hình của dự án **trùng với đoạn phim**.
+3. Đổi bố cục sang **Motion Tracker**. Chọn **Tracker › Full Solve** và chọn đoạn phim.
+4. Chờ máy chạy xong. Có một Motion Tracker, một máy quay và nhiều điểm trong Object Manager là được.
+5. Kết quả rung hoặc báo lỗi: mở phần 2D Tracks, tìm đường đi giật cục hoặc khác hẳn các đường bên cạnh, xóa đi. Bấm **Run 3D Solver** lại.
+6. Biết ống kính thì nhập **Focal Length** và **Sensor Size**. Kết quả sẽ chắc hơn nhiều.
+
+**Căn chỉnh**
+
+7. Thêm **Planar Constraint** lên Motion Tracker, chọn ba điểm trên mặt bàn, đặt trục Y. Mặt bàn thành mặt phẳng ngang.
+8. Thêm **Vector Constraint** dọc theo một cạnh bàn, nhập chiều dài thật.
+9. Thêm **Position Constraint** cho điểm muốn làm gốc tọa độ.
+10. Đặt một **Cube** nhỏ lên mặt bàn, phát phim. Khối đứng yên không trượt là thành công.
+
+<Callout type="note" title="Vật chuyển động trong cảnh">
+Muốn dán đồ lên một vật đang di chuyển, như màn hình điện thoại cầm tay, thì dùng **Object Tracker**. Nên làm chắc phần máy quay trước.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Điểm nào nên bỏ?
+<Option id="a">Góc viên gạch trên vỉa hè</Option>
+<Option id="b">Góc biển hiệu</Option>
+<Option id="c">Chỗ cột điện gần cắt ngang mép tòa nhà phía xa</Option>
+</Question>
+<Question kind="choice" answer="a">
+Đoạn phim quay bằng cách đứng yên và xoay máy. Hệ quả?
+<Option id="a">Không tính được khoảng cách các vật</Option>
+<Option id="b">Không theo dõi được điểm nào</Option>
+<Option id="c">Kết quả chính xác hơn</Option>
+</Question>
+<Question kind="choice" answer="b">
+Solve xong nhưng mặt đất bị nghiêng. Làm gì tiếp?
+<Option id="a">Quay lại phim</Option>
+<Option id="b">Thêm Planar và Vector Constraint để căn chỉnh</Option>
+<Option id="c">Tăng số Track lên gấp đôi</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

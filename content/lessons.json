@@ -1108,7 +1108,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OFP_Groups_Main.html",
+    "title": "Particle Groups"
+   },
+   {
+    "path": "c4d:html/OFP_Conditions_Main.html",
+    "title": "Particle Conditions"
+   },
+   {
+    "path": "c4d:html/OFP_Modificators_Main.html",
+    "title": "Particle Modifiers"
+   },
+   {
+    "path": "c4d:html/OFPSWITCHGROUP.html",
+    "title": "Switch Group"
+   },
+   {
+    "path": "c4d:html/OFPKILL.html",
+    "title": "Kill"
+   }
+  ]
  },
  {
   "id": "L2.1",
@@ -1579,7 +1600,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/52788.html",
+    "title": "Motion Tracker"
+   },
+   {
+    "path": "c4d:html/OMOTIONTRACKER-PH_GROUP_2D_TRACK.html",
+    "title": "2D Tracking"
+   },
+   {
+    "path": "c4d:html/OMOTIONTRACKER-PH_GROUP_3D_RECON.html",
+    "title": "3D Solve"
+   },
+   {
+    "path": "c4d:html/53374.html",
+    "title": "Motion Tracker Tags"
+   },
+   {
+    "path": "c4d:html/OPHTRACKEDOBJECT.html",
+    "title": "Object Tracker"
+   }
+  ]
  },
  {
   "id": "VX2",
@@ -1590,7 +1632,24 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "rs:html/Matte+Options.html",
+    "title": "Matte Options"
+   },
+   {
+    "path": "oc:ShadowCatcherMaterial.html",
+    "title": "Shadow Catcher Material"
+   },
+   {
+    "path": "oc:RenderLayer.html",
+    "title": "Render Layer"
+   },
+   {
+    "path": "c4d:html/52788.html",
+    "title": "Motion Tracker"
+   }
+  ]
  },
  {
   "id": "L4.1",
@@ -1934,6 +1993,23 @@
   "tags": [
    "project"
   ],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/52788.html",
+    "title": "Motion Tracker"
+   },
+   {
+    "path": "c4d:html/TCAMERAMAPPING.html",
+    "title": "Camera Calibrator"
+   },
+   {
+    "path": "rs:html/Matte+Options.html",
+    "title": "Matte Options"
+   },
+   {
+    "path": "oc:ShadowCatcherMaterial.html",
+    "title": "Shadow Catcher Material"
+   }
+  ]
  }
 ]

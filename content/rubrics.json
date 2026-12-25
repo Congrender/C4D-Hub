@@ -342,5 +342,48 @@
     "Vùng chọn gõ bằng số thứ tự. Chuyển sang chọn theo luật."
    ]
   ]
+ },
+ "DA6": {
+  "c": [
+   {
+    "t": "Vật bám cảnh",
+    "d": "Xem lặp mười lần, vật và mảnh vỡ không trượt trên mặt bàn.",
+    "must": true
+   },
+   {
+    "t": "Bóng đúng",
+    "d": "Hướng, độ mềm và độ đậm của bóng giống các vật thật trong cảnh.",
+    "must": true
+   },
+   {
+    "t": "Va chạm có sức nặng",
+    "d": "Mảnh to rơi nhanh và nặng, mảnh nhỏ văng xa, không mảnh nào lơ lửng.",
+    "must": true
+   },
+   {
+    "t": "Chất ảnh khớp",
+    "d": "Hạt nhiễu, độ nhòe và vùng tối của phần 3D giống nền khi phóng 200%.",
+    "must": false
+   },
+   {
+    "t": "Qua được người lạ",
+    "d": "Người chưa biết xem một lần không hỏi vật có phải 3D không.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Mảnh vỡ rơi như bìa giấy",
+    "Kích thước cảnh sai. Kiểm tra lại chiều dài thật ở bước căn chỉnh."
+   ],
+   [
+    "Bụi che hết khoảnh khắc vỡ",
+    "Phát bụi trễ hai khung và giảm mật độ một nửa."
+   ],
+   [
+    "Phần 3D nét hơn hẳn nền",
+    "Thiếu motion blur và hạt nhiễu. Làm mờ nhẹ lớp 3D trước khi thêm hạt."
+   ]
+  ]
  }
 }
