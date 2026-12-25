@@ -1,0 +1,75 @@
+---
+title: "Node Editor: tự làm hình đầu tiên"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["SN1"]
+---
+
+## Mục tiêu
+
+Tự nối một mạch ngắn: vẽ chữ nhật, bo hai góc, đùn thành tấm. Hiểu vì sao có lúc nối xong vẫn không thấy gì.
+
+## Xem
+
+Kéo dây từ chấm bên phải sang chấm bên trái. Mục tiêu là hình đi được tới **Scene**.
+
+<NodeWireSandbox />
+
+## Hiểu
+
+**Đọc từ trái sang phải.** Trái là nguyên liệu, giữa là các bước, phải là thành phẩm. Node không nối vào đâu thì coi như không có.
+
+**Có hai loại dữ liệu cần phân biệt**
+
+| | Geometry | Op |
+| --- | --- | --- |
+| Là gì | Chỉ có hình | Hình kèm vị trí, xoay, cỡ, màu |
+| Thấy trong cảnh | Chưa | Có, khi nối vào **Scene** |
+| Cầu nối | **Geometry Op** nhận Geometry và trả ra Op | |
+
+Đây là chỗ người mới hay kẹt: mạch đúng hết nhưng thiếu Geometry Op, nên khung nhìn trống.
+
+**Màu cổng là kiểu dữ liệu.** Cùng màu thì nối thẳng. Khác màu có khi vẫn nối được vì máy tự đổi, ví dụ số thành chữ.
+
+**Ba chế độ của Node Editor.** **Scene** cho mạch nằm trong cảnh, **Capsule** cho mạch trong một capsule, **Material** cho vật liệu. Máy tự chuyển theo thứ bạn đang chọn. Mở lên thấy mạch lạ thì nhìn menu **Mode** trước.
+
+## Làm thử
+
+1. Đổi bố cục sang **Nodes** ở góc trên. Hoặc mở **Window › Node Editor**.
+2. Từ Asset Browser, nhóm **Geo Spline**, kéo **Rectangle** vào giữa.
+3. Nhấn **C** để mở ô tìm nhanh, thêm **Spline Chamfer**. Nối Geometry sang Geometry.
+4. Thêm **Geometry Op**, nối vào. Nối cổng **Op** của nó vào node **Scene** có sẵn. Đường spline hiện ra.
+5. Thêm **Extrude Line**. Nối nó vào giữa Spline Chamfer và Geometry Op. Dây cũ tự gỡ, vì mỗi cổng vào chỉ nhận một dây.
+6. Chọn Spline Chamfer, gõ `0,2` vào **Selection String**. Chỉ hai góc đối nhau được bo.
+7. Muốn dời hình: bấm chuột phải lên Rectangle, chọn **Toggle Node Type**. Node có thêm phần tọa độ. Nối cổng Op của nó vào cổng Op của Geometry Op.
+
+<Callout type="tip" title="Dây rối">
+Giữ **Shift và Ctrl** rồi bấm lên dây để thêm điểm bẻ. Nhấn đúp lên dây để xóa.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Mạch đã nối tới Extrude Line mà khung nhìn trống. Thiếu gì?
+<Option id="a">Vật liệu</Option>
+<Option id="b">Geometry Op và dây tới Scene</Option>
+<Option id="c">Một cái đèn</Option>
+</Question>
+<Question kind="choice" answer="a">
+Nối dây mới vào một cổng đã có dây thì sao?
+<Option id="a">Dây cũ bị thay</Option>
+<Option id="b">Hai dây cộng lại</Option>
+<Option id="c">Máy báo lỗi</Option>
+</Question>
+<Question kind="choice" answer="c">
+Gõ 0,2 vào Selection String của Spline Chamfer nghĩa là gì?
+<Option id="a">Bo với bán kính 0,2</Option>
+<Option id="b">Bo từ khung 0 tới khung 2</Option>
+<Option id="c">Chỉ bo điểm số 0 và điểm số 2</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

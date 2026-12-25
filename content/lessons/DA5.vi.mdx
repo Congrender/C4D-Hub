@@ -1,0 +1,79 @@
+---
+title: "Bộ Capsule dựng kệ và cầu thang"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["SN5", "PY1", "L4.1"]
+---
+
+## Mục tiêu
+
+Giao một bộ công cụ nhỏ gồm hai capsule, một kệ và một cầu thang, để người khác trong nhóm kéo ra dùng mà không cần hỏi.
+
+## Hiểu
+
+Sản phẩm của dự án này **không phải ảnh render**. Nó là thứ người khác dùng để làm ra ảnh. Vì vậy chất lượng đo bằng câu hỏi: người lạ dùng có vấp không.
+
+| Capsule | Thông số đưa ra | Phải tự tính |
+| --- | --- | --- |
+| **Kệ** | Rộng, sâu, số tầng, cách tầng, có lưng kệ hay không | Chiều cao tổng, vị trí từng tấm |
+| **Cầu thang** | Tổng chiều cao, bề rộng, chiều cao bậc mong muốn, thẳng hay xoắn | Số bậc, chiều cao bậc thật |
+
+**Để cầu thang tự tính số bậc.** Người dùng biết tầng nhà cao 330 cm, họ không biết cần mấy bậc. Lấy 330 chia 17, làm tròn thành 19 bậc, mỗi bậc cao 17,4 cm. Đây là khác biệt giữa công cụ tốt và công cụ tạm.
+
+## Làm thử
+
+**Chặng A. Viết đề bài**
+
+1. Viết ra giấy: ai dùng, dùng làm gì, cần đổi những gì. Giới hạn tối đa sáu thông số mỗi capsule.
+2. Vẽ hai kệ và hai cầu thang khác nhau hẳn mà công cụ phải làm được.
+
+**Chặng B. Kệ**
+
+3. Tạo **Nodes Mesh**. Dựng hai tấm đứng bằng Cube, vị trí tính từ chiều rộng và độ dày.
+4. Dùng **Range** cho các tầng. Vị trí mỗi tầng bằng số thứ tự nhân cách tầng.
+5. Thêm nút bật tắt lưng kệ. Nối tất cả lại bằng **Connect**.
+
+**Chặng C. Cầu thang**
+
+6. Tính số bậc: tổng chiều cao chia chiều cao bậc mong muốn, làm tròn. Đưa vào Range.
+7. Chiều cao bậc thật bằng tổng chiều cao chia số bậc vừa tính.
+8. Thêm thông số góc xoay mỗi bậc. Bằng 0 là thẳng, lớn hơn 0 là xoắn.
+
+**Chặng D. Đóng gói và thử**
+
+9. Đưa thông số ra ngoài, đặt tên tiếng Việt dễ hiểu, đơn vị cm, Min và Max.
+10. **Convert To Asset**, lưu vào cơ sở dữ liệu riêng tên `BoCongCu_v1`.
+11. Viết script Python nhỏ: tạo năm kệ rộng khác nhau đứng cạnh nhau, để thử nhanh mọi kích cỡ.
+12. Đưa cho một người khác. **Ngồi im, ghi lại chỗ họ vấp**, rồi sửa.
+13. Dựng một góc phòng chỉ bằng hai capsule này và render một ảnh minh họa.
+
+<Callout type="note" title="Bản rút gọn trong một buổi">
+Chỉ làm kệ, bốn thông số, bỏ script. Vẫn phải qua bước đưa người khác thử.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Thông số nào giúp người dùng cầu thang nhất?
+<Option id="a">Số thứ tự của bậc cuối</Option>
+<Option id="b">Tổng chiều cao cần lên</Option>
+<Option id="c">Số phân đoạn mỗi bậc</Option>
+</Question>
+<Question kind="choice" answer="a">
+Tổng cao 300 cm, bậc mong muốn 17 cm. Capsule nên làm gì?
+<Option id="a">Làm tròn thành 18 bậc, mỗi bậc khoảng 16,7 cm</Option>
+<Option id="b">Làm 17 bậc rồi để hở phần dư</Option>
+<Option id="c">Báo lỗi</Option>
+</Question>
+<Question kind="choice" answer="c">
+Người dùng thử bị vấp ở một thông số. Nên làm gì?
+<Option id="a">Giải thích cho họ</Option>
+<Option id="b">Viết hướng dẫn dài hơn</Option>
+<Option id="c">Đổi tên, đổi mặc định hoặc bỏ thông số đó</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

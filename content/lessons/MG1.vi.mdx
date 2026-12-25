@@ -1,0 +1,88 @@
+---
+title: "Field nâng cao: lớp, trộn và vertex map"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.7"]
+---
+
+## Mục tiêu
+
+Ghép nhiều Field thành một vùng ảnh hưởng đúng ý, giữ lại vết đã quét qua, và lưu vùng đó lên bề mặt vật để dùng ở nơi khác.
+
+## Xem
+
+Vùng xanh nằm dưới, vùng vàng nằm trên. Đổi cách trộn để tạo vành khuyên, rồi cho vùng xanh quét qua mà giữ lại vết.
+
+<FieldMixSandbox />
+
+## Hiểu
+
+**Danh sách Field đọc như bảng layer của Photoshop.** Lớp dưới tính trước, lớp trên chồng lên theo **Blending** và **Opacity**. Để Normal 100% là lớp trên che hết. Đây là lý do hay gặp của câu “tôi thêm Field thứ hai thì Field thứ nhất mất tác dụng”.
+
+| Cách trộn | Kết quả | Dùng khi |
+| --- | --- | --- |
+| **Add** | Cộng dồn | Hai làn sóng gặp nhau thì mạnh hơn |
+| **Subtract** | Lớp trên khoét lớp dưới | Vành khuyên, vùng tránh |
+| **Min** | Chỉ còn phần chung | Hiệu ứng chỉ chạy trong một khung |
+| **Max** | Lấy bên cao hơn | Gộp nhiều vùng mà không quá mức |
+
+**Có hai loại dòng trong danh sách.** Field là hình có vị trí trong cảnh, như cầu, hộp, đường thẳng. **Lớp sửa** không có vị trí, nó xử lý kết quả của các dòng bên dưới:
+
+- **Freeze**: giữ lại giá trị đã đạt được. Vật đi qua đâu, chỗ đó sáng luôn. Đặt kiểu Max hoặc Grow.
+- **Decay**: giữ lại nhưng tắt dần, ra vệt đuôi.
+- **Delay**: trễ và nảy như lò xo.
+- **Curve**: đổi dáng mép vùng.
+
+**Vertex Map là vùng ảnh hưởng ghi lên vật.** Mỗi điểm của lưới nhớ một số từ 0 đến 1. Tag này nhận Field như Effector. Có nó rồi thì vật liệu, deformer, vải và hạt đều đọc được cùng một vùng.
+
+## Làm thử
+
+**Vành sóng lan ra**
+
+1. Tạo **Cloner** kiểu Grid với các khối nhỏ. Thêm **Plain Effector**, đặt P.Y là 60 cm.
+2. Ở tab **Fields**, thêm **Spherical Field** thứ nhất.
+3. Thêm Spherical Field thứ hai nhỏ hơn, để trên cùng, **Blending** là **Subtract**.
+4. Đặt key cho **Size** của cả hai cùng tăng. Vành sóng chạy ra ngoài.
+
+**Vẽ bằng vật chuyển động**
+
+5. Tắt hai Field trên. Thêm một Spherical Field nhỏ, đặt key cho nó chạy ngang lưới.
+6. Trong danh sách Fields, thêm lớp **Freeze** ở trên. Đặt **Mode** là **Max**.
+7. Phát từ khung 0. Vết đi qua được giữ lại. Muốn vẽ lại thì về khung 0.
+
+**Ghi vùng lên bề mặt**
+
+8. Tạo **Plane** nhiều phân đoạn, nhấn **C**. Thêm tag **Vertex Map**, bật **Use Fields**.
+9. Kéo Field vừa làm vào danh sách của tag.
+10. Trong vật liệu, đọc Vertex Map này để trộn hai màu, ví dụ khô và ướt.
+
+<Callout type="warning" title="Freeze và Decay nhớ theo thời gian">
+Nhảy thẳng tới giữa phim sẽ ra sai. Phát từ khung đầu, và bake bằng MoGraph Cache trước khi render.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Thêm Field thứ hai thì Field thứ nhất như biến mất. Vì sao?
+<Option id="a">Mỗi Effector chỉ nhận một Field</Option>
+<Option id="b">Lớp trên đang ở Normal 100% nên che lớp dưới</Option>
+<Option id="c">Field thứ nhất nằm quá xa</Option>
+</Question>
+<Question kind="choice" answer="a">
+Muốn vật quét tới đâu thì chỗ đó sáng và ở nguyên như vậy?
+<Option id="a">Thêm lớp Freeze kiểu Max</Option>
+<Option id="b">Thêm Random Field</Option>
+<Option id="c">Đổi Blending sang Min</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vertex Map dùng để làm gì ở đây?
+<Option id="a">Tăng số điểm của lưới</Option>
+<Option id="b">Tạo thêm bản sao</Option>
+<Option id="c">Ghi vùng ảnh hưởng lên vật để vật liệu và deformer cùng dùng</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

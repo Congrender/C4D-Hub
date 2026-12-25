@@ -1,0 +1,79 @@
+---
+title: "Đóng gói Capsule cho người khác dùng"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["SN3", "SN4"]
+---
+
+## Mục tiêu
+
+Biến mạch node của bạn thành một công cụ có vài thanh trượt, lưu vào Asset Browser và gửi cho đồng đội.
+
+## Xem
+
+Bạn vừa làm xong kệ sách bằng node. Chọn thông số nào nên đưa ra ngoài, rồi đổi vai làm người dùng.
+
+<PackSandbox />
+
+## Hiểu
+
+**Người dùng không muốn biết mạch bên trong.** Họ cần 3 đến 6 thông số, tên dễ hiểu, kéo hết cỡ cũng không hỏng.
+
+| Nên đưa ra | Nên giấu |
+| --- | --- |
+| Kích thước tổng, số lượng | Số phân đoạn, khoảng hở kỹ thuật |
+| Kiểu dáng, bật tắt chi tiết | Giá trị trung gian |
+| Seed cho phần ngẫu nhiên | Thứ chỉ có một giá trị đúng |
+
+**Chọn đúng vỏ hộp**
+
+| Vỏ | Khi capsule của bạn |
+| --- | --- |
+| **Nodes Mesh** | Tạo ra hình mới |
+| **Nodes Spline** | Tạo ra spline |
+| **Nodes Modifier** | Sửa hình của vật cha |
+| **Nodes Selection** | Chỉ chọn |
+| **Nodes Distribution** | Cho Cloner một cách xếp mới |
+
+**Bốn việc trước khi giao:** đặt tên có nghĩa, đặt **Min và Max**, đặt giá trị mặc định đẹp, và thử bằng một file mới tinh.
+
+## Làm thử
+
+1. Mở mạch kệ hoặc cầu thang ở bài trước, nằm trong **Nodes Mesh**.
+2. Chọn một node. Ở Attribute Manager, giữ **Ctrl** rồi bấm vòng tròn nhỏ cạnh tên thông số. Node có thêm cổng vào cho thông số đó.
+3. Kéo dây từ cổng này ra vùng trống, thả chuột, chọn **Add New Input**. Thông số hiện ra ở Attribute Manager của capsule.
+4. Bấm chuột phải lên nền, chọn **Edit Resource**. Đặt lại tên, đơn vị, giá trị mặc định, Min, Max và thứ tự.
+5. Cần một thông số không có sẵn, như “số tầng”: trong Edit Resource, kéo kiểu **Integer** vào nhóm Inputs, rồi dùng nó trong mạch.
+6. Menu **Assets › Convert To Asset**. Đặt tên, chọn cơ sở dữ liệu của bạn hoặc của nhóm, thêm từ khóa để tìm.
+7. Mở file mới. Kéo capsule từ Asset Browser ra và dùng thử như người lạ.
+
+<Callout type="warning" title="Gửi cho người khác mà báo thiếu asset">
+Lưu vào một cơ sở dữ liệu riêng rồi gửi cả thư mục đó, hoặc xuất asset ra tệp zip. Gửi mỗi file cảnh thì máy bên kia có thể không có capsule.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Thông số nào **không** nên đưa ra ngoài?
+<Option id="a">Số tầng của kệ</Option>
+<Option id="b">Khoảng hở 0,1 cm để tránh hai mặt trùng nhau</Option>
+<Option id="c">Chiều rộng kệ</Option>
+</Question>
+<Question kind="choice" answer="c">
+Capsule cho Cloner một cách xếp mới thì dùng vỏ nào?
+<Option id="a">Nodes Modifier</Option>
+<Option id="b">Nodes Mesh</Option>
+<Option id="c">Nodes Distribution</Option>
+</Question>
+<Question kind="choice" answer="a">
+Người dùng kéo “Số tầng” về 0 và kệ biến mất. Sửa ở đâu?
+<Option id="a">Đặt Min là 1 trong Edit Resource</Option>
+<Option id="b">Ghi chú trong tên capsule</Option>
+<Option id="c">Thêm một node nữa phía sau</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,100 @@
+---
+title: "Python cơ bản: tự động một việc lặp"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.2"]
+---
+
+## Mục tiêu
+
+Viết một script mười mấy dòng để đổi tên và xếp hàng các vật đang chọn, và biết tự lấy lệnh từ thao tác của mình.
+
+## Xem
+
+Đây là script thật. Đổi vài lựa chọn, chạy từng lượt, rồi thử hoàn tác.
+
+<PySandbox />
+
+## Hiểu
+
+**Script phù hợp với việc lặp lại nhàm chán.** Đổi tên 80 vật, đặt 40 khối cách đều, xóa mọi tag Phong. Làm tay mất nửa giờ và hay sót.
+
+**Bốn thứ có trong gần như mọi script**
+
+| Phần | Nghĩa |
+| --- | --- |
+| `doc` | Cảnh đang mở. Script Manager cho sẵn biến này |
+| `doc.GetActiveObjects(…)` | Danh sách vật đang chọn |
+| `doc.StartUndo()` … `doc.EndUndo()` | Gói mọi thay đổi thành một lần hoàn tác |
+| `c4d.EventAdd()` | Báo Cinema 4D vẽ lại màn hình |
+
+**Python có mặt ở nhiều chỗ, mỗi chỗ một nhịp chạy**
+
+| Nơi | Chạy khi nào |
+| --- | --- |
+| **Script Manager** | Một lần, khi bạn bấm |
+| **Python Tag** | Mỗi khi cảnh cập nhật, để điều khiển vật |
+| **Python Generator** | Mỗi khi cảnh cập nhật, để tạo hình |
+| **Python Effector, Python Field** | Mỗi lần tính các bản sao |
+
+Người mới nên bắt đầu ở Script Manager. Lỗi ở đó chỉ dừng script, không lặp lại mỗi khung hình.
+
+## Làm thử
+
+1. Lưu cảnh trước. Mở **Extensions › Script Manager**, tạo script mới.
+2. Chép đoạn này vào:
+
+```python
+import c4d
+
+def main():
+    objs = doc.GetActiveObjects(
+        c4d.GETACTIVEOBJECTFLAGS_SELECTIONORDER)
+    doc.StartUndo()
+    for i, obj in enumerate(objs):
+        doc.AddUndo(c4d.UNDOTYPE_CHANGE, obj)
+        obj.SetName(f"ghe_{i+1:03d}")
+        obj.SetRelPos(c4d.Vector(i * 100, 0, 0))
+    doc.EndUndo()
+    c4d.EventAdd()
+
+if __name__ == '__main__':
+    main()
+```
+
+3. Chọn vài vật, bấm **Execute**. Nhấn **Ctrl Z** một lần để thử hoàn tác.
+4. Đổi `ghe` thành tên khác. Bỏ dòng `SetRelPos` nếu chỉ muốn đổi tên.
+5. Cần mã của một thông số: kéo tên thông số từ Attribute Manager thả vào ô viết script.
+6. Mở **Extensions › Script Log**, làm một việc bằng tay. Lệnh tương ứng hiện ra, chép về dùng.
+7. Lưu script. Lần sau gọi từ **Extensions › User Scripts**, gán phím tắt nếu dùng hằng ngày.
+
+<Callout type="warning" title="Script không hỏi lại trước khi làm">
+Luôn lưu file và thử trên bản sao. Thêm StartUndo và EndUndo ngay từ đầu. Với script lấy trên mạng, đọc qua xem có xóa hay ghi tệp gì không.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Script chạy xong mà màn hình không đổi cho tới khi bấm vào đâu đó. Thiếu gì?
+<Option id="a">`c4d.EventAdd()`</Option>
+<Option id="b">`import c4d`</Option>
+<Option id="c">`doc.StartUndo()`</Option>
+</Question>
+<Question kind="choice" answer="b">
+Muốn biết lệnh Python của một thao tác vừa làm bằng tay?
+<Option id="a">Đoán theo tên nút</Option>
+<Option id="b">Xem Script Log</Option>
+<Option id="c">Mở Timeline</Option>
+</Question>
+<Question kind="choice" answer="c">
+Việc nào **không** nên làm bằng Script Manager?
+<Option id="a">Đổi tên 80 vật</Option>
+<Option id="b">Xếp các vật đang chọn thành hàng</Option>
+<Option id="c">Cho vật tự xoay theo thời gian ở mọi khung hình</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

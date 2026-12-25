@@ -37,6 +37,11 @@ topic("uv", "dung-hinh", "LayoutPanelLeft", "UV", "Trải bề mặt 3D ra phẳ
  [("Nhãn, hoa văn cần nằm đúng chỗ", "Chọn seam rồi UV Unwrap", "c4d-uv-unwrap-and-relax"), ("Vật đơn giản, cần nhanh", "Automatic UV", "c4d-automatic-uv"), ("Hộp, trụ, cầu, tấm phẳng", "UV Projection", c("TOOLUVPROJECTION")), ("Xếp các mảnh cho gọn", "UV Packing", "c4d-uv-packing"), ("Vân phủ đều, không cần khớp vị trí", "Tri Planar", "rs-tri-planar", R), ("Vân phủ đều, không cần khớp vị trí", "Triplanar", "oc-triplanar", O)],
  ["UV Projection không tính tới seam đã chọn. Muốn theo seam thì dùng UV Unwrap.", "Kiểm tra bằng ảnh ô vuông: ô đều và vuông là UV tốt.", "UV Editor đã làm lại toàn bộ từ bản 2026.3, giao diện khác nhiều video cũ."],
  "L1.10 L3.4", "rs-tri-planar oc-triplanar rs-uv-context-projection c4d-uv-unwrap-and-relax c4d-automatic-uv c4d-uv-packing", "mat-texture", "uv seam triplanar", [c("UV_Editor_Overview")])
+topic("procedural", "dung-hinh", "Network", "Procedural và Scene Nodes", "Dựng bằng luật để đổi ý lúc nào cũng được",
+ ["Dựng tay là làm ra một kết quả. Dựng procedural là viết ra **luật** tạo kết quả. Đổi một con số, mọi bước sau tự tính lại.", "Không cần học hết một lượt. Dùng capsule có sẵn trước, mở mạch của người khác ra xem, rồi mới tự nối."],
+ [("Thêm chi tiết, chọn mặt mà không Make Editable", "Capsule trong Asset Browser", c("60627")), ("Tự tạo hình có thông số riêng", "Nodes Mesh", c("NET_MAXON_NEUTRON_GROUP_GENERATORWITHMATRIX_BASE")), ("Một chuỗi bước dựng dùng cho nhiều vật", "Nodes Modifier", c("NET_MAXON_NEUTRON_MODELING_MODIFIER_BASE")), ("Cách xếp riêng cho Cloner", "Nodes Distribution", c("NET_MAXON_NEUTRON_GROUP_DISTRIBUTION_BASE")), ("Nối thông số của vật này với vật kia", "XPresso", "c4d-xpresso-tag"), ("Lặp một việc trên nhiều vật, làm một lần", "Script Manager", c("5896")), ("Rải theo độ dốc, độ cao, bề mặt", "Scatter Object", "c4d-scatter-object")],
+ ["Mạch đúng mà không thấy gì? Hình chưa đi qua Geometry Op tới Scene.", "Chọn mặt bằng luật, đừng bằng số thứ tự.", "Mỗi capsule giao đi chỉ nên có 3 đến 6 thông số, có Min và Max."],
+ "L5.7 L5.11", "c4d-xpresso-tag c4d-scatter-object c4d-volume-builder", "cong-cu-khong-chay", "", [c("Introduction_Scene_Nodes"), c("80721")])
 
 topic("mograph", "chuyen-dong", "Boxes", "MoGraph", "Nhân bản, rải và làm vỡ, rồi điều khiển tất cả một lượt",
  ["MoGraph gồm ba phần. Một công cụ tạo nhiều bản sao. Effector nói bản sao **thay đổi thế nào**. Field nói thay đổi đó xảy ra **ở đâu**.", "Tách ba phần ra rồi nghĩ lần lượt thì cảnh nghìn vật cũng chỉ còn vài thông số."],
@@ -144,7 +149,7 @@ MORE_RENDER = {
  "mau": "rs-color-management-ocio-aces rs-photographic-exposure oc-post-processing",
  "aov": "rs-custom-aovs oc-shadow-catcher-material", "toi-uu": "rs-redshift-live rs-sprite-node"}
 # Bài của chặng 5, mỗi bài gắn vào chủ đề gần nhất.
-LESSONS5 = {"mo-phong": "L5.1 L5.2 L5.3 L5.5", "mograph": "L5.3 L5.4 L5.7", "spline": "L5.4", "polygon": "L5.6 L5.8 NV1", "canh": "L5.9 L5.10", "hoat-hinh": "L5.11 L5.12 CD1 NV6 NV7", "vat-lieu": "L5.13 L5.14", "may-anh": "L5.14", "nhan-vat": "NV2 NV3 NV4 NV5 NV6 NV7 DA4"}
+LESSONS5 = {"mo-phong": "L5.1 L5.2 L5.3 L5.5", "mograph": "L5.3 L5.4 L5.7 MG1", "spline": "L5.4", "polygon": "L5.6 L5.8 NV1 SN4", "canh": "L5.9 L5.10", "hoat-hinh": "L5.11 L5.12 CD1 NV6 NV7", "vat-lieu": "L5.13 L5.14", "may-anh": "L5.14", "nhan-vat": "NV2 NV3 NV4 NV5 NV6 NV7 DA4", "effector-field": "MG1", "procedural": "SN1 SN2 SN3 SN4 SN5 PY1 DA5"}
 for k, v in LESSONS5.items(): next(t for t in T if t["id"] == k)["lessons"] += v.split()
 for k, v in [*MORE.items(), *MORE_RENDER.items()]: t = next(t for t in T if t["id"] == k); t["tools"] += [x for x in v.split() if x not in t["tools"]]
 for t in T:

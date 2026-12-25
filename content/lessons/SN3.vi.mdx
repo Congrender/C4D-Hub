@@ -1,0 +1,85 @@
+---
+title: "Distribution và lặp: rải vật bằng node"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["SN2"]
+---
+
+## Mục tiêu
+
+Tạo nhiều bản sao bằng node, và tự viết luật xếp: bậc thang, hàng ghế, vòng xoắn.
+
+## Xem
+
+Vòng lặp đưa ra 0, 1, 2, 3… Nhân con số đó với chiều cao, độ dài hoặc góc xoay để thành cầu thang.
+
+<LoopNodeSandbox />
+
+## Hiểu
+
+**Có hai cách, chọn cách nào tùy câu hỏi**
+
+| | Distribution | Vòng lặp |
+| --- | --- | --- |
+| Câu hỏi | Rải vật theo kiểu có sẵn | Mỗi bản sao tính một kiểu riêng |
+| Node | Linear, Grid, Radial, Surface Blue Noise | **Range**, rồi các node toán |
+| Giống với | Các Mode của Cloner | Câu lệnh `for` trong lập trình |
+
+**Range đưa ra từng số một.** Đặt từ 0 tới 8 thì ra 0 đến 7, **không có số 8**. Mỗi số chạy qua toàn bộ các node phía sau một lần. Tám số, tám khối.
+
+**Công thức chung: số thứ tự nhân với bước nhảy.**
+
+- Nhân với chiều cao: đi lên.
+- Nhân với mặt bậc: đi tới.
+- Nhân với góc: xoắn.
+- Nhân với một số nhỏ hơn 1 rồi trừ khỏi 1: nhỏ dần.
+
+**Loop Carried Value** dùng khi lượt sau cần kết quả của lượt trước. Ví dụ xếp sách dày mỏng khác nhau sát vào nhau: vị trí cuốn sau bằng vị trí cuốn trước cộng bề dày cuốn trước.
+
+**Không muốn rời MoGraph?** Từ bản 2026.1, Cloner có chế độ **Advanced**, nhận **Nodes Distribution** do bạn viết. Bạn tính cách xếp bằng node, còn Effector và Field vẫn dùng như thường.
+
+## Làm thử
+
+**Rải trên mặt cong**
+
+1. Trong Node Editor, thêm **Sphere** và **Surface Blue Noise**. Nối cầu vào Distribution.
+2. Thêm **Cloner** của nhóm node và một **Cone** nhỏ. Nối Distribution và Cone vào Cloner, rồi ra Scene. Các nón mọc quanh quả cầu.
+
+**Cầu thang tự tính**
+
+3. Tạo mạch mới. Thêm **Cube** dạng Op, cỡ 28 × 4 × 120 cm.
+4. Thêm **Range**, kết thúc ở 12.
+5. Thêm hai node toán nhân: một nhân 28 cho hướng tới, một nhân 17 cho độ cao.
+6. Ghép hai kết quả thành một vị trí rồi đưa vào Position của Cube. Mười hai bậc hiện ra.
+7. So với node **Stairs** có sẵn. Bấm chuột phải lên nó, chọn **Edit Asset as Group** để xem bên trong làm thế nào.
+
+<Callout type="tip" title="Chỉ thấy một khối">
+Thường là mọi bản sao đang chồng lên nhau vì chưa nhân số thứ tự vào vị trí. Kéo thử số bậc: khối không đổi mà máy chậm đi là đúng bệnh này.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Range từ 0 tới 5 cho ra bao nhiêu lượt?
+<Option id="a">5</Option>
+<Option id="b">6</Option>
+<Option id="c">4</Option>
+</Question>
+<Question kind="choice" answer="b">
+Xếp sách có bề dày khác nhau, sát nhau. Cần gì?
+<Option id="a">Distribution kiểu Linear</Option>
+<Option id="b">Loop Carried Value, vì cuốn sau phụ thuộc cuốn trước</Option>
+<Option id="c">Random Selection</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn viết cách xếp riêng mà vẫn dùng Effector của MoGraph?
+<Option id="a">Không làm được</Option>
+<Option id="b">Phải viết bằng Python</Option>
+<Option id="c">Dùng Cloner ở chế độ Advanced với Nodes Distribution</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

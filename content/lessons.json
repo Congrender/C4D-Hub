@@ -334,7 +334,20 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/58455.html",
+    "title": "Fields"
+   },
+   {
+    "path": "c4d:html/FLPROXIMITY.html",
+    "title": "Freeze"
+   },
+   {
+    "path": "c4d:html/TVERTEXMAP.html",
+    "title": "Vertex Map Tag"
+   }
+  ]
  },
  {
   "id": "L5.4",
@@ -779,7 +792,28 @@
   },
   "minutes": 20,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/Introduction_Scene_Nodes.html",
+    "title": "Introduction to the Scene Nodes"
+   },
+   {
+    "path": "c4d:html/60627.html",
+    "title": "The Assets concept"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_ASSET_GEO_GREEBLE.html",
+    "title": "Greeble"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_ASSET_GEO_FACINGSELECTION2.html",
+    "title": "Select  Facing"
+   },
+   {
+    "path": "c4d:html/79839.html",
+    "title": "The Asset Browser"
+   }
+  ]
  },
  {
   "id": "SN2",
@@ -790,7 +824,24 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/Introduction_Scene_Nodes.html",
+    "title": "Introduction to the Scene Nodes"
+   },
+   {
+    "path": "c4d:html/60626.html",
+    "title": "The Node Editor"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_OP_GEOMETRY.html",
+    "title": "Geometry Op"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_GEOMETRY_SPLINE_SPLINECHAMFER.html",
+    "title": "Spline chamfer"
+   }
+  ]
  },
  {
   "id": "SN3",
@@ -801,7 +852,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/73743.html",
+    "title": "Distribution"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_NODE_RANGE.html",
+    "title": "Range"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NODE_LOOPCARRIEDVALUE.html",
+    "title": "Loop Carried Value"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_ASSET_OP_CLONER.html",
+    "title": "Cloner"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_GROUP_DISTRIBUTION_BASE.html",
+    "title": "Nodes Distribution"
+   }
+  ]
  },
  {
   "id": "SN4",
@@ -812,7 +884,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/80721.html",
+    "title": "Asset Construction"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_MODELING_MODIFIER_BASE.html",
+    "title": "Nodes Modifier"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_ASSET_GEO_FACINGSELECTION2.html",
+    "title": "Select  Facing"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_ASSET_GEO_NEWLYCREATED.html",
+    "title": "Newly Created"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_MODELING_INSET.html",
+    "title": "Inset"
+   }
+  ]
  },
  {
   "id": "SN5",
@@ -823,7 +916,20 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/80721.html",
+    "title": "Asset Construction"
+   },
+   {
+    "path": "c4d:html/60627.html",
+    "title": "The Assets concept"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_GROUP_GENERATORWITHMATRIX_BASE.html",
+    "title": "Nodes Mesh"
+   }
+  ]
  },
  {
   "id": "PY1",
@@ -834,7 +940,24 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/5896.html",
+    "title": "Script Manager"
+   },
+   {
+    "path": "c4d:html/44918.html",
+    "title": "Script Log"
+   },
+   {
+    "path": "c4d:html/TPYTHON.html",
+    "title": "Python Tag"
+   },
+   {
+    "path": "c4d:html/OPYTHON.html",
+    "title": "Python Generator"
+   }
+  ]
  },
  {
   "id": "L5.1",
@@ -1785,7 +1908,20 @@
   "tags": [
    "project"
   ],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/80721.html",
+    "title": "Asset Construction"
+   },
+   {
+    "path": "c4d:html/60627.html",
+    "title": "The Assets concept"
+   },
+   {
+    "path": "c4d:html/NET_MAXON_NEUTRON_ASSET_OP_STAIRS.html",
+    "title": "Stairs"
+   }
+  ]
  },
  {
   "id": "DA6",

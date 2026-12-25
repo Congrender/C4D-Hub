@@ -1,0 +1,80 @@
+---
+title: "Chọn mặt và sửa lưới bằng node"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["SN2"]
+---
+
+## Mục tiêu
+
+Dựng một mặt tiền nhà từ một khối hộp, đổi số tầng mà cửa sổ tự mọc theo.
+
+## Xem
+
+Chọn mặt theo luật, thu nhỏ, rồi thụt vào hoặc nhô ra. Sau cùng kéo số tầng.
+
+<FaceNodeSandbox />
+
+## Hiểu
+
+**Dựng tay thì nhớ mặt số mấy. Dựng bằng node thì nhớ luật.** “Mọi mặt hướng ngang” vẫn đúng khi tòa nhà cao gấp đôi. “Mặt 12, 13, 14” thì không.
+
+| Node chọn | Luật |
+| --- | --- |
+| **Select Facing** | Theo hướng của mặt, có dung sai |
+| **Select Bounding Box** | Theo vị trí, tính bằng phần trăm khung bao |
+| **Modulo** | Cứ mấy mặt lấy một |
+| **Random Selection** | Ngẫu nhiên, chỉnh **Chance** |
+| **Newly Created** | Chỉ những mặt vừa được bước trước tạo ra |
+| **Select** với Selection String | Theo số thứ tự, dùng khi lưới không đổi |
+
+**Một bước dựng gồm hai node.** Node chọn trả ra vùng chọn, node sửa nhận nó ở cổng **Selection**. Bỏ trống cổng này thì sửa tất cả.
+
+**Chọn lại sau khi sửa.** Inset xong có thêm mặt mới, số thứ tự cũ không còn đáng tin. **Newly Created** giúp bắt đúng phần vừa sinh ra để làm bước tiếp theo.
+
+**Mạch kiểu này nên nằm trong Nodes Modifier.** Nó là một hộp rỗng, đặt làm con của vật, đọc hình từ vật cha và trả lại hình đã sửa. Nhờ vậy một mạch dùng được cho mọi vật.
+
+## Làm thử
+
+1. Tạo **Cube** 1000 × 1800 × 800 cm, phân đoạn 5 × 6 × 4.
+2. Trong Asset Browser, vào **Nodes › Asset Construction**, kéo **Nodes Modifier** vào trong Cube. Nhấn đúp biểu tượng để mở.
+3. Thêm **Select Facing**, chọn các hướng ngang. Có thể dùng hướng lên rồi đảo lại bằng **Invert Selection**.
+4. Thêm **Inset**. Nối hình đi qua, nối vùng chọn vào Selection. Đặt khoảng thụt 30 cm, tắt giữ nhóm để mỗi mặt tách riêng.
+5. Thêm **Extrude**, giá trị âm 20 cm, cùng vùng chọn. Cửa sổ thụt vào.
+6. Lưu vùng này bằng **Save Selection** để gán vật liệu kính.
+7. Nối ra cổng Geometry bên phải. Đổi phân đoạn dọc của Cube từ 6 thành 14.
+
+<Callout type="tip" title="Tìm node nào làm hỏng">
+Bấm chuột phải lên từng node và chọn **Geometry output**. Kết quả ngay sau node đó hiện ra ở khung nhìn. Đi dần từ trái sang phải là thấy chỗ sai.
+</Callout>
+
+<Callout type="note" title="Xem số thứ tự">
+Bật **Polygon Indices** hoặc **Point Indices** trong phần hiển thị của khung nhìn khi cần gõ số bằng tay.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Vì sao nên chọn bằng Select Facing thay vì gõ số mặt?
+<Option id="a">Vì chạy nhanh hơn</Option>
+<Option id="b">Vì đổi số phân đoạn thì luật vẫn đúng</Option>
+<Option id="c">Vì số mặt luôn bắt đầu từ 1</Option>
+</Question>
+<Question kind="choice" answer="c">
+Sau Inset, muốn chỉ sửa những mặt vừa sinh ra?
+<Option id="a">Modulo</Option>
+<Option id="b">Select Bounding Box</Option>
+<Option id="c">Newly Created</Option>
+</Question>
+<Question kind="choice" answer="a">
+Mạch dài cho ra hình sai. Cách tìm nhanh nhất?
+<Option id="a">Dùng Geometry output trên từng node, từ trái sang</Option>
+<Option id="b">Xóa hết làm lại</Option>
+<Option id="c">Render thử từng lần</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

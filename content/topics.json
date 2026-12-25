@@ -252,7 +252,8 @@
     "L4.2",
     "L5.6",
     "L5.8",
-    "NV1"
+    "NV1",
+    "SN4"
    ],
    "tools": [
     "c4d-polygon-pen",
@@ -479,6 +480,89 @@
    ]
   },
   {
+   "id": "procedural",
+   "group": "dung-hinh",
+   "icon": "Network",
+   "name": "Procedural và Scene Nodes",
+   "sub": "Dựng bằng luật để đổi ý lúc nào cũng được",
+   "idea": [
+    "Dựng tay là làm ra một kết quả. Dựng procedural là viết ra **luật** tạo kết quả. Đổi một con số, mọi bước sau tự tính lại.",
+    "Không cần học hết một lượt. Dùng capsule có sẵn trước, mở mạch của người khác ra xem, rồi mới tự nối."
+   ],
+   "pick": [
+    {
+     "when": "Thêm chi tiết, chọn mặt mà không Make Editable",
+     "use": "Capsule trong Asset Browser",
+     "to": "doc:c4d:html/60627.html"
+    },
+    {
+     "when": "Tự tạo hình có thông số riêng",
+     "use": "Nodes Mesh",
+     "to": "doc:c4d:html/NET_MAXON_NEUTRON_GROUP_GENERATORWITHMATRIX_BASE.html"
+    },
+    {
+     "when": "Một chuỗi bước dựng dùng cho nhiều vật",
+     "use": "Nodes Modifier",
+     "to": "doc:c4d:html/NET_MAXON_NEUTRON_MODELING_MODIFIER_BASE.html"
+    },
+    {
+     "when": "Cách xếp riêng cho Cloner",
+     "use": "Nodes Distribution",
+     "to": "doc:c4d:html/NET_MAXON_NEUTRON_GROUP_DISTRIBUTION_BASE.html"
+    },
+    {
+     "when": "Nối thông số của vật này với vật kia",
+     "use": "XPresso",
+     "to": "c4d-xpresso-tag"
+    },
+    {
+     "when": "Lặp một việc trên nhiều vật, làm một lần",
+     "use": "Script Manager",
+     "to": "doc:c4d:html/5896.html"
+    },
+    {
+     "when": "Rải theo độ dốc, độ cao, bề mặt",
+     "use": "Scatter Object",
+     "to": "c4d-scatter-object"
+    }
+   ],
+   "keep": [
+    "Mạch đúng mà không thấy gì? Hình chưa đi qua Geometry Op tới Scene.",
+    "Chọn mặt bằng luật, đừng bằng số thứ tự.",
+    "Mỗi capsule giao đi chỉ nên có 3 đến 6 thông số, có Min và Max."
+   ],
+   "lessons": [
+    "L5.7",
+    "L5.11",
+    "SN1",
+    "SN2",
+    "SN3",
+    "SN4",
+    "SN5",
+    "PY1",
+    "DA5"
+   ],
+   "tools": [
+    "c4d-xpresso-tag",
+    "c4d-scatter-object",
+    "c4d-volume-builder"
+   ],
+   "fix": [
+    "cong-cu-khong-chay"
+   ],
+   "terms": [],
+   "docs": [
+    [
+     "c4d:html/Introduction_Scene_Nodes.html",
+     "Introduction to the Scene Nodes"
+    ],
+    [
+     "c4d:html/80721.html",
+     "Asset Construction"
+    ]
+   ]
+  },
+  {
    "id": "mograph",
    "group": "chuyen-dong",
    "icon": "Boxes",
@@ -531,7 +615,8 @@
     "L4.4",
     "L5.3",
     "L5.4",
-    "L5.7"
+    "L5.7",
+    "MG1"
    ],
    "tools": [
     "c4d-cloner-object",
@@ -639,7 +724,8 @@
    "lessons": [
     "L1.6",
     "L1.7",
-    "L4.4"
+    "L4.4",
+    "MG1"
    ],
    "tools": [
     "c4d-plain",

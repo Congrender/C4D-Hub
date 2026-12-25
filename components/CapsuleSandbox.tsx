@@ -1,0 +1,22 @@
+"use client";
+import { useState } from "react";
+import { ArrowDown, ArrowUp } from "lucide-react";
+import { box, type Side } from "@/lib/iso";
+import { Range } from "./sandbox-ui";
+import { Mini, Pad, rnd, useWon } from "./mini";
+/** Capsule kéo thẳng vào Object Manager: làm con của vật, chạy từ trên xuống. */
+const W = 480, H = 340; type Id = "face" | "inset" | "greeble"; const NAME: Record<Id, [string, string]> = { face: ["Select Facing", "chọn mặt hướng lên"], inset: ["Inset", "thu nhỏ mặt được chọn"], greeble: ["Greeble", "mọc chi tiết ngẫu nhiên"] };
+export default function CapsuleSandbox() {
+  const [order, setOrder] = useState<Id[]>(["greeble", "inset", "face"]), [on, setOn] = useState<Record<Id, boolean>>({ face: false, inset: false, greeble: false }), [child, setChild] = useState(false), [seed, setSeed] = useState(3);
+  const list = order.filter((k) => on[k]), pos = (k: Id) => list.indexOf(k), only = (k: Id, s: Side) => pos("face") < 0 || pos("face") > pos(k) || s === "top";
+  const [won, clear] = useWon([child && on.greeble && !on.face, child && on.greeble && on.face && pos("face") < pos("greeble"), child && list.length === 3 && pos("face") < pos("inset") && pos("inset") < pos("greeble")]);
+  const R = (s: Side, i: number, j: number) => rnd(seed * 977 + (s === "top" ? 1 : s === "left" ? 2 : 3) * 131 + i * 17 + j * 7 + 5);
+  const draw = (g: CanvasRenderingContext2D) => { box(g, [5, 4, 5], 31, 240, 158, (s, i, j) => { const r = R(s, i, j); r(); const a = r(), b = r(); if (!child) return { h: 0, inset: 0 }; const ins = on.inset && only("inset", s) ? 0.35 : 0, gr = on.greeble && only("greeble", s); return { h: gr ? (a > 0.25 ? 0.12 + b * 0.75 : 0) : 0, inset: gr ? Math.max(ins, a > 0.25 ? 0.14 + a * 0.2 : 0) : ins, sel: on.face && s === "top" && pos("face") === list.length - 1 }; }); };
+  const swap = (i: number, d: number) => setOrder((o) => { const a = [...o]; [a[i], a[i + d]] = [a[i + d], a[i]]; return a; });
+  return <Mini view={<Pad w={W} h={H} label="Khối hộp thay đổi theo các capsule" draw={draw} deps={[order, on, child, seed]} />}
+    side={<><div><p className="!m-0 text-sm font-semibold">Object Manager</p><div className="mt-1.5 rounded-md border border-line p-2 text-[14px]"><p className="!m-0 font-semibold">Cube</p><div className={child ? "ml-4 border-l border-line pl-3" : "mt-1 border-t border-dashed border-line pt-1"}>{order.map((k, i) => <div key={k} className="flex items-center gap-2 py-0.5"><label className="flex min-h-9 min-w-0 flex-1 items-center gap-2"><input type="checkbox" checked={on[k]} onChange={(e) => setOn({ ...on, [k]: e.target.checked })} className="size-4 accent-[var(--accent)]" /><span>{NAME[k][0]}<span className="block text-[12px] text-muted">{NAME[k][1]}</span></span></label><button type="button" aria-label={`Đưa ${NAME[k][0]} lên`} disabled={i === 0} onClick={() => swap(i, -1)} className="grid size-9 place-items-center rounded-md border border-line disabled:opacity-30"><ArrowUp size={15} aria-hidden /></button><button type="button" aria-label={`Đưa ${NAME[k][0]} xuống`} disabled={i === 2} onClick={() => swap(i, 1)} className="grid size-9 place-items-center rounded-md border border-line disabled:opacity-30"><ArrowDown size={15} aria-hidden /></button></div>)}</div></div></div>
+      <button type="button" aria-pressed={child} onClick={() => setChild(!child)} className={`min-h-10 rounded-md border px-3 text-sm ${child ? "border-accent bg-accent-soft font-semibold" : "border-line hover:border-accent"}`}>{child ? "Đang là con của Cube" : "Đưa vào làm con của Cube"}</button><Range id="cp-s" label="Seed của Greeble" value={seed} min={1} max={20} onChange={setSeed} /></>}
+    status={!child ? "Capsule nằm ngang hàng với Cube nên không tác động vào nó." : !list.length ? "Đã nằm đúng chỗ. Bật thử một capsule." : on.face && on.greeble && pos("face") > pos("greeble") ? "Greeble chạy trước khi có vùng chọn, nên nó phủ khắp khối." : on.face && on.greeble ? "Chọn trước, làm sau: chi tiết chỉ mọc ở mặt trên." : "Chưa có vùng chọn thì capsule tác động lên cả khối."}
+    tasks={[{ t: "Cho Greeble phủ cả khối", done: won[0] }, { t: "Greeble chỉ mọc ở mặt trên", done: won[1] }, { t: "Mặt trên: thu nhỏ trước, rồi mới mọc chi tiết", done: won[2] }]}
+    onReset={() => { setOrder(["greeble", "inset", "face"]); setOn({ face: false, inset: false, greeble: false }); setChild(false); setSeed(3); clear(); }} foot="Tên capsule giống trong Asset Browser. Khối được vẽ đơn giản hơn thật." />;
+}

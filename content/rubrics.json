@@ -299,5 +299,48 @@
     "Chỉ xoay một khớp. Cho khuỷu, cẳng tay và cổ tay cùng tham gia, cổ tay đi sau."
    ]
   ]
+ },
+ "DA5": {
+  "c": [
+   {
+    "t": "Người lạ dùng được",
+    "d": "Một người chưa từng thấy công cụ tự làm được kệ và cầu thang trong năm phút.",
+    "must": true
+   },
+   {
+    "t": "Kéo hết cỡ không hỏng",
+    "d": "Mọi thông số ở Min và Max đều ra hình hợp lý.",
+    "must": true
+   },
+   {
+    "t": "Mở được trên máy khác",
+    "d": "Gửi cả cơ sở dữ liệu asset, bên kia mở không báo thiếu.",
+    "must": true
+   },
+   {
+    "t": "Tự tính phần khó",
+    "d": "Người dùng nhập chiều cao tầng nhà, công cụ tự ra số bậc.",
+    "must": false
+   },
+   {
+    "t": "Mạch đọc được",
+    "d": "Có ghi chú và nhóm màu cho từng đoạn trong Node Editor.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Quá nhiều thông số",
+    "Bỏ mọi thứ người thử không đụng tới. Giữ tối đa sáu."
+   ],
+   [
+    "Các tấm ván trùng mặt, render bị loang",
+    "Tính vị trí trừ đi độ dày, đừng cho hai mặt nằm cùng chỗ."
+   ],
+   [
+    "Đổi số tầng thì sai vật liệu",
+    "Vùng chọn gõ bằng số thứ tự. Chuyển sang chọn theo luật."
+   ]
+  ]
  }
 }

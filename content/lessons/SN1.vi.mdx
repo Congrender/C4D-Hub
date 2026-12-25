@@ -1,0 +1,78 @@
+---
+title: "Dùng Capsule, chưa cần nối node"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.6"]
+---
+
+## Mục tiêu
+
+Lấy công cụ dựng sẵn bằng node ra dùng như một deformer bình thường. Chưa phải nối một sợi dây nào.
+
+## Xem
+
+Ba capsule chưa hoạt động vì nằm sai chỗ. Đưa chúng vào trong Cube, bật lên và thử đổi thứ tự.
+
+<CapsuleSandbox />
+
+## Hiểu
+
+**Capsule là một mạch node được đóng hộp.** Bên trong có thể rất nhiều node. Bên ngoài chỉ là một vật trong Object Manager, có thông số ở Attribute Manager như mọi vật khác.
+
+**Màu biểu tượng cho biết cách dùng**
+
+| Màu | Là gì | Đặt ở đâu |
+| --- | --- | --- |
+| **Xanh dương** | Tạo hình hoặc spline | Đứng một mình, có khi nhận vật con |
+| **Cam** | Sửa hình: Inset, Bevel, Greeble, Thicken | Làm con của vật cần sửa |
+| **Tím** | Chọn điểm, cạnh, mặt | Làm con của vật, nằm **trước** capsule cần giới hạn |
+| **Xanh lá** | Chỉ xử lý spline bên trong mạch | Không kéo ra Object Manager được |
+
+**Chạy từ trên xuống như deformer.** Chọn trước, sửa sau. Để ngược thì capsule sửa sẽ tác động lên cả vật.
+
+**Vì sao nên dùng thay cho Make Editable?** Khối gốc vẫn còn nguyên thông số. Đổi số phân đoạn, đổi chiều cao, mọi bước phía sau tự tính lại.
+
+## Làm thử
+
+1. Tạo **Cube**, đặt số phân đoạn mỗi chiều là 5.
+2. Mở **Asset Browser**, vào mục **Nodes**. Tìm **Greeble** bằng ô tìm kiếm.
+3. Kéo Greeble thẳng vào Object Manager, thả vào **trong** Cube. Bề mặt mọc chi tiết.
+4. Tìm **Select Facing**, thả vào trong Cube, nằm **trên** Greeble. Chọn hướng lên.
+5. Đổi thứ tự hai dòng và quan sát.
+6. Thử thêm trên **Plane**: **Thicken** cho bề dày, **Random Selection** rồi **Extrude** cho thành phố tí hon.
+7. Quay lại Cube, đổi số phân đoạn thành 8. Mọi thứ cập nhật theo.
+
+<Callout type="tip" title="Vài capsule nên biết">
+**Brick Wall** xây tường gạch, **Stairs** dựng cầu thang, **Ivy Generator** cho dây leo bò trên vật, **Quad Remesh** làm lại lưới.
+</Callout>
+
+<Callout type="note" title="Lần đầu dùng phải tải về">
+Biểu tượng có dấu đám mây nghĩa là asset chưa nằm trong máy. Máy không có mạng thì tải sẵn trước.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Kéo Greeble vào cảnh mà Cube không đổi. Lý do hay gặp nhất?
+<Option id="a">Greeble đang nằm ngoài Cube</Option>
+<Option id="b">Cube chưa có vật liệu</Option>
+<Option id="c">Phải mở Node Editor trước</Option>
+</Question>
+<Question kind="choice" answer="b">
+Muốn Greeble chỉ có ở mặt trên thì đặt Select Facing ở đâu?
+<Option id="a">Dưới Greeble</Option>
+<Option id="b">Trên Greeble, cùng nằm trong Cube</Option>
+<Option id="c">Ngoài cùng của cây</Option>
+</Question>
+<Question kind="choice" answer="c">
+Biểu tượng màu tím là loại gì?
+<Option id="a">Tạo hình mới</Option>
+<Option id="b">Sửa hình</Option>
+<Option id="c">Chọn điểm, cạnh hoặc mặt</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
