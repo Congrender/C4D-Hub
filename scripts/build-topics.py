@@ -138,6 +138,9 @@ MORE_RENDER = {
  "may-anh": "rs-photographic-exposure oc-motion-blur oc-post-processing",
  "mau": "rs-color-management-ocio-aces rs-photographic-exposure oc-post-processing",
  "aov": "rs-custom-aovs oc-shadow-catcher-material", "toi-uu": "rs-redshift-live rs-sprite-node"}
+# Bài của chặng 5, mỗi bài gắn vào chủ đề gần nhất.
+LESSONS5 = {"mo-phong": "L5.1 L5.2 L5.3 L5.5", "mograph": "L5.3 L5.4", "spline": "L5.4"}
+for k, v in LESSONS5.items(): next(t for t in T if t["id"] == k)["lessons"] += v.split()
 for k, v in [*MORE.items(), *MORE_RENDER.items()]: t = next(t for t in T if t["id"] == k); t["tools"] += [x for x in v.split() if x not in t["tools"]]
 for t in T:
     for l in t["lessons"]: assert l in L, (t["id"], l)

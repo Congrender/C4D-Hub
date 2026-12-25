@@ -1,0 +1,84 @@
+---
+title: "Đường mọc và vệt sáng: MoSpline, Tracer"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.3", "L1.6"]
+---
+
+## Mục tiêu
+
+Cho một đường mọc dần ra như dây leo hoặc nét bút, và cho vật đang bay để lại vệt sáng tự biến mất.
+
+## Xem
+
+Ở **MoSpline**, kéo End, rồi thử Offset. Sau đó chuyển sang **Tracer**, đổi Limit và Sample Step.
+
+<GrowSandbox />
+
+## Hiểu
+
+Cả hai đều tạo ra spline, nhưng từ hai hướng ngược nhau.
+
+| | MoSpline | Tracer |
+| --- | --- | --- |
+| Đường có từ đâu | Bạn vẽ trước | Sinh ra khi vật chạy |
+| Điều khiển bằng | Start, End, Offset | Chuyển động của vật |
+| Hợp với | Chữ viết tay, dây leo, đường bản đồ | Vệt sáng, đuôi sao chổi, đường bay |
+| Tua ngược được không | Được, xem khung nào cũng đúng | Phải chạy từ đầu, hoặc cache |
+
+**Ba con số của MoSpline.** **End** từ 0 lên 100% là đường mọc ra. **Start** đuổi theo End là đường mọc rồi biến mất. **Offset** đẩy một đoạn có độ dài cố định chạy dọc đường, như đèn chạy.
+
+**Sample Step của Tracer** là mấy khung hình mới ghi một điểm. Để 1 thì bám sát nhất. Để cao hơn thì nhẹ hơn nhưng chỗ cua bị gãy, trừ khi đổi kiểu spline sang **B-Spline**.
+
+<Callout type="note" title="Spline tự nó không render ra khối">
+Đặt MoSpline hoặc Tracer vào trong **Sweep** cùng một **Circle** nhỏ. Circle nằm trên, đường nằm dưới.
+</Callout>
+
+## Làm thử
+
+**Chữ viết tay**
+
+1. Vẽ nét chữ bằng **Spline Pen**, mỗi nét một spline liền.
+2. Tạo **MoSpline** trong menu MoGraph. Đặt **Mode** là **Spline**, mở tab **Spline** và kéo nét chữ vào ô **Source Spline**.
+3. Đổi **Generation Mode** sang **Even** và tăng số điểm. Kiểu này cho điểm cách đều nên nét chạy đều tay.
+4. Đưa MoSpline vào **Sweep** cùng Circle bán kính 1 cm.
+5. Đặt key cho **End**: 0% ở khung 0, 100% ở khung 60.
+6. Chữ có nhiều nét rời thì xem **Grow Mode**. **Complete Spline** viết xong nét này mới tới nét kia. **Separate Segments** thì mọi nét cùng mọc.
+
+**Đuôi sáng**
+
+7. Tạo một **Sphere** nhỏ, cho chạy bằng tag **Align to Spline** hoặc bằng keyframe.
+8. Tạo **Tracer**, kéo Sphere vào **Trace Link**. Tắt **Trace Vertices** để chỉ có một vệt từ tâm, không phải mỗi điểm một vệt.
+9. Đặt **Limit** là **From End** và **Amount** khoảng 20 khung.
+10. Đưa Tracer vào Sweep, gán vật liệu phát sáng.
+
+<Callout type="warning" title="Render ra vệt cụt hoặc thiếu">
+Tracer cần chạy qua các khung trước mới biết đường. Render ảnh tĩnh ở giữa phim dễ sai. Gắn **MoGraph Cache** và bake trước khi render.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Muốn một đoạn sáng dài cố định chạy dọc theo đường, đặt key cho gì?
+<Option id="a">End</Option>
+<Option id="b">Width</Option>
+<Option id="c">Offset</Option>
+</Question>
+<Question kind="choice" answer="a">
+Tracer trên quả cầu cho ra hàng trăm vệt dính vào nhau. Vì sao?
+<Option id="a">Trace Vertices đang bật, mỗi điểm của quả cầu là một vệt</Option>
+<Option id="b">Sample Step bằng 1</Option>
+<Option id="c">Limit là From End</Option>
+</Question>
+<Question kind="choice" answer="b">
+MoSpline đã mọc mà render không thấy gì. Thiếu gì?
+<Option id="a">Thiếu Effector</Option>
+<Option id="b">Chưa đặt trong Sweep để có bề dày</Option>
+<Option id="c">Chưa cache</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

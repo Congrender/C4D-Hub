@@ -32,7 +32,9 @@ export function parseFile(raw: string): Note[] {
   if (d?.app !== APP.store || !Array.isArray(d.notes)) throw new Error("format");
   return d.notes.flatMap((n: Record<string, unknown>) => (KINDS.some((k) => k.id === n?.kind) && str(n.id, 40) && str(n.at, 40) ? [{ id: str(n.id, 40), at: str(n.at, 40), kind: n.kind as Kind, text: str(n.text, 5000), path: str(n.path, 300), title: str(n.title, 300), part: str(n.part, 200) || undefined, soft: str(n.soft, 200) || undefined, engine: str(n.engine, 20), build: str(n.build, 40), sent: n.sent === "github" || n.sent === "file" ? n.sent : undefined }] : []));
 }
-export const asText = (n: Note) => [`Loại: ${kindOf(n.kind).label}`, `Trang: ${n.title} (${n.path})`, n.part && `Phần: ${n.part}`, n.soft && `Phần mềm: ${n.soft}`, `Renderer: ${n.engine} · Bản app: ${n.build} · Ngày: ${n.at.slice(0, 10)}`, "", n.text || "(không ghi thêm)"].filter((x) => x !== undefined).join("\n");
+/** Ngày theo giờ máy người gửi, không theo giờ quốc tế. */
+export const localDay = (iso: string) => { const d = new Date(iso); return Number.isNaN(+d) ? iso.slice(0, 10) : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+export const asText = (n: Note) => [`Loại: ${kindOf(n.kind).label}`, `Trang: ${n.title} (${n.path})`, n.part && `Phần: ${n.part}`, n.soft && `Phần mềm: ${n.soft}`, `Renderer: ${n.engine} · Bản app: ${n.build} · Ngày: ${localDay(n.at)}`, "", n.text || "(không ghi thêm)"].filter((x) => x !== undefined).join("\n");
 const mark = (id: string) => `<!-- ${APP.store}-note:${id} -->`;
 /** Link mở phiếu GitHub điền sẵn. Quá dài thì trả body để chép vào bộ nhớ tạm. */
 export function issueUrl(n: Note): { url: string; paste?: string } {

@@ -1,0 +1,91 @@
+---
+title: "Rigid Body: vật rơi, va và xếp chồng"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.6"]
+---
+
+## Mục tiêu
+
+Thả một đống vật cho chúng tự rơi, va vào nhau và nằm yên. Biết sửa hai lỗi hay gặp nhất: vật nằm lơ lửng trên không khí, và vật xuyên qua nhau.
+
+## Xem
+
+Bấm **Phát** với cái bát ở chế độ Convex Hulls, Accuracy 0, rồi đổi sang Triangle Mesh. Sau đó thử cảnh **Bắn bi vào vách** với Substeps khác nhau.
+
+<RigidSandbox />
+
+## Hiểu
+
+**Bạn không đặt keyframe, bạn đặt luật.** Rigid Body là vật cứng, không móp. Khi có tag này, Cinema 4D lo phần rơi, va và lăn. Việc của bạn là nói vật nào rơi, vật nào làm vật cản.
+
+| Tag | Dùng cho | Hành vi |
+| --- | --- | --- |
+| **Rigid Body** | Hộp, bi, mảnh vỡ | Rơi, va, bị đẩy |
+| **Collider** | Sàn, tường, bát | Đứng yên hoặc theo key, chỉ chặn vật khác |
+
+**Máy không va chạm bằng hình bạn thấy.** Nó dùng một hình đơn giản hơn, gọi là **Collision Shape**. Hình càng đơn giản thì càng nhanh, nhưng càng sai:
+
+| Collision Shape | Tốc độ | Hợp với |
+| --- | --- | --- |
+| Box, Sphere | Nhanh nhất | Hộp, bi, vật ở xa |
+| Convex Hulls | Vừa | Đa số vật. **Accuracy** 0 lấp kín mọi hốc, tăng lên thì giữ được hốc |
+| Triangle Mesh | Chậm nhất | Bát, ly, ống, vật có lỗ |
+
+**Substeps chia nhỏ mỗi khung hình.** Vật bay nhanh có thể ở bên này vách tại khung 12 và ở bên kia tại khung 13. Nếu chỉ tính một lần mỗi khung, máy không hề thấy va chạm.
+
+<Callout type="tip" title="Đúng kích thước trước, chỉnh số sau">
+Mô phỏng tính theo kích thước thật. Viên bi to 2 mét sẽ rơi nặng nề, dù bạn chỉnh thông số nào. Dựng đúng cỡ trước khi nghi ngờ mô phỏng.
+</Callout>
+
+## Làm thử
+
+**Đổ bi vào bát**
+
+1. Tạo **Plane** làm sàn. Vẽ nửa mặt cắt của cái bát bằng spline, đưa vào **Lathe** để có bát dày.
+2. Gắn **Collider** cho sàn và bát: chuột phải trong Object Manager, chọn **Simulation Tags › Collider**.
+3. Ở tag Collider của bát, đổi **Collision Shape** sang **Triangle Mesh**.
+4. Tạo **Sphere** bán kính 3 cm, đưa vào **Cloner** kiểu Grid 5 × 5 × 5, đặt phía trên miệng bát. Để các bi cách nhau một chút, vì vật chồng lên nhau lúc đầu sẽ nổ tung.
+5. Ở Cloner, đặt **Instance Mode** là **Instance**. Gắn **Rigid Body** cho Cloner, mỗi bi tự nhận một bản.
+6. Về khung 0 rồi bấm Phát.
+
+**Chỉnh cho giống thật**
+
+7. Ở tab **Collision** của Rigid Body, giữ **Bounciness** thấp, khoảng 0.1 đến 0.3. Tăng quá tay thì cả đống không bao giờ nằm yên.
+8. Bi trượt như trên băng thì tăng **Friction**. Nhớ rằng nếu một trong hai vật có Friction bằng 0 thì cặp đó vẫn trơn.
+9. Vật xuyên nhau thì mở **Project Settings › Simulation** và tăng **Substeps**.
+
+**Chốt kết quả**
+
+10. Ưng ý rồi thì mở tab **Cache** của tag và bấm **Cache Object**. Không cache thì máy khác có thể cho ra kết quả khác, và motion blur của clone không đúng.
+
+<Callout type="warning" title="Muốn vật đứng yên rồi mới đổ?">
+Đặt **Trigger** là **On Collision**. Vật giữ nguyên chỗ tới khi có thứ khác chạm vào. Đây là cách làm domino và tường gạch bị húc đổ.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Bi nằm lơ lửng ngang miệng bát thay vì rơi vào trong. Sửa gì?
+<Option id="a">Tăng Bounciness của bi</Option>
+<Option id="b">Đổi Collision Shape của bát sang Triangle Mesh, hoặc tăng Accuracy</Option>
+<Option id="c">Giảm trọng lực</Option>
+</Question>
+<Question kind="choice" answer="a">
+Viên đạn bay nhanh xuyên qua tấm kính mỏng. Thử gì trước?
+<Option id="a">Tăng Substeps</Option>
+<Option id="b">Tăng Friction</Option>
+<Option id="c">Đổi kính sang Box</Option>
+</Question>
+<Question kind="choice" answer="b">
+Cloner có 200 khối gắn Rigid Body. Cần bao nhiêu tag?
+<Option id="a">200 tag, mỗi khối một tag</Option>
+<Option id="b">Một tag trên Cloner</Option>
+<Option id="c">Không cần tag nào</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

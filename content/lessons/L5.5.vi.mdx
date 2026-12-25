@@ -1,0 +1,94 @@
+---
+title: "Chất lỏng: rót, đổ và tạo mặt nước"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L4.5", "L5.1"]
+---
+
+## Mục tiêu
+
+Rót một dòng nước vào ly, biến các hạt thành mặt nước liền, rồi render. Phân biệt được lỗi do hạt và lỗi do lớp vỏ.
+
+## Xem
+
+Phát với Viscosity 0, rồi kéo lên 8. Sau đó đổi **Hiển thị** sang **Liquid Mesh** và chỉnh Influence Scale.
+
+<LiquidSandbox />
+
+## Hiểu
+
+**Chất lỏng là hạt cộng thêm một lớp vỏ.** Có hai bước tách rời:
+
+1. **Hạt** quyết định nước chảy thế nào. Chậm, cần cache.
+2. **Liquid Mesh** bọc hạt thành bề mặt. Chỉnh sau lúc nào cũng được.
+
+Nhìn sai thì hỏi ngay: chuyển động sai, hay bề mặt sai? Chuyển động sai thì sửa hạt. Bề mặt lổn nhổn thì sửa vỏ, đừng chạy lại mô phỏng.
+
+| Thông số của hạt | Tác dụng |
+| --- | --- |
+| **Default Radius** | Cỡ hạt. Nhỏ thì nét, nhưng số hạt tăng rất nhanh |
+| **Viscosity** | Thấp là nước, cao là mật ong, kem đánh răng |
+| **Surface Tension** | Cao thì co thành giọt |
+
+**Giảm nửa bán kính thì cần khoảng 8 lần số hạt** cho cùng một khối nước. Luôn thử với hạt to trước.
+
+**Ba cách tạo nước**
+
+| Công cụ | Dùng khi |
+| --- | --- |
+| **Liquid Fill Emitter** | Đổ đầy sẵn một thể tích: ly, bể |
+| **Liquid Flow Emitter** | Dòng chảy liên tục: vòi, thác |
+| **Liquify Modifier** | Biến hạt thường thành nước giữa chừng |
+
+## Làm thử
+
+**Ly nước bị rót**
+
+1. Dựng cái ly có bề dày bằng **Lathe**. Dựng to gấp đôi cỡ thật cũng được, để bớt phải dùng hạt quá nhỏ.
+2. Gắn **Collider** cho ly và chọn dạng va chạm theo lưới, giống bài Rigid Body.
+3. Trong menu **Simulate**, tạo **Liquid Flow Emitter**, đặt phía trên miệng ly, hướng xuống.
+4. Để **Default Radius** lớn, bấm Phát. Nước lọt qua thành ly thì tăng **Substeps** trong Project Settings › Simulation, hoặc dựng thành ly dày hơn.
+5. Đúng dáng rồi mới giảm bán kính, mỗi lần một ít.
+
+**Tạo bề mặt**
+
+6. Tạo **Liquid Mesh**. Mặc định nó bọc mọi Particle Group trong cảnh. Cảnh có cả bụi hay tia lửa thì đổi sang **Include** và kéo riêng nhóm nước vào.
+7. Bắt đầu với **Influence Scale** bằng 2 tới 3 lần bán kính hạt, **Surface Offset** bằng 0.5.
+8. Còn thấy từng viên thì tăng Influence Scale. Giọt bắn thành cục to thì giảm.
+9. Trong phần **Export**, bật **Geometry**. Không bật thì khung nhìn có nước mà ảnh render trống.
+
+**Render**
+
+10. Cache Particle Group trước. Gán vật liệu trong suốt cho Liquid Mesh, chỉ số khúc xạ của nước là 1.33.
+11. Tắt hiển thị của Particle Group khi render để hạt không lẫn trong nước.
+
+<Callout type="tip" title="Ly đã đầy sẵn">
+Tạo một khối vừa khít lòng ly, thu nhỏ một chút cho khỏi chạm thành, rồi kéo vào ô **Geometry** của **Liquid Fill Emitter**. Hạt được xếp theo lưới nên không đẩy nhau lúc bắt đầu.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Nước chảy đúng ý nhưng mặt nước trông như một rổ bi. Sửa ở đâu?
+<Option id="a">Tăng Influence Scale của Liquid Mesh</Option>
+<Option id="b">Tăng Viscosity</Option>
+<Option id="c">Chạy lại mô phỏng với Substeps cao</Option>
+</Question>
+<Question kind="choice" answer="b">
+Khung nhìn thấy mặt nước, ảnh render lại trống. Quên gì?
+<Option id="a">Quên Collider</Option>
+<Option id="b">Quên bật Geometry trong phần Export của Liquid Mesh</Option>
+<Option id="c">Quên giảm bán kính hạt</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn làm mật ong thay vì nước, chỉnh gì đầu tiên?
+<Option id="a">Default Radius</Option>
+<Option id="b">Bounciness</Option>
+<Option id="c">Viscosity</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

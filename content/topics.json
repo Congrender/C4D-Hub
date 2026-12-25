@@ -150,7 +150,8 @@
    ],
    "lessons": [
     "L1.3",
-    "L4.1"
+    "L4.1",
+    "L5.4"
    ],
    "tools": [
     "c4d-extrude-object",
@@ -522,7 +523,9 @@
     "L1.6",
     "L1.7",
     "L4.1",
-    "L4.4"
+    "L4.4",
+    "L5.3",
+    "L5.4"
    ],
    "tools": [
     "c4d-cloner-object",
@@ -918,7 +921,11 @@
    ],
    "lessons": [
     "L4.5",
-    "L3.6"
+    "L3.6",
+    "L5.1",
+    "L5.2",
+    "L5.3",
+    "L5.5"
    ],
    "tools": [
     "c4d-particle-emitter",

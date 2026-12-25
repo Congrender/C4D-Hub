@@ -1,0 +1,88 @@
+---
+title: "Vỡ vụn với Voronoi Fracture"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L5.1"]
+---
+
+## Mục tiêu
+
+Làm một bức tường vỡ từ đúng chỗ bị va, mảnh nhỏ ở tâm và mảnh to ở ngoài, rồi cho các mảnh rơi.
+
+## Xem
+
+Bấm vào tấm để chọn điểm va. Thử hai kiểu rải điểm, rồi bấm **Phát** với **Lan ra theo Field**.
+
+<FractureSandbox />
+
+## Hiểu
+
+**Mỗi điểm sinh ra một mảnh.** Bạn không vẽ vết nứt, bạn rải điểm. Mảnh là vùng gần điểm đó hơn mọi điểm khác. Vì vậy điều khiển hình vỡ nghĩa là điều khiển **chỗ đặt điểm**.
+
+| Muốn | Nguồn điểm |
+| --- | --- |
+| Vỡ đều cả khối | Distribution, kiểu Uniform |
+| Dày ở chỗ va | Distribution, kiểu Normal, kéo tâm về điểm va |
+| Vỡ dọc theo một đường nứt | Thả một Spline vào danh sách Sources |
+| Kính vỡ hình mạng nhện | Spline tròn đồng tâm, cộng Random |
+
+**Mảnh vỡ là bản sao MoGraph.** Vì vậy mọi thứ bạn biết ở bài Cloner đều dùng được: Effector dời mảnh, Field quyết định mảnh nào động trước. Muốn rơi thật thì gắn Rigid Body cho Voronoi Fracture.
+
+**Mặt trong khác mặt ngoài.** Tường sơn trắng nhưng ruột là gạch. Voronoi Fracture tạo sẵn vùng chọn cho mặt trong, bạn gán vật liệu riêng vào đó.
+
+<Callout type="note" title="Khối phải kín">
+Vật hở, như Plane hoặc cái cốc chỉ có một lớp, sẽ vỡ sai. Cho nó có bề dày trước, bằng **Thicken** hoặc **Extrude**.
+</Callout>
+
+## Làm thử
+
+**Dựng khối vỡ**
+
+1. Tạo **Cube** 200 × 200 × 20 cm làm tường. Tạo **Voronoi Fracture** trong menu **MoGraph** và kéo Cube vào làm con.
+2. Ở tab **Object**, bật **Colorize Fragments** để dễ nhìn các mảnh.
+3. Mở tab **Sources**, chọn **Point Generator - Distribution**. Đặt **Point Amount** khoảng 40, **Distribution Type** là **Normal**, rồi dời nó tới điểm va.
+4. Thêm một Distribution nữa kiểu **Uniform** với 15 điểm để vùng xa vẫn có vài mảnh to.
+
+**Cho rơi**
+
+5. Gắn **Rigid Body** cho Voronoi Fracture, gắn **Collider** cho sàn.
+6. Đặt **Offset Fragments** khoảng 0.1 cm. Khe nhỏ này giúp các mảnh không đẩy nhau ngay từ khung đầu.
+7. Đặt **Trigger** của Rigid Body là **On Collision**. Tường đứng yên tới khi quả cầu bay tới.
+8. Thêm **Sphere** có Rigid Body, bật **Custom Initial Velocity** để bắn về phía tường.
+
+**Cho ra dáng vật liệu**
+
+9. Ở tab **Detailing**, bật **Enable Detailing** để mặt vỡ gồ ghề. Tắt **Activate in Viewport** nếu khung nhìn chậm, ảnh render vẫn có đủ chi tiết.
+10. Mở tab **Selections**, bật **Inside Faces**. Kéo vật liệu gạch lên Voronoi Fracture và điền tên vùng chọn đó vào ô **Selection** của tag vật liệu.
+11. Cache Rigid Body trước khi render.
+
+<Callout type="tip" title="Không cần vật lý cũng vỡ được">
+Bỏ Rigid Body, thêm **Plain** Effector với Position và Rotation, rồi cho **Linear Field** quét qua. Mảnh bay theo ý bạn, và chạy ngược lại thì thành cảnh ghép lại.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Muốn mảnh nhỏ tập trung ở chỗ viên đạn trúng, làm gì?
+<Option id="a">Tăng Offset Fragments</Option>
+<Option id="b">Dồn nhiều điểm nguồn về chỗ đó</Option>
+<Option id="c">Bật Colorize Fragments</Option>
+</Question>
+<Question kind="choice" answer="a">
+Vừa bấm Phát, tường đã tự nổ tung dù chưa bị va. Thử gì?
+<Option id="a">Đặt Offset Fragments nhỏ và Trigger là On Collision</Option>
+<Option id="b">Tăng Point Amount</Option>
+<Option id="c">Đổi vật liệu mặt trong</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn mặt vỡ có vật liệu gạch, còn mặt ngoài vẫn sơn trắng?
+<Option id="a">Tách từng mảnh ra rồi gán tay</Option>
+<Option id="b">Dùng hai Voronoi Fracture</Option>
+<Option id="c">Bật vùng chọn Inside Faces và giới hạn vật liệu vào đó</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

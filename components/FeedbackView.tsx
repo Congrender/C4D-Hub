@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { Copy, Download, ExternalLink, Pencil, Plus, Send, Trash2, Upload } from "lucide-react";
 import { APP } from "@/lib/app";
 import { useHydrated } from "@/lib/store";
-import { BUILD, KINDS, REPO, asText, askFeedback, issueUrl, kindOf, parseFile, useFeedback, useTickets, type Note, type Ticket } from "@/lib/feedback";
+import { localDay, BUILD, KINDS, REPO, asText, askFeedback, issueUrl, kindOf, parseFile, useFeedback, useTickets, type Note, type Ticket } from "@/lib/feedback";
 import Icon from "./Icon";
 import { PageHead } from "./bits";
-const day = (s: string) => s.slice(0, 10).split("-").reverse().join("/");
+const day = (s: string) => localDay(s).split("-").reverse().join("/");
 const ST = { open: ["Đang chờ xử lý", "bg-info-soft"], done: ["Đã xử lý", "bg-success-soft"], wont: ["Không làm", "bg-sunken"] } as const;
 const btn = "inline-flex min-h-10 items-center gap-1.5 rounded-md border border-line px-3 text-sm hover:border-accent disabled:opacity-40";
 export default function FeedbackView() {

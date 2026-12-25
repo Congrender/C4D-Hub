@@ -914,5 +914,129 @@
     "title": "Render AOV Manager tab"
    }
   ]
+ },
+ {
+  "id": "L5.1",
+  "module": "M5",
+  "title": {
+   "vi": "Rigid Body: vật rơi, va và xếp chồng",
+   "en": "Rigid Body: vật rơi, va và xếp chồng"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/TRIGIDBODY.html",
+    "title": "Rigid Body"
+   },
+   {
+    "path": "c4d:html/TRIGIDBODY-RIGIDBODY_PBD_COLLISION_GROUP.html",
+    "title": "Rigid Body: Collider"
+   },
+   {
+    "path": "c4d:html/COLLIDERTAG.html",
+    "title": "Collider Tag"
+   },
+   {
+    "path": "c4d:html/OPBDSCENE.html",
+    "title": "Simulation Scene"
+   }
+  ]
+ },
+ {
+  "id": "L5.2",
+  "module": "M5",
+  "title": {
+   "vi": "Vải và dây: Cloth, Rope",
+   "en": "Vải và dây: Cloth, Rope"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/CLOTHTAG.html",
+    "title": "Cloth Tag"
+   },
+   {
+    "path": "c4d:html/11367.html",
+    "title": "Cloth Tips"
+   },
+   {
+    "path": "c4d:html/THAIRSPLINEDYNAMICS.html",
+    "title": "Rope"
+   },
+   {
+    "path": "c4d:html/THAIRCONSTRAINT.html",
+    "title": "Rope Belt Tag"
+   }
+  ]
+ },
+ {
+  "id": "L5.3",
+  "module": "M5",
+  "title": {
+   "vi": "Vỡ vụn với Voronoi Fracture",
+   "en": "Vỡ vụn với Voronoi Fracture"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OMOGRAPH_FRACTUREVORONOI.html",
+    "title": "Voronoi Fracture"
+   },
+   {
+    "path": "c4d:html/TRIGIDBODY.html",
+    "title": "Rigid Body"
+   }
+  ]
+ },
+ {
+  "id": "L5.4",
+  "module": "M5",
+  "title": {
+   "vi": "Đường mọc và vệt sáng: MoSpline, Tracer",
+   "en": "Đường mọc và vệt sáng: MoSpline, Tracer"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OMOSPLINE.html",
+    "title": "MoSpline"
+   },
+   {
+    "path": "c4d:html/OMOGRAPH_TRACER.html",
+    "title": "Tracer"
+   }
+  ]
+ },
+ {
+  "id": "L5.5",
+  "module": "M5",
+  "title": {
+   "vi": "Chất lỏng: rót, đổ và tạo mặt nước",
+   "en": "Chất lỏng: rót, đổ và tạo mặt nước"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/Liquid_Particles_Introduction.html",
+    "title": "Introduction to Liquid Simulation"
+   },
+   {
+    "path": "c4d:html/OFPLIQUIDFILLEMITTER.html",
+    "title": "Liquid Fill Emitter"
+   },
+   {
+    "path": "c4d:html/OFPLIQUIDHOSEEMITTER.html",
+    "title": "Liquid Flow Emitter"
+   },
+   {
+    "path": "c4d:html/OLIQUIDMESH.html",
+    "title": "Liquid Mesh"
+   }
+  ]
  }
 ]

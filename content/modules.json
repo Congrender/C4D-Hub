@@ -46,5 +46,17 @@
    "vi": "Sáu dự án trọn vẹn, từ cảnh trống tới ảnh hoặc clip hoàn chỉnh.",
    "en": "Six complete projects."
   }
+ },
+ {
+  "id": "M5",
+  "level": "intermediate",
+  "title": {
+   "vi": "Chuyên đề mở rộng",
+   "en": "Extra topics"
+  },
+  "blurb": {
+   "vi": "Mỗi bài một mảng riêng. Chọn bài đúng việc bạn đang cần, không phải học lần lượt.",
+   "en": "Pick what you need."
+  }
  }
 ]

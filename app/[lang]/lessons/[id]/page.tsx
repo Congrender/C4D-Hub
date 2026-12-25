@@ -17,6 +17,11 @@ import MatchSandbox from "@/components/MatchSandbox";
 import NodeSandbox from "@/components/NodeSandbox";
 import GlassSandbox from "@/components/GlassSandbox";
 import VolumeSandbox from "@/components/VolumeSandbox";
+import RigidSandbox from "@/components/RigidSandbox";
+import ClothSandbox from "@/components/ClothSandbox";
+import FractureSandbox from "@/components/FractureSandbox";
+import GrowSandbox from "@/components/GrowSandbox";
+import LiquidSandbox from "@/components/LiquidSandbox";
 import AovSandbox from "@/components/AovSandbox";
 import VramSandbox from "@/components/VramSandbox";
 import LoopSandbox from "@/components/LoopSandbox";
@@ -59,7 +64,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
     components: {
       h2: ({ children }: { children?: ReactNode }) => { const s = slug(String(children)), sec = sectionOf(s); return <h2 id={s} className="lesson-h2">{sec && <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${TONE[sec.tone]}`}><Icon name={sec.icon} size={20} /></span>}<span className="min-w-0">{children}</span></h2>; },
       table: ({ children }: { children?: ReactNode }) => <div className="overflow-x-auto"><table>{children}</table></div>,
-      OpenPbr, Callout, Engine, Kbd, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
+      OpenPbr, Callout, Engine, Kbd, RigidSandbox, ClothSandbox, FractureSandbox, GrowSandbox, LiquidSandbox, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
     },
   });
   return (
@@ -67,7 +72,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
       <div className="min-w-0">
         <nav aria-label="Đường dẫn" className="text-sm text-muted"><Link className="hover:text-ink" href={`/${lang}/path/#${mod.id}`}>Chặng {mod.id.slice(1)}: {mod.title[lang]}</Link></nav>
         <h1 className="mt-2 max-w-[24ch] text-[30px] font-extrabold leading-[1.15] tracking-tight sm:text-[36px]">{fm.title}</h1>
-        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted"><span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden />{lesson.minutes} phút</span><span>{lesson.module === "M1" ? `Cinema 4D ${SOURCES.c4d.version}` : `Redshift ${SOURCES.rs.version}, Octane ${SOURCES.oc.version}`}</span><Verified status={fm.verified} checked={fm.checked} /></p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted"><span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden />{lesson.minutes} phút</span><span>{lesson.sources.every((x) => splitKey(x.path).src === "c4d") ? `Cinema 4D ${SOURCES.c4d.version}` : `Redshift ${SOURCES.rs.version}, Octane ${SOURCES.oc.version}`}</span><Verified status={fm.verified} checked={fm.checked} /></p>
         <div className="prose-tt mt-4">{content}</div>
         <ul className="mt-2 grid gap-2 sm:grid-cols-2">
           {lesson.sources.map((s) => { const { src, path } = splitKey(s.path); return <li key={s.path} className="rounded-md border border-line bg-raised p-3"><SrcTag src={src} /><DocLink src={src} path={path} className="block font-medium hover:text-accent-ink">{s.title}</DocLink></li>; })}

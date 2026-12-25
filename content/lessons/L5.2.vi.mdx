@@ -1,0 +1,90 @@
+---
+title: "Vải và dây: Cloth, Rope"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L5.1"]
+---
+
+## Mục tiêu
+
+Phủ một tấm khăn lên vật mà không bị lòi, treo một sợi dây đung đưa. Hiểu vì sao cùng thông số mà lưới dày hơn lại cho vải khác đi.
+
+## Xem
+
+Thả khăn với lưới 8 × 8 trước, xem quả cầu lòi ra. Rồi đổi độ chia lưới, và kéo Bendiness từ thấp lên cao.
+
+<ClothSandbox />
+
+## Hiểu
+
+**Vải là lưới các điểm nối với nhau.** Hai thông số quyết định gần hết cảm giác chất liệu:
+
+| Muốn giống | Bendiness | Stretchiness |
+| --- | --- | --- |
+| Lụa, voan | Cao | Thấp |
+| Cotton, khăn trải bàn | Vừa | Thấp |
+| Da, bạt dày | Thấp | Thấp |
+| Thun, cao su mỏng | Cao | Cao |
+
+**Vải chỉ gập được ở cạnh.** Một polygon không tự cong. Muốn nếp nhỏ phải có nhiều polygon, và các ô nên vuông, đều nhau. Nhưng lưới dày cũng chậm hơn nhiều, nên chỉ chia vừa đủ. Còn hơi gãy thì đưa vào **Subdivision Surface** sau cùng.
+
+**Thickness là khoảng đệm.** Va chạm được tính khi hai bề mặt còn cách nhau một khoảng, chứ không đợi chạm hẳn. Đặt quá nhỏ thì vải lọt qua. Đặt quá lớn thì vải lơ lửng.
+
+**Rope là vải một chiều.** Tag **Rope** gắn lên spline và dùng cùng các thông số: Bendiness, Stretchiness, Friction. Chỗ của Thickness là **Radius**.
+
+<Callout type="warning" title="Tăng Substeps làm vải cứng hơn">
+Substeps và Iterations cao cho kết quả chính xác hơn, nên vải bớt nhão. Hãy chốt hai số này trước rồi mới tinh chỉnh Bendiness, nếu không sẽ phải chỉnh lại từ đầu.
+</Callout>
+
+## Làm thử
+
+**Khăn phủ lên bàn tròn**
+
+1. Tạo **Cylinder** làm bàn, bật **Fillet** để bo mép. Mép sắc làm vải kẹt và lòi góc.
+2. Tạo **Plane** rộng hơn mặt bàn, chia khoảng 60 × 60, đặt cao hơn mặt bàn một chút.
+3. Gắn **Cloth** cho Plane, gắn **Collider** cho bàn. Cả hai nằm trong **Simulation Tags**.
+4. Bấm Phát từ khung 0. Ở tab **Surface**, thử Bendiness trước, để Stretchiness thấp.
+5. Bàn lòi qua khăn? Chia Plane dày hơn, hoặc tăng nhẹ **Thickness**.
+6. Đặt **Plane** vào **Subdivision Surface** để nếp mềm.
+
+**Cờ bay**
+
+7. Dựng Plane đứng, gắn Cloth. Chọn hàng điểm sát cán cờ, vào tab **Dresser**, phần **Fix Points**, bấm **Set**.
+8. Thêm lực **Wind**. Ở tab **Forces** của Cloth, tăng **Drag** và **Lift** để vải bắt gió.
+
+**Dây treo**
+
+9. Vẽ một **Spline** thẳng hai điểm. Để **Intermediate Points** là Uniform với số điểm đủ dày, vì mô phỏng tính trên các điểm trung gian đó.
+10. Gắn tag **Rope** cho spline. Muốn buộc đầu dây vào vật đang chạy thì chọn điểm đầu dây, thêm tag **Rope Belt**, kéo vật vào ô Object rồi bấm **Set**.
+11. Đặt spline trong **Sweep** cùng một **Circle** để dây có bề dày.
+
+<Callout type="tip" title="Gối phồng, bóng bay">
+Tag **Balloon** chính là Cloth có bật thổi khí. Dùng trên vật kín, tăng **Overpressure** từ từ. Mức 1 là giữ nguyên thể tích, mức 2 là phồng gấp đôi.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Khăn trông như tấm bìa gấp vài nếp to, góc bàn lòi ra. Nguyên nhân chính?
+<Option id="a">Lưới của khăn quá thưa</Option>
+<Option id="b">Bendiness quá cao</Option>
+<Option id="c">Thiếu đèn</Option>
+</Question>
+<Question kind="choice" answer="b">
+Muốn vải giống da dày thay vì lụa, chỉnh thế nào?
+<Option id="a">Tăng Stretchiness</Option>
+<Option id="b">Giảm Bendiness</Option>
+<Option id="c">Tăng Bounciness</Option>
+</Question>
+<Question kind="choice" answer="c">
+Dây Rope chỉ gãy đúng một khúc ở giữa thay vì cong mềm. Vì sao?
+<Option id="a">Trọng lực quá yếu</Option>
+<Option id="b">Radius quá nhỏ</Option>
+<Option id="c">Spline có quá ít điểm trung gian</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
