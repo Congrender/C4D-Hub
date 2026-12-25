@@ -19,7 +19,12 @@ export const useManual = (s: Src | null) => useJson<ManRow[]>(s ? `manual-${s}` 
 const low = (s: string) => s.normalize("NFC").toLowerCase();
 const starts = (s: string, w: string) => ` ${s.replace(/[^a-z0-9]+/g, " ")}`.includes(` ${w}`);
 /** Điểm khớp một mục Danh mục với câu gõ. Đúng dấu và đúng cụm được ưu tiên, 0 là không khớp. */
-export function rankItem([, , , name, crumb, , vi, what, kw]: CatRow, q: string) {
+export function rankItem(r: CatRow, q: string) {
+  const s = rankText(r, q);
+  // Node trùng tên với vật thường dùng thì đứng ngay sau vật đó.
+  return s > 12 && r[2] === "node" ? s - 3 : s;
+}
+function rankText([, , , name, crumb, , vi, what, kw]: CatRow, q: string) {
   const f = fold(q), ws = f.split(/\s+/), head = fold(`${name} ${vi} ${kw}`), all = `${head} ${fold(`${crumb} ${what}`)}`;
   if (!ws.every((w) => all.includes(w))) return 0;
   const bare = fold(name).replace(/ object$/, ""), l = low(q);
