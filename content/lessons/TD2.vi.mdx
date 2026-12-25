@@ -1,0 +1,81 @@
+---
+title: "Phối màu và ánh sáng theo cảm xúc"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L2.1", "L2.3"]
+---
+
+## Mục tiêu
+
+Chọn màu và tỉ lệ sáng theo cảm xúc cần kể, thay vì chỉnh tới khi “thấy đẹp”.
+
+## Xem
+
+Cảnh và người không đổi. Chỉ đổi màu, độ đậm và tương phản để ra ba cảm xúc.
+
+<MoodSandbox />
+
+## Hiểu
+
+**Ba nút chỉnh cảm xúc**
+
+| Nút | Thấp | Cao |
+| --- | --- | --- |
+| **Tương phản sáng tối** | Nhẹ nhàng, tươi | Căng thẳng, bí ẩn |
+| **Độ đậm màu** | Trầm, thật, hoài niệm | Vui, trẻ con, quảng cáo |
+| **Khác biệt màu** | Yên, thống nhất | Kịch tính, nhiều năng lượng |
+
+**Bốn cách phối hay dùng**
+
+- **Một màu**: chỉ đổi đậm nhạt. Sang, dễ đẹp.
+- **Màu gần nhau**: vàng, cam, đỏ. Hài hòa, hợp thiên nhiên.
+- **Màu đối nhau**: cam và xanh. Tách vật khỏi nền, hợp da người.
+- **Một điểm nhấn**: cảnh trầm, đúng một vật có màu rực.
+
+**Chia theo tỉ lệ 60, 30, 10.** Màu nền 60%, màu phụ 30%, điểm nhấn 10%. Ba màu bằng nhau thì không màu nào nổi.
+
+**Độ sáng quan trọng hơn màu.** Chuyển ảnh sang đen trắng, nếu còn đọc được hình khối và vật chính thì màu nào cũng cứu được. Nếu đen trắng đã bẹt thì đổi màu không giúp gì.
+
+**Màu đến từ đâu trong 3D?** Từ ba chỗ: màu vật, màu đèn, chỉnh màu ở hậu kỳ. Quyết định ở vật và đèn trước. Hậu kỳ chỉ đẩy thêm một chút.
+
+## Làm thử
+
+1. Chọn một cảnh đơn giản đã có ánh sáng ba điểm.
+2. Viết ba từ cảm xúc: ví dụ “yên bình”, “cô đơn”, “hồi hộp”. Tìm hai ảnh tham khảo cho mỗi từ.
+3. Đưa ảnh vào khung màu, lấy mẫu năm màu chính. Ghi lại màu vùng sáng và màu vùng tối.
+4. Đặt nhiệt độ đèn chính khoảng 3200 đến 4500 K cho ấm, đèn phụ 7000 đến 9000 K cho lạnh. Muốn lệch hẳn thì dùng màu, nhưng giữ độ đậm dưới 50%.
+5. Chỉnh tương phản: tắt dần đèn phụ. Yên bình thì kém đèn chính 1 EV, hồi hộp thì kém 3 đến 4 EV.
+6. Tạo ba **Take**, mỗi take một cảm xúc. Render nhỏ, đặt cạnh ảnh tham khảo.
+7. Bật chế độ đen trắng để soi. Sửa độ sáng trước, màu sau.
+8. Đưa ba tấm cho người khác, không giải thích. Hỏi họ thấy cảm giác gì. Đúng hai trên ba là đạt.
+
+<Callout type="tip" title="Tránh màu đèn thuần">
+Đèn đỏ hay xanh nguyên chất làm mất chi tiết vì hai kênh màu còn lại gần bằng 0. Pha nhạt đi, chừng 60 đến 80% độ đậm là nhiều.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Ảnh nhìn phẳng dù màu rất đẹp. Kiểm tra gì trước?
+<Option id="a">Thêm màu thứ tư</Option>
+<Option id="b">Độ sáng tối, bằng cách xem đen trắng</Option>
+<Option id="c">Độ phân giải</Option>
+</Question>
+<Question kind="choice" answer="a">
+Muốn cảnh cô đơn nhưng còn hy vọng. Cách phối nào hợp?
+<Option id="a">Tối, lạnh, một điểm ấm nhỏ</Option>
+<Option id="b">Sáng đều, nhiều màu rực</Option>
+<Option id="c">Đỏ toàn khung</Option>
+</Question>
+<Question kind="choice" answer="c">
+Theo tỉ lệ 60, 30, 10 thì màu nhấn chiếm bao nhiêu?
+<Option id="a">60%</Option>
+<Option id="b">30%</Option>
+<Option id="c">10%</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

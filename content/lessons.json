@@ -2194,5 +2194,141 @@
     "title": "Shadow Catcher Material"
    }
   ]
+ },
+ {
+  "id": "TD1",
+  "module": "nghe",
+  "title": {
+   "vi": "Bố cục và dẫn mắt",
+   "en": "Bố cục và dẫn mắt"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OCAMERA-ID_GROUP_LAYOUTHELP.html",
+    "title": "Composition Helpers"
+   }
+  ]
+ },
+ {
+  "id": "TD2",
+  "module": "nghe",
+  "title": {
+   "vi": "Phối màu và ánh sáng theo cảm xúc",
+   "en": "Phối màu và ánh sáng theo cảm xúc"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/54503.html",
+    "title": "Color Chooser"
+   },
+   {
+    "path": "rs:html/Physical+Light.html",
+    "title": "Physical Light"
+   },
+   {
+    "path": "oc:OctaneAreaTargetedAreaLight.html",
+    "title": "Octane Area & Targeted Area Light"
+   }
+  ]
+ },
+ {
+  "id": "TD3",
+  "module": "nghe",
+  "title": {
+   "vi": "Từ brief tới storyboard",
+   "en": "Từ brief tới storyboard"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/32186.html",
+    "title": "Doodle (sketching)"
+   },
+   {
+    "path": "c4d:html/OSTAGE.html",
+    "title": "Stage Object"
+   },
+   {
+    "path": "c4d:html/CTSOUND.html",
+    "title": "Sound"
+   }
+  ]
+ },
+ {
+  "id": "HK1",
+  "module": "hau-ky",
+  "title": {
+   "vi": "Hậu kỳ sâu hơn: chỉnh màu, glow, hạt",
+   "en": "Hậu kỳ sâu hơn: chỉnh màu, glow, hạt"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Integrated+AOVs.html",
+    "title": "Integrated AOVs"
+   },
+   {
+    "path": "oc:PostProcessing.html",
+    "title": "Post Processing"
+   },
+   {
+    "path": "oc:CameraImagerPostTab.html",
+    "title": "Camera Imager & Post Tab"
+   }
+  ]
+ },
+ {
+  "id": "RD5",
+  "module": "hau-ky",
+  "title": {
+   "vi": "Render phim dài và render farm",
+   "en": "Render phim dài và render farm"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/43084.html",
+    "title": "Render Queue"
+   },
+   {
+    "path": "c4d:html/52193.html",
+    "title": "Cinema 4D and the Command Line"
+   },
+   {
+    "path": "c4d:html/DRENDERSETTINGS-RDATA_GROUP_SAVE.html",
+    "title": "Save"
+   },
+   {
+    "path": "c4d:html/68600.html",
+    "title": "The Project Asset Inspector"
+   },
+   {
+    "path": "oc:NetworkRendering.html",
+    "title": "Network Rendering"
+   }
+  ]
+ },
+ {
+  "id": "TD4",
+  "module": "nghe",
+  "title": {
+   "vi": "Showreel và portfolio",
+   "en": "Showreel và portfolio"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/54507.html",
+    "title": "The Take Manager"
+   }
+  ]
  }
 ]

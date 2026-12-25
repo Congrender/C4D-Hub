@@ -1,0 +1,92 @@
+---
+title: "Hậu kỳ sâu hơn: chỉnh màu, glow, hạt"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L3.7", "L2.3"]
+---
+
+## Mục tiêu
+
+Đi từ ảnh render khớp các lớp tới ảnh có không khí: phơi sáng, glow, tách màu, mép tối và hạt, đúng thứ tự.
+
+## Xem
+
+Bến sông ban đêm vừa render xong, còn tối và phẳng. Đi lần lượt từ bước 1 tới bước 5.
+
+<GradeSandbox />
+
+## Hiểu
+
+**Thứ tự có lý do vật lý.** Ánh sáng đi qua ống kính trước, rồi tới cảm biến, rồi mới được người chỉnh màu xử lý.
+
+| Thứ tự | Bước | Vì sao ở đây |
+| --- | --- | --- |
+| 1 | Cân các lớp, phơi sáng | Mọi bước sau dựa vào mức sáng này |
+| 2 | **Glow**, méo kính, nhòe | Xảy ra trong ống kính, cần số liệu tuyến tính |
+| 3 | Chỉnh màu tổng, tách màu sáng và tối | Quyết định cảm xúc |
+| 4 | Mép tối, làm nổi vật chính | Dẫn mắt |
+| 5 | **Hạt**, rồi view transform | Hạt nằm trên cùng, phủ đều mọi lớp |
+
+**Glow chỉ nên lấy từ chỗ sáng hơn 1.** Bóng đèn có giá trị 9, bức tường trắng có giá trị 0,8. EXR giữ được khác biệt đó. PNG cắt cả hai về 1, nên glow lan từ mọi thứ sáng và ảnh phủ sương.
+
+**Tách màu:** đẩy vùng tối hơi lạnh, vùng sáng hơi ấm. Giữ da người và màu thương hiệu bằng mask.
+
+**Tay nhẹ hơn mắt mình nghĩ.** Chỉnh tới khi thấy vừa, rồi giảm một phần ba. Mắt đã quen sau vài phút nên luôn đòi thêm.
+
+**Nhiều cảnh phải giống nhau.** Chỉnh một cảnh chuẩn trước, rồi đưa các cảnh khác về theo nó. Đặt cảnh cạnh nhau và so vùng tối, vùng sáng, da.
+
+## Làm thử
+
+1. Mở ảnh EXR đã ghép khớp ở bài **AOV**. Dự án 32 bit, linear.
+
+<Engine name="redshift">
+
+2. Muốn thử nhanh ngay trong Cinema 4D: bật các hiệu ứng **Bloom**, **Flare**, **Color Controls** trong phần hậu kỳ của Redshift. Chốt rồi thì **tắt đi** khi xuất EXR để làm lại ở phần mềm ghép.
+
+</Engine>
+
+<Engine name="octane">
+
+2. Muốn thử nhanh ngay trong Cinema 4D: bật **Post Processing** ở camera, có Bloom và Glare. Chốt rồi thì **tắt đi** khi xuất EXR để làm lại ở phần mềm ghép.
+
+</Engine>
+
+3. Chỉnh phơi sáng bằng lớp ánh sáng, không bằng cả ảnh: tăng riêng nhóm đèn chính.
+4. Tạo glow: lấy phần sáng hơn 1, làm mờ ở hai cỡ, một nhỏ một rất to, cộng lại vào ảnh ở 10 đến 30%.
+5. Tách màu bằng ba vòng tối, vừa, sáng. Lệch ít thôi.
+6. Vẽ một mask mềm quanh vật chính, giảm sáng phần ngoài khoảng 0,3 EV. Tự nhiên hơn mép tối hình tròn.
+7. Thêm sương nhẹ theo chiều sâu bằng lớp **Depth**, nếu cảnh rộng.
+8. Thêm hạt. Vùng tối nhiều hơn vùng sáng. Xem ở 100%.
+9. Bật tắt trước và sau. Nếu “trước” trông dễ chịu hơn thì đang quá tay.
+10. Lưu bộ chỉnh thành mẫu, áp cho mọi cảnh trong phim.
+
+<Callout type="note" title="Chỉnh trên màn hình chưa cân màu">
+Xem lại trên ít nhất hai thiết bị, trong đó có điện thoại. Ảnh tốt ở cả hai nơi là đủ an toàn cho việc trên mạng.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Thêm glow mà cả ảnh như phủ sương. Lý do?
+<Option id="a">Ngưỡng thấp, glow lấy cả vùng không phải nguồn sáng</Option>
+<Option id="b">Thiếu hạt</Option>
+<Option id="c">Ảnh độ phân giải thấp</Option>
+</Question>
+<Question kind="choice" answer="b">
+Hạt nên thêm lúc nào?
+<Option id="a">Trước khi ghép các lớp</Option>
+<Option id="b">Gần cuối, sau chỉnh màu</Option>
+<Option id="c">Ngay trong renderer</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao glow từ PNG kém hơn EXR?
+<Option id="a">PNG không có màu</Option>
+<Option id="b">PNG nặng hơn</Option>
+<Option id="c">PNG đã cắt mọi giá trị sáng hơn trắng</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

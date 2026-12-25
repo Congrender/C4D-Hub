@@ -130,6 +130,19 @@
   }
  },
  {
+  "id": "nghe",
+  "level": "advanced",
+  "icon": "Eye",
+  "title": {
+   "vi": "Con mắt và nghề",
+   "en": "Con mắt và nghề"
+  },
+  "blurb": {
+   "vi": "Bố cục, màu, kể chuyện, và giới thiệu công việc của bạn.",
+   "en": "Bố cục, màu, kể chuyện, và giới thiệu công việc của bạn."
+  }
+ },
+ {
   "id": "du-an",
   "level": "advanced",
   "icon": "Trophy",

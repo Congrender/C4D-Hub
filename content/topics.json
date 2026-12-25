@@ -835,7 +835,8 @@
     "CD1",
     "NV6",
     "NV7",
-    "MG2"
+    "MG2",
+    "TD3"
    ],
    "tools": [
     "c4d-target-expression",
@@ -1024,7 +1025,10 @@
     "VX1",
     "CD2",
     "DA1",
-    "DA2"
+    "DA2",
+    "TD1",
+    "TD3",
+    "TD4"
    ],
    "tools": [
     "rs-redshift-camera",
@@ -1269,7 +1273,8 @@
     "RD1",
     "RD2",
     "DA1",
-    "DA2"
+    "DA2",
+    "TD2"
    ],
    "tools": [
     "rs-dome-light",
@@ -1901,7 +1906,9 @@
    ],
    "lessons": [
     "L2.4",
-    "L4.6"
+    "L4.6",
+    "TD2",
+    "HK1"
    ],
    "tools": [
     "oc-camera-imager",
@@ -1992,7 +1999,8 @@
    ],
    "lessons": [
     "L3.7",
-    "L4.6"
+    "L4.6",
+    "HK1"
    ],
    "tools": [
     "rs-integrated-aovs",
@@ -2080,7 +2088,8 @@
    ],
    "lessons": [
     "L3.8",
-    "L2.3"
+    "L2.3",
+    "RD5"
    ],
    "tools": [
     "rs-basic-render-settings",

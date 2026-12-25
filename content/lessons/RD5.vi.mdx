@@ -1,0 +1,96 @@
+---
+title: "Render phim dài và render farm"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L3.8", "L4.1"]
+---
+
+## Mục tiêu
+
+Ước tính được phim mất bao lâu, biết khi nào nên thuê máy, và không mất trắng khi máy treo giữa đêm.
+
+## Xem
+
+Phim 30 giây, 12 phút một khung, một máy, hạn 40 giờ. Tìm cách kịp hạn.
+
+<FarmSandbox />
+
+## Hiểu
+
+**Phép tính cần làm trước tiên**
+
+> Số giây × số hình mỗi giây × phút mỗi khung = tổng số phút
+
+30 giây ở 25 hình là 750 khung. Mỗi khung 12 phút thành 150 giờ, hơn sáu ngày. Biết sớm thì còn cách sửa.
+
+**Tối ưu trước, thuê sau.** Giảm từ 12 xuống 4 phút có tác dụng bằng việc có thêm hai máy.
+
+| Nơi tiết kiệm | Mức thường thấy |
+| --- | --- |
+| Khử nhiễu, giảm mẫu | 2 đến 4 lần |
+| Giảm số lần dội GI, giới hạn tia | 1,2 đến 2 lần |
+| Bake mô phỏng, dùng instance | Tránh hết VRAM và treo |
+| Render 25 hình thay vì 60 | 2,4 lần |
+| Tách nền tĩnh, chỉ render một khung | Tùy cảnh, có khi rất nhiều |
+
+**Luôn xuất chuỗi ảnh.** Một tệp phim hỏng khi máy treo. Chuỗi ảnh thì chạy tiếp từ khung bị dừng, và sửa đoạn nào render lại đoạn đó.
+
+**Render farm hoạt động thế nào?** Bạn gửi cảnh, nhiều máy chia nhau các khung, bạn tải ảnh về. Có hai kiểu:
+
+- **Farm tự động**: tải cảnh lên, chọn khung, trả tiền theo giờ máy. Phải đúng phiên bản phần mềm họ có.
+- **Thuê máy từ xa**: bạn điều khiển một máy mạnh như máy của mình. Tự cài, linh hoạt hơn, tính tiền cả lúc máy rảnh.
+
+## Làm thử
+
+**Kiểm tra trước khi gửi**
+
+1. Render thử **ba khung nặng nhất** ở chất lượng cuối. Lấy số lớn nhất để tính.
+2. Render cả phim ở cỡ nhỏ, chất lượng thấp. Xem hết để bắt lỗi chuyển động.
+3. Render cứ 25 khung lấy một ở chất lượng cuối. Lỗi ánh sáng và nhấp nháy lộ ra ở đây.
+4. **Bake** mọi mô phỏng, MoGraph có Delay, và Volume. Máy khác không có cache sẽ tính ra kết quả khác.
+5. Dùng **Save Project with Assets** để gom mọi texture vào một thư mục. Mở **Project Asset Inspector** xem còn đường dẫn đỏ không.
+
+**Render ở máy mình**
+
+6. Đặt đường dẫn lưu, dạng EXR, tên có số thứ tự khung.
+7. Thêm các cảnh hoặc take vào **Render Queue**. Bắt đầu, và máy chạy lần lượt.
+8. Muốn chạy không cần mở giao diện: dùng dòng lệnh, ví dụ `Commandline.exe -render canh.c4d -frame 0 250`.
+9. Tắt chế độ ngủ và cập nhật tự động trước khi rời máy.
+
+**Gửi farm**
+
+10. Kiểm tra farm có đúng phiên bản Cinema 4D và renderer của bạn không, plugin có hỗ trợ không.
+11. Gửi thử **5 khung rải đều**. So từng khung với bản render ở máy mình.
+12. Ước giá từ 5 khung đó, đặt trần chi phí, rồi mới gửi cả phim.
+13. Tải về, đếm đủ số khung, tìm khung lỗi bằng cách nhìn cỡ tệp: tệp nhỏ bất thường hay bị đen hoặc thiếu texture.
+
+<Callout type="warning" title="Dự án có thỏa thuận bảo mật">
+Hỏi khách trước khi đưa cảnh lên farm bên ngoài. Nhiều hợp đồng cấm việc này.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Máy treo ở khung 600 trên 750. Cách nào chỉ mất vài khung?
+<Option id="a">Xuất MP4 chất lượng cao</Option>
+<Option id="b">Xuất chuỗi ảnh</Option>
+<Option id="c">Xuất hai tệp phim</Option>
+</Question>
+<Question kind="choice" answer="a">
+Gửi farm về thì mảnh vỡ bay khác máy mình. Vì sao?
+<Option id="a">Mô phỏng chưa bake</Option>
+<Option id="b">Farm dùng GPU mạnh hơn</Option>
+<Option id="c">Thiếu motion blur</Option>
+</Question>
+<Question kind="choice" answer="c">
+Phim 20 giây, 25 hình, 3 phút một khung. Một máy mất bao lâu?
+<Option id="a">5 giờ</Option>
+<Option id="b">60 giờ</Option>
+<Option id="c">25 giờ</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
