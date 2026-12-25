@@ -4130,5 +4130,857 @@
  "c4d-spots-shader": [
   "Chấm in báo",
   "halftone chấm"
+ ],
+ "c4d-node-nodes-mesh": [
+  "Capsule tạo lưới",
+  "nhóm node lưới capsule"
+ ],
+ "c4d-node-nodes-spline": [
+  "Capsule tạo spline",
+  "nhóm node spline"
+ ],
+ "c4d-node-nodes-modifier": [
+  "Capsule sửa hình",
+  "nhóm node modifier"
+ ],
+ "c4d-node-nodes-selection": [
+  "Capsule chọn",
+  "nhóm node chọn"
+ ],
+ "c4d-node-nodes-distribution": [
+  "Capsule xếp bản sao",
+  "nhóm node distribution cloner"
+ ],
+ "c4d-node-distribution-function": [
+  "Sửa một distribution có sẵn",
+  "sửa vị trí bản sao"
+ ],
+ "c4d-node-distribution-looping-function": [
+  "Tự dựng distribution từ đầu",
+  "vòng lặp distribution"
+ ],
+ "c4d-node-cube": [
+  "Khối hộp (node)",
+  "cube hộp node"
+ ],
+ "c4d-node-stairs": [
+  "Cầu thang",
+  "cầu thang stairs tay vịn"
+ ],
+ "c4d-node-backdrop": [
+  "Phông nền cong",
+  "phông chụp ảnh backdrop"
+ ],
+ "c4d-node-picture-frame": [
+  "Khung tranh",
+  "picture frame khung ảnh"
+ ],
+ "c4d-node-landscape": [
+  "Địa hình (node)",
+  "landscape núi node"
+ ],
+ "c4d-node-plane": [
+  "Mặt phẳng (node)",
+  "plane node"
+ ],
+ "c4d-node-capsule": [
+  "Khối viên nang (node)",
+  "capsule node"
+ ],
+ "c4d-node-cone": [
+  "Khối nón (node)",
+  "cone node"
+ ],
+ "c4d-node-sphere": [
+  "Khối cầu (node)",
+  "sphere node"
+ ],
+ "c4d-node-oil-tank": [
+  "Khối bồn dầu (node)",
+  "oil tank node"
+ ],
+ "c4d-node-platonic": [
+  "Khối đa diện đều (node)",
+  "platonic node"
+ ],
+ "c4d-node-polygon": [
+  "Một mặt đơn (node)",
+  "polygon node"
+ ],
+ "c4d-node-pyramid": [
+  "Khối chóp (node)",
+  "pyramid node"
+ ],
+ "c4d-node-torus": [
+  "Khối xuyến (node)",
+  "torus node"
+ ],
+ "c4d-node-tube": [
+  "Khối ống (node)",
+  "tube node"
+ ],
+ "c4d-node-disc": [
+  "Đĩa tròn (node)",
+  "disc node"
+ ],
+ "c4d-node-cylinder": [
+  "Khối trụ (node)",
+  "cylinder node"
+ ],
+ "c4d-node-fui-graph": [
+  "Biểu đồ giả cho giao diện",
+  "fui hud biểu đồ"
+ ],
+ "c4d-node-fui-ring": [
+  "Vòng tròn chia đoạn",
+  "fui ring loading hud"
+ ],
+ "c4d-node-rectangle": [
+  "Hình chữ nhật (node)",
+  "rectangle node"
+ ],
+ "c4d-node-line": [
+  "Đoạn thẳng (node)",
+  "line node"
+ ],
+ "c4d-node-text": [
+  "Chữ (node)",
+  "text node chữ"
+ ],
+ "c4d-node-grid": [
+  "Lưới đường kẻ",
+  "grid ô lưới spline"
+ ],
+ "c4d-node-circle": [
+  "Hình tròn (node)",
+  "circle node"
+ ],
+ "c4d-node-helix": [
+  "Đường xoắn ốc (node)",
+  "helix node lò xo"
+ ],
+ "c4d-node-arc": [
+  "Cung tròn (node)",
+  "arc node"
+ ],
+ "c4d-node-n-side": [
+  "Đa giác đều (node)",
+  "n-side node"
+ ],
+ "c4d-node-star": [
+  "Hình sao (node)",
+  "star node"
+ ],
+ "c4d-node-flower": [
+  "Hình hoa (node)",
+  "flower node"
+ ],
+ "c4d-node-profile": [
+  "Tiết diện dầm (node)",
+  "profile node"
+ ],
+ "c4d-node-fourside": [
+  "Hình bốn cạnh (node)",
+  "fourside node"
+ ],
+ "c4d-node-formula": [
+  "Đường theo công thức (node)",
+  "formula node sin"
+ ],
+ "c4d-node-cissoid": [
+  "Đường cong toán học (node)",
+  "cissoid node"
+ ],
+ "c4d-node-cycloid": [
+  "Đường lăn (node)",
+  "cycloid node"
+ ],
+ "c4d-node-segment": [
+  "Đoạn nối hai điểm",
+  "segment bezier"
+ ],
+ "c4d-node-7-segment-display": [
+  "Số kiểu đồng hồ điện tử",
+  "7 segment số led"
+ ],
+ "c4d-node-flight-path": [
+  "Đường bay trên quả đất",
+  "flight path kinh độ vĩ độ"
+ ],
+ "c4d-node-linear-arrow": [
+  "Mũi tên thẳng",
+  "arrow mũi tên"
+ ],
+ "c4d-node-circular-arrow": [
+  "Mũi tên cong",
+  "arrow tròn"
+ ],
+ "c4d-node-square-star": [
+  "Sao đầu phẳng",
+  "square star"
+ ],
+ "c4d-node-wave": [
+  "Đường sóng",
+  "wave nhịp tim sin"
+ ],
+ "c4d-node-extrude": [
+  "Đùn (node)",
+  "extrude node"
+ ],
+ "c4d-node-inset": [
+  "Thu mặt vào (node)",
+  "inset node"
+ ],
+ "c4d-node-chamfer": [
+  "Bo cạnh (node)",
+  "bevel chamfer node"
+ ],
+ "c4d-node-subdivide": [
+  "Chia nhỏ (node)",
+  "subdivide node mịn"
+ ],
+ "c4d-node-noise-modifier": [
+  "Làm nhiễu bề mặt",
+  "noise gồ ghề capsule"
+ ],
+ "c4d-node-greeble": [
+  "Chi tiết máy móc ngẫu nhiên",
+  "greeble tàu vũ trụ sci-fi"
+ ],
+ "c4d-node-thicken": [
+  "Tạo bề dày (node)",
+  "thicken node"
+ ],
+ "c4d-node-symmetry": [
+  "Đối xứng (node)",
+  "symmetry node hoa tuyết"
+ ],
+ "c4d-node-quad-remesh": [
+  "Tạo lại lưới bốn cạnh",
+  "zremesher quad remesh node"
+ ],
+ "c4d-node-optimize": [
+  "Dọn điểm trùng (node)",
+  "optimize node hàn"
+ ],
+ "c4d-node-sweep-line": [
+  "Kéo tiết diện theo đường (node)",
+  "sweep node ống"
+ ],
+ "c4d-node-extrude-line": [
+  "Đùn spline (node)",
+  "extrude line node"
+ ],
+ "c4d-node-swirl": [
+  "Xoáy nước",
+  "swirl vortex xoáy"
+ ],
+ "c4d-node-electric-spline-modifer": [
+  "Tia điện",
+  "sét điện electric"
+ ],
+ "c4d-node-trim-spline-modifier": [
+  "Vẽ dần đường",
+  "trim path nét vẽ dần"
+ ],
+ "c4d-node-dash-spline-modifier": [
+  "Đường nét đứt",
+  "dash nét đứt chấm"
+ ],
+ "c4d-node-catenary-spline-modifier": [
+  "Dây võng",
+  "dây điện võng catenary"
+ ],
+ "c4d-node-branch-spline-modifier": [
+  "Mọc nhánh",
+  "branch cây rễ sét"
+ ],
+ "c4d-node-set-point-value": [
+  "Đặt tọa độ điểm (node)",
+  "set point value node"
+ ],
+ "c4d-node-geometry-axis": [
+  "Dời trục (node)",
+  "axis center node đáy"
+ ],
+ "c4d-node-set-color": [
+  "Tô màu điểm (node)",
+  "set color vertex color"
+ ],
+ "c4d-node-partition-modifier": [
+  "Chia ô ngẫu nhiên",
+  "partition phố mạch điện"
+ ],
+ "c4d-node-pulse-spline-modifier": [
+  "Xung chạy dọc đường",
+  "pulse dữ liệu cáp"
+ ],
+ "c4d-node-smooth-geometry": [
+  "Làm mượt hình (node)",
+  "smooth node mượt"
+ ],
+ "c4d-node-set-closed-status": [
+  "Đóng hoặc mở spline",
+  "khép kín spline node"
+ ],
+ "c4d-node-lathe-line": [
+  "Tiện tròn (node)",
+  "lathe node"
+ ],
+ "c4d-node-loft-line": [
+  "Phủ da qua lát cắt (node)",
+  "loft node"
+ ],
+ "c4d-node-closest-points": [
+  "Tìm điểm trong bán kính",
+  "gần nhất lân cận"
+ ],
+ "c4d-node-spline-chamfer": [
+  "Bo góc spline (node)",
+  "chamfer spline node"
+ ],
+ "c4d-node-outline-spline": [
+  "Viền dày cho spline (node)",
+  "outline node"
+ ],
+ "c4d-node-split": [
+  "Chép mặt ra riêng (node)",
+  "split node"
+ ],
+ "c4d-node-fit-circle": [
+  "Nắn thành hình tròn (node)",
+  "fit circle node"
+ ],
+ "c4d-node-dissolve": [
+  "Xóa mà không thủng (node)",
+  "dissolve node"
+ ],
+ "c4d-node-break-spline-modifier": [
+  "Ngắt spline thành khúc",
+  "break spline khúc"
+ ],
+ "c4d-node-flatten": [
+  "Ép phẳng (node)",
+  "flatten node"
+ ],
+ "c4d-node-remove-non-manifold": [
+  "Sửa lưới lỗi (node)",
+  "non manifold node"
+ ],
+ "c4d-node-geometry-clone": [
+  "Nhân mặt quanh trục (node)",
+  "clone mặt node"
+ ],
+ "c4d-node-geometry-orientation": [
+  "Xoay trục của hình (node)",
+  "orientation node"
+ ],
+ "c4d-node-geometry-resize": [
+  "Đặt đúng kích thước (node)",
+  "resize node"
+ ],
+ "c4d-node-equal-spacing": [
+  "Chia đều vòng cạnh (node)",
+  "equal spacing node"
+ ],
+ "c4d-node-straighten-edges": [
+  "Nắn thẳng cạnh (node)",
+  "straighten node"
+ ],
+ "c4d-node-smooth-edges": [
+  "Mượt đường cạnh (node)",
+  "smooth edges node"
+ ],
+ "c4d-node-set-edge-flow": [
+  "Cạnh theo độ cong (node)",
+  "edge flow node"
+ ],
+ "c4d-node-convex-hull": [
+  "Vỏ lồi bao ngoài",
+  "convex hull bọc"
+ ],
+ "c4d-node-calculate-curvature": [
+  "Đo độ cong bề mặt",
+  "curvature cạnh weight"
+ ],
+ "c4d-node-delete": [
+  "Xóa (node)",
+  "delete node"
+ ],
+ "c4d-node-remove-ngons": [
+  "Bỏ N-gon (node)",
+  "ngon node"
+ ],
+ "c4d-node-align-normals": [
+  "Sửa hướng mặt (node)",
+  "normals node"
+ ],
+ "c4d-node-create-normals-if-missing": [
+  "Tạo hướng bóng nếu chưa có",
+  "normals thiếu"
+ ],
+ "c4d-node-reverse-normals": [
+  "Lật mặt (node)",
+  "reverse normals node"
+ ],
+ "c4d-node-polygon-bevel": [
+  "Đùn và thu mặt cùng lúc",
+  "polygon bevel node"
+ ],
+ "c4d-node-poke-polygons": [
+  "Chia mặt từ tâm (node)",
+  "poke node đinh"
+ ],
+ "c4d-node-smooth-points": [
+  "Mượt vị trí điểm",
+  "smooth points"
+ ],
+ "c4d-node-generate-point-normals": [
+  "Tính hướng tại điểm",
+  "point normals"
+ ],
+ "c4d-node-retriangulate": [
+  "Tính lại N-gon (node)",
+  "retriangulate node"
+ ],
+ "c4d-node-melt": [
+  "Gộp mặt (node)",
+  "melt node"
+ ],
+ "c4d-node-disconnect": [
+  "Rời mặt (node)",
+  "disconnect node"
+ ],
+ "c4d-node-triangulate": [
+  "Đổi thành tam giác (node)",
+  "triangulate node"
+ ],
+ "c4d-node-untriangulate": [
+  "Gộp tam giác (node)",
+  "untriangulate node"
+ ],
+ "c4d-node-uv-to-mesh": [
+  "Trải UV thành lưới phẳng",
+  "uv to mesh"
+ ],
+ "c4d-node-solidify": [
+  "Tạo vỏ dày (node)",
+  "solidify node"
+ ],
+ "c4d-node-dual-mesh-modifier": [
+  "Đổi mặt thành điểm",
+  "dual mesh lục giác"
+ ],
+ "c4d-node-ivy-generator": [
+  "Dây leo",
+  "ivy cây leo tường"
+ ],
+ "c4d-node-weave-spline": [
+  "Đan sợi",
+  "weave mây tre vải"
+ ],
+ "c4d-node-object-group": [
+  "Mạng điểm và thanh nối",
+  "constellation chòm sao mạng"
+ ],
+ "c4d-node-interconnect": [
+  "Dây nối giữa các vật",
+  "interconnect cáp mạng nhện"
+ ],
+ "c4d-node-join-spline": [
+  "Nối nhiều spline thành một",
+  "join spline cloner"
+ ],
+ "c4d-node-edge-to-spline": [
+  "Lấy cạnh thành spline (node)",
+  "edge to spline node"
+ ],
+ "c4d-node-select-facing": [
+  "Chọn theo hướng mặt",
+  "chọn mặt trên facing"
+ ],
+ "c4d-node-select-bounding-box": [
+  "Chọn theo vị trí trong hộp bao",
+  "chọn nửa trên"
+ ],
+ "c4d-node-random-selection": [
+  "Chọn ngẫu nhiên",
+  "random selection"
+ ],
+ "c4d-node-edge-break": [
+  "Chọn cạnh gập",
+  "edge break góc cứng"
+ ],
+ "c4d-node-noise-selection": [
+  "Chọn loang lổ",
+  "noise selection"
+ ],
+ "c4d-node-modulo": [
+  "Chọn cách quãng",
+  "mỗi 2 mỗi 3 modulo"
+ ],
+ "c4d-node-newly-created": [
+  "Chọn phần vừa tạo",
+  "newly created"
+ ],
+ "c4d-node-loop-selection": [
+  "Chọn vòng cạnh (node)",
+  "loop node"
+ ],
+ "c4d-node-border-selection": [
+  "Chọn mép hở",
+  "border viền hở"
+ ],
+ "c4d-node-ring-selection": [
+  "Chọn dãy song song (node)",
+  "ring node"
+ ],
+ "c4d-node-select": [
+  "Tạo vùng chọn (node)",
+  "select node"
+ ],
+ "c4d-node-remove-selection": [
+  "Xóa vùng chọn đã lưu",
+  "remove selection"
+ ],
+ "c4d-node-invert-selection": [
+  "Đảo vùng chọn (node)",
+  "invert selection node"
+ ],
+ "c4d-node-select-by-weight": [
+  "Chọn theo trọng số",
+  "weight thành vùng chọn"
+ ],
+ "c4d-node-save-selection": [
+  "Lưu vùng chọn (node)",
+  "store selection"
+ ],
+ "c4d-node-transfer-selection": [
+  "Đổi loại vùng chọn (node)",
+  "điểm sang mặt node"
+ ],
+ "c4d-node-grow-selection": [
+  "Nới vùng chọn (node)",
+  "grow node"
+ ],
+ "c4d-node-shrinkselection": [
+  "Thu vùng chọn (node)",
+  "shrink node"
+ ],
+ "c4d-node-non-manifold": [
+  "Chọn chỗ lưới lỗi",
+  "non manifold chọn"
+ ],
+ "c4d-node-clone-onto-points": [
+  "Đặt bản sao lên điểm",
+  "clone node nhân bản"
+ ],
+ "c4d-node-connect": [
+  "Gộp nhiều hình (node)",
+  "connect node gộp"
+ ],
+ "c4d-node-bounding-box": [
+  "Đo kích thước hình",
+  "hộp bao node"
+ ],
+ "c4d-node-transform-geometry": [
+  "Dời, xoay, phóng (node)",
+  "transform node"
+ ],
+ "c4d-node-resample-spline": [
+  "Chia lại điểm spline",
+  "resample đều"
+ ],
+ "c4d-node-automatic-uv": [
+  "Trải UV tự động (node)",
+  "uv node"
+ ],
+ "c4d-node-points-info": [
+  "Đọc dữ liệu điểm",
+  "vị trí điểm normal"
+ ],
+ "c4d-node-points-modifier": [
+  "Sửa từng điểm",
+  "points modifier deformer riêng"
+ ],
+ "c4d-node-evaluate-spline": [
+  "Lấy vị trí trên spline",
+  "evaluate spline theo phần trăm"
+ ],
+ "c4d-node-geometry-op": [
+  "Đưa hình vào cảnh",
+  "geometry op scene nodes"
+ ],
+ "c4d-node-get-property-names": [
+  "Liệt kê dữ liệu có tên",
+  "tên vùng chọn uv"
+ ],
+ "c4d-node-geometry-by-type": [
+  "Tách theo loại hình",
+  "lưới spline điểm"
+ ],
+ "c4d-node-geometry-property-get": [
+  "Đọc thuộc tính hình",
+  "get property"
+ ],
+ "c4d-node-geometry-property-set": [
+  "Ghi thuộc tính hình",
+  "set property"
+ ],
+ "c4d-node-geometry-info": [
+  "Kiểm tra loại hình",
+  "có phải lưới spline"
+ ],
+ "c4d-node-geometry-neighbor": [
+  "Tìm phần tử kề bên",
+  "hàng xóm neighbor"
+ ],
+ "c4d-node-edge-to-line": [
+  "Cạnh thành đường",
+  "edge to line"
+ ],
+ "c4d-node-edge-info": [
+  "Đọc dữ liệu cạnh",
+  "danh sách cạnh"
+ ],
+ "c4d-node-add-control-point-along-spline": [
+  "Thêm điểm theo phần trăm",
+  "chèn điểm spline"
+ ],
+ "c4d-node-lines-topology-get": [
+  "Đọc cấu trúc spline",
+  "topology spline"
+ ],
+ "c4d-node-lines-topology-set": [
+  "Dựng cấu trúc spline",
+  "topology spline tạo"
+ ],
+ "c4d-node-mesh-property-interpolate": [
+  "Đọc dữ liệu giữa các điểm lưới",
+  "nội suy màu uv"
+ ],
+ "c4d-node-explode-mesh-islands": [
+  "Tách mảnh rời của lưới",
+  "islands danh sách"
+ ],
+ "c4d-node-polygon-get": [
+  "Đọc một mặt",
+  "điểm của mặt"
+ ],
+ "c4d-node-polygons-info": [
+  "Đọc dữ liệu mặt",
+  "tâm mặt hướng mặt"
+ ],
+ "c4d-node-polygons-topology-get": [
+  "Đọc cấu trúc lưới",
+  "topology lưới"
+ ],
+ "c4d-node-polygons-topology-set": [
+  "Dựng cấu trúc lưới",
+  "topology lưới tạo"
+ ],
+ "c4d-node-point-on-outline": [
+  "Vị trí trên viền mặt",
+  "viền mặt phần trăm"
+ ],
+ "c4d-node-add-point-to-spline": [
+  "Thêm điểm vào spline",
+  "nối thêm điểm"
+ ],
+ "c4d-node-point-set": [
+  "Đặt lại vị trí điểm",
+  "ghi vị trí điểm"
+ ],
+ "c4d-node-points-to-line": [
+  "Nối các vị trí thành đường",
+  "điểm thành đường"
+ ],
+ "c4d-node-build-selection": [
+  "Tạo vùng chọn từ số thứ tự",
+  "index thành vùng chọn"
+ ],
+ "c4d-node-selection-to-indices": [
+  "Vùng chọn thành số thứ tự",
+  "vùng chọn thành index"
+ ],
+ "c4d-node-selection-range": [
+  "Chọn từ số này tới số kia",
+  "khoảng index"
+ ],
+ "c4d-node-split-spline": [
+  "Lấy một khúc spline",
+  "cắt khúc spline"
+ ],
+ "c4d-node-spline-assembler": [
+  "Dựng spline từ dữ liệu",
+  "tạo spline từ điểm"
+ ],
+ "c4d-node-spline-property-interpolate": [
+  "Đọc dữ liệu dọc spline",
+  "nội suy spline"
+ ],
+ "c4d-node-spline-length": [
+  "Độ dài spline",
+  "đo chiều dài"
+ ],
+ "c4d-node-tessellate-spline": [
+  "Độ mịn spline",
+  "điểm trung gian node"
+ ],
+ "c4d-node-spline-type": [
+  "Đổi kiểu spline",
+  "linear bezier node"
+ ],
+ "c4d-node-explode-spline-segments": [
+  "Tách các đoạn spline",
+  "segments danh sách"
+ ],
+ "c4d-node-compose-tangent": [
+  "Dựng tay nắm Bezier",
+  "tangent node"
+ ],
+ "c4d-node-grid-distribution": [
+  "Xếp thành lưới",
+  "grid lưới khối node"
+ ],
+ "c4d-node-surface-random": [
+  "Rải ngẫu nhiên trên mặt",
+  "surface random rải"
+ ],
+ "c4d-node-surface-blue-noise": [
+  "Rải đều mà tự nhiên",
+  "blue noise không chồng"
+ ],
+ "c4d-node-spline-even": [
+  "Xếp đều dọc spline",
+  "spline even"
+ ],
+ "c4d-node-spline-step": [
+  "Xếp theo khoảng cách",
+  "spline step cách đều"
+ ],
+ "c4d-node-stack-distribution": [
+  "Chồng vật lên nhau",
+  "stack chồng sách"
+ ],
+ "c4d-node-rivet-distribution": [
+  "Đinh tán dọc cạnh",
+  "rivet đinh ốc"
+ ],
+ "c4d-node-edge-distribution": [
+  "Xếp dọc cạnh vật",
+  "edge nẹp mối hàn"
+ ],
+ "c4d-node-cannonball-distribution": [
+  "Xếp hình tháp",
+  "cannonball cam chợ"
+ ],
+ "c4d-node-partition-distribution": [
+  "Lấp đầy khung bằng ô",
+  "partition khu phố"
+ ],
+ "c4d-node-projected-2d-grid-distribution": [
+  "Chiếu lưới lên bề mặt",
+  "projected grid"
+ ],
+ "c4d-node-smart-hex-distribution": [
+  "Tổ ong trên bề mặt",
+  "hex tổ ong khiên"
+ ],
+ "c4d-node-spline-bead-distribution": [
+  "Xâu hạt",
+  "bead chuỗi hạt"
+ ],
+ "c4d-node-uv-projection-distribution": [
+  "Xếp theo UV",
+  "uv distribution"
+ ],
+ "c4d-node-grid-offset": [
+  "Lưới so le",
+  "gạch so le grid offset"
+ ],
+ "c4d-node-edge": [
+  "Vị trí trên cạnh",
+  "edge node vị trí"
+ ],
+ "c4d-node-trefoil": [
+  "Xếp theo nút thắt",
+  "trefoil nút"
+ ],
+ "c4d-node-linear": [
+  "Xếp thành hàng",
+  "linear hàng thẳng"
+ ],
+ "c4d-node-linear-transformed": [
+  "Hàng uốn cong dần",
+  "linear transformed"
+ ],
+ "c4d-node-mandelbrot": [
+  "Hoa văn Mandelbrot",
+  "fractal phẳng"
+ ],
+ "c4d-node-mandelbulb": [
+  "Khối fractal",
+  "mandelbulb 3d"
+ ],
+ "c4d-node-surface-fill": [
+  "Phủ kín bề mặt",
+  "surface fill đều"
+ ],
+ "c4d-node-surface-scale-blue-noise": [
+  "Rải đều, cỡ khác nhau",
+  "blue noise scale"
+ ],
+ "c4d-node-surface-voxel-solidify": [
+  "Vỏ bằng khối vuông",
+  "voxel vỏ lego"
+ ],
+ "c4d-node-polygon-center": [
+  "Vị trí ở tâm mặt",
+  "tâm mặt"
+ ],
+ "c4d-node-vertex": [
+  "Vị trí ở điểm",
+  "vertex điểm lưới"
+ ],
+ "c4d-node-radial": [
+  "Xếp thành vòng",
+  "radial vòng tròn node"
+ ],
+ "c4d-node-spiral": [
+  "Xếp xoắn ốc",
+  "spiral hoa hướng dương"
+ ],
+ "c4d-node-spline-control-points": [
+  "Vị trí ở điểm của spline",
+  "control points"
+ ],
+ "c4d-node-spline-line-center": [
+  "Vị trí giữa hai điểm spline",
+  "giữa đoạn"
+ ],
+ "c4d-node-spline-random": [
+  "Rải ngẫu nhiên dọc spline",
+  "random spline"
+ ],
+ "c4d-node-spline-solidify": [
+  "Khối quanh spline",
+  "spline voxel"
+ ],
+ "c4d-node-standard-particles": [
+  "Lấy vị trí từ hạt đời cũ",
+  "particles cũ node"
+ ],
+ "c4d-node-thinking-particles": [
+  "Lấy vị trí từ Thinking Particles",
+  "tp node"
+ ],
+ "c4d-node-trigonometry": [
+  "Xếp theo sóng sin",
+  "trigonometry distribution sóng"
+ ],
+ "c4d-node-volume-voxel-fill": [
+  "Lấp đầy bên trong vật",
+  "voxel fill lego"
  ]
 }

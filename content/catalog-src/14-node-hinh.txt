@@ -1,0 +1,787 @@
+# Đóng gói
+@c4d-node-nodes-mesh | Capsule tạo lưới | nhóm node lưới capsule
+Nhóm node có sẵn đầu ra Geometry để tự làm một generator lưới.
+? Bắt đầu mọi Capsule tạo hình riêng.
+- Geometry = Cổng ra, nối hình cuối cùng vào đây.
+- Cổng vào tự thêm = Thành thông số hiện trong Attribute Manager.
+- Bấm đúp trong Object Manager = Mở để nối node.
+! Mở ra không thấy hình = Chưa nối gì vào cổng Geometry.
+~ node-nodes-spline node-nodes-modifier node-cube | SN2 SN5
+@c4d-node-nodes-spline | Capsule tạo spline | nhóm node spline
+Nhóm node có đầu ra là spline, dùng được trong Extrude, Sweep như spline thường.
+? Tự làm hình spline có thông số.
+- Geometry = Nối spline cuối cùng vào đây.
+! Đặt vào Extrude không ra khối = Đầu ra đang là lưới, không phải spline.
+~ node-nodes-mesh node-rectangle node-spline-assembler | SN5
+@c4d-node-nodes-modifier | Capsule sửa hình | nhóm node modifier
+Nhóm node nhận hình của vật cha, sửa rồi trả lại, giống một deformer.
+? Tự làm bộ công cụ: chọn mặt, đùn, bo cạnh trong một nút.
+- Geometry vào = Hình của vật chứa nó.
+- Geometry ra = Hình đã sửa.
+! Không có tác dụng = Đặt Capsule làm con của vật cần sửa.
+~ node-nodes-mesh node-nodes-selection node-extrude | SN4 SN5
+@c4d-node-nodes-selection | Capsule chọn | nhóm node chọn
+Nhóm node chỉ để chọn điểm, cạnh, mặt, đặt dưới vật như một nút riêng.
+? Dùng lại một cách chọn cho nhiều vật.
+- Đầu ra = Hình kèm vùng chọn để Capsule sau dùng.
+! Capsule sau không theo vùng chọn = Thứ tự tính từ trên xuống. Đặt Capsule chọn ở trên.
+~ node-nodes-modifier node-random-selection node-select-facing | SN4
+@c4d-node-nodes-distribution | Capsule xếp bản sao | nhóm node distribution cloner
+Nhóm node tự định cách xếp bản sao cho Cloner ở chế độ Advanced.
+? Cloner không có kiểu xếp bạn cần. Có từ bản 2026.1.
+- Distribution = Đầu ra: danh sách vị trí cho Cloner.
+- Nơi dùng = Cloner, Distribution Type là Advanced.
+! Cloner không hiện mục này = Đổi Distribution Type từ Basic sang Advanced.
+~ cloner-object node-distribution-function node-grid-distribution | SN3
+@c4d-node-distribution-function | Sửa một distribution có sẵn | sửa vị trí bản sao
+Sửa vị trí, góc, cỡ từng bản sao của một distribution có sẵn, không phải tự làm vòng lặp.
+? Xoay dần, thu nhỏ dần theo thứ tự.
+- Matrix = Vị trí, góc, cỡ của bản sao đang tính.
+- Ratio = 0 ở bản đầu, 1 ở bản cuối.
+- Index = Số thứ tự.
+! Mọi bản đổi giống nhau = Chưa dùng Ratio hoặc Index trong phép tính.
+~ node-nodes-distribution node-distribution-looping-function | SN3
+@c4d-node-distribution-looping-function | Tự dựng distribution từ đầu | vòng lặp distribution
+Tự tạo danh sách vị trí, màu, thứ tự bằng vòng lặp. Dành cho người đã quen node.
+
+# Hình khối
+@c4d-node-cube | Khối hộp (node) | cube hộp node
+Tạo khối hộp trong Node Editor, thông số như Cube thường.
+? Điểm bắt đầu của phần lớn Capsule dựng hình.
+- Size = Kích thước X, Y, Z.
+- Segments X / Y / Z = Số đoạn chia.
+- Fillet = Bo cạnh với Radius và Segments.
+! Muốn cho người dùng chỉnh Size = Kéo cổng Size ra cạnh của nhóm để thành thông số.
+~ cube-object node-nodes-mesh node-extrude | SN2
+@c4d-node-stairs | Cầu thang | cầu thang stairs tay vịn
+Tạo cầu thang đủ bậc, dầm và tay vịn bằng thông số.
+? Nội thất, công trình cần cầu thang nhanh.
+- Step Count = Số bậc.
+- Step Height / Step Depth = Cao và sâu mỗi bậc.
+- Riser / Step Thickness = Độ dày ván đứng và mặt bậc.
+! Cầu thang không vừa tầng = Chiều cao tầng chia cho Step Height ra Step Count.
+~ staircases node-line node-clone-onto-points | DA5 DH2
+@c4d-node-backdrop | Phông nền cong | phông chụp ảnh backdrop
+Tạo phông cong như giấy cuộn trong studio.
+? Nền liền mạch cho ảnh sản phẩm.
+- Width / Height / Depth = Kích thước phông.
+- Rounding = Độ cong ở chỗ gập.
+- Tilt = Nghiêng phông.
+! Thấy đường gập trong ảnh = Tăng Rounding, và đặt sản phẩm xa chỗ cong.
+~ plane-object loft-object | L4.2 RD1
+@c4d-node-picture-frame | Khung tranh | picture frame khung ảnh
+Tạo khung tranh nhiều kiểu, có sẵn vùng chọn để gán vật liệu. Cần gói Maxon One.
+@c4d-node-landscape | Địa hình (node) | landscape núi node
+Tạo địa hình gồ ghề như Landscape, dùng trong node.
+@c4d-node-plane | Mặt phẳng (node) | plane node
+Tạo mặt phẳng chia ô trong node.
+@c4d-node-capsule | Khối viên nang (node) | capsule node
+Tạo khối viên nang trong node, thông số như Capsule thường.
+@c4d-node-cone | Khối nón (node) | cone node
+Tạo khối nón hoặc nón cụt trong node.
+@c4d-node-sphere | Khối cầu (node) | sphere node
+Tạo khối cầu với nhiều kiểu chia lưới trong node.
+@c4d-node-oil-tank | Khối bồn dầu (node) | oil tank node
+Tạo khối trụ nắp cong trong node.
+@c4d-node-platonic | Khối đa diện đều (node) | platonic node
+Tạo khối bốn mặt, tám mặt, hai mươi mặt trong node.
+@c4d-node-polygon | Một mặt đơn (node) | polygon node
+Tạo một mặt tam giác hoặc chữ nhật trong node.
+@c4d-node-pyramid | Khối chóp (node) | pyramid node
+Tạo khối chóp đáy vuông trong node.
+@c4d-node-torus | Khối xuyến (node) | torus node
+Tạo khối vòng xuyến trong node.
+@c4d-node-tube | Khối ống (node) | tube node
+Tạo ống rỗng có bề dày trong node.
+@c4d-node-disc | Đĩa tròn (node) | disc node
+Tạo đĩa tròn, có thể khoét lỗ giữa, trong node.
+@c4d-node-cylinder | Khối trụ (node) | cylinder node
+Tạo khối trụ trong node.
+@c4d-node-fui-graph | Biểu đồ giả cho giao diện | fui hud biểu đồ
+Vẽ biểu đồ cột và đường bằng spline, dùng cho giao diện viễn tưởng.
+@c4d-node-fui-ring | Vòng tròn chia đoạn | fui ring loading hud
+Xếp các đoạn quanh vòng tròn, dùng cho HUD, vòng chờ. Cần gói Maxon One.
+
+# Spline
+@c4d-node-rectangle | Hình chữ nhật (node) | rectangle node
+Tạo spline chữ nhật trong node, có bo góc.
+? Tiết diện để đùn hoặc kéo theo đường trong node.
+- Width / Height = Kích thước.
+- Rounding / Radius = Bật bo góc và bán kính.
+- Plane = Mặt phẳng đặt hình.
+! Đùn ra sai hướng = Đổi Plane cho vuông góc với hướng đùn.
+~ rectangle-object node-extrude-line node-sweep-line | SN2
+@c4d-node-line | Đoạn thẳng (node) | line node
+Tạo đoạn thẳng từ hai điểm, hoặc từ một điểm với hướng và độ dài.
+? Đường dẫn cho Sweep, đường xếp bản sao.
+- Hai đầu = Đặt bằng tọa độ, hoặc hướng cùng độ dài.
+- Số điểm = Chia đều đoạn thẳng để uốn hoặc xếp vật.
+! Uốn mà vẫn thẳng = Đường chỉ có hai điểm. Tăng số điểm chia.
+~ node-sweep-line node-spline-even node-resample-spline | SN2 DA5
+@c4d-node-text | Chữ (node) | text node chữ
+Biến chữ thành spline trong node.
+? Capsule tạo biển hiệu, đồng hồ đếm số.
+- Text Spline = Nội dung.
+- Font / Height = Phông chữ và cỡ.
+- Horizontal Spacing = Khoảng cách chữ.
+! Tiếng Việt mất dấu = Phông không có dấu tiếng Việt. Đổi phông.
+~ text text-spline-object node-extrude-line | SN5
+@c4d-node-grid | Lưới đường kẻ | grid ô lưới spline
+Tạo spline dạng lưới ô vuông hoặc ô khác, hợp làm khung và giao diện.
+@c4d-node-circle | Hình tròn (node) | circle node
+Tạo spline tròn, elip hoặc vành trong node.
+@c4d-node-helix | Đường xoắn ốc (node) | helix node lò xo
+Tạo spline lò xo trong node.
+@c4d-node-arc | Cung tròn (node) | arc node
+Tạo cung, hình quạt hoặc vành khăn trong node.
+@c4d-node-n-side | Đa giác đều (node) | n-side node
+Tạo spline đa giác đều, có thể bo góc, trong node.
+@c4d-node-star | Hình sao (node) | star node
+Tạo spline hình sao trong node.
+@c4d-node-flower | Hình hoa (node) | flower node
+Tạo spline hình bông hoa trong node.
+@c4d-node-profile | Tiết diện dầm (node) | profile node
+Tạo tiết diện thép hình trong node.
+@c4d-node-fourside | Hình bốn cạnh (node) | fourside node
+Tạo hình thoi, hình thang, bình hành trong node.
+@c4d-node-formula | Đường theo công thức (node) | formula node sin
+Tạo spline từ công thức X, Y, Z trong node.
+@c4d-node-cissoid | Đường cong toán học (node) | cissoid node
+Tạo đường số 8 nằm và các đường cong cùng họ trong node.
+@c4d-node-cycloid | Đường lăn (node) | cycloid node
+Tạo đường do bánh xe lăn vẽ ra trong node.
+@c4d-node-segment | Đoạn nối hai điểm | segment bezier
+Tạo một đường thẳng hoặc cong nối đúng hai điểm.
+@c4d-node-7-segment-display | Số kiểu đồng hồ điện tử | 7 segment số led
+Vẽ dãy số kiểu đồng hồ điện tử, hợp làm đồng hồ đếm.
+@c4d-node-flight-path | Đường bay trên quả đất | flight path kinh độ vĩ độ
+Vẽ đường cong nối hai địa điểm theo kinh độ, vĩ độ trên quả cầu.
+@c4d-node-linear-arrow | Mũi tên thẳng | arrow mũi tên
+Vẽ mũi tên thẳng, chọn được kiểu đầu và đuôi.
+@c4d-node-circular-arrow | Mũi tên cong | arrow tròn
+Vẽ mũi tên cong quanh vòng tròn.
+@c4d-node-square-star | Sao đầu phẳng | square star
+Vẽ hình sao có đầu cánh phẳng. Cần gói Maxon One.
+@c4d-node-wave | Đường sóng | wave nhịp tim sin
+Vẽ đường sóng: tròn, răng cưa, nhịp tim.
+
+# Sửa hình
+@c4d-node-extrude | Đùn (node) | extrude node
+Đùn điểm, cạnh hoặc mặt trong node, sửa lại được bất cứ lúc nào.
+? Tự động đùn các mặt đã chọn theo luật.
+- Selection String = Tên vùng chọn cần đùn.
+- Offset / Offset Variation = Khoảng đùn và độ chênh ngẫu nhiên.
+- Use Islands / Max Angle = Đùn cả mảng liền nhau hay từng mặt riêng.
+- Create Caps = Giữ lại mặt đáy.
+! Đùn cả vật thay vì vài mặt = Chưa nối vùng chọn, hoặc tên vùng chọn sai.
+~ extrude node-inset node-random-selection | SN4
+@c4d-node-inset | Thu mặt vào (node) | inset node
+Tạo mặt nhỏ hơn nằm bên trong mỗi mặt đã chọn.
+? Làm ô cửa, khung, gờ quanh mặt.
+- Inset / Inset Variation = Khoảng thu và độ chênh ngẫu nhiên.
+- Proportional = Thu theo tỉ lệ mặt thay vì khoảng cách.
+- Use Islands = Thu cả mảng hoặc từng mặt.
+! Mặt bị lật ngược = Inset lớn hơn nửa bề rộng mặt.
+~ inset node-extrude node-polygon-bevel | SN4
+@c4d-node-chamfer | Bo cạnh (node) | bevel chamfer node
+Bo hoặc vát cạnh, điểm trong node hoặc dưới dạng Capsule đặt dưới vật.
+? Bo cạnh sửa lại được cho vật procedural.
+- Use Angle / Max Angle = Chỉ bo cạnh có góc gập đủ lớn.
+- Size = Cỡ bo.
+- Subdivision = Độ mịn của cung bo.
+- Limit = Chặn không cho cung bo đè lên nhau.
+! Góc bị đè, nhăn = Bật Limit hoặc giảm Size.
+~ bevel-deformer bevel-tool node-edge-break | SN1 SN4 DH1
+@c4d-node-subdivide | Chia nhỏ (node) | subdivide node mịn
+Chia mỗi mặt nhỏ hơn, có thể làm mịn cùng lúc.
+? Cần thêm điểm trước khi làm nhiễu hoặc uốn.
+- Subdivisions = Số lần chia.
+- Smooth = Làm cong bề mặt khi chia.
+- Smooth UV = Làm mượt cả UV.
+! Chậm hẳn = Mỗi lần chia nhân bốn số mặt. Chỉ chia vùng cần qua Selection.
+~ subdivide node-smooth-geometry node-noise-modifier | SN4
+@c4d-node-noise-modifier | Làm nhiễu bề mặt | noise gồ ghề capsule
+Dời điểm ngẫu nhiên hoặc theo noise, dùng như Capsule dưới vật.
+? Mặt đá, mặt nước, chút không đều cho vật sạch.
+- Min / Max = Khoảng dời.
+- Noise Type / Global Scale = Kiểu và cỡ nhiễu.
+- Animated / Speed = Cho nhiễu tự chạy.
+! Không thấy gì = Lưới quá ít điểm. Chia nhỏ trước.
+~ displacer-object node-subdivide node-smooth-points | SN1 SN4
+@c4d-node-greeble | Chi tiết máy móc ngẫu nhiên | greeble tàu vũ trụ sci-fi
+Phủ khối hộp lồi lõm ngẫu nhiên lên bề mặt, kiểu vỏ tàu vũ trụ.
+? Tàu, thành phố nhìn từ xa, bảng mạch.
+- Iterations = Số lớp chi tiết chồng lên.
+- Minimum / Maximum Extrusion = Thấp nhất và cao nhất.
+- Threshold = Tỉ lệ mặt có chi tiết.
+- Taper = Thu nhỏ phần đỉnh.
+! Nặng máy = Giảm Iterations và Initial Subdivision.
+~ node-partition-modifier node-extrude node-random-selection | SN1
+@c4d-node-thicken | Tạo bề dày (node) | thicken node
+Biến mặt mỏng thành vỏ có bề dày, có xử lý chỗ tự đâm xuyên.
+? Vỏ hộp, cánh hoa, tấm kim loại trong node.
+- Thickness = Độ dày.
+- Position = Dày ra ngoài, vào trong hay hai bên.
+- Resolve Intersections = Sửa chỗ đâm xuyên nhau.
+! Kết quả lem nhem ở góc nhọn = Bật Resolve Intersections, hoặc giảm Thickness.
+~ thicken node-solidify | SN4
+@c4d-node-symmetry | Đối xứng (node) | symmetry node hoa tuyết
+Soi gương hoặc lặp hình quanh trục trong node.
+? Dựng một nửa, một múi rồi nhân ra.
+- Type = Soi gương qua mặt phẳng, hoặc lặp quanh trục.
+- Slice Count = Số múi khi lặp quanh trục.
+- Weld Seam / Tolerance = Hàn đường nối.
+- Cut Along Plane = Cắt bỏ phần vượt qua mặt gương.
+! Có khe ở giữa = Tăng Tolerance.
+~ symmetry-object symmetrize | SN4
+@c4d-node-quad-remesh | Tạo lại lưới bốn cạnh | zremesher quad remesh node
+Dựng lại lưới toàn mặt bốn cạnh bằng thuật toán ZRemesher.
+? Lưới sau Boolean, quét 3D, tạo bằng AI cần sạch lại.
+- Polygon Target Mode = Đặt số mặt theo tỉ lệ hoặc con số.
+- Adaptive = Chỗ cong nhiều thì dày hơn.
+- Detect Hard Edges = Giữ cạnh sắc.
+- Symmetric X / Y / Z = Giữ đối xứng.
+! Mất cạnh sắc = Bật Detect Hard Edges, hoặc tăng số mặt.
+~ remesh node-optimize volume-mesh | DH1 SN4
+@c4d-node-optimize | Dọn điểm trùng (node) | optimize node hàn
+Hàn điểm trùng, bỏ điểm và mặt thừa.
+? Sau khi ghép nhiều mảnh, trước khi bo cạnh hoặc làm mịn.
+- Tolerance = Khoảng cách coi là trùng.
+- Points / Polygons / Unused Points = Chọn thứ cần dọn.
+! Chi tiết nhỏ bị dính = Tolerance quá lớn.
+~ optimize node-connect | SN4
+@c4d-node-sweep-line | Kéo tiết diện theo đường (node) | sweep node ống
+Kéo spline tiết diện dọc spline đường dẫn thành ống.
+? Dây, tay vịn, ống trong Capsule riêng.
+- Start / End Growth = Mọc dần từ đầu tới cuối, đặt keyframe được.
+- End Scale / End Rotation = Thuôn và xoắn dần.
+- Banking = Nghiêng theo khúc cua.
+! Ống vuông vức gãy khúc = Đường dẫn quá ít điểm. Dùng Resample Spline.
+~ sweep-object node-extrude-line node-line | SN2 DA5
+@c4d-node-extrude-line | Đùn spline (node) | extrude line node
+Đùn spline thành khối trong node, có nắp và bo cạnh.
+? Biến chữ, hình vẽ thành khối trong Capsule.
+- Offset / Direction = Khoảng và hướng đùn.
+- Start / End Cap = Nắp hai đầu.
+- Shape / Size = Kiểu và cỡ bo cạnh.
+! Không có nắp = Spline còn hở. Dùng Set Closed Status.
+~ extrude-object node-sweep-line node-set-closed-status | SN2
+@c4d-node-swirl | Xoáy nước | swirl vortex xoáy
+Xoáy hình quanh trục kèm gợn cao thấp như xoáy nước, tự tắt dần khi xa tâm.
+? Nước xoáy, kem mềm, lỗ đen.
+- Radius = Tầm ảnh hưởng.
+- Swirl = Độ xoáy.
+- Height / Pull = Nhô cao hoặc hút xuống.
+! Bề mặt gãy khúc = Cần nhiều đoạn chia hơn.
+~ twist-object node-subdivide | SN1
+@c4d-node-electric-spline-modifer | Tia điện | sét điện electric
+Làm spline giật như tia sét, có thể mọc thêm nhánh phụ.
+? Tia sét, hồ quang, hiệu ứng năng lượng.
+- Displacement = Độ giật.
+- Animate / Animation Speed = Tự nhảy theo thời gian.
+- Resample / Step = Chia nhỏ đường trước khi giật.
+! Tia thẳng đơ = Bật Resample và giảm Step.
+~ node-branch-spline-modifier rs-cinema-4d-curves-splines | SN1 L5.4
+@c4d-node-trim-spline-modifier | Vẽ dần đường | trim path nét vẽ dần
+Cắt spline theo điểm đầu và điểm cuối, dùng để nét tự vẽ ra.
+? Logo tự vẽ, đường đi hiện dần.
+- Start / End = Đầu và cuối đoạn còn giữ. Đặt keyframe.
+- Offset / Rate = Dời đoạn đang hiện dọc đường.
+- Per Segment = Áp cho từng đoạn của spline.
+! Cả chữ vẽ cùng lúc = Tắt Per Segment.
+~ mospline node-dash-spline-modifier node-pulse-spline-modifier | SN1 L5.4
+@c4d-node-dash-spline-modifier | Đường nét đứt | dash nét đứt chấm
+Cắt spline thành nét đứt, chấm hoặc xen kẽ.
+? Đường trên bản đồ, bản vẽ kỹ thuật.
+- Mode = Theo độ dài, phần trăm hoặc số lượng.
+- Pattern = Độ dài nét và khoảng trống.
+- Offset / Rate = Cho nét đứt chạy.
+! Nét cuối bị cụt = Bật Snap.
+~ node-trim-spline-modifier node-break-spline-modifier | SN1
+@c4d-node-catenary-spline-modifier | Dây võng | dây điện võng catenary
+Cho dây võng xuống tự nhiên giữa các điểm.
+? Dây điện, đèn treo, xích, vòng hoa.
+- Sag / Length = Độ võng hoặc chiều dài dây.
+- Variation = Mỗi nhịp võng khác nhau một chút.
+- Gravity = Hướng võng.
+! Dây không võng = Mỗi đoạn cần đủ điểm. Tăng Step.
+~ rope node-interconnect node-sweep-line | SN1
+@c4d-node-branch-spline-modifier | Mọc nhánh | branch cây rễ sét
+Mọc thêm nhánh từ một spline, dùng nhiều lần thì thành cây.
+? Cây cách điệu, rễ, mạch máu, tia sét.
+- Placement / Count = Nhánh mọc ở đâu, bao nhiêu.
+- Angle / Spread = Góc và độ xòe.
+- Length Mode = Độ dài nhánh so với thân.
+! Rối và nặng = Mỗi lần dùng nhân số nhánh lên. Bắt đầu với hai tầng.
+~ node-electric-spline-modifer node-ivy-generator | SN1
+@c4d-node-set-point-value | Đặt tọa độ điểm (node) | set point value node
+Đặt, căn giữa hoặc làm mượt tọa độ điểm theo từng trục.
+? Ép phẳng đáy vật, đưa điểm về đúng cao độ.
+- Mode X / Y / Z = Cách xử lý từng trục.
+- Set X / Y / Z = Giá trị.
+- Reference = Tính theo vật hay theo hộp bao.
+! Cả vật dẹt lại = Chưa giới hạn bằng vùng chọn.
+~ set-point-value node-flatten node-select-bounding-box | SN4
+@c4d-node-geometry-axis | Dời trục (node) | axis center node đáy
+Đưa trục về giữa, đáy hoặc cạnh của hình, dùng như Capsule.
+? Vật procedural cần trục luôn nằm ở đáy dù đổi kích thước.
+- Reference = Dựa vào hộp bao hay vùng chọn.
+- Align X / Y / Z = Vị trí trên từng trục.
+- Offset = Dời thêm.
+! Vật nhảy chỗ = Chọn kiểu giữ yên trục, dời hình.
+~ axis-center enable-axis | SN1
+@c4d-node-set-color | Tô màu điểm (node) | set color vertex color
+Gán màu lên điểm: một màu, ngẫu nhiên hoặc theo hộp bao.
+? Mỗi mảnh một màu, chuyển màu theo chiều cao.
+- Mode = Kiểu tô.
+- Target = Tên Vertex Color sẽ ghi vào.
+- Blend = Trộn với màu có sẵn.
+! Render không thấy màu = Đọc Vertex Color trong vật liệu.
+~ vertex-color-tag rs-vertex-attribute | SN4
+@c4d-node-partition-modifier | Chia ô ngẫu nhiên | partition phố mạch điện
+Cắt mặt thành các ô to nhỏ, đều hoặc ngẫu nhiên.
+? Bản đồ phố, bảng mạch, vỏ máy.
+- Cuts / Cut Iterations = Số nhát cắt và số lần lặp.
+- Cut Algorithm = Kiểu cắt.
+- Skew = Cắt xiên.
+! Ô quá vụn = Giảm Cut Iterations.
+~ node-greeble node-extrude node-partition-distribution | SN1 SN4
+@c4d-node-pulse-spline-modifier | Xung chạy dọc đường | pulse dữ liệu cáp
+Cho các đoạn ngắn chạy dọc spline, như tín hiệu trong dây.
+? Cáp mạng, mạch điện, vệt sáng.
+- Total Length = Độ dài mỗi đoạn.
+- Movement Per Sec = Tốc độ.
+- Speed Variation = Nhanh chậm khác nhau.
+! Mọi đoạn chạy cùng lúc = Tăng Start Randomize.
+~ node-trim-spline-modifier rs-cinema-4d-curves-splines | SN1
+@c4d-node-smooth-geometry | Làm mượt hình (node) | smooth node mượt
+Làm mềm bề mặt, chọn được trục và vùng tác động.
+? Dịu bớt sau khi làm nhiễu hoặc trộn khối.
+- Iterations / Strength = Số lần và độ mạnh.
+- X / Y / Z = Chỉ làm mượt theo trục đã chọn.
+! Vật co nhỏ lại = Giảm Iterations.
+~ smoothing-deformer node-noise-modifier node-smooth-points | SN4
+@c4d-node-set-closed-status | Đóng hoặc mở spline | khép kín spline node
+Nối hoặc ngắt điểm đầu với điểm cuối của spline.
+@c4d-node-lathe-line | Tiện tròn (node) | lathe node
+Xoay spline quanh trục Y thành khối tròn xoay trong node.
+@c4d-node-loft-line | Phủ da qua lát cắt (node) | loft node
+Phủ mặt qua nhiều spline trong node.
+@c4d-node-closest-points | Tìm điểm trong bán kính | gần nhất lân cận
+Tìm mọi điểm nằm trong một khoảng cách quanh vị trí cho trước.
+@c4d-node-spline-chamfer | Bo góc spline (node) | chamfer spline node
+Bo tròn hoặc vát các góc của spline trong node.
+@c4d-node-outline-spline | Viền dày cho spline (node) | outline node
+Vẽ đường viền quanh spline, biến nét thành hình có bề rộng.
+@c4d-node-split | Chép mặt ra riêng (node) | split node
+Chép các mặt đã chọn thành hình riêng, giữ nguyên hình gốc.
+@c4d-node-fit-circle | Nắn thành hình tròn (node) | fit circle node
+Nắn vùng chọn thành vòng tròn trong node.
+@c4d-node-dissolve | Xóa mà không thủng (node) | dissolve node
+Xóa phần đã chọn và tự dọn điểm thừa.
+@c4d-node-break-spline-modifier | Ngắt spline thành khúc | break spline khúc
+Cắt spline thành nhiều khúc rời, theo góc, độ dài hoặc số lượng.
+@c4d-node-flatten | Ép phẳng (node) | flatten node
+Đưa phần đã chọn về một mặt phẳng trong node.
+@c4d-node-remove-non-manifold | Sửa lưới lỗi (node) | non manifold node
+Tách các cạnh có hơn hai mặt dùng chung.
+@c4d-node-geometry-clone | Nhân mặt quanh trục (node) | clone mặt node
+Nhân điểm hoặc mặt, mỗi bản dời, xoay, thu nhỏ thêm.
+@c4d-node-geometry-orientation | Xoay trục của hình (node) | orientation node
+Xoay trục hoặc cho một trục quay về hướng đã chọn.
+@c4d-node-geometry-resize | Đặt đúng kích thước (node) | resize node
+Co giãn hình cho vừa kích thước mong muốn.
+@c4d-node-equal-spacing | Chia đều vòng cạnh (node) | equal spacing node
+Dời vòng cạnh cho cách đều hai bên.
+@c4d-node-straighten-edges | Nắn thẳng cạnh (node) | straighten node
+Nắn thẳng chuỗi cạnh đã chọn.
+@c4d-node-smooth-edges | Mượt đường cạnh (node) | smooth edges node
+Làm mượt chuỗi cạnh mà ít làm ngắn đường.
+@c4d-node-set-edge-flow | Cạnh theo độ cong (node) | edge flow node
+Cho vòng cạnh ăn theo độ cong xung quanh.
+@c4d-node-convex-hull | Vỏ lồi bao ngoài | convex hull bọc
+Bọc hình bằng một lớp vỏ lồi, bỏ qua chỗ lõm. Hay dùng làm hình va chạm nhẹ.
+@c4d-node-calculate-curvature | Đo độ cong bề mặt | curvature cạnh weight
+Ghi độ cong của bề mặt vào trọng số, để tìm cạnh và khe.
+@c4d-node-delete | Xóa (node) | delete node
+Xóa điểm, cạnh hoặc mặt đã chọn.
+@c4d-node-remove-ngons | Bỏ N-gon (node) | ngon node
+Đổi mặt nhiều cạnh thành mặt ba và bốn cạnh.
+@c4d-node-align-normals | Sửa hướng mặt (node) | normals node
+Cho mọi mặt quay cùng phía ngoài.
+@c4d-node-create-normals-if-missing | Tạo hướng bóng nếu chưa có | normals thiếu
+Tạo hướng bóng cho điểm chưa có, giữ nguyên dữ liệu cũ.
+@c4d-node-reverse-normals | Lật mặt (node) | reverse normals node
+Lật ngược hướng mặt.
+@c4d-node-polygon-bevel | Đùn và thu mặt cùng lúc | polygon bevel node
+Vừa đùn vừa thu mặt trong một bước, hợp làm ô tấm.
+@c4d-node-poke-polygons | Chia mặt từ tâm (node) | poke node đinh
+Thêm điểm giữa mặt và đẩy ra, tạo hình chóp trên từng mặt.
+@c4d-node-smooth-points | Mượt vị trí điểm | smooth points
+Dời các điểm cho dáng tổng thể tròn hơn.
+@c4d-node-generate-point-normals | Tính hướng tại điểm | point normals
+Tính hướng ra ngoài tại từng điểm, để dời hoặc xếp vật theo.
+@c4d-node-retriangulate | Tính lại N-gon (node) | retriangulate node
+Tính lại cách chia bên trong N-gon sau khi điểm bị dời.
+@c4d-node-melt | Gộp mặt (node) | melt node
+Gộp các mặt đã chọn thành một mặt nhiều cạnh.
+@c4d-node-disconnect | Rời mặt (node) | disconnect node
+Tách vùng chọn khỏi phần còn lại.
+@c4d-node-triangulate | Đổi thành tam giác (node) | triangulate node
+Chia mọi mặt thành tam giác.
+@c4d-node-untriangulate | Gộp tam giác (node) | untriangulate node
+Gộp tam giác về mặt bốn cạnh.
+@c4d-node-uv-to-mesh | Trải UV thành lưới phẳng | uv to mesh
+Tạo lưới phẳng đúng theo bản trải UV của vật.
+@c4d-node-solidify | Tạo vỏ dày (node) | solidify node
+Thêm bề dày cho mặt hở và giữ mặt gốc.
+@c4d-node-dual-mesh-modifier | Đổi mặt thành điểm | dual mesh lục giác
+Đổi mỗi mặt thành một điểm và ngược lại, hay dùng tạo lưới tổ ong.
+
+# Generator, chọn
+@c4d-node-ivy-generator | Dây leo | ivy cây leo tường
+Cho dây leo và lá mọc trên bề mặt. Cần gói Maxon One.
+? Tường cũ, tượng phủ dây leo.
+- Children = Kéo mô hình lá vào làm con.
+- Instance Mode = Kiểu bản sao của lá, chọn loại nhẹ khi có nhiều lá.
+! Dây mọc xuyên tường = Tăng khoảng cách với bề mặt, hoặc chia lưới tường dày hơn.
+~ scatter-object mospline node-branch-spline-modifier | SN1 L5.7
+@c4d-node-weave-spline | Đan sợi | weave mây tre vải
+Biến lưới thành các sợi đan nhau.
+? Giỏ mây, vải, sợi carbon.
+- Point Source = Vật dùng làm khuôn đan.
+- Lưới khuôn = Ô lưới to nhỏ quyết định cỡ sợi.
+! Đan rối = Lưới khuôn phải toàn mặt bốn cạnh đều nhau.
+~ node-subdivide rs-cinema-4d-curves-splines | SN1
+@c4d-node-object-group | Mạng điểm và thanh nối | constellation chòm sao mạng
+Nối các điểm gần nhau bằng thanh, tạo mạng lưới như chòm sao.
+? Hình minh họa mạng, phân tử, dữ liệu.
+- Point Source = Lấy điểm từ lưới, hạt hoặc bản sao.
+- Connection Shape = Hình của thanh nối.
+! Nối chằng chịt = Giảm khoảng cách nối tối đa hoặc số nối mỗi điểm.
+~ atom-array node-interconnect | SN1
+@c4d-node-interconnect | Dây nối giữa các vật | interconnect cáp mạng nhện
+Tạo các đường nối giữa nhiều spline hoặc vật.
+? Cáp giữa hai vách, mạng nhện.
+- Children = Các vật cần nối, đặt làm con.
+! Không có đường nào = Cần ít nhất hai vật con.
+~ node-catenary-spline-modifier node-object-group | SN1
+@c4d-node-join-spline | Nối nhiều spline thành một | join spline cloner
+Nối các spline con thành một đường liền, kể cả spline từ Cloner.
+@c4d-node-edge-to-spline | Lấy cạnh thành spline (node) | edge to spline node
+Lấy cạnh của lưới thành spline, tự cập nhật khi lưới đổi.
+@c4d-node-select-facing | Chọn theo hướng mặt | chọn mặt trên facing
+Chọn các mặt quay về một hướng, ví dụ mọi mặt hướng lên.
+? Tuyết đọng mặt trên, đùn mặt trước.
+- Axis / Custom = Hướng cần chọn.
+- Tolerance = Độ lệch cho phép.
+- And Opposite = Lấy thêm hướng ngược lại.
+- Store Selection = Lưu thành vùng chọn có tên.
+! Chọn thiếu mặt nghiêng = Tăng Tolerance.
+~ node-select-bounding-box node-extrude | SN4
+@c4d-node-select-bounding-box | Chọn theo vị trí trong hộp bao | chọn nửa trên
+Chọn phần nằm trong một khoảng phần trăm của hộp bao.
+? Lấy nửa trên, lấy hàng dưới cùng.
+- Min Bound / Max Bound = Khoảng theo từng trục.
+- Invert = Đảo vùng chọn.
+! Chọn hụt hàng sát mép = Nới khoảng thêm 1%.
+~ node-select-facing node-set-point-value | SN4
+@c4d-node-random-selection | Chọn ngẫu nhiên | random selection
+Chọn ngẫu nhiên một phần điểm, cạnh hoặc mặt.
+? Đùn lác đác vài mặt, bật tắt cửa sổ.
+- Chance = Tỉ lệ được chọn.
+- Seed = Đổi mẫu.
+- Store Selection = Lưu để gán vật liệu riêng.
+! Hai Capsule chọn trùng nhau = Đặt Seed khác nhau.
+~ node-noise-selection node-extrude node-greeble | SN4
+@c4d-node-edge-break | Chọn cạnh gập | edge break góc cứng
+Chọn cạnh có góc gập lớn hơn mức đã đặt.
+? Tự động bo mọi cạnh cứng.
+- Break Angle = Góc tối thiểu.
+! Bo cả cạnh trên mặt cong = Tăng Break Angle.
+~ node-chamfer phong-tag | SN4
+@c4d-node-noise-selection | Chọn loang lổ | noise selection
+Chọn mặt thành từng cụm tự nhiên theo noise.
+@c4d-node-modulo | Chọn cách quãng | mỗi 2 mỗi 3 modulo
+Chọn cứ mỗi mấy phần tử một cái, theo số thứ tự.
+@c4d-node-newly-created | Chọn phần vừa tạo | newly created
+So với trạng thái trước để chọn đúng phần vừa được tạo ra.
+@c4d-node-loop-selection | Chọn vòng cạnh (node) | loop node
+Chọn vòng cạnh từ một cạnh cho trước.
+@c4d-node-border-selection | Chọn mép hở | border viền hở
+Chọn cạnh hoặc mặt nằm ở mép hở của lưới.
+@c4d-node-ring-selection | Chọn dãy song song (node) | ring node
+Chọn dãy cạnh hoặc mặt song song.
+@c4d-node-select | Tạo vùng chọn (node) | select node
+Biến danh sách số thứ tự hoặc tên thành vùng chọn đang dùng.
+@c4d-node-remove-selection | Xóa vùng chọn đã lưu | remove selection
+Xóa một vùng chọn có tên khỏi hình.
+@c4d-node-invert-selection | Đảo vùng chọn (node) | invert selection node
+Đảo vùng chọn đang dùng.
+@c4d-node-select-by-weight | Chọn theo trọng số | weight thành vùng chọn
+Chọn các điểm có trọng số trên một mức.
+@c4d-node-save-selection | Lưu vùng chọn (node) | store selection
+Lưu vùng chọn với một cái tên để node khác hoặc vật liệu dùng.
+@c4d-node-transfer-selection | Đổi loại vùng chọn (node) | điểm sang mặt node
+Đổi vùng chọn từ điểm sang cạnh, sang mặt.
+@c4d-node-grow-selection | Nới vùng chọn (node) | grow node
+Mở rộng vùng chọn thêm số vòng đã đặt.
+@c4d-node-shrinkselection | Thu vùng chọn (node) | shrink node
+Thu vùng chọn vào từ mép.
+@c4d-node-non-manifold | Chọn chỗ lưới lỗi | non manifold chọn
+Chọn cạnh và mặt lỗi để sửa.
+
+# Tiện ích hình học
+@c4d-node-clone-onto-points | Đặt bản sao lên điểm | clone node nhân bản
+Đặt bản sao của hình lên từng điểm hoặc từng vị trí của một distribution.
+? Tự làm Cloner trong node.
+- Points = Danh sách vị trí: điểm, ma trận hoặc distribution.
+- Align = Bản sao xoay theo hướng của điểm.
+- Copies = Đầu ra.
+! Bản sao nằm hết ở một chỗ = Chưa nối distribution vào Points.
+~ cloner-object node-grid-distribution node-surface-random | SN3
+@c4d-node-connect | Gộp nhiều hình (node) | connect node gộp
+Gộp nhiều hình hoặc một danh sách hình thành một.
+? Ghép các phần của Capsule lại trước khi xuất ra.
+- Add Input = Thêm cổng cho mỗi hình.
+- Merge Selections = Gộp vùng chọn trùng tên.
+! Mép nối vẫn hở = Gộp chưa phải là hàn. Thêm Optimize phía sau.
+~ connect-object node-optimize | SN2
+@c4d-node-bounding-box | Đo kích thước hình | hộp bao node
+Cho biết điểm thấp nhất, cao nhất, tâm và kích thước của hình.
+? Đặt vật này nằm ngay trên vật kia, chia đều theo bề ngang.
+- Min / Max / Center = Các giá trị trả về.
+! Số không đổi khi phóng vật = Đo trong trục riêng của hình. Phóng bên trong node mới tính.
+~ node-transform-geometry node-geometry-axis | SN5
+@c4d-node-transform-geometry | Dời, xoay, phóng (node) | transform node
+Dời, xoay, phóng, xô nghiêng hình hoặc một vùng chọn.
+? Sắp từng phần của Capsule vào đúng chỗ.
+- Transform = Vị trí, góc, cỡ.
+- Pivot = Tâm xoay.
+- Use Selection Bounding Box = Lấy tâm của vùng chọn.
+! Xoay lệch = Đặt lại Pivot.
+~ node-bounding-box node-geometry-axis | SN2
+@c4d-node-resample-spline | Chia lại điểm spline | resample đều
+Thêm, bớt hoặc chia đều điểm trên spline.
+? Làm đường dẫn đều trước khi Sweep hoặc xếp vật.
+- Mode = Theo số điểm (Count) hoặc khoảng cách (Step).
+- Keep Points = Giữ các điểm gốc.
+! Mất góc nhọn = Bật Keep Points.
+~ node-sweep-line node-spline-even | SN2
+@c4d-node-automatic-uv | Trải UV tự động (node) | uv node
+Tạo UV cho hình dựng bằng node.
+? Capsule cần dán texture theo UV.
+- Spacing = Khoảng cách giữa các mảnh.
+- Overlap Identical Geometry = Cho mảnh giống nhau nằm chồng để tiết kiệm chỗ.
+! Chậm khi kéo thông số = Đặt node này cuối cùng, tắt lúc đang chỉnh dáng.
+~ automatic-uv node-uv-to-mesh | L1.10
+@c4d-node-points-info | Đọc dữ liệu điểm | vị trí điểm normal
+Đọc vị trí, hướng, màu, trọng số của mọi điểm.
+? Cần xếp vật theo điểm, hoặc tính riêng từng điểm.
+- Positions / Normals = Danh sách vị trí và hướng.
+- Selection String = Chỉ lấy điểm trong vùng chọn.
+! Danh sách không nối được vào node thường = Dùng Iterate Collection để đi qua từng phần tử.
+~ node-points-modifier node-polygons-info | SN3
+@c4d-node-points-modifier | Sửa từng điểm | points modifier deformer riêng
+Khung sẵn để dời điểm, đổi trọng số, màu. Nền để tự làm deformer.
+? Tự làm hiệu ứng uốn, sóng, chuyển màu.
+- Selection String = Vùng chịu tác động.
+- Only Iterate Selected = Chỉ tính điểm được chọn cho nhanh.
+! Mọi điểm dời như nhau = Dùng vị trí hoặc số thứ tự của điểm trong phép tính.
+~ node-points-info node-noise-modifier | SN4
+@c4d-node-evaluate-spline | Lấy vị trí trên spline | evaluate spline theo phần trăm
+Cho vị trí và hướng tại bất kỳ chỗ nào trên spline.
+? Đặt vật ở giữa đường, chạy dọc đường.
+- Evaluation Parameter = 0 là đầu, 1 là cuối.
+- Uniform = Đi đều theo độ dài.
+- Position / Tangent = Kết quả.
+! Chạy lúc nhanh lúc chậm = Bật Uniform.
+~ node-spline-even node-spline-length spline-operator | SN3
+@c4d-node-geometry-op | Đưa hình vào cảnh | geometry op scene nodes
+Biến hình từ node thành vật nằm trong cảnh, có vị trí riêng.
+@c4d-node-get-property-names | Liệt kê dữ liệu có tên | tên vùng chọn uv
+Liệt kê tên các vùng chọn, UV, màu, trọng số có trên hình.
+@c4d-node-geometry-by-type | Tách theo loại hình | lưới spline điểm
+Đưa lưới, spline, đường hoặc đám điểm ra từng cổng riêng.
+@c4d-node-geometry-property-get | Đọc thuộc tính hình | get property
+Đọc danh sách vị trí, hướng, màu hoặc UV của hình.
+@c4d-node-geometry-property-set | Ghi thuộc tính hình | set property
+Ghi lại danh sách vị trí, hướng, màu hoặc UV vào hình.
+@c4d-node-geometry-info | Kiểm tra loại hình | có phải lưới spline
+Cho biết đầu vào là lưới, spline hay đám điểm, trả lời đúng sai.
+@c4d-node-geometry-neighbor | Tìm phần tử kề bên | hàng xóm neighbor
+Tìm điểm, cạnh, mặt nằm cạnh một phần tử.
+@c4d-node-edge-to-line | Cạnh thành đường | edge to line
+Đổi cạnh đã chọn thành đường thẳng.
+@c4d-node-edge-info | Đọc dữ liệu cạnh | danh sách cạnh
+Liệt kê mọi cạnh kèm hai điểm đầu và hướng.
+@c4d-node-add-control-point-along-spline | Thêm điểm theo phần trăm | chèn điểm spline
+Chèn điểm vào spline tại phần trăm độ dài.
+@c4d-node-lines-topology-get | Đọc cấu trúc spline | topology spline
+Cho biết spline có bao nhiêu đoạn, đóng hay mở.
+@c4d-node-lines-topology-set | Dựng cấu trúc spline | topology spline tạo
+Khai báo thứ tự điểm và các đoạn để tự dựng spline.
+@c4d-node-mesh-property-interpolate | Đọc dữ liệu giữa các điểm lưới | nội suy màu uv
+Tính màu, UV, hướng tại vị trí bất kỳ trên mặt.
+@c4d-node-explode-mesh-islands | Tách mảnh rời của lưới | islands danh sách
+Đưa từng mảnh rời ra thành danh sách để xử lý riêng.
+@c4d-node-polygon-get | Đọc một mặt | điểm của mặt
+Cho biết các điểm và số cạnh của một mặt.
+@c4d-node-polygons-info | Đọc dữ liệu mặt | tâm mặt hướng mặt
+Đọc tâm, hướng, vùng chọn của mọi mặt.
+@c4d-node-polygons-topology-get | Đọc cấu trúc lưới | topology lưới
+Đọc toàn bộ danh sách mặt và điểm tạo nên mặt.
+@c4d-node-polygons-topology-set | Dựng cấu trúc lưới | topology lưới tạo
+Khai báo mặt nối điểm nào để tự dựng lưới.
+@c4d-node-point-on-outline | Vị trí trên viền mặt | viền mặt phần trăm
+Cho vị trí bất kỳ dọc theo mép của mặt hoặc đoạn spline.
+@c4d-node-add-point-to-spline | Thêm điểm vào spline | nối thêm điểm
+Nối thêm điểm vào cuối spline đang có.
+@c4d-node-point-set | Đặt lại vị trí điểm | ghi vị trí điểm
+Ghi danh sách vị trí mới cho các điểm.
+@c4d-node-points-to-line | Nối các vị trí thành đường | điểm thành đường
+Nối một danh sách vị trí thành đường thẳng gấp khúc.
+@c4d-node-build-selection | Tạo vùng chọn từ số thứ tự | index thành vùng chọn
+Biến danh sách số thứ tự thành vùng chọn.
+@c4d-node-selection-to-indices | Vùng chọn thành số thứ tự | vùng chọn thành index
+Đổi vùng chọn thành danh sách số để tính toán.
+@c4d-node-selection-range | Chọn từ số này tới số kia | khoảng index
+Chọn mọi phần tử giữa hai số thứ tự.
+@c4d-node-split-spline | Lấy một khúc spline | cắt khúc spline
+Lấy riêng một đoạn của spline theo giá trị từ 0 đến 1.
+@c4d-node-spline-assembler | Dựng spline từ dữ liệu | tạo spline từ điểm
+Dựng spline từ danh sách vị trí, tay nắm và kiểu đường.
+@c4d-node-spline-property-interpolate | Đọc dữ liệu dọc spline | nội suy spline
+Tính màu, trọng số tại vị trí bất kỳ trên spline.
+@c4d-node-spline-length | Độ dài spline | đo chiều dài
+Đo chiều dài của một hoặc mọi đoạn.
+@c4d-node-tessellate-spline | Độ mịn spline | điểm trung gian node
+Đặt số điểm trung gian để đường cong mịn hơn hoặc nhẹ hơn.
+@c4d-node-spline-type | Đổi kiểu spline | linear bezier node
+Đổi giữa đường thẳng, Bezier, B-Spline.
+@c4d-node-explode-spline-segments | Tách các đoạn spline | segments danh sách
+Đưa từng đoạn spline ra thành danh sách.
+@c4d-node-compose-tangent | Dựng tay nắm Bezier | tangent node
+Ghép hai vector thành cặp tay nắm.
+
+# Xếp bản sao
+@c4d-node-grid-distribution | Xếp thành lưới | grid lưới khối node
+Đặt vị trí thành hàng, cột, tầng đều nhau.
+? Bước đầu khi học xếp vật bằng node.
+- Count = Số bản theo X, Y, Z.
+- Offset = Khoảng cách hoặc kích thước chung.
+! Chỉ thấy một hàng = Count của hai trục kia đang là 1.
+~ node-clone-onto-points node-grid-offset cloner-object | SN3
+@c4d-node-surface-random | Rải ngẫu nhiên trên mặt | surface random rải
+Rải vị trí ngẫu nhiên lên bề mặt.
+? Cỏ, đá, hạt trong Capsule riêng.
+- Count = Số vị trí.
+- Align / Up Vector = Đứng theo hướng mặt.
+- Polygon Seed / UV Seed = Đổi mẫu ngẫu nhiên.
+- Restrict to Selection = Chỉ rải trong vùng chọn.
+! Bản sao chồng nhau = Dùng Surface Blue Noise.
+~ node-surface-blue-noise scatter-object | SN3
+@c4d-node-surface-blue-noise | Rải đều mà tự nhiên | blue noise không chồng
+Rải vị trí cách nhau tương đối đều nhưng không thành hàng.
+? Rải cây, lỗ chân lông, đinh tán.
+- Count = Số vị trí.
+- Improved Packing = Xếp khít hơn, tính lâu hơn.
+- Align = Đứng theo hướng mặt.
+! Tính chậm = Giảm Sampling Count Multiplier.
+~ node-surface-random node-surface-scale-blue-noise | SN3
+@c4d-node-spline-even | Xếp đều dọc spline | spline even
+Đặt số vị trí đã chọn cách đều nhau trên đường.
+? Cột hàng rào, đèn dọc đường, bậc thang.
+- Count = Số vị trí.
+- Start / End Offset = Chừa khoảng đầu và cuối.
+- Align = Xoay theo hướng đường.
+! Cần khoảng cách cố định thay vì số lượng = Dùng Spline Step.
+~ node-spline-step node-evaluate-spline | SN3 DA5
+@c4d-node-spline-step | Xếp theo khoảng cách | spline step cách đều
+Đặt vị trí cách nhau đúng một khoảng dọc đường.
+? Đinh tán cách 5 cm, cột cách 2 m. Đường dài ra thì tự thêm.
+- Step Length = Khoảng cách.
+- Start / End Offset = Chừa khoảng hai đầu.
+! Hụt một khoảng ở cuối đường = Bình thường khi độ dài không chia hết. Chỉnh Step Length.
+~ node-spline-even node-rivet-distribution | SN3
+@c4d-node-stack-distribution | Chồng vật lên nhau | stack chồng sách
+Chồng bản sao theo đúng kích thước của từng vật.
+? Chồng sách, thùng, đĩa không cần mô phỏng.
+- Direction = Chồng theo hướng nào.
+- Gap = Khoảng hở.
+- Random Scale / Spin = Lệch cỡ, lệch góc cho tự nhiên.
+- Nơi dùng = Cloner, Distribution Type là Advanced.
+! Vật đâm vào nhau = Kiểm tra trục của vật và tăng Gap.
+~ cloner-object node-cannonball-distribution rigid-body | SN1 SN3
+@c4d-node-rivet-distribution | Đinh tán dọc cạnh | rivet đinh ốc
+Đặt đinh ốc, đinh tán dọc theo cạnh, chừa góc và mép.
+? Vỏ máy, tàu, đồ da.
+- Offset = Khoảng cách từ mép vào.
+- Step / Max Count = Khoảng cách hoặc số lượng.
+- Corner = Cách xử lý ở góc.
+! Đinh nằm chìm = Dời theo hướng mặt, hoặc sửa trục của đinh.
+~ node-edge-distribution node-spline-step | SN1 DH1
+@c4d-node-edge-distribution | Xếp dọc cạnh vật | edge nẹp mối hàn
+Đặt bản sao dọc theo các cạnh của vật cứng.
+? Nẹp, mối hàn, đèn viền chạy theo cạnh.
+- Count / Spacing = Số lượng hoặc khoảng cách.
+- Align Clone = Hướng của bản sao.
+- Pinch / Gap = Dồn lại hoặc chừa khoảng.
+! Chạy cả cạnh không mong muốn = Giới hạn bằng vùng chọn cạnh.
+~ node-rivet-distribution node-edge | SN1
+@c4d-node-cannonball-distribution | Xếp hình tháp | cannonball cam chợ
+Xếp vật thành tháp như đạn đại bác hoặc cam ở chợ.
+@c4d-node-partition-distribution | Lấp đầy khung bằng ô | partition khu phố
+Chia khung thành các ô rồi đặt vật vừa khít từng ô.
+@c4d-node-projected-2d-grid-distribution | Chiếu lưới lên bề mặt | projected grid
+Chiếu một lưới vị trí phẳng lên bề mặt cong.
+@c4d-node-smart-hex-distribution | Tổ ong trên bề mặt | hex tổ ong khiên
+Xếp theo ô lục giác, chỉnh được cỡ và khoảng cách từng ô.
+@c4d-node-spline-bead-distribution | Xâu hạt | bead chuỗi hạt
+Xếp vật dọc spline như xâu chuỗi, sát nhau theo cỡ từng vật.
+@c4d-node-uv-projection-distribution | Xếp theo UV | uv distribution
+Xếp vật theo tọa độ UV, giữ đều dù lưới thay đổi.
+@c4d-node-grid-offset | Lưới so le | gạch so le grid offset
+Lưới có các hàng lệch nhau như xây gạch.
+@c4d-node-edge | Vị trí trên cạnh | edge node vị trí
+Tính vị trí và hướng trên từng cạnh của lưới.
+@c4d-node-trefoil | Xếp theo nút thắt | trefoil nút
+Xếp vật theo đường vòng dạng nút thắt.
+@c4d-node-linear | Xếp thành hàng | linear hàng thẳng
+Xếp vị trí thành hàng, mỗi bước dời, xoay, phóng thêm.
+@c4d-node-linear-transformed | Hàng uốn cong dần | linear transformed
+Như Linear nhưng mỗi bước rẽ thêm, tạo hàng cong hoặc xoắn.
+@c4d-node-mandelbrot | Hoa văn Mandelbrot | fractal phẳng
+Phóng cỡ bản sao theo hình fractal Mandelbrot.
+@c4d-node-mandelbulb | Khối fractal | mandelbulb 3d
+Xếp vị trí thành khối fractal ba chiều.
+@c4d-node-surface-fill | Phủ kín bề mặt | surface fill đều
+Phủ vị trí đều khắp bề mặt.
+@c4d-node-surface-scale-blue-noise | Rải đều, cỡ khác nhau | blue noise scale
+Rải tự nhiên với kích thước to nhỏ xen kẽ.
+@c4d-node-surface-voxel-solidify | Vỏ bằng khối vuông | voxel vỏ lego
+Đổi lớp vỏ của vật thành các ô vuông xếp đều.
+@c4d-node-polygon-center | Vị trí ở tâm mặt | tâm mặt
+Đặt vị trí ở giữa mỗi mặt.
+@c4d-node-vertex | Vị trí ở điểm | vertex điểm lưới
+Đặt vị trí ở mỗi điểm của lưới.
+@c4d-node-radial | Xếp thành vòng | radial vòng tròn node
+Đặt vị trí quanh vòng tròn, cả vòng hoặc một cung.
+@c4d-node-spiral | Xếp xoắn ốc | spiral hoa hướng dương
+Xếp vị trí theo hình xoắn, như vỏ ốc hoặc hoa hướng dương.
+@c4d-node-spline-control-points | Vị trí ở điểm của spline | control points
+Đặt vị trí ở các điểm điều khiển của spline.
+@c4d-node-spline-line-center | Vị trí giữa hai điểm spline | giữa đoạn
+Đặt vị trí ở giữa các đoạn nối hai điểm.
+@c4d-node-spline-random | Rải ngẫu nhiên dọc spline | random spline
+Đặt vị trí ngẫu nhiên trên đường.
+@c4d-node-spline-solidify | Khối quanh spline | spline voxel
+Xếp ô vuông quanh spline thành khối dày.
+@c4d-node-standard-particles | Lấy vị trí từ hạt đời cũ | particles cũ node
+Đưa hạt của hệ hạt cũ vào node làm vị trí.
+@c4d-node-thinking-particles | Lấy vị trí từ Thinking Particles | tp node
+Đưa nhóm hạt Thinking Particles vào node làm vị trí.
+@c4d-node-trigonometry | Xếp theo sóng sin | trigonometry distribution sóng
+Xếp vị trí theo sóng sin, cos, tan.
+@c4d-node-volume-voxel-fill | Lấp đầy bên trong vật | voxel fill lego
+Lấp đầy lòng vật bằng các vị trí xếp ô vuông.

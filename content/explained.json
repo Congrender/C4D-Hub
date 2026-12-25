@@ -23742,5 +23742,2115 @@
   "lessons": [
    "L5.14"
   ]
+ },
+ {
+  "id": "c4d-node-nodes-mesh",
+  "name": "Nodes Mesh",
+  "what": "Nhóm node có sẵn đầu ra Geometry để tự làm một generator lưới.",
+  "when": [
+   "Bắt đầu mọi Capsule tạo hình riêng."
+  ],
+  "params": [
+   [
+    "Geometry",
+    "Cổng ra, nối hình cuối cùng vào đây."
+   ],
+   [
+    "Cổng vào tự thêm",
+    "Thành thông số hiện trong Attribute Manager."
+   ],
+   [
+    "Bấm đúp trong Object Manager",
+    "Mở để nối node."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mở ra không thấy hình",
+    "Chưa nối gì vào cổng Geometry."
+   ]
+  ],
+  "related": [
+   "c4d-node-nodes-spline",
+   "c4d-node-nodes-modifier",
+   "c4d-node-cube"
+  ],
+  "lessons": [
+   "SN2",
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-nodes-spline",
+  "name": "Nodes Spline",
+  "what": "Nhóm node có đầu ra là spline, dùng được trong Extrude, Sweep như spline thường.",
+  "when": [
+   "Tự làm hình spline có thông số."
+  ],
+  "params": [
+   [
+    "Geometry",
+    "Nối spline cuối cùng vào đây."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đặt vào Extrude không ra khối",
+    "Đầu ra đang là lưới, không phải spline."
+   ]
+  ],
+  "related": [
+   "c4d-node-nodes-mesh",
+   "c4d-node-rectangle",
+   "c4d-node-spline-assembler"
+  ],
+  "lessons": [
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-nodes-modifier",
+  "name": "Nodes Modifier",
+  "what": "Nhóm node nhận hình của vật cha, sửa rồi trả lại, giống một deformer.",
+  "when": [
+   "Tự làm bộ công cụ: chọn mặt, đùn, bo cạnh trong một nút."
+  ],
+  "params": [
+   [
+    "Geometry vào",
+    "Hình của vật chứa nó."
+   ],
+   [
+    "Geometry ra",
+    "Hình đã sửa."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có tác dụng",
+    "Đặt Capsule làm con của vật cần sửa."
+   ]
+  ],
+  "related": [
+   "c4d-node-nodes-mesh",
+   "c4d-node-nodes-selection",
+   "c4d-node-extrude"
+  ],
+  "lessons": [
+   "SN4",
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-nodes-selection",
+  "name": "Nodes Selection",
+  "what": "Nhóm node chỉ để chọn điểm, cạnh, mặt, đặt dưới vật như một nút riêng.",
+  "when": [
+   "Dùng lại một cách chọn cho nhiều vật."
+  ],
+  "params": [
+   [
+    "Đầu ra",
+    "Hình kèm vùng chọn để Capsule sau dùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Capsule sau không theo vùng chọn",
+    "Thứ tự tính từ trên xuống. Đặt Capsule chọn ở trên."
+   ]
+  ],
+  "related": [
+   "c4d-node-nodes-modifier",
+   "c4d-node-random-selection",
+   "c4d-node-select-facing"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-nodes-distribution",
+  "name": "Nodes Distribution",
+  "what": "Nhóm node tự định cách xếp bản sao cho Cloner ở chế độ Advanced.",
+  "when": [
+   "Cloner không có kiểu xếp bạn cần. Có từ bản 2026.1."
+  ],
+  "params": [
+   [
+    "Distribution",
+    "Đầu ra: danh sách vị trí cho Cloner."
+   ],
+   [
+    "Nơi dùng",
+    "Cloner, Distribution Type là Advanced."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cloner không hiện mục này",
+    "Đổi Distribution Type từ Basic sang Advanced."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "c4d-node-distribution-function",
+   "c4d-node-grid-distribution"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-distribution-function",
+  "name": "Distribution Function",
+  "what": "Sửa vị trí, góc, cỡ từng bản sao của một distribution có sẵn, không phải tự làm vòng lặp.",
+  "when": [
+   "Xoay dần, thu nhỏ dần theo thứ tự."
+  ],
+  "params": [
+   [
+    "Matrix",
+    "Vị trí, góc, cỡ của bản sao đang tính."
+   ],
+   [
+    "Ratio",
+    "0 ở bản đầu, 1 ở bản cuối."
+   ],
+   [
+    "Index",
+    "Số thứ tự."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi bản đổi giống nhau",
+    "Chưa dùng Ratio hoặc Index trong phép tính."
+   ]
+  ],
+  "related": [
+   "c4d-node-nodes-distribution",
+   "c4d-node-distribution-looping-function"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-cube",
+  "name": "Cube",
+  "what": "Tạo khối hộp trong Node Editor, thông số như Cube thường.",
+  "when": [
+   "Điểm bắt đầu của phần lớn Capsule dựng hình."
+  ],
+  "params": [
+   [
+    "Size",
+    "Kích thước X, Y, Z."
+   ],
+   [
+    "Segments X / Y / Z",
+    "Số đoạn chia."
+   ],
+   [
+    "Fillet",
+    "Bo cạnh với Radius và Segments."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn cho người dùng chỉnh Size",
+    "Kéo cổng Size ra cạnh của nhóm để thành thông số."
+   ]
+  ],
+  "related": [
+   "c4d-cube-object",
+   "c4d-node-nodes-mesh",
+   "c4d-node-extrude"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-stairs",
+  "name": "Stairs",
+  "what": "Tạo cầu thang đủ bậc, dầm và tay vịn bằng thông số.",
+  "when": [
+   "Nội thất, công trình cần cầu thang nhanh."
+  ],
+  "params": [
+   [
+    "Step Count",
+    "Số bậc."
+   ],
+   [
+    "Step Height / Step Depth",
+    "Cao và sâu mỗi bậc."
+   ],
+   [
+    "Riser / Step Thickness",
+    "Độ dày ván đứng và mặt bậc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cầu thang không vừa tầng",
+    "Chiều cao tầng chia cho Step Height ra Step Count."
+   ]
+  ],
+  "related": [
+   "c4d-staircases",
+   "c4d-node-line",
+   "c4d-node-clone-onto-points"
+  ],
+  "lessons": [
+   "DA5",
+   "DH2"
+  ]
+ },
+ {
+  "id": "c4d-node-backdrop",
+  "name": "Backdrop",
+  "what": "Tạo phông cong như giấy cuộn trong studio.",
+  "when": [
+   "Nền liền mạch cho ảnh sản phẩm."
+  ],
+  "params": [
+   [
+    "Width / Height / Depth",
+    "Kích thước phông."
+   ],
+   [
+    "Rounding",
+    "Độ cong ở chỗ gập."
+   ],
+   [
+    "Tilt",
+    "Nghiêng phông."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thấy đường gập trong ảnh",
+    "Tăng Rounding, và đặt sản phẩm xa chỗ cong."
+   ]
+  ],
+  "related": [
+   "c4d-plane-object",
+   "c4d-loft-object"
+  ],
+  "lessons": [
+   "L4.2",
+   "RD1"
+  ]
+ },
+ {
+  "id": "c4d-node-rectangle",
+  "name": "Rectangle",
+  "what": "Tạo spline chữ nhật trong node, có bo góc.",
+  "when": [
+   "Tiết diện để đùn hoặc kéo theo đường trong node."
+  ],
+  "params": [
+   [
+    "Width / Height",
+    "Kích thước."
+   ],
+   [
+    "Rounding / Radius",
+    "Bật bo góc và bán kính."
+   ],
+   [
+    "Plane",
+    "Mặt phẳng đặt hình."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đùn ra sai hướng",
+    "Đổi Plane cho vuông góc với hướng đùn."
+   ]
+  ],
+  "related": [
+   "c4d-rectangle-object",
+   "c4d-node-extrude-line",
+   "c4d-node-sweep-line"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-line",
+  "name": "Line",
+  "what": "Tạo đoạn thẳng từ hai điểm, hoặc từ một điểm với hướng và độ dài.",
+  "when": [
+   "Đường dẫn cho Sweep, đường xếp bản sao."
+  ],
+  "params": [
+   [
+    "Hai đầu",
+    "Đặt bằng tọa độ, hoặc hướng cùng độ dài."
+   ],
+   [
+    "Số điểm",
+    "Chia đều đoạn thẳng để uốn hoặc xếp vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Uốn mà vẫn thẳng",
+    "Đường chỉ có hai điểm. Tăng số điểm chia."
+   ]
+  ],
+  "related": [
+   "c4d-node-sweep-line",
+   "c4d-node-spline-even",
+   "c4d-node-resample-spline"
+  ],
+  "lessons": [
+   "SN2",
+   "DA5"
+  ]
+ },
+ {
+  "id": "c4d-node-text",
+  "name": "Text",
+  "what": "Biến chữ thành spline trong node.",
+  "when": [
+   "Capsule tạo biển hiệu, đồng hồ đếm số."
+  ],
+  "params": [
+   [
+    "Text Spline",
+    "Nội dung."
+   ],
+   [
+    "Font / Height",
+    "Phông chữ và cỡ."
+   ],
+   [
+    "Horizontal Spacing",
+    "Khoảng cách chữ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tiếng Việt mất dấu",
+    "Phông không có dấu tiếng Việt. Đổi phông."
+   ]
+  ],
+  "related": [
+   "c4d-text",
+   "c4d-text-spline-object",
+   "c4d-node-extrude-line"
+  ],
+  "lessons": [
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-extrude",
+  "name": "Extrude",
+  "what": "Đùn điểm, cạnh hoặc mặt trong node, sửa lại được bất cứ lúc nào.",
+  "when": [
+   "Tự động đùn các mặt đã chọn theo luật."
+  ],
+  "params": [
+   [
+    "Selection String",
+    "Tên vùng chọn cần đùn."
+   ],
+   [
+    "Offset / Offset Variation",
+    "Khoảng đùn và độ chênh ngẫu nhiên."
+   ],
+   [
+    "Use Islands / Max Angle",
+    "Đùn cả mảng liền nhau hay từng mặt riêng."
+   ],
+   [
+    "Create Caps",
+    "Giữ lại mặt đáy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đùn cả vật thay vì vài mặt",
+    "Chưa nối vùng chọn, hoặc tên vùng chọn sai."
+   ]
+  ],
+  "related": [
+   "c4d-extrude",
+   "c4d-node-inset",
+   "c4d-node-random-selection"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-inset",
+  "name": "Inset",
+  "what": "Tạo mặt nhỏ hơn nằm bên trong mỗi mặt đã chọn.",
+  "when": [
+   "Làm ô cửa, khung, gờ quanh mặt."
+  ],
+  "params": [
+   [
+    "Inset / Inset Variation",
+    "Khoảng thu và độ chênh ngẫu nhiên."
+   ],
+   [
+    "Proportional",
+    "Thu theo tỉ lệ mặt thay vì khoảng cách."
+   ],
+   [
+    "Use Islands",
+    "Thu cả mảng hoặc từng mặt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mặt bị lật ngược",
+    "Inset lớn hơn nửa bề rộng mặt."
+   ]
+  ],
+  "related": [
+   "c4d-inset",
+   "c4d-node-extrude",
+   "c4d-node-polygon-bevel"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-chamfer",
+  "name": "Chamfer",
+  "what": "Bo hoặc vát cạnh, điểm trong node hoặc dưới dạng Capsule đặt dưới vật.",
+  "when": [
+   "Bo cạnh sửa lại được cho vật procedural."
+  ],
+  "params": [
+   [
+    "Use Angle / Max Angle",
+    "Chỉ bo cạnh có góc gập đủ lớn."
+   ],
+   [
+    "Size",
+    "Cỡ bo."
+   ],
+   [
+    "Subdivision",
+    "Độ mịn của cung bo."
+   ],
+   [
+    "Limit",
+    "Chặn không cho cung bo đè lên nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Góc bị đè, nhăn",
+    "Bật Limit hoặc giảm Size."
+   ]
+  ],
+  "related": [
+   "c4d-bevel-deformer",
+   "c4d-bevel-tool",
+   "c4d-node-edge-break"
+  ],
+  "lessons": [
+   "SN1",
+   "SN4",
+   "DH1"
+  ]
+ },
+ {
+  "id": "c4d-node-subdivide",
+  "name": "Subdivide",
+  "what": "Chia mỗi mặt nhỏ hơn, có thể làm mịn cùng lúc.",
+  "when": [
+   "Cần thêm điểm trước khi làm nhiễu hoặc uốn."
+  ],
+  "params": [
+   [
+    "Subdivisions",
+    "Số lần chia."
+   ],
+   [
+    "Smooth",
+    "Làm cong bề mặt khi chia."
+   ],
+   [
+    "Smooth UV",
+    "Làm mượt cả UV."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chậm hẳn",
+    "Mỗi lần chia nhân bốn số mặt. Chỉ chia vùng cần qua Selection."
+   ]
+  ],
+  "related": [
+   "c4d-subdivide",
+   "c4d-node-smooth-geometry",
+   "c4d-node-noise-modifier"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-noise-modifier",
+  "name": "Noise Modifier",
+  "what": "Dời điểm ngẫu nhiên hoặc theo noise, dùng như Capsule dưới vật.",
+  "when": [
+   "Mặt đá, mặt nước, chút không đều cho vật sạch."
+  ],
+  "params": [
+   [
+    "Min / Max",
+    "Khoảng dời."
+   ],
+   [
+    "Noise Type / Global Scale",
+    "Kiểu và cỡ nhiễu."
+   ],
+   [
+    "Animated / Speed",
+    "Cho nhiễu tự chạy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy gì",
+    "Lưới quá ít điểm. Chia nhỏ trước."
+   ]
+  ],
+  "related": [
+   "c4d-displacer-object",
+   "c4d-node-subdivide",
+   "c4d-node-smooth-points"
+  ],
+  "lessons": [
+   "SN1",
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-greeble",
+  "name": "Greeble",
+  "what": "Phủ khối hộp lồi lõm ngẫu nhiên lên bề mặt, kiểu vỏ tàu vũ trụ.",
+  "when": [
+   "Tàu, thành phố nhìn từ xa, bảng mạch."
+  ],
+  "params": [
+   [
+    "Iterations",
+    "Số lớp chi tiết chồng lên."
+   ],
+   [
+    "Minimum / Maximum Extrusion",
+    "Thấp nhất và cao nhất."
+   ],
+   [
+    "Threshold",
+    "Tỉ lệ mặt có chi tiết."
+   ],
+   [
+    "Taper",
+    "Thu nhỏ phần đỉnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nặng máy",
+    "Giảm Iterations và Initial Subdivision."
+   ]
+  ],
+  "related": [
+   "c4d-node-partition-modifier",
+   "c4d-node-extrude",
+   "c4d-node-random-selection"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-thicken",
+  "name": "Thicken",
+  "what": "Biến mặt mỏng thành vỏ có bề dày, có xử lý chỗ tự đâm xuyên.",
+  "when": [
+   "Vỏ hộp, cánh hoa, tấm kim loại trong node."
+  ],
+  "params": [
+   [
+    "Thickness",
+    "Độ dày."
+   ],
+   [
+    "Position",
+    "Dày ra ngoài, vào trong hay hai bên."
+   ],
+   [
+    "Resolve Intersections",
+    "Sửa chỗ đâm xuyên nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả lem nhem ở góc nhọn",
+    "Bật Resolve Intersections, hoặc giảm Thickness."
+   ]
+  ],
+  "related": [
+   "c4d-thicken",
+   "c4d-node-solidify"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-symmetry",
+  "name": "Symmetry",
+  "what": "Soi gương hoặc lặp hình quanh trục trong node.",
+  "when": [
+   "Dựng một nửa, một múi rồi nhân ra."
+  ],
+  "params": [
+   [
+    "Type",
+    "Soi gương qua mặt phẳng, hoặc lặp quanh trục."
+   ],
+   [
+    "Slice Count",
+    "Số múi khi lặp quanh trục."
+   ],
+   [
+    "Weld Seam / Tolerance",
+    "Hàn đường nối."
+   ],
+   [
+    "Cut Along Plane",
+    "Cắt bỏ phần vượt qua mặt gương."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Có khe ở giữa",
+    "Tăng Tolerance."
+   ]
+  ],
+  "related": [
+   "c4d-symmetry-object",
+   "c4d-symmetrize"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-quad-remesh",
+  "name": "Quad Remesh",
+  "what": "Dựng lại lưới toàn mặt bốn cạnh bằng thuật toán ZRemesher.",
+  "when": [
+   "Lưới sau Boolean, quét 3D, tạo bằng AI cần sạch lại."
+  ],
+  "params": [
+   [
+    "Polygon Target Mode",
+    "Đặt số mặt theo tỉ lệ hoặc con số."
+   ],
+   [
+    "Adaptive",
+    "Chỗ cong nhiều thì dày hơn."
+   ],
+   [
+    "Detect Hard Edges",
+    "Giữ cạnh sắc."
+   ],
+   [
+    "Symmetric X / Y / Z",
+    "Giữ đối xứng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mất cạnh sắc",
+    "Bật Detect Hard Edges, hoặc tăng số mặt."
+   ]
+  ],
+  "related": [
+   "c4d-remesh",
+   "c4d-node-optimize",
+   "c4d-volume-mesh"
+  ],
+  "lessons": [
+   "DH1",
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-optimize",
+  "name": "Optimize",
+  "what": "Hàn điểm trùng, bỏ điểm và mặt thừa.",
+  "when": [
+   "Sau khi ghép nhiều mảnh, trước khi bo cạnh hoặc làm mịn."
+  ],
+  "params": [
+   [
+    "Tolerance",
+    "Khoảng cách coi là trùng."
+   ],
+   [
+    "Points / Polygons / Unused Points",
+    "Chọn thứ cần dọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chi tiết nhỏ bị dính",
+    "Tolerance quá lớn."
+   ]
+  ],
+  "related": [
+   "c4d-optimize",
+   "c4d-node-connect"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-sweep-line",
+  "name": "Sweep Line",
+  "what": "Kéo spline tiết diện dọc spline đường dẫn thành ống.",
+  "when": [
+   "Dây, tay vịn, ống trong Capsule riêng."
+  ],
+  "params": [
+   [
+    "Start / End Growth",
+    "Mọc dần từ đầu tới cuối, đặt keyframe được."
+   ],
+   [
+    "End Scale / End Rotation",
+    "Thuôn và xoắn dần."
+   ],
+   [
+    "Banking",
+    "Nghiêng theo khúc cua."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ống vuông vức gãy khúc",
+    "Đường dẫn quá ít điểm. Dùng Resample Spline."
+   ]
+  ],
+  "related": [
+   "c4d-sweep-object",
+   "c4d-node-extrude-line",
+   "c4d-node-line"
+  ],
+  "lessons": [
+   "SN2",
+   "DA5"
+  ]
+ },
+ {
+  "id": "c4d-node-extrude-line",
+  "name": "Extrude Line",
+  "what": "Đùn spline thành khối trong node, có nắp và bo cạnh.",
+  "when": [
+   "Biến chữ, hình vẽ thành khối trong Capsule."
+  ],
+  "params": [
+   [
+    "Offset / Direction",
+    "Khoảng và hướng đùn."
+   ],
+   [
+    "Start / End Cap",
+    "Nắp hai đầu."
+   ],
+   [
+    "Shape / Size",
+    "Kiểu và cỡ bo cạnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có nắp",
+    "Spline còn hở. Dùng Set Closed Status."
+   ]
+  ],
+  "related": [
+   "c4d-extrude-object",
+   "c4d-node-sweep-line",
+   "c4d-node-set-closed-status"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-swirl",
+  "name": "Swirl",
+  "what": "Xoáy hình quanh trục kèm gợn cao thấp như xoáy nước, tự tắt dần khi xa tâm.",
+  "when": [
+   "Nước xoáy, kem mềm, lỗ đen."
+  ],
+  "params": [
+   [
+    "Radius",
+    "Tầm ảnh hưởng."
+   ],
+   [
+    "Swirl",
+    "Độ xoáy."
+   ],
+   [
+    "Height / Pull",
+    "Nhô cao hoặc hút xuống."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt gãy khúc",
+    "Cần nhiều đoạn chia hơn."
+   ]
+  ],
+  "related": [
+   "c4d-twist-object",
+   "c4d-node-subdivide"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-electric-spline-modifer",
+  "name": "Electric Spline Modifer",
+  "what": "Làm spline giật như tia sét, có thể mọc thêm nhánh phụ.",
+  "when": [
+   "Tia sét, hồ quang, hiệu ứng năng lượng."
+  ],
+  "params": [
+   [
+    "Displacement",
+    "Độ giật."
+   ],
+   [
+    "Animate / Animation Speed",
+    "Tự nhảy theo thời gian."
+   ],
+   [
+    "Resample / Step",
+    "Chia nhỏ đường trước khi giật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tia thẳng đơ",
+    "Bật Resample và giảm Step."
+   ]
+  ],
+  "related": [
+   "c4d-node-branch-spline-modifier",
+   "rs-cinema-4d-curves-splines"
+  ],
+  "lessons": [
+   "SN1",
+   "L5.4"
+  ]
+ },
+ {
+  "id": "c4d-node-trim-spline-modifier",
+  "name": "Trim Spline Modifier",
+  "what": "Cắt spline theo điểm đầu và điểm cuối, dùng để nét tự vẽ ra.",
+  "when": [
+   "Logo tự vẽ, đường đi hiện dần."
+  ],
+  "params": [
+   [
+    "Start / End",
+    "Đầu và cuối đoạn còn giữ. Đặt keyframe."
+   ],
+   [
+    "Offset / Rate",
+    "Dời đoạn đang hiện dọc đường."
+   ],
+   [
+    "Per Segment",
+    "Áp cho từng đoạn của spline."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả chữ vẽ cùng lúc",
+    "Tắt Per Segment."
+   ]
+  ],
+  "related": [
+   "c4d-mospline",
+   "c4d-node-dash-spline-modifier",
+   "c4d-node-pulse-spline-modifier"
+  ],
+  "lessons": [
+   "SN1",
+   "L5.4"
+  ]
+ },
+ {
+  "id": "c4d-node-dash-spline-modifier",
+  "name": "Dash Spline Modifier",
+  "what": "Cắt spline thành nét đứt, chấm hoặc xen kẽ.",
+  "when": [
+   "Đường trên bản đồ, bản vẽ kỹ thuật."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Theo độ dài, phần trăm hoặc số lượng."
+   ],
+   [
+    "Pattern",
+    "Độ dài nét và khoảng trống."
+   ],
+   [
+    "Offset / Rate",
+    "Cho nét đứt chạy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nét cuối bị cụt",
+    "Bật Snap."
+   ]
+  ],
+  "related": [
+   "c4d-node-trim-spline-modifier",
+   "c4d-node-break-spline-modifier"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-catenary-spline-modifier",
+  "name": "Catenary Spline Modifier",
+  "what": "Cho dây võng xuống tự nhiên giữa các điểm.",
+  "when": [
+   "Dây điện, đèn treo, xích, vòng hoa."
+  ],
+  "params": [
+   [
+    "Sag / Length",
+    "Độ võng hoặc chiều dài dây."
+   ],
+   [
+    "Variation",
+    "Mỗi nhịp võng khác nhau một chút."
+   ],
+   [
+    "Gravity",
+    "Hướng võng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dây không võng",
+    "Mỗi đoạn cần đủ điểm. Tăng Step."
+   ]
+  ],
+  "related": [
+   "c4d-rope",
+   "c4d-node-interconnect",
+   "c4d-node-sweep-line"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-branch-spline-modifier",
+  "name": "Branch Spline Modifier",
+  "what": "Mọc thêm nhánh từ một spline, dùng nhiều lần thì thành cây.",
+  "when": [
+   "Cây cách điệu, rễ, mạch máu, tia sét."
+  ],
+  "params": [
+   [
+    "Placement / Count",
+    "Nhánh mọc ở đâu, bao nhiêu."
+   ],
+   [
+    "Angle / Spread",
+    "Góc và độ xòe."
+   ],
+   [
+    "Length Mode",
+    "Độ dài nhánh so với thân."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Rối và nặng",
+    "Mỗi lần dùng nhân số nhánh lên. Bắt đầu với hai tầng."
+   ]
+  ],
+  "related": [
+   "c4d-node-electric-spline-modifer",
+   "c4d-node-ivy-generator"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-set-point-value",
+  "name": "Set point value",
+  "what": "Đặt, căn giữa hoặc làm mượt tọa độ điểm theo từng trục.",
+  "when": [
+   "Ép phẳng đáy vật, đưa điểm về đúng cao độ."
+  ],
+  "params": [
+   [
+    "Mode X / Y / Z",
+    "Cách xử lý từng trục."
+   ],
+   [
+    "Set X / Y / Z",
+    "Giá trị."
+   ],
+   [
+    "Reference",
+    "Tính theo vật hay theo hộp bao."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả vật dẹt lại",
+    "Chưa giới hạn bằng vùng chọn."
+   ]
+  ],
+  "related": [
+   "c4d-set-point-value",
+   "c4d-node-flatten",
+   "c4d-node-select-bounding-box"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-geometry-axis",
+  "name": "Geometry Axis",
+  "what": "Đưa trục về giữa, đáy hoặc cạnh của hình, dùng như Capsule.",
+  "when": [
+   "Vật procedural cần trục luôn nằm ở đáy dù đổi kích thước."
+  ],
+  "params": [
+   [
+    "Reference",
+    "Dựa vào hộp bao hay vùng chọn."
+   ],
+   [
+    "Align X / Y / Z",
+    "Vị trí trên từng trục."
+   ],
+   [
+    "Offset",
+    "Dời thêm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật nhảy chỗ",
+    "Chọn kiểu giữ yên trục, dời hình."
+   ]
+  ],
+  "related": [
+   "c4d-axis-center",
+   "c4d-enable-axis"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-set-color",
+  "name": "Set Color",
+  "what": "Gán màu lên điểm: một màu, ngẫu nhiên hoặc theo hộp bao.",
+  "when": [
+   "Mỗi mảnh một màu, chuyển màu theo chiều cao."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Kiểu tô."
+   ],
+   [
+    "Target",
+    "Tên Vertex Color sẽ ghi vào."
+   ],
+   [
+    "Blend",
+    "Trộn với màu có sẵn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render không thấy màu",
+    "Đọc Vertex Color trong vật liệu."
+   ]
+  ],
+  "related": [
+   "c4d-vertex-color-tag",
+   "rs-vertex-attribute"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-partition-modifier",
+  "name": "Partition Modifier",
+  "what": "Cắt mặt thành các ô to nhỏ, đều hoặc ngẫu nhiên.",
+  "when": [
+   "Bản đồ phố, bảng mạch, vỏ máy."
+  ],
+  "params": [
+   [
+    "Cuts / Cut Iterations",
+    "Số nhát cắt và số lần lặp."
+   ],
+   [
+    "Cut Algorithm",
+    "Kiểu cắt."
+   ],
+   [
+    "Skew",
+    "Cắt xiên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ô quá vụn",
+    "Giảm Cut Iterations."
+   ]
+  ],
+  "related": [
+   "c4d-node-greeble",
+   "c4d-node-extrude",
+   "c4d-node-partition-distribution"
+  ],
+  "lessons": [
+   "SN1",
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-pulse-spline-modifier",
+  "name": "Pulse Spline Modifier",
+  "what": "Cho các đoạn ngắn chạy dọc spline, như tín hiệu trong dây.",
+  "when": [
+   "Cáp mạng, mạch điện, vệt sáng."
+  ],
+  "params": [
+   [
+    "Total Length",
+    "Độ dài mỗi đoạn."
+   ],
+   [
+    "Movement Per Sec",
+    "Tốc độ."
+   ],
+   [
+    "Speed Variation",
+    "Nhanh chậm khác nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi đoạn chạy cùng lúc",
+    "Tăng Start Randomize."
+   ]
+  ],
+  "related": [
+   "c4d-node-trim-spline-modifier",
+   "rs-cinema-4d-curves-splines"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-smooth-geometry",
+  "name": "Smooth Geometry",
+  "what": "Làm mềm bề mặt, chọn được trục và vùng tác động.",
+  "when": [
+   "Dịu bớt sau khi làm nhiễu hoặc trộn khối."
+  ],
+  "params": [
+   [
+    "Iterations / Strength",
+    "Số lần và độ mạnh."
+   ],
+   [
+    "X / Y / Z",
+    "Chỉ làm mượt theo trục đã chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật co nhỏ lại",
+    "Giảm Iterations."
+   ]
+  ],
+  "related": [
+   "c4d-smoothing-deformer",
+   "c4d-node-noise-modifier",
+   "c4d-node-smooth-points"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-ivy-generator",
+  "name": "Ivy Generator",
+  "what": "Cho dây leo và lá mọc trên bề mặt. Cần gói Maxon One.",
+  "when": [
+   "Tường cũ, tượng phủ dây leo."
+  ],
+  "params": [
+   [
+    "Children",
+    "Kéo mô hình lá vào làm con."
+   ],
+   [
+    "Instance Mode",
+    "Kiểu bản sao của lá, chọn loại nhẹ khi có nhiều lá."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dây mọc xuyên tường",
+    "Tăng khoảng cách với bề mặt, hoặc chia lưới tường dày hơn."
+   ]
+  ],
+  "related": [
+   "c4d-scatter-object",
+   "c4d-mospline",
+   "c4d-node-branch-spline-modifier"
+  ],
+  "lessons": [
+   "SN1",
+   "L5.7"
+  ]
+ },
+ {
+  "id": "c4d-node-weave-spline",
+  "name": "Weave Spline",
+  "what": "Biến lưới thành các sợi đan nhau.",
+  "when": [
+   "Giỏ mây, vải, sợi carbon."
+  ],
+  "params": [
+   [
+    "Point Source",
+    "Vật dùng làm khuôn đan."
+   ],
+   [
+    "Lưới khuôn",
+    "Ô lưới to nhỏ quyết định cỡ sợi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đan rối",
+    "Lưới khuôn phải toàn mặt bốn cạnh đều nhau."
+   ]
+  ],
+  "related": [
+   "c4d-node-subdivide",
+   "rs-cinema-4d-curves-splines"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-object-group",
+  "name": "Object group",
+  "what": "Nối các điểm gần nhau bằng thanh, tạo mạng lưới như chòm sao.",
+  "when": [
+   "Hình minh họa mạng, phân tử, dữ liệu."
+  ],
+  "params": [
+   [
+    "Point Source",
+    "Lấy điểm từ lưới, hạt hoặc bản sao."
+   ],
+   [
+    "Connection Shape",
+    "Hình của thanh nối."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nối chằng chịt",
+    "Giảm khoảng cách nối tối đa hoặc số nối mỗi điểm."
+   ]
+  ],
+  "related": [
+   "c4d-atom-array",
+   "c4d-node-interconnect"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-interconnect",
+  "name": "Interconnect",
+  "what": "Tạo các đường nối giữa nhiều spline hoặc vật.",
+  "when": [
+   "Cáp giữa hai vách, mạng nhện."
+  ],
+  "params": [
+   [
+    "Children",
+    "Các vật cần nối, đặt làm con."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có đường nào",
+    "Cần ít nhất hai vật con."
+   ]
+  ],
+  "related": [
+   "c4d-node-catenary-spline-modifier",
+   "c4d-node-object-group"
+  ],
+  "lessons": [
+   "SN1"
+  ]
+ },
+ {
+  "id": "c4d-node-select-facing",
+  "name": "Select  Facing",
+  "what": "Chọn các mặt quay về một hướng, ví dụ mọi mặt hướng lên.",
+  "when": [
+   "Tuyết đọng mặt trên, đùn mặt trước."
+  ],
+  "params": [
+   [
+    "Axis / Custom",
+    "Hướng cần chọn."
+   ],
+   [
+    "Tolerance",
+    "Độ lệch cho phép."
+   ],
+   [
+    "And Opposite",
+    "Lấy thêm hướng ngược lại."
+   ],
+   [
+    "Store Selection",
+    "Lưu thành vùng chọn có tên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chọn thiếu mặt nghiêng",
+    "Tăng Tolerance."
+   ]
+  ],
+  "related": [
+   "c4d-node-select-bounding-box",
+   "c4d-node-extrude"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-select-bounding-box",
+  "name": "Select Bounding  Box",
+  "what": "Chọn phần nằm trong một khoảng phần trăm của hộp bao.",
+  "when": [
+   "Lấy nửa trên, lấy hàng dưới cùng."
+  ],
+  "params": [
+   [
+    "Min Bound / Max Bound",
+    "Khoảng theo từng trục."
+   ],
+   [
+    "Invert",
+    "Đảo vùng chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chọn hụt hàng sát mép",
+    "Nới khoảng thêm 1%."
+   ]
+  ],
+  "related": [
+   "c4d-node-select-facing",
+   "c4d-node-set-point-value"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-random-selection",
+  "name": "Random Selection",
+  "what": "Chọn ngẫu nhiên một phần điểm, cạnh hoặc mặt.",
+  "when": [
+   "Đùn lác đác vài mặt, bật tắt cửa sổ."
+  ],
+  "params": [
+   [
+    "Chance",
+    "Tỉ lệ được chọn."
+   ],
+   [
+    "Seed",
+    "Đổi mẫu."
+   ],
+   [
+    "Store Selection",
+    "Lưu để gán vật liệu riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hai Capsule chọn trùng nhau",
+    "Đặt Seed khác nhau."
+   ]
+  ],
+  "related": [
+   "c4d-node-noise-selection",
+   "c4d-node-extrude",
+   "c4d-node-greeble"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-edge-break",
+  "name": "Edge Break",
+  "what": "Chọn cạnh có góc gập lớn hơn mức đã đặt.",
+  "when": [
+   "Tự động bo mọi cạnh cứng."
+  ],
+  "params": [
+   [
+    "Break Angle",
+    "Góc tối thiểu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bo cả cạnh trên mặt cong",
+    "Tăng Break Angle."
+   ]
+  ],
+  "related": [
+   "c4d-node-chamfer",
+   "c4d-phong-tag"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-clone-onto-points",
+  "name": "Clone onto Points",
+  "what": "Đặt bản sao của hình lên từng điểm hoặc từng vị trí của một distribution.",
+  "when": [
+   "Tự làm Cloner trong node."
+  ],
+  "params": [
+   [
+    "Points",
+    "Danh sách vị trí: điểm, ma trận hoặc distribution."
+   ],
+   [
+    "Align",
+    "Bản sao xoay theo hướng của điểm."
+   ],
+   [
+    "Copies",
+    "Đầu ra."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bản sao nằm hết ở một chỗ",
+    "Chưa nối distribution vào Points."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "c4d-node-grid-distribution",
+   "c4d-node-surface-random"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-connect",
+  "name": "Connect",
+  "what": "Gộp nhiều hình hoặc một danh sách hình thành một.",
+  "when": [
+   "Ghép các phần của Capsule lại trước khi xuất ra."
+  ],
+  "params": [
+   [
+    "Add Input",
+    "Thêm cổng cho mỗi hình."
+   ],
+   [
+    "Merge Selections",
+    "Gộp vùng chọn trùng tên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mép nối vẫn hở",
+    "Gộp chưa phải là hàn. Thêm Optimize phía sau."
+   ]
+  ],
+  "related": [
+   "c4d-connect-object",
+   "c4d-node-optimize"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-bounding-box",
+  "name": "Bounding box",
+  "what": "Cho biết điểm thấp nhất, cao nhất, tâm và kích thước của hình.",
+  "when": [
+   "Đặt vật này nằm ngay trên vật kia, chia đều theo bề ngang."
+  ],
+  "params": [
+   [
+    "Min / Max / Center",
+    "Các giá trị trả về."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Số không đổi khi phóng vật",
+    "Đo trong trục riêng của hình. Phóng bên trong node mới tính."
+   ]
+  ],
+  "related": [
+   "c4d-node-transform-geometry",
+   "c4d-node-geometry-axis"
+  ],
+  "lessons": [
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-transform-geometry",
+  "name": "Transform Geometry",
+  "what": "Dời, xoay, phóng, xô nghiêng hình hoặc một vùng chọn.",
+  "when": [
+   "Sắp từng phần của Capsule vào đúng chỗ."
+  ],
+  "params": [
+   [
+    "Transform",
+    "Vị trí, góc, cỡ."
+   ],
+   [
+    "Pivot",
+    "Tâm xoay."
+   ],
+   [
+    "Use Selection Bounding Box",
+    "Lấy tâm của vùng chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Xoay lệch",
+    "Đặt lại Pivot."
+   ]
+  ],
+  "related": [
+   "c4d-node-bounding-box",
+   "c4d-node-geometry-axis"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-resample-spline",
+  "name": "Resample spline",
+  "what": "Thêm, bớt hoặc chia đều điểm trên spline.",
+  "when": [
+   "Làm đường dẫn đều trước khi Sweep hoặc xếp vật."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Theo số điểm (Count) hoặc khoảng cách (Step)."
+   ],
+   [
+    "Keep Points",
+    "Giữ các điểm gốc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mất góc nhọn",
+    "Bật Keep Points."
+   ]
+  ],
+  "related": [
+   "c4d-node-sweep-line",
+   "c4d-node-spline-even"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-automatic-uv",
+  "name": "Automatic UV",
+  "what": "Tạo UV cho hình dựng bằng node.",
+  "when": [
+   "Capsule cần dán texture theo UV."
+  ],
+  "params": [
+   [
+    "Spacing",
+    "Khoảng cách giữa các mảnh."
+   ],
+   [
+    "Overlap Identical Geometry",
+    "Cho mảnh giống nhau nằm chồng để tiết kiệm chỗ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chậm khi kéo thông số",
+    "Đặt node này cuối cùng, tắt lúc đang chỉnh dáng."
+   ]
+  ],
+  "related": [
+   "c4d-automatic-uv",
+   "c4d-node-uv-to-mesh"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "c4d-node-points-info",
+  "name": "Points info",
+  "what": "Đọc vị trí, hướng, màu, trọng số của mọi điểm.",
+  "when": [
+   "Cần xếp vật theo điểm, hoặc tính riêng từng điểm."
+  ],
+  "params": [
+   [
+    "Positions / Normals",
+    "Danh sách vị trí và hướng."
+   ],
+   [
+    "Selection String",
+    "Chỉ lấy điểm trong vùng chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Danh sách không nối được vào node thường",
+    "Dùng Iterate Collection để đi qua từng phần tử."
+   ]
+  ],
+  "related": [
+   "c4d-node-points-modifier",
+   "c4d-node-polygons-info"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-points-modifier",
+  "name": "Points Modifier",
+  "what": "Khung sẵn để dời điểm, đổi trọng số, màu. Nền để tự làm deformer.",
+  "when": [
+   "Tự làm hiệu ứng uốn, sóng, chuyển màu."
+  ],
+  "params": [
+   [
+    "Selection String",
+    "Vùng chịu tác động."
+   ],
+   [
+    "Only Iterate Selected",
+    "Chỉ tính điểm được chọn cho nhanh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi điểm dời như nhau",
+    "Dùng vị trí hoặc số thứ tự của điểm trong phép tính."
+   ]
+  ],
+  "related": [
+   "c4d-node-points-info",
+   "c4d-node-noise-modifier"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-evaluate-spline",
+  "name": "Evaluate Spline",
+  "what": "Cho vị trí và hướng tại bất kỳ chỗ nào trên spline.",
+  "when": [
+   "Đặt vật ở giữa đường, chạy dọc đường."
+  ],
+  "params": [
+   [
+    "Evaluation Parameter",
+    "0 là đầu, 1 là cuối."
+   ],
+   [
+    "Uniform",
+    "Đi đều theo độ dài."
+   ],
+   [
+    "Position / Tangent",
+    "Kết quả."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chạy lúc nhanh lúc chậm",
+    "Bật Uniform."
+   ]
+  ],
+  "related": [
+   "c4d-node-spline-even",
+   "c4d-node-spline-length",
+   "c4d-spline-operator"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-grid-distribution",
+  "name": "Grid",
+  "what": "Đặt vị trí thành hàng, cột, tầng đều nhau.",
+  "when": [
+   "Bước đầu khi học xếp vật bằng node."
+  ],
+  "params": [
+   [
+    "Count",
+    "Số bản theo X, Y, Z."
+   ],
+   [
+    "Offset",
+    "Khoảng cách hoặc kích thước chung."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ thấy một hàng",
+    "Count của hai trục kia đang là 1."
+   ]
+  ],
+  "related": [
+   "c4d-node-clone-onto-points",
+   "c4d-node-grid-offset",
+   "c4d-cloner-object"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-surface-random",
+  "name": "Surface Random",
+  "what": "Rải vị trí ngẫu nhiên lên bề mặt.",
+  "when": [
+   "Cỏ, đá, hạt trong Capsule riêng."
+  ],
+  "params": [
+   [
+    "Count",
+    "Số vị trí."
+   ],
+   [
+    "Align / Up Vector",
+    "Đứng theo hướng mặt."
+   ],
+   [
+    "Polygon Seed / UV Seed",
+    "Đổi mẫu ngẫu nhiên."
+   ],
+   [
+    "Restrict to Selection",
+    "Chỉ rải trong vùng chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bản sao chồng nhau",
+    "Dùng Surface Blue Noise."
+   ]
+  ],
+  "related": [
+   "c4d-node-surface-blue-noise",
+   "c4d-scatter-object"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-surface-blue-noise",
+  "name": "Surface  Blue Noise",
+  "what": "Rải vị trí cách nhau tương đối đều nhưng không thành hàng.",
+  "when": [
+   "Rải cây, lỗ chân lông, đinh tán."
+  ],
+  "params": [
+   [
+    "Count",
+    "Số vị trí."
+   ],
+   [
+    "Improved Packing",
+    "Xếp khít hơn, tính lâu hơn."
+   ],
+   [
+    "Align",
+    "Đứng theo hướng mặt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tính chậm",
+    "Giảm Sampling Count Multiplier."
+   ]
+  ],
+  "related": [
+   "c4d-node-surface-random",
+   "c4d-node-surface-scale-blue-noise"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-spline-even",
+  "name": "Spline Even",
+  "what": "Đặt số vị trí đã chọn cách đều nhau trên đường.",
+  "when": [
+   "Cột hàng rào, đèn dọc đường, bậc thang."
+  ],
+  "params": [
+   [
+    "Count",
+    "Số vị trí."
+   ],
+   [
+    "Start / End Offset",
+    "Chừa khoảng đầu và cuối."
+   ],
+   [
+    "Align",
+    "Xoay theo hướng đường."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cần khoảng cách cố định thay vì số lượng",
+    "Dùng Spline Step."
+   ]
+  ],
+  "related": [
+   "c4d-node-spline-step",
+   "c4d-node-evaluate-spline"
+  ],
+  "lessons": [
+   "SN3",
+   "DA5"
+  ]
+ },
+ {
+  "id": "c4d-node-spline-step",
+  "name": "Spline Step",
+  "what": "Đặt vị trí cách nhau đúng một khoảng dọc đường.",
+  "when": [
+   "Đinh tán cách 5 cm, cột cách 2 m. Đường dài ra thì tự thêm."
+  ],
+  "params": [
+   [
+    "Step Length",
+    "Khoảng cách."
+   ],
+   [
+    "Start / End Offset",
+    "Chừa khoảng hai đầu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hụt một khoảng ở cuối đường",
+    "Bình thường khi độ dài không chia hết. Chỉnh Step Length."
+   ]
+  ],
+  "related": [
+   "c4d-node-spline-even",
+   "c4d-node-rivet-distribution"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-stack-distribution",
+  "name": "Stack Distribution",
+  "what": "Chồng bản sao theo đúng kích thước của từng vật.",
+  "when": [
+   "Chồng sách, thùng, đĩa không cần mô phỏng."
+  ],
+  "params": [
+   [
+    "Direction",
+    "Chồng theo hướng nào."
+   ],
+   [
+    "Gap",
+    "Khoảng hở."
+   ],
+   [
+    "Random Scale / Spin",
+    "Lệch cỡ, lệch góc cho tự nhiên."
+   ],
+   [
+    "Nơi dùng",
+    "Cloner, Distribution Type là Advanced."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật đâm vào nhau",
+    "Kiểm tra trục của vật và tăng Gap."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "c4d-node-cannonball-distribution",
+   "c4d-rigid-body"
+  ],
+  "lessons": [
+   "SN1",
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-rivet-distribution",
+  "name": "Rivet Distribution",
+  "what": "Đặt đinh ốc, đinh tán dọc theo cạnh, chừa góc và mép.",
+  "when": [
+   "Vỏ máy, tàu, đồ da."
+  ],
+  "params": [
+   [
+    "Offset",
+    "Khoảng cách từ mép vào."
+   ],
+   [
+    "Step / Max Count",
+    "Khoảng cách hoặc số lượng."
+   ],
+   [
+    "Corner",
+    "Cách xử lý ở góc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đinh nằm chìm",
+    "Dời theo hướng mặt, hoặc sửa trục của đinh."
+   ]
+  ],
+  "related": [
+   "c4d-node-edge-distribution",
+   "c4d-node-spline-step"
+  ],
+  "lessons": [
+   "SN1",
+   "DH1"
+  ]
+ },
+ {
+  "id": "c4d-node-edge-distribution",
+  "name": "Edge Distribution",
+  "what": "Đặt bản sao dọc theo các cạnh của vật cứng.",
+  "when": [
+   "Nẹp, mối hàn, đèn viền chạy theo cạnh."
+  ],
+  "params": [
+   [
+    "Count / Spacing",
+    "Số lượng hoặc khoảng cách."
+   ],
+   [
+    "Align Clone",
+    "Hướng của bản sao."
+   ],
+   [
+    "Pinch / Gap",
+    "Dồn lại hoặc chừa khoảng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chạy cả cạnh không mong muốn",
+    "Giới hạn bằng vùng chọn cạnh."
+   ]
+  ],
+  "related": [
+   "c4d-node-rivet-distribution",
+   "c4d-node-edge"
+  ],
+  "lessons": [
+   "SN1"
+  ]
  }
 ]
