@@ -1,0 +1,132 @@
+@c4d-node-effector-group | Khung tự làm Effector | effector group
+Nhóm có sẵn cổng để tự làm Effector.
+@c4d-node-field-group | Khung tự làm Field | field group
+Nhóm có sẵn cổng để tự làm Field.
+@c4d-node-has-value | Cổng có giá trị không | has value
+Kiểm tra cổng nối vào có dữ liệu hay không.
+@c4d-node-is-constant | Giá trị có đổi không | is constant
+Kiểm tra cổng nhận giá trị cố định hay thay đổi.
+@c4d-node-sample-classic-light | Đo sáng của đèn | light sample
+Đo độ sáng của một đèn trong cảnh tại vị trí bất kỳ.
+@c4d-node-sample-classic-spline | Đọc spline trong cảnh | spline sample
+Lấy vị trí và hướng dọc theo spline trong Object Manager.
+@c4d-node-classic-object-import | Đưa vật trong cảnh vào node | import object
+Lấy vật từ Object Manager vào sơ đồ Scene Nodes.
+@c4d-node-get-context | Đọc dữ liệu phần tử đang xử lý | context effector
+Trong nhóm Effector hoặc Field, đọc màu, số thứ tự, vị trí của phần tử.
+@c4d-node-material-parametrization | Đổi thông số vật liệu từ node | material scene nodes
+Chỉnh thông số vật liệu node từ Scene Nodes, mỗi khung một lần.
+@c4d-node-object-link | Liên kết tới vật | object link
+Giữ liên kết tới một vật để node khác đọc.
+@c4d-node-remap | Đổi khoảng của Field | remap field
+Giới hạn hoặc dời khoảng giá trị của Field khác.
+@c4d-node-spline-tessellation-op | Độ mịn spline (Op) | tessellation
+Đặt số điểm trung gian của spline trong chuỗi Op.
+@c4d-node-static-assert | Kiểm tra phép tính | assert test
+Thử phép tính với giá trị mẫu, dành cho người viết asset.
+@c4d-node-atom-array | Khung cầu và thanh (node) | atom array node
+Đặt cầu ở điểm, thanh ở cạnh, như vật Atom Array.
+@c4d-node-bar-chart | Biểu đồ cột 3D | bar chart csv
+Đọc tệp CSV và dựng thành biểu đồ cột 3D.
+@c4d-node-tree | Cây đơn giản | tree cây
+Tạo cây từ khối trụ và lá phẳng, chỉnh được số tầng nhánh.
+@c4d-node-instance | Tạo bản liên kết (Op) | instance op
+Tạo bản liên kết của hình, đặt được theo distribution.
+@c4d-node-cloner | Cloner bằng node | cloner scene nodes
+Nối một distribution với các vật cần nhân bản.
+@c4d-node-stairs-experimental | Bậc thang từ khối hộp | stairs op
+Chồng khối hộp thành bậc thang.
+@c4d-node-distribution-op | Mọi kiểu xếp trong một node | distribution op
+Gộp mọi kiểu distribution vào một node.
+@c4d-node-brick-wall | Tường gạch | brick wall
+Xây tường từ gạch, mỗi viên lệch cỡ và màu một chút.
+@c4d-node-command-line-text | Chữ từ dòng lệnh | command line text
+Tạo spline chữ từ giá trị truyền qua dòng lệnh, dùng khi render hàng loạt.
+@c4d-node-look-at-op | Nhìn về một vật (Op) | look at target
+Quay trục Y của hình về phía một vật khác.
+@c4d-node-bend | Uốn cong (node) | bend effector
+Uốn hình hoặc cả dàn bản sao, giống deformer Bend.
+@c4d-node-bulge | Phình, thắt (node) | bulge effector
+Phình ra hoặc thắt vào quanh tâm, giống deformer Bulge.
+@c4d-node-effector-op | Gắn Effector vào hình | effector op
+Nối các Effector dạng node như Bend, Twist vào hình trong chuỗi Op.
+@c4d-node-external-reference | Nạp vật từ tệp ngoài | external reference xref
+Lấy một vật từ tệp 3D khác vào node mà không nhập vào cảnh.
+@c4d-node-color-op | Đặt màu hiển thị (Op) | color op
+Gán màu hiển thị cho hình trong chuỗi Op.
+@c4d-node-field | Mọi kiểu Field trong một node | field op
+Gộp các kiểu Field, chủ yếu để điều khiển độ mạnh của Effector.
+@c4d-node-filter-op | Bỏ bớt hình (Op) | filter xóa bớt
+Xóa bớt hình trong chuỗi, ví dụ làm thưa dàn bản sao.
+@c4d-node-geometry-input | Đầu vào hình (nội bộ) | geometry input
+Node dùng nội bộ trong asset, không cần dùng trực tiếp.
+@c4d-node-grass | Cỏ (node) | grass lông
+Mọc các dải mặt hẹp trên bề mặt, trông như cỏ hoặc lông.
+@c4d-node-cone-experimental | Field hình nón (node) | cone field node
+Vùng ảnh hưởng hình nón, mạnh nhất dọc theo trục.
+@c4d-node-classic-object | Vật trong cảnh (node) | classic object kéo thả
+Tự xuất hiện khi kéo vật từ Object Manager vào Node Editor.
+@c4d-node-spherical | Field hình cầu (node) | spherical field node
+Vùng ảnh hưởng hình cầu, yếu dần từ tâm ra vỏ.
+@c4d-node-spherify | Bơm tròn (node) | spherify effector
+Đẩy các điểm về phía mặt cầu, giống deformer Spherify.
+@c4d-node-linear-experimental | Field theo hướng (node) | linear field node
+Độ mạnh tăng từ 0 tới 1 theo một hướng rồi giữ nguyên.
+@c4d-node-line-to-mesh | Spline thành khối (gộp) | extrude sweep loft lathe
+Gộp Extrude, Sweep, Loft, Lathe vào một asset.
+@c4d-node-material-op | Gán vật liệu (Op) | material op
+Gán vật liệu cho hình dựng bằng Scene Nodes.
+@c4d-node-matrix-op | Đặt vị trí bằng ma trận (Op) | matrix op
+Đưa vị trí, cỡ, góc tự tính vào chuỗi Op.
+@c4d-node-mesh-primitive | Mọi khối cơ bản trong một node | mesh primitive
+Chọn khối cơ bản từ một menu, đưa thẳng ra cảnh.
+@c4d-node-blend-color-op | Trộn màu hiển thị (Op) | blend color op
+Trộn thêm một màu vào màu hiển thị của hình.
+@c4d-node-modeling-op | Mọi lệnh dựng hình trong một node | modeling op
+Gộp các lệnh dựng hình, kể cả làm mịn, vào một Op.
+@c4d-node-null | Null (node) | null op nhóm
+Tạo nhóm rỗng để gom hình trong Scene Nodes.
+@c4d-node-object-group-experimental | Nhóm vật (node) | object group
+Gom hình như Null, nhưng mở ra để đặt node bên trong được.
+@c4d-node-operator-group | Khung tự làm Op | operator group
+Nhóm rỗng có cổng Op vào và ra để tự làm Op riêng.
+@c4d-node-add-package-op | Đưa một gói vật ra cảnh | add package
+Đổi một gói vật đã đóng thành vật thấy được trong cảnh.
+@c4d-node-add-package-array-op | Đưa nhiều gói vật ra cảnh | add package array
+Đưa cả danh sách gói vật ra cảnh cùng lúc.
+@c4d-node-radial-experimental | Field quét tròn (node) | radial field node
+Độ mạnh thay đổi theo góc quanh trục, như kim đồng hồ.
+@c4d-node-rain | Mưa, tuyết đơn giản | rain mưa tuyết
+Tạo vị trí rơi trong một khối, làm mưa, tuyết, bóng bay lên mà không cần hạt.
+@c4d-node-torus-experimental | Field hình xuyến (node) | torus field node
+Vùng ảnh hưởng dạng vòng, giữa bán kính trong và ngoài.
+@c4d-node-shear | Xô nghiêng (node) | shear effector
+Xô nghiêng hình, có thể trễ dần theo chiều cao cho lắc lư.
+@c4d-node-melt-experimental | Tan chảy (node) | melt effector
+Làm hình chảy xuống như sáp, giống deformer Melt.
+@c4d-node-selection-op | Mọi cách chọn trong một node | selection op
+Gộp các cách chọn điểm, cạnh, mặt vào một Op.
+@c4d-node-plain | Biến đổi đều (node) | plain effector
+Dời, xoay đơn giản cho bản sao hoặc hình.
+@c4d-node-spline-primitive | Mọi spline có sẵn trong một node | spline primitive
+Chọn hình spline từ một menu, đưa thẳng ra cảnh.
+@c4d-node-stack-op | Gộp nhiều bước sửa (Op) | stack op
+Gom nhiều phép sửa rồi nối vào một hình.
+@c4d-node-taper | Thuôn đầu (node) | taper effector
+Thu nhỏ hoặc nở ra dọc trục Y, giống deformer Taper.
+@c4d-node-squash-and-stretch | Dẹt và giãn (node) | squash stretch
+Ép dẹt, kéo giãn kiểu hoạt hình.
+@c4d-node-children-op | Đặt vật con (cũ) | children op
+Quản lý quan hệ cha con. Từ bản S24 thường nối thẳng vào Scene Root.
+@c4d-node-twist | Xoắn (node) | twist effector
+Xoắn dần quanh trục, giống deformer Twist.
+@c4d-node-global-pins | Ghim và đường bay trên địa cầu | global pins bản đồ
+Vẽ đường nối các địa danh trên quả đất, kèm ghim và chuyển động có sẵn.
+@c4d-node-wind | Gió (node) | wind lá cờ
+Thêm dao động như gió, có chế độ lá cờ, giống deformer Wind.
+@c4d-node-box | Field hình hộp (node) | box field node
+Vùng ảnh hưởng hình hộp, yếu dần từ tâm ra mặt.
+@c4d-node-random-experimental | Field ngẫu nhiên (node) | random field node
+Cho độ mạnh ngẫu nhiên hoặc theo nhiễu tại từng vị trí.
+@c4d-node-cylinder-experimental | Field hình trụ (node) | cylinder field node
+Vùng ảnh hưởng hình trụ dọc trục Y, mép mềm.

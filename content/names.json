@@ -4982,5 +4982,1273 @@
  "c4d-node-volume-voxel-fill": [
   "Lấp đầy bên trong vật",
   "voxel fill lego"
+ ],
+ "c4d-node-range-mapper": [
+  "Đổi khoảng giá trị",
+  "range mapper remap"
+ ],
+ "c4d-node-fit-range": [
+  "Đổi khoảng giá trị (Fit Range)",
+  "fit range"
+ ],
+ "c4d-node-arithmetic": [
+  "Cộng trừ nhân chia",
+  "math tính toán"
+ ],
+ "c4d-node-clamp": [
+  "Chặn trong khoảng",
+  "clamp giới hạn"
+ ],
+ "c4d-node-mix": [
+  "Trộn hai giá trị",
+  "mix blend"
+ ],
+ "c4d-node-float-fornula": [
+  "Viết công thức",
+  "float formula nhiều biến"
+ ],
+ "c4d-node-spline-mapper": [
+  "Chỉnh bằng đường cong",
+  "spline mapper đường cong"
+ ],
+ "c4d-node-sample-noise": [
+  "Lấy giá trị nhiễu",
+  "sample noise ngẫu nhiên"
+ ],
+ "c4d-node-compose-matrix": [
+  "Ghép vị trí, góc, cỡ thành ma trận",
+  "compose matrix"
+ ],
+ "c4d-node-decompose-matrix": [
+  "Tách ma trận",
+  "decompose matrix"
+ ],
+ "c4d-node-transform-2d": [
+  "Dời, xoay tọa độ 2D",
+  "uv 2d"
+ ],
+ "c4d-node-absolute": [
+  "Bỏ dấu âm",
+  "trị tuyệt đối abs"
+ ],
+ "c4d-node-distance": [
+  "Khoảng cách hai điểm",
+  "distance"
+ ],
+ "c4d-node-distance-to-line": [
+  "Khoảng cách tới đường",
+  "gần đường thẳng"
+ ],
+ "c4d-node-atan2": [
+  "Góc từ hướng 2D",
+  "atan2 góc"
+ ],
+ "c4d-node-alignment": [
+  "Quay trục về một hướng",
+  "alignment nhìn về"
+ ],
+ "c4d-node-boolean-operator": [
+  "Và, hoặc, không",
+  "and or logic"
+ ],
+ "c4d-node-dms-to-angles": [
+  "Độ phút giây thành góc",
+  "dms kinh độ"
+ ],
+ "c4d-node-any-all": [
+  "Kiểm tra có số 0 không",
+  "any all"
+ ],
+ "c4d-node-exp": [
+  "Lũy thừa cơ số e",
+  "exp"
+ ],
+ "c4d-node-exp2": [
+  "Lũy thừa cơ số 2",
+  "exp2"
+ ],
+ "c4d-node-spring": [
+  "Lò xo",
+  "spring quán tính đuổi theo"
+ ],
+ "c4d-node-geoposition-on-sphere": [
+  "Khoảng cách trên quả cầu",
+  "đường chim bay"
+ ],
+ "c4d-node-in-range": [
+  "Có nằm trong khoảng không",
+  "in range"
+ ],
+ "c4d-node-cycle-index": [
+  "Quay vòng số thứ tự",
+  "cycle index lặp"
+ ],
+ "c4d-node-inverse-matrix": [
+  "Đảo ma trận",
+  "inverse matrix"
+ ],
+ "c4d-node-invert": [
+  "Đảo giá trị (1 trừ)",
+  "invert đảo"
+ ],
+ "c4d-node-reciprocal": [
+  "Nghịch đảo (1 chia)",
+  "reciprocal"
+ ],
+ "c4d-node-cross-product": [
+  "Hướng vuông góc",
+  "cross product tích có hướng"
+ ],
+ "c4d-node-log": [
+  "Logarit tự nhiên",
+  "log ln"
+ ],
+ "c4d-node-log2": [
+  "Logarit cơ số 2",
+  "log2"
+ ],
+ "c4d-node-matrix-from-axis": [
+  "Xoay quanh trục bất kỳ",
+  "matrix from axis"
+ ],
+ "c4d-node-transform-matrices": [
+  "Nhân ma trận",
+  "transform matrices"
+ ],
+ "c4d-node-modulo-math": [
+  "Lấy phần dư",
+  "modulo chia dư"
+ ],
+ "c4d-node-fraction": [
+  "Lấy phần thập phân",
+  "fraction lặp 0-1"
+ ],
+ "c4d-node-negate": [
+  "Đổi dấu",
+  "negate âm"
+ ],
+ "c4d-node-not": [
+  "Phủ định",
+  "not đảo đúng sai"
+ ],
+ "c4d-node-normalize": [
+  "Đưa hướng về độ dài 1",
+  "normalize"
+ ],
+ "c4d-node-pivot-transform": [
+  "Xoay quanh điểm bất kỳ",
+  "pivot transform"
+ ],
+ "c4d-node-power": [
+  "Lũy thừa",
+  "power mũ"
+ ],
+ "c4d-node-point-on-circle": [
+  "Vị trí trên vòng tròn",
+  "quỹ đạo tròn"
+ ],
+ "c4d-node-point-on-torus": [
+  "Vị trí trên vòng xuyến",
+  "cuộn dây torus"
+ ],
+ "c4d-node-relax-points": [
+  "Đẩy điểm ra khỏi nhau",
+  "relax tránh chồng"
+ ],
+ "c4d-node-dot-product": [
+  "Độ cùng hướng",
+  "dot product tích vô hướng"
+ ],
+ "c4d-node-quantize": [
+  "Chia thành nấc",
+  "quantize bậc"
+ ],
+ "c4d-node-box-step": [
+  "Chuyển thẳng giữa hai ngưỡng",
+  "box step linear step"
+ ],
+ "c4d-node-reflect": [
+  "Hướng phản xạ",
+  "reflect nảy lại"
+ ],
+ "c4d-node-round": [
+  "Làm tròn",
+  "round floor ceil"
+ ],
+ "c4d-node-step": [
+  "Ngưỡng bật tắt",
+  "step threshold"
+ ],
+ "c4d-node-scale": [
+  "Nhân với một số",
+  "scale nhân"
+ ],
+ "c4d-node-smooth-step": [
+  "Chuyển mềm giữa hai ngưỡng",
+  "smoothstep"
+ ],
+ "c4d-node-strength": [
+  "Chỉnh độ sáng nhanh",
+  "strength cường độ"
+ ],
+ "c4d-node-transform-vector": [
+  "Đổi hệ tọa độ",
+  "local global vector"
+ ],
+ "c4d-node-vector-length": [
+  "Độ dài vector",
+  "length"
+ ],
+ "c4d-node-from-barycentric": [
+  "Vị trí trong tam giác",
+  "barycentric"
+ ],
+ "c4d-node-to-barycentric": [
+  "Tỉ lệ trong tam giác",
+  "barycentric ngược"
+ ],
+ "c4d-node-sign": [
+  "Lấy dấu",
+  "sign âm dương"
+ ],
+ "c4d-node-smooth-minimum": [
+  "Lấy số nhỏ hơn, có làm mềm",
+  "smooth min"
+ ],
+ "c4d-node-value": [
+  "Giá trị cố định",
+  "value hằng số"
+ ],
+ "c4d-node-angle-to-dms": [
+  "Góc thành độ phút giây",
+  "dms gps"
+ ],
+ "c4d-node-angle-between": [
+  "Góc giữa hai hướng",
+  "angle between"
+ ],
+ "c4d-node-root": [
+  "Căn bậc hai, bậc ba",
+  "root căn"
+ ],
+ "c4d-node-sum": [
+  "Tổng, trung bình, nhỏ nhất, lớn nhất",
+  "sum thống kê"
+ ],
+ "c4d-node-iterate-collection": [
+  "Đi qua từng phần tử",
+  "vòng lặp iterate"
+ ],
+ "c4d-node-get-element": [
+  "Lấy một phần tử",
+  "get element index"
+ ],
+ "c4d-node-build-array": [
+  "Tự nhập danh sách",
+  "build array mảng"
+ ],
+ "c4d-node-append-elements": [
+  "Nối thêm vào mảng",
+  "append gom kết quả"
+ ],
+ "c4d-node-get-count": [
+  "Đếm phần tử",
+  "count số lượng"
+ ],
+ "c4d-node-array-arithmetic": [
+  "Thống kê cả mảng",
+  "tổng nhỏ nhất lớn nhất"
+ ],
+ "c4d-node-set-arrays": [
+  "Ghi mảng vào bộ dữ liệu",
+  "set arrays"
+ ],
+ "c4d-node-decompose-container": [
+  "Tách bộ dữ liệu",
+  "container tách"
+ ],
+ "c4d-node-compose-container": [
+  "Gộp thành bộ dữ liệu",
+  "container gộp"
+ ],
+ "c4d-node-pop-element": [
+  "Lấy và bỏ phần tử cuối",
+  "pop"
+ ],
+ "c4d-node-set-element": [
+  "Thay một phần tử",
+  "set element"
+ ],
+ "c4d-node-insert-elements": [
+  "Chèn vào giữa mảng",
+  "insert"
+ ],
+ "c4d-node-erase-elements": [
+  "Xóa theo số thứ tự",
+  "erase"
+ ],
+ "c4d-node-swap-and-erase-elements": [
+  "Xóa nhanh, không giữ thứ tự",
+  "swap erase"
+ ],
+ "c4d-node-shift-array": [
+  "Dịch vòng thứ tự",
+  "shift"
+ ],
+ "c4d-node-shuffle-array": [
+  "Xáo trộn mảng",
+  "shuffle"
+ ],
+ "c4d-node-fill-array": [
+  "Mảng một giá trị",
+  "fill"
+ ],
+ "c4d-node-index-array-from-string": [
+  "Gõ danh sách số thứ tự",
+  "index string"
+ ],
+ "c4d-node-shuffle-indexes": [
+  "Dãy số xáo trộn",
+  "shuffle indexes"
+ ],
+ "c4d-node-is-included": [
+  "Có trong mảng không",
+  "tìm trong mảng"
+ ],
+ "c4d-node-truncate": [
+  "Cắt đuôi mảng",
+  "truncate mảng"
+ ],
+ "c4d-node-get-last-element": [
+  "Lấy phần tử cuối",
+  "last"
+ ],
+ "c4d-node-get-member": [
+  "Lấy một mảng trong bộ",
+  "get member"
+ ],
+ "c4d-node-get-member-info": [
+  "Xem bộ dữ liệu có gì",
+  "member info"
+ ],
+ "c4d-node-mix-data-structures": [
+  "Trộn hai mảng",
+  "mix array morph"
+ ],
+ "c4d-node-assemble-object-package": [
+  "Đóng gói thành vật",
+  "object package"
+ ],
+ "c4d-node-sort-container": [
+  "Sắp xếp bộ dữ liệu",
+  "sort container"
+ ],
+ "c4d-node-assemble-collection": [
+  "Gom lại thành bộ dữ liệu",
+  "assemble collection"
+ ],
+ "c4d-node-slice-array": [
+  "Lấy một khúc của mảng",
+  "slice"
+ ],
+ "c4d-node-scalar-arithmetic": [
+  "Tính trên cả mảng",
+  "nhân cộng mảng"
+ ],
+ "c4d-node-sort": [
+  "Sắp thứ tự",
+  "sort tăng giảm"
+ ],
+ "c4d-node-sum-stream": [
+  "Cộng dồn trong vòng lặp",
+  "sum stream"
+ ],
+ "c4d-node-reverse": [
+  "Đảo ngược mảng",
+  "reverse"
+ ],
+ "c4d-node-concatenate": [
+  "Nối nhiều mảng",
+  "concatenate ghép"
+ ],
+ "c4d-node-erase-value": [
+  "Xóa theo giá trị",
+  "erase value"
+ ],
+ "c4d-node-if": [
+  "Nếu đúng thì, không thì",
+  "if điều kiện"
+ ],
+ "c4d-node-compare": [
+  "So sánh",
+  "compare lớn hơn nhỏ hơn"
+ ],
+ "c4d-node-switch": [
+  "Chọn một trong nhiều",
+  "switch chọn kiểu"
+ ],
+ "c4d-node-range": [
+  "Vòng lặp đếm số",
+  "range for loop"
+ ],
+ "c4d-node-loop-carried-value": [
+  "Nhớ giá trị qua các lượt lặp",
+  "loop carried"
+ ],
+ "c4d-node-memory": [
+  "Nhớ giá trị khung trước",
+  "memory"
+ ],
+ "c4d-node-connect-string": [
+  "Nối chữ",
+  "connect string ghép chữ"
+ ],
+ "c4d-node-output": [
+  "In chữ ra Console",
+  "print console"
+ ],
+ "c4d-node-upper-lower-case": [
+  "Đổi hoa thường",
+  "upper lower"
+ ],
+ "c4d-node-truncate-string": [
+  "Cắt đuôi chữ",
+  "hiệu ứng gõ chữ"
+ ],
+ "c4d-node-strip-whitespace": [
+  "Bỏ khoảng trắng",
+  "trim space"
+ ],
+ "c4d-node-prefix-suffix": [
+  "Thêm trước hoặc sau chữ",
+  "đơn vị nhãn"
+ ],
+ "c4d-node-search-and-replace": [
+  "Tìm và thay chữ",
+  "replace"
+ ],
+ "c4d-node-part": [
+  "Lấy một đoạn chữ",
+  "substring"
+ ],
+ "c4d-node-string-length": [
+  "Đếm ký tự",
+  "length chữ"
+ ],
+ "c4d-node-split-string": [
+  "Tách chữ thành danh sách",
+  "split"
+ ],
+ "c4d-node-reverse-string": [
+  "Đảo ngược chữ",
+  "reverse chữ"
+ ],
+ "c4d-node-repeat": [
+  "Lặp lại chữ",
+  "repeat"
+ ],
+ "c4d-node-random-character-generator": [
+  "Chữ ngẫu nhiên",
+  "random text"
+ ],
+ "c4d-node-random-text-from-default": [
+  "Trộn chữ có sẵn",
+  "decoder giải mã"
+ ],
+ "c4d-node-join": [
+  "Ghép danh sách thành chữ",
+  "join"
+ ],
+ "c4d-node-compose-vector2d": [
+  "Ghép hai số thành vector 2D",
+  "uv"
+ ],
+ "c4d-node-compose-vector3d": [
+  "Ghép ba số thành vector",
+  "xyz"
+ ],
+ "c4d-node-split-vector": [
+  "Tách vector thành từng trục",
+  "split vector xyz"
+ ],
+ "c4d-node-compose-vector4d": [
+  "Ghép bốn số",
+  "vector 4d"
+ ],
+ "c4d-node-set-alpha": [
+  "Thay alpha của màu",
+  "set alpha"
+ ],
+ "c4d-node-compose-color": [
+  "Ghép màu từ RGB",
+  "compose color"
+ ],
+ "c4d-node-compose-colora": [
+  "Ghép màu có alpha",
+  "compose colora"
+ ],
+ "c4d-node-split-color": [
+  "Tách kênh màu",
+  "split color rgb"
+ ],
+ "c4d-node-color-to-float": [
+  "Màu thành số",
+  "độ sáng"
+ ],
+ "c4d-node-geoposition-on-sphere-conversion": [
+  "Kinh vĩ độ thành vị trí trên quả cầu",
+  "bản đồ địa cầu"
+ ],
+ "c4d-node-geoposition-to-rectangular": [
+  "Kinh vĩ độ thành vị trí trên bản đồ phẳng",
+  "bản đồ phẳng"
+ ],
+ "c4d-node-hex-to-colors": [
+  "Mã màu hex thành màu",
+  "hex ff0000"
+ ],
+ "c4d-node-matrix-to-vectors": [
+  "Tách ma trận thành bốn vector",
+  "matrix vectors"
+ ],
+ "c4d-node-vector-to-float": [
+  "Vector thành số",
+  "vector to float"
+ ],
+ "c4d-node-vectors-to-matrix": [
+  "Ghép bốn vector thành ma trận",
+  "vectors matrix"
+ ],
+ "c4d-node-angular-unit": [
+  "Đổi độ và radian",
+  "radian degree"
+ ],
+ "c4d-node-time": [
+  "Thời gian (node)",
+  "time frame"
+ ],
+ "c4d-node-database-parser": [
+  "Đọc bảng CSV, JSON",
+  "database csv dữ liệu"
+ ],
+ "c4d-node-closest-point": [
+  "Điểm gần nhất",
+  "closest point nearest"
+ ],
+ "c4d-node-ray-collision": [
+  "Bắn tia tìm chỗ chạm",
+  "raycast"
+ ],
+ "c4d-node-sample-field": [
+  "Đọc giá trị Field",
+  "sample field"
+ ],
+ "c4d-node-command-line-argument": [
+  "Đọc tham số dòng lệnh",
+  "command line"
+ ],
+ "c4d-node-geometry-collision": [
+  "Hai hình có chạm không",
+  "collision"
+ ],
+ "c4d-node-console-out": [
+  "In giá trị ra Console",
+  "debug console"
+ ],
+ "c4d-node-closest-point-on-surface": [
+  "Điểm gần nhất trên mặt",
+  "closest surface"
+ ],
+ "c4d-node-camera": [
+  "Thông tin camera (vật liệu node cũ)",
+  "camera node"
+ ],
+ "c4d-node-light": [
+  "Ánh sáng tại điểm (vật liệu node cũ)",
+  "light toon"
+ ],
+ "c4d-node-mograph": [
+  "Dữ liệu bản sao (vật liệu node cũ)",
+  "mograph clone color"
+ ],
+ "c4d-node-render-object": [
+  "Thông tin vật đang render",
+  "object id"
+ ],
+ "c4d-node-ray": [
+  "Loại tia đang tính",
+  "ray type"
+ ],
+ "c4d-node-scene": [
+  "Thông tin cảnh (vật liệu node cũ)",
+  "scene info"
+ ],
+ "c4d-node-scene-object": [
+  "Đọc một vật vào vật liệu",
+  "scene object"
+ ],
+ "c4d-node-vertex-color": [
+  "Đọc Vertex Color (vật liệu node cũ)",
+  "vertex color"
+ ],
+ "c4d-node-vertex-map": [
+  "Đọc Vertex Map (vật liệu node cũ)",
+  "vertex map"
+ ],
+ "c4d-node-group": [
+  "Gộp nhóm node",
+  "group gộp"
+ ],
+ "c4d-node-debug": [
+  "Ghi thông tin khi render",
+  "debug vật liệu"
+ ],
+ "c4d-node-displacement-map": [
+  "Dời bề mặt (vật liệu node cũ)",
+  "displacement"
+ ],
+ "c4d-node-slider": [
+  "Thanh trượt",
+  "slider thông số"
+ ],
+ "c4d-node-sample-shader": [
+  "Đọc màu từ ảnh hoặc shader",
+  "sample shader ảnh"
+ ],
+ "c4d-node-type-of": [
+  "Tên kiểu dữ liệu",
+  "type of"
+ ],
+ "c4d-node-rerout": [
+  "Điểm bẻ dây",
+  "reroute gọn dây"
+ ],
+ "c4d-node-variadic-count": [
+  "Đếm số cổng vào",
+  "variadic"
+ ],
+ "c4d-node-exposure": [
+  "Phơi sáng màu",
+  "exposure"
+ ],
+ "c4d-node-bias-gain": [
+  "Vùng giữa và tương phản",
+  "bias gain"
+ ],
+ "c4d-node-image-processing": [
+  "Xử lý ảnh gộp",
+  "blur glow ảnh"
+ ],
+ "c4d-node-color-grading": [
+  "Chỉnh màu tổng hợp",
+  "color grading"
+ ],
+ "c4d-node-layer": [
+  "Xếp lớp màu",
+  "layer blend"
+ ],
+ "c4d-node-shuffle": [
+  "Đổi chỗ kênh màu",
+  "shuffle"
+ ],
+ "c4d-node-shuffle-combine": [
+  "Ghép kênh từ hai màu",
+  "shuffle combine"
+ ],
+ "c4d-node-color": [
+  "Màu (node)",
+  "color"
+ ],
+ "c4d-node-invert-color": [
+  "Đảo màu",
+  "invert color"
+ ],
+ "c4d-node-color-correction": [
+  "Chỉnh sắc độ",
+  "hue saturation"
+ ],
+ "c4d-node-color-profile": [
+  "Đổi hồ sơ màu",
+  "color profile"
+ ],
+ "c4d-node-color-space": [
+  "Đổi RGB và HSV",
+  "color space hsv"
+ ],
+ "c4d-node-color-temperature": [
+  "Màu theo độ K",
+  "kelvin"
+ ],
+ "c4d-node-colorize": [
+  "Tô lại theo dải màu",
+  "colorize gradient"
+ ],
+ "c4d-node-contrast": [
+  "Tương phản",
+  "contrast"
+ ],
+ "c4d-node-blend": [
+  "Trộn hai màu",
+  "blend mode"
+ ],
+ "c4d-node-ocio-transformation": [
+  "Đổi màu theo OCIO",
+  "ocio"
+ ],
+ "c4d-node-premultiply": [
+  "Nhân màu với alpha",
+  "premultiply"
+ ],
+ "c4d-node-selective-color": [
+  "Chỉnh riêng từng màu",
+  "selective color"
+ ],
+ "c4d-node-transform": [
+  "Dời, xoay, lặp texture",
+  "transform texture"
+ ],
+ "c4d-node-un-premultiply": [
+  "Bỏ nhân alpha",
+  "un premultiply"
+ ],
+ "c4d-node-white-balance": [
+  "Cân bằng trắng",
+  "white balance"
+ ],
+ "c4d-node-falloff": [
+  "Chuyển theo góc nhìn",
+  "falloff fresnel"
+ ],
+ "c4d-node-ambient-occlusion": [
+  "Tối ở khe kẽ",
+  "ao bụi bẩn"
+ ],
+ "c4d-node-basic-noise": [
+  "Nhiễu cơ bản",
+  "noise"
+ ],
+ "c4d-node-basic-gradient": [
+  "Dải màu cơ bản",
+  "gradient"
+ ],
+ "c4d-node-image": [
+  "Nạp ảnh",
+  "image texture bitmap"
+ ],
+ "c4d-node-color-key": [
+  "Tách nền theo màu",
+  "color key phông xanh"
+ ],
+ "c4d-node-thin-film": [
+  "Màng mỏng cầu vồng",
+  "thin film xà phòng dầu"
+ ],
+ "c4d-node-gradient": [
+  "Dải màu mở rộng",
+  "gradient lặp"
+ ],
+ "c4d-node-rock-surface": [
+  "Bề mặt đá",
+  "rock"
+ ],
+ "c4d-node-flakes": [
+  "Hạt lấp lánh",
+  "flakes sơn xe"
+ ],
+ "c4d-node-fresnel-dielectric": [
+  "Phản chiếu của phi kim",
+  "fresnel kính nước"
+ ],
+ "c4d-node-fresnel-conductor": [
+  "Phản chiếu của kim loại",
+  "fresnel kim loại"
+ ],
+ "c4d-node-grid-material-generator": [
+  "Lưới kẻ",
+  "grid lưới"
+ ],
+ "c4d-node-hash": [
+  "Ngẫu nhiên cố định",
+  "hash seed"
+ ],
+ "c4d-node-wood": [
+  "Vân gỗ",
+  "wood"
+ ],
+ "c4d-node-edges-mask": [
+  "Mask cạnh",
+  "edge wear trầy cạnh"
+ ],
+ "c4d-node-checkerboard": [
+  "Ô bàn cờ",
+  "checkerboard"
+ ],
+ "c4d-node-complex-noise": [
+  "Nhiễu nhiều lớp",
+  "complex noise"
+ ],
+ "c4d-node-scratches": [
+  "Vết xước",
+  "scratches"
+ ],
+ "c4d-node-circle-material-generator": [
+  "Chấm tròn",
+  "circle dot"
+ ],
+ "c4d-node-landscape-mask": [
+  "Mask độ cao và dốc",
+  "landscape mask tuyết"
+ ],
+ "c4d-node-line-material-generator": [
+  "Vẽ một đường",
+  "line"
+ ],
+ "c4d-node-veins": [
+  "Đường gân",
+  "veins bê tông"
+ ],
+ "c4d-node-metal-surface": [
+  "Bề mặt kim loại",
+  "metal xước bẩn"
+ ],
+ "c4d-node-multi-shader": [
+  "Mỗi bản sao một texture",
+  "multi shader"
+ ],
+ "c4d-node-multiray-generator": [
+  "Bắn nhiều tia dò",
+  "multiray"
+ ],
+ "c4d-node-patterns-generator": [
+  "Hoa văn hình học",
+  "pattern"
+ ],
+ "c4d-node-n-gon": [
+  "Đa giác đặc",
+  "n-gon lục giác"
+ ],
+ "c4d-node-noise": [
+  "Nhiễu",
+  "noise"
+ ],
+ "c4d-node-blackbody": [
+  "Màu theo nhiệt độ",
+  "blackbody lửa"
+ ],
+ "c4d-node-spiral-material-generator": [
+  "Hình xoắn",
+  "spiral"
+ ],
+ "c4d-node-star-material-generator": [
+  "Hình sao",
+  "star"
+ ],
+ "c4d-node-generator-ray": [
+  "Bắn một tia dò",
+  "ray"
+ ],
+ "c4d-node-voronoi-noise": [
+  "Mảnh Voronoi",
+  "voronoi vết nứt"
+ ],
+ "c4d-node-cells": [
+  "Hoa văn tế bào",
+  "cells"
+ ],
+ "c4d-node-random": [
+  "Màu, số ngẫu nhiên",
+  "random"
+ ],
+ "c4d-node-emission-material": [
+  "Vật liệu phát sáng",
+  "emission"
+ ],
+ "c4d-node-cutout-material": [
+  "Vật liệu ảnh cắt nền",
+  "cutout alpha"
+ ],
+ "c4d-node-car-paint-material": [
+  "Sơn xe",
+  "car paint"
+ ],
+ "c4d-node-concrete-material": [
+  "Bê tông",
+  "concrete"
+ ],
+ "c4d-node-rock-material": [
+  "Đá",
+  "rock material"
+ ],
+ "c4d-node-gold-material": [
+  "Vàng",
+  "gold"
+ ],
+ "c4d-node-granite-material": [
+  "Đá granite",
+  "granite"
+ ],
+ "c4d-node-wood-material": [
+  "Gỗ",
+  "wood material"
+ ],
+ "c4d-node-ceramic-material": [
+  "Gốm sứ",
+  "ceramic"
+ ],
+ "c4d-node-marble-material": [
+  "Đá cẩm thạch",
+  "marble"
+ ],
+ "c4d-node-metal-material": [
+  "Kim loại",
+  "metal material"
+ ],
+ "c4d-node-plastic-material": [
+  "Nhựa",
+  "plastic"
+ ],
+ "c4d-node-uber-material": [
+  "Vật liệu đa năng",
+  "uber"
+ ],
+ "c4d-node-projection": [
+  "Đổi kiểu chiếu",
+  "projection"
+ ],
+ "c4d-node-set-shading-context": [
+  "Ghi dữ liệu tính màu",
+  "shading context"
+ ],
+ "c4d-node-get-shading-context": [
+  "Đọc dữ liệu tính màu",
+  "shading context normal"
+ ],
+ "c4d-node-override-shading-context": [
+  "Thay dữ liệu cho cả nhánh",
+  "override context"
+ ],
+ "c4d-node-triplanar": [
+  "Chiếu ba hướng",
+  "triplanar không uv"
+ ],
+ "c4d-node-uv-reprojection": [
+  "Bẻ UV theo hình",
+  "uv reprojection"
+ ],
+ "c4d-node-uv-transform": [
+  "Dời, xoay UV",
+  "uv transform"
+ ],
+ "c4d-node-uv-distorter": [
+  "Làm méo UV",
+  "uv distorter"
+ ],
+ "c4d-node-uvw-transform": [
+  "Tọa độ texture ba chiều",
+  "uvw"
+ ],
+ "c4d-node-scatter": [
+  "Rải ảnh trên UV",
+  "scatter lá sticker"
+ ],
+ "c4d-node-area-average": [
+  "Màu trung bình",
+  "area average"
+ ],
+ "c4d-node-cache": [
+  "Lưu sẵn thành ảnh",
+  "cache bake"
+ ],
+ "c4d-node-kernel": [
+  "Bộ lọc ảnh",
+  "kernel sharpen"
+ ],
+ "c4d-node-blur": [
+  "Làm mờ",
+  "blur"
+ ],
+ "c4d-node-bsdf": [
+  "Lớp phản xạ",
+  "bsdf"
+ ],
+ "c4d-node-bump-map": [
+  "Gồ ghề giả",
+  "bump"
+ ],
+ "c4d-node-emission": [
+  "Phát sáng",
+  "emission node"
+ ],
+ "c4d-node-material": [
+  "Vật liệu cuối",
+  "material output"
+ ],
+ "c4d-node-normal-map": [
+  "Ảnh hướng mặt",
+  "normal map"
+ ],
+ "c4d-node-effector-group": [
+  "Khung tự làm Effector",
+  "effector group"
+ ],
+ "c4d-node-field-group": [
+  "Khung tự làm Field",
+  "field group"
+ ],
+ "c4d-node-has-value": [
+  "Cổng có giá trị không",
+  "has value"
+ ],
+ "c4d-node-is-constant": [
+  "Giá trị có đổi không",
+  "is constant"
+ ],
+ "c4d-node-sample-classic-light": [
+  "Đo sáng của đèn",
+  "light sample"
+ ],
+ "c4d-node-sample-classic-spline": [
+  "Đọc spline trong cảnh",
+  "spline sample"
+ ],
+ "c4d-node-classic-object-import": [
+  "Đưa vật trong cảnh vào node",
+  "import object"
+ ],
+ "c4d-node-get-context": [
+  "Đọc dữ liệu phần tử đang xử lý",
+  "context effector"
+ ],
+ "c4d-node-material-parametrization": [
+  "Đổi thông số vật liệu từ node",
+  "material scene nodes"
+ ],
+ "c4d-node-object-link": [
+  "Liên kết tới vật",
+  "object link"
+ ],
+ "c4d-node-remap": [
+  "Đổi khoảng của Field",
+  "remap field"
+ ],
+ "c4d-node-spline-tessellation-op": [
+  "Độ mịn spline (Op)",
+  "tessellation"
+ ],
+ "c4d-node-static-assert": [
+  "Kiểm tra phép tính",
+  "assert test"
+ ],
+ "c4d-node-atom-array": [
+  "Khung cầu và thanh (node)",
+  "atom array node"
+ ],
+ "c4d-node-bar-chart": [
+  "Biểu đồ cột 3D",
+  "bar chart csv"
+ ],
+ "c4d-node-tree": [
+  "Cây đơn giản",
+  "tree cây"
+ ],
+ "c4d-node-instance": [
+  "Tạo bản liên kết (Op)",
+  "instance op"
+ ],
+ "c4d-node-cloner": [
+  "Cloner bằng node",
+  "cloner scene nodes"
+ ],
+ "c4d-node-stairs-experimental": [
+  "Bậc thang từ khối hộp",
+  "stairs op"
+ ],
+ "c4d-node-distribution-op": [
+  "Mọi kiểu xếp trong một node",
+  "distribution op"
+ ],
+ "c4d-node-brick-wall": [
+  "Tường gạch",
+  "brick wall"
+ ],
+ "c4d-node-command-line-text": [
+  "Chữ từ dòng lệnh",
+  "command line text"
+ ],
+ "c4d-node-look-at-op": [
+  "Nhìn về một vật (Op)",
+  "look at target"
+ ],
+ "c4d-node-bend": [
+  "Uốn cong (node)",
+  "bend effector"
+ ],
+ "c4d-node-bulge": [
+  "Phình, thắt (node)",
+  "bulge effector"
+ ],
+ "c4d-node-effector-op": [
+  "Gắn Effector vào hình",
+  "effector op"
+ ],
+ "c4d-node-external-reference": [
+  "Nạp vật từ tệp ngoài",
+  "external reference xref"
+ ],
+ "c4d-node-color-op": [
+  "Đặt màu hiển thị (Op)",
+  "color op"
+ ],
+ "c4d-node-field": [
+  "Mọi kiểu Field trong một node",
+  "field op"
+ ],
+ "c4d-node-filter-op": [
+  "Bỏ bớt hình (Op)",
+  "filter xóa bớt"
+ ],
+ "c4d-node-geometry-input": [
+  "Đầu vào hình (nội bộ)",
+  "geometry input"
+ ],
+ "c4d-node-grass": [
+  "Cỏ (node)",
+  "grass lông"
+ ],
+ "c4d-node-cone-experimental": [
+  "Field hình nón (node)",
+  "cone field node"
+ ],
+ "c4d-node-classic-object": [
+  "Vật trong cảnh (node)",
+  "classic object kéo thả"
+ ],
+ "c4d-node-spherical": [
+  "Field hình cầu (node)",
+  "spherical field node"
+ ],
+ "c4d-node-spherify": [
+  "Bơm tròn (node)",
+  "spherify effector"
+ ],
+ "c4d-node-linear-experimental": [
+  "Field theo hướng (node)",
+  "linear field node"
+ ],
+ "c4d-node-line-to-mesh": [
+  "Spline thành khối (gộp)",
+  "extrude sweep loft lathe"
+ ],
+ "c4d-node-material-op": [
+  "Gán vật liệu (Op)",
+  "material op"
+ ],
+ "c4d-node-matrix-op": [
+  "Đặt vị trí bằng ma trận (Op)",
+  "matrix op"
+ ],
+ "c4d-node-mesh-primitive": [
+  "Mọi khối cơ bản trong một node",
+  "mesh primitive"
+ ],
+ "c4d-node-blend-color-op": [
+  "Trộn màu hiển thị (Op)",
+  "blend color op"
+ ],
+ "c4d-node-modeling-op": [
+  "Mọi lệnh dựng hình trong một node",
+  "modeling op"
+ ],
+ "c4d-node-null": [
+  "Null (node)",
+  "null op nhóm"
+ ],
+ "c4d-node-object-group-experimental": [
+  "Nhóm vật (node)",
+  "object group"
+ ],
+ "c4d-node-operator-group": [
+  "Khung tự làm Op",
+  "operator group"
+ ],
+ "c4d-node-add-package-op": [
+  "Đưa một gói vật ra cảnh",
+  "add package"
+ ],
+ "c4d-node-add-package-array-op": [
+  "Đưa nhiều gói vật ra cảnh",
+  "add package array"
+ ],
+ "c4d-node-radial-experimental": [
+  "Field quét tròn (node)",
+  "radial field node"
+ ],
+ "c4d-node-rain": [
+  "Mưa, tuyết đơn giản",
+  "rain mưa tuyết"
+ ],
+ "c4d-node-torus-experimental": [
+  "Field hình xuyến (node)",
+  "torus field node"
+ ],
+ "c4d-node-shear": [
+  "Xô nghiêng (node)",
+  "shear effector"
+ ],
+ "c4d-node-melt-experimental": [
+  "Tan chảy (node)",
+  "melt effector"
+ ],
+ "c4d-node-selection-op": [
+  "Mọi cách chọn trong một node",
+  "selection op"
+ ],
+ "c4d-node-plain": [
+  "Biến đổi đều (node)",
+  "plain effector"
+ ],
+ "c4d-node-spline-primitive": [
+  "Mọi spline có sẵn trong một node",
+  "spline primitive"
+ ],
+ "c4d-node-stack-op": [
+  "Gộp nhiều bước sửa (Op)",
+  "stack op"
+ ],
+ "c4d-node-taper": [
+  "Thuôn đầu (node)",
+  "taper effector"
+ ],
+ "c4d-node-squash-and-stretch": [
+  "Dẹt và giãn (node)",
+  "squash stretch"
+ ],
+ "c4d-node-children-op": [
+  "Đặt vật con (cũ)",
+  "children op"
+ ],
+ "c4d-node-twist": [
+  "Xoắn (node)",
+  "twist effector"
+ ],
+ "c4d-node-global-pins": [
+  "Ghim và đường bay trên địa cầu",
+  "global pins bản đồ"
+ ],
+ "c4d-node-wind": [
+  "Gió (node)",
+  "wind lá cờ"
+ ],
+ "c4d-node-box": [
+  "Field hình hộp (node)",
+  "box field node"
+ ],
+ "c4d-node-random-experimental": [
+  "Field ngẫu nhiên (node)",
+  "random field node"
+ ],
+ "c4d-node-cylinder-experimental": [
+  "Field hình trụ (node)",
+  "cylinder field node"
  ]
 }

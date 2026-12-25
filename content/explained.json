@@ -25852,5 +25852,828 @@
   "lessons": [
    "SN1"
   ]
+ },
+ {
+  "id": "c4d-node-range-mapper",
+  "name": "Range Mapper",
+  "what": "Đổi một khoảng số sang khoảng khác, ví dụ 0–100 thành 0–1.",
+  "when": [
+   "Nối dữ liệu có đơn vị khác nhau: khoảng cách thành độ đậm, thời gian thành góc."
+  ],
+  "params": [
+   [
+    "Output Min / Output Max",
+    "Khoảng kết quả."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả vượt quá khoảng",
+    "Thêm Clamp phía sau."
+   ]
+  ],
+  "related": [
+   "c4d-node-fit-range",
+   "c4d-node-clamp",
+   "c4d-node-spline-mapper"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-fit-range",
+  "name": "Fit Range",
+  "what": "Đổi giá trị từ khoảng vào sang khoảng ra, tên cổng rõ ràng.",
+  "when": [
+   "Cùng việc với Range Mapper, dễ đọc hơn khi chỉ có một con số."
+  ],
+  "params": [
+   [
+    "Input Min / Input Max",
+    "Khoảng ban đầu."
+   ],
+   [
+    "Output Min / Output Max",
+    "Khoảng muốn có."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chia cho 0",
+    "Input Min và Input Max đang bằng nhau."
+   ]
+  ],
+  "related": [
+   "c4d-node-range-mapper",
+   "c4d-node-clamp"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-arithmetic",
+  "name": "Arithmetic",
+  "what": "Bốn phép tính cho số, vector, màu và ma trận.",
+  "when": [
+   "Phép tính cơ bản ở mọi sơ đồ node."
+  ],
+  "params": [
+   [
+    "Modeling Operation",
+    "Chọn phép tính."
+   ],
+   [
+    "DataType",
+    "Kiểu dữ liệu. Chọn đúng trước khi nối."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vector chỉ còn một số",
+    "DataType đang là số đơn. Đổi sang Vector."
+   ]
+  ],
+  "related": [
+   "c4d-node-scale",
+   "c4d-node-float-fornula",
+   "c4d-node-mix"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-clamp",
+  "name": "Clamp",
+  "what": "Giữ giá trị trong khoảng thấp nhất và cao nhất.",
+  "when": [
+   "Tránh số âm, tránh vượt quá 1."
+  ],
+  "params": [
+   [
+    "DataType",
+    "Kiểu dữ liệu cần chặn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Giá trị đứng yên",
+    "Đã chạm mép khoảng. Nới khoảng."
+   ]
+  ],
+  "related": [
+   "c4d-node-range-mapper",
+   "c4d-node-smooth-step"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-mix",
+  "name": "Mix",
+  "what": "Chuyển dần giữa hai giá trị, hai vị trí hoặc hai màu.",
+  "when": [
+   "Morph, chuyển màu, chuyển vị trí."
+  ],
+  "params": [
+   [
+    "Blend",
+    "0 là giá trị đầu, 1 là giá trị sau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chuyển động quá máy móc",
+    "Cho Blend đi qua Spline Mapper."
+   ]
+  ],
+  "related": [
+   "c4d-node-range-mapper",
+   "c4d-node-mix-data-structures"
+  ],
+  "lessons": [
+   "SN2",
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-float-fornula",
+  "name": "Float Fornula",
+  "what": "Gộp nhiều phép tính vào một dòng công thức với các biến tự đặt.",
+  "when": [
+   "Thay cho năm, sáu node Arithmetic nối nhau."
+  ],
+  "params": [
+   [
+    "Add Input",
+    "Thêm biến."
+   ],
+   [
+    "Condition",
+    "Phép thử đi kèm công thức."
+   ],
+   [
+    "Error Message",
+    "Báo khi viết sai."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Công thức không chạy",
+    "Đọc Error Message, kiểm tra tên biến."
+   ]
+  ],
+  "related": [
+   "c4d-node-arithmetic",
+   "c4d-node-trigonometry"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-spline-mapper",
+  "name": "Spline Mapper",
+  "what": "Đổi giá trị theo một đường cong vẽ tay.",
+  "when": [
+   "Điều khiển độ mạnh dọc theo đường, dọc theo tuổi."
+  ],
+  "params": [
+   [
+    "Spline",
+    "Đường cong. Ngang là đầu vào, dọc là kết quả."
+   ],
+   [
+    "Min / Max",
+    "Khoảng kết quả."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ thấy hai đầu",
+    "Đầu vào chưa nằm trong khoảng 0–1."
+   ]
+  ],
+  "related": [
+   "c4d-node-range-mapper",
+   "c4d-node-smooth-step"
+  ],
+  "lessons": [
+   "SN2",
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-sample-noise",
+  "name": "Sample Noise",
+  "what": "Cho giá trị nhiễu tại một vị trí tùy chọn, dùng cho hình, vị trí, chuyển động.",
+  "when": [
+   "Dời điểm, đổi cỡ bản sao loang lổ tự nhiên."
+  ],
+  "params": [
+   [
+    "Value",
+    "Vị trí lấy mẫu."
+   ],
+   [
+    "Scale / Time",
+    "Cỡ và sự thay đổi theo thời gian."
+   ],
+   [
+    "Noise Type / Octaves",
+    "Kiểu và độ chi tiết."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi bản sao ra cùng một số",
+    "Nối vị trí của từng bản vào Value."
+   ]
+  ],
+  "related": [
+   "c4d-node-noise-modifier",
+   "c4d-node-points-modifier"
+  ],
+  "lessons": [
+   "SN3",
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-compose-matrix",
+  "name": "Compose Matrix",
+  "what": "Ghép vị trí, độ phóng, góc xoay thành một ma trận.",
+  "when": [
+   "Khi node chỉ nhận ma trận, ví dụ vị trí bản sao."
+  ],
+  "params": [
+   [
+    "Translation / Scale / Rotation",
+    "Ba phần của ma trận."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật biến mất",
+    "Scale đang là 0. Để 1."
+   ]
+  ],
+  "related": [
+   "c4d-node-decompose-matrix",
+   "c4d-node-distribution-function"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-decompose-matrix",
+  "name": "Decompose Matrix",
+  "what": "Lấy vị trí, độ phóng, góc xoay ra khỏi ma trận.",
+  "when": [
+   "Chỉ muốn sửa góc mà giữ vị trí."
+  ],
+  "params": [
+   [
+    "Translation / Scale / Rotation",
+    "Ba kết quả."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa xong mà không đổi",
+    "Cần Compose Matrix để ghép lại."
+   ]
+  ],
+  "related": [
+   "c4d-node-compose-matrix",
+   "c4d-node-distribution-function"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-iterate-collection",
+  "name": "Iterate Collection",
+  "what": "Đưa từng phần tử của bộ dữ liệu ra lần lượt để tính.",
+  "when": [
+   "Xử lý từng vị trí, từng bản sao. Là vòng lặp của node."
+  ],
+  "params": [
+   [
+    "Domain",
+    "Thông tin vòng lặp: số thứ tự, tổng số."
+   ],
+   [
+    "Independent Pass",
+    "Báo mỗi lượt không phụ thuộc lượt trước, để tính nhanh hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không gom lại được kết quả",
+    "Kết thúc vòng lặp bằng Assemble Collection hoặc Append."
+   ]
+  ],
+  "related": [
+   "c4d-node-range",
+   "c4d-node-assemble-collection",
+   "c4d-node-points-info"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-get-element",
+  "name": "Get Element",
+  "what": "Lấy giá trị ở số thứ tự đã chọn trong mảng.",
+  "when": [
+   "Chọn màu thứ mấy, vị trí thứ mấy."
+  ],
+  "params": [
+   [
+    "Array",
+    "Danh sách."
+   ],
+   [
+    "Cycle Indexes",
+    "Quay vòng khi số thứ tự vượt quá."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lấy nhầm phần tử đầu",
+    "Số thứ tự bắt đầu từ 0, không phải 1."
+   ]
+  ],
+  "related": [
+   "c4d-node-build-array",
+   "c4d-node-switch",
+   "c4d-node-get-count"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-build-array",
+  "name": "Build Array",
+  "what": "Tạo mảng từ các giá trị tự nhập.",
+  "when": [
+   "Bảng màu, danh sách vị trí cố định."
+  ],
+  "params": [
+   [
+    "Element Type",
+    "Kiểu dữ liệu của phần tử."
+   ],
+   [
+    "Array / Length",
+    "Danh sách và số phần tử."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không nối được",
+    "Element Type khác kiểu mà node sau cần."
+   ]
+  ],
+  "related": [
+   "c4d-node-get-element",
+   "c4d-node-append-elements"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-append-elements",
+  "name": "Append Elements",
+  "what": "Thêm giá trị vào cuối mảng, hay dùng để gom kết quả của vòng lặp.",
+  "when": [
+   "Gom vị trí tính được trong vòng lặp thành danh sách."
+  ],
+  "params": [
+   [
+    "Array",
+    "Mảng ban đầu, có thể rỗng."
+   ],
+   [
+    "Domain",
+    "Nối từ node vòng lặp."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mảng chỉ có một phần tử",
+    "Chưa nối Domain của vòng lặp."
+   ]
+  ],
+  "related": [
+   "c4d-node-range",
+   "c4d-node-iterate-collection",
+   "c4d-node-build-array"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-if",
+  "name": "If",
+  "what": "Chọn một trong hai giá trị theo điều kiện đúng sai.",
+  "when": [
+   "Bật tắt một phần của Capsule, chọn kiểu."
+  ],
+  "params": [
+   [
+    "DataType",
+    "Kiểu dữ liệu của hai lựa chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Luôn ra cùng một giá trị",
+    "Kiểm tra điều kiện bằng Console Out."
+   ]
+  ],
+  "related": [
+   "c4d-node-compare",
+   "c4d-node-switch"
+  ],
+  "lessons": [
+   "SN2",
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-compare",
+  "name": "Compare",
+  "what": "So hai giá trị và trả lời đúng hoặc sai.",
+  "when": [
+   "Tạo điều kiện cho node If."
+  ],
+  "params": [
+   [
+    "Modeling Operation",
+    "Lớn hơn, nhỏ hơn, bằng nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "So bằng nhau mà không bao giờ đúng",
+    "Số lẻ hiếm khi bằng tuyệt đối. Dùng In Range."
+   ]
+  ],
+  "related": [
+   "c4d-node-if",
+   "c4d-node-in-range"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-switch",
+  "name": "Switch",
+  "what": "Chọn đầu vào theo số thứ tự.",
+  "when": [
+   "Capsule có nhiều kiểu dáng để người dùng chọn."
+  ],
+  "params": [
+   [
+    "Cycle Indexes",
+    "Quay vòng khi số quá lớn."
+   ],
+   [
+    "Input.1",
+    "Các cổng đầu vào, thêm được."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ra trống",
+    "Số thứ tự vượt quá số cổng. Bật Cycle Indexes."
+   ]
+  ],
+  "related": [
+   "c4d-node-if",
+   "c4d-node-get-element"
+  ],
+  "lessons": [
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-range",
+  "name": "Range",
+  "what": "Đếm từ số đầu tới số cuối, mỗi lượt đưa ra một số.",
+  "when": [
+   "Lặp một việc nhiều lần khi chưa có sẵn danh sách."
+  ],
+  "params": [
+   [
+    "Start / End",
+    "Khoảng đếm."
+   ],
+   [
+    "Result",
+    "Số của lượt hiện tại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nặng máy",
+    "Vòng lặp quá dài. Thử với vài chục lượt trước."
+   ]
+  ],
+  "related": [
+   "c4d-node-append-elements",
+   "c4d-node-iterate-collection",
+   "c4d-node-loop-carried-value"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-node-connect-string",
+  "name": "Connect",
+  "what": "Ghép nhiều đoạn chữ thành một.",
+  "when": [
+   "Ghép số đếm với đơn vị."
+  ],
+  "params": [
+   [
+    "Add String",
+    "Thêm cổng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thiếu khoảng trắng",
+    "Tự thêm một đoạn chỉ có dấu cách."
+   ]
+  ],
+  "related": [
+   "c4d-node-text",
+   "c4d-node-prefix-suffix"
+  ],
+  "lessons": [
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-compose-vector3d",
+  "name": "Compose Vector3D",
+  "what": "Ghép ba số thành X, Y, Z.",
+  "when": [
+   "Tính riêng từng trục rồi ghép lại."
+  ],
+  "params": [
+   [
+    "Ba cổng vào",
+    "X, Y, Z theo thứ tự."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật chỉ chạy một trục",
+    "Hai cổng còn lại đang là 0."
+   ]
+  ],
+  "related": [
+   "c4d-node-split-vector",
+   "c4d-node-compose-matrix"
+  ],
+  "lessons": [
+   "SN2"
+  ]
+ },
+ {
+  "id": "c4d-node-split-vector",
+  "name": "Split Vector",
+  "what": "Lấy riêng X, Y, Z của vector.",
+  "when": [
+   "Chỉ dùng chiều cao Y của vị trí."
+  ],
+  "params": [
+   [
+    "Các cổng ra",
+    "Từng thành phần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn ghép lại",
+    "Dùng Compose Vector3D."
+   ]
+  ],
+  "related": [
+   "c4d-node-compose-vector3d",
+   "c4d-node-vector-to-float"
+  ],
+  "lessons": [
+   "SN2",
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-time",
+  "name": "Time",
+  "what": "Cho thời gian và số khung hiện tại, để chạy hiệu ứng không cần keyframe.",
+  "when": [
+   "Tự xoay, tự chạy, đếm giờ."
+  ],
+  "params": [
+   [
+    "Scene Time",
+    "Thời gian trên Timeline."
+   ],
+   [
+    "Frame",
+    "Số khung."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chạy khác nhau giữa các máy",
+    "Đang dùng System Time. Dùng Scene Time."
+   ]
+  ],
+  "related": [
+   "c4d-time-operator",
+   "c4d-node-spring",
+   "c4d-node-sample-noise"
+  ],
+  "lessons": [
+   "SN4",
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-database-parser",
+  "name": "Database Parser",
+  "what": "Đọc tệp CSV hoặc JSON vào sơ đồ node.",
+  "when": [
+   "Biểu đồ, bản đồ lấy số liệu thật."
+  ],
+  "params": [
+   [
+    "File",
+    "Tệp dữ liệu."
+   ],
+   [
+    "First Row as Header",
+    "Dòng đầu là tên cột."
+   ],
+   [
+    "Delimiter",
+    "Dấu ngăn cột."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi cột dính thành một",
+    "Sai Delimiter."
+   ]
+  ],
+  "related": [
+   "c4d-node-bar-chart",
+   "c4d-node-geoposition-to-rectangular"
+  ],
+  "lessons": [
+   "SN5"
+  ]
+ },
+ {
+  "id": "c4d-node-closest-point",
+  "name": "Closest Point",
+  "what": "Tìm chỗ gần nhất trên lưới hoặc spline.",
+  "when": [
+   "Hít vào bề mặt, đổi màu khi lại gần."
+  ],
+  "params": [
+   [
+    "Position",
+    "Vị trí đang xét."
+   ],
+   [
+    "Cutoff Distance",
+    "Xa hơn mức này thì bỏ qua."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả lệch chỗ",
+    "Vị trí phải tính theo trục riêng của hình."
+   ]
+  ],
+  "related": [
+   "c4d-node-closest-point-on-surface",
+   "c4d-node-ray-collision"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-ray-collision",
+  "name": "Ray Collision",
+  "what": "Bắn một tia vào hình và báo chỗ chạm, hướng mặt.",
+  "when": [
+   "Thả vật xuống mặt đất, đo khoảng cách."
+  ],
+  "params": [
+   [
+    "Direction",
+    "Hướng bắn."
+   ],
+   [
+    "Max Distance",
+    "Tầm bắn."
+   ],
+   [
+    "Collided",
+    "Có chạm hay không."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không bao giờ chạm",
+    "Kiểm tra hướng tia và Max Distance."
+   ]
+  ],
+  "related": [
+   "c4d-node-closest-point",
+   "c4d-node-geometry-collision"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-sample-field",
+  "name": "Sample Field",
+  "what": "Lấy độ mạnh, màu, hướng của Field tại vị trí bất kỳ.",
+  "when": [
+   "Cho Capsule của bạn chịu Field như deformer thường."
+  ],
+  "params": [
+   [
+    "Field",
+    "Field cần đọc."
+   ],
+   [
+    "Location",
+    "Vị trí đọc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả lệch so với Field trong cảnh",
+    "Đổi vị trí từ trục riêng sang trục cảnh."
+   ]
+  ],
+  "related": [
+   "c4d-spherical-field",
+   "c4d-node-points-modifier",
+   "c4d-node-transform-vector"
+  ],
+  "lessons": [
+   "SN4"
+  ]
+ },
+ {
+  "id": "c4d-node-group",
+  "name": "Group",
+  "what": "Gộp nhiều node thành một khối, là cách tạo Capsule.",
+  "when": [
+   "Sơ đồ rối, hoặc muốn dùng lại một cụm."
+  ],
+  "params": [
+   [
+    "Cổng vào, cổng ra",
+    "Nối với bên ngoài nhóm, thành thông số hiện ra ngoài."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Người dùng không thấy thông số",
+    "Kéo cổng ra cạnh của nhóm."
+   ]
+  ],
+  "related": [
+   "c4d-node-nodes-mesh",
+   "c4d-node-nodes-modifier"
+  ],
+  "lessons": [
+   "SN5"
+  ]
  }
 ]

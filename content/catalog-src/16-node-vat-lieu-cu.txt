@@ -1,0 +1,181 @@
+# Vật liệu node đời cũ: chỉ tóm tắt. Khóa học dùng Redshift.
+@c4d-node-exposure | Phơi sáng màu | exposure
+Chỉnh sáng tối kiểu máy ảnh cho màu hoặc texture.
+@c4d-node-bias-gain | Vùng giữa và tương phản | bias gain
+Dời vùng sáng vừa và chỉnh tương phản quanh giữa.
+@c4d-node-image-processing | Xử lý ảnh gộp | blur glow ảnh
+Làm mờ, thêm quầng, chỉnh màu ảnh trong một node.
+@c4d-node-color-grading | Chỉnh màu tổng hợp | color grading
+Gộp cân trắng, phơi sáng, tương phản, sắc độ vào một node.
+@c4d-node-layer | Xếp lớp màu | layer blend
+Chồng nhiều màu, texture với kiểu trộn khác nhau.
+@c4d-node-shuffle | Đổi chỗ kênh màu | shuffle
+Đổi vị trí kênh đỏ, lục, lam, alpha.
+@c4d-node-shuffle-combine | Ghép kênh từ hai màu | shuffle combine
+Lấy kênh từ hai màu ghép thành một.
+@c4d-node-color | Màu (node) | color
+Chọn một màu kèm độ trong.
+@c4d-node-invert-color | Đảo màu | invert color
+Đảo từng kênh màu như ảnh âm bản.
+@c4d-node-color-correction | Chỉnh sắc độ | hue saturation
+Chỉnh sắc, độ đậm, độ sáng của màu.
+@c4d-node-color-profile | Đổi hồ sơ màu | color profile
+Đổi ảnh giữa các hồ sơ màu có sẵn.
+@c4d-node-color-space | Đổi RGB và HSV | color space hsv
+Đổi cách ghi màu, ví dụ RGB sang HSV.
+@c4d-node-color-temperature | Màu theo độ K | kelvin
+Tạo màu theo nhiệt độ ánh sáng.
+@c4d-node-colorize | Tô lại theo dải màu | colorize gradient
+Tô lại texture theo độ sáng bằng dải màu.
+@c4d-node-contrast | Tương phản | contrast
+Tăng hoặc giảm chênh lệch sáng tối.
+@c4d-node-blend | Trộn hai màu | blend mode
+Trộn hai màu với các kiểu như Multiply, Screen.
+@c4d-node-ocio-transformation | Đổi màu theo OCIO | ocio
+Áp phép đổi màu OpenColorIO cho một giá trị.
+@c4d-node-premultiply | Nhân màu với alpha | premultiply
+Nhân màu với alpha, cần cho một số bước ghép ảnh.
+@c4d-node-selective-color | Chỉnh riêng từng màu | selective color
+Chỉnh riêng vùng đỏ, vàng, lục, lam.
+@c4d-node-transform | Dời, xoay, lặp texture | transform texture
+Dời, xoay, phóng, lặp texture trên UV.
+@c4d-node-un-premultiply | Bỏ nhân alpha | un premultiply
+Trả màu về trước khi nhân với alpha.
+@c4d-node-white-balance | Cân bằng trắng | white balance
+Khử ám màu để trắng ra trắng.
+@c4d-node-falloff | Chuyển theo góc nhìn | falloff fresnel
+Đổi màu theo góc giữa mặt và mắt nhìn.
+@c4d-node-ambient-occlusion | Tối ở khe kẽ | ao bụi bẩn
+Làm tối chỗ bị che, hay dùng làm mask bụi.
+@c4d-node-basic-noise | Nhiễu cơ bản | noise
+Tạo hoa văn nhiễu đen trắng.
+@c4d-node-basic-gradient | Dải màu cơ bản | gradient
+Tạo dải chuyển màu.
+@c4d-node-image | Nạp ảnh | image texture bitmap
+Nạp ảnh hoặc video làm texture.
+@c4d-node-color-key | Tách nền theo màu | color key phông xanh
+Bỏ vùng có màu giống màu đã chọn.
+@c4d-node-thin-film | Màng mỏng cầu vồng | thin film xà phòng dầu
+Tạo màu cầu vồng của bong bóng, vết dầu.
+@c4d-node-gradient | Dải màu mở rộng | gradient lặp
+Dải màu có thêm lặp lại, làm méo và nhiều kiểu.
+@c4d-node-rock-surface | Bề mặt đá | rock
+Tạo vân đá, kể cả vết oxy hóa.
+@c4d-node-flakes | Hạt lấp lánh | flakes sơn xe
+Tạo hạt kim loại nhỏ cho sơn xe.
+@c4d-node-fresnel-dielectric | Phản chiếu của phi kim | fresnel kính nước
+Tính phản chiếu theo góc nhìn cho kính, nước, nhựa.
+@c4d-node-fresnel-conductor | Phản chiếu của kim loại | fresnel kim loại
+Tính màu phản chiếu cho kim loại.
+@c4d-node-grid-material-generator | Lưới kẻ | grid lưới
+Vẽ đường kẻ theo ba trục.
+@c4d-node-hash | Ngẫu nhiên cố định | hash seed
+Đổi đầu vào thành số ngẫu nhiên, không đổi giữa các lần render.
+@c4d-node-wood | Vân gỗ | wood
+Tạo vân gỗ nhiều màu.
+@c4d-node-edges-mask | Mask cạnh | edge wear trầy cạnh
+Tìm vùng gần cạnh để làm trầy, tróc sơn.
+@c4d-node-checkerboard | Ô bàn cờ | checkerboard
+Tạo ô hai màu, hay dùng kiểm tra UV.
+@c4d-node-complex-noise | Nhiễu nhiều lớp | complex noise
+Trộn nhiều kiểu nhiễu cho mặt đá.
+@c4d-node-scratches | Vết xước | scratches
+Tạo vết xước ngẫu nhiên.
+@c4d-node-circle-material-generator | Chấm tròn | circle dot
+Vẽ hình tròn đặc, mép mềm được.
+@c4d-node-landscape-mask | Mask độ cao và dốc | landscape mask tuyết
+Tách vùng cao, vùng dốc để đổi vật liệu.
+@c4d-node-line-material-generator | Vẽ một đường | line
+Vẽ đường có độ dày và độ mờ.
+@c4d-node-veins | Đường gân | veins bê tông
+Tạo đường gân nhỏ như trên bê tông, đá.
+@c4d-node-metal-surface | Bề mặt kim loại | metal xước bẩn
+Tạo xước, bẩn, sắc sáng của kim loại.
+@c4d-node-multi-shader | Mỗi bản sao một texture | multi shader
+Chọn texture khác nhau cho từng bản sao MoGraph.
+@c4d-node-multiray-generator | Bắn nhiều tia dò | multiray
+Bắn nhiều tia quanh điểm để đo che khuất.
+@c4d-node-patterns-generator | Hoa văn hình học | pattern
+Lặp hình tam giác, tròn, sao thành hoa văn.
+@c4d-node-n-gon | Đa giác đặc | n-gon lục giác
+Vẽ đa giác đều đặc.
+@c4d-node-noise | Nhiễu | noise
+Tạo hoa văn không cần ảnh, phóng to không vỡ.
+@c4d-node-blackbody | Màu theo nhiệt độ | blackbody lửa
+Cho màu của vật nóng sáng theo nhiệt độ.
+@c4d-node-spiral-material-generator | Hình xoắn | spiral
+Vẽ các cánh xoáy từ tâm.
+@c4d-node-star-material-generator | Hình sao | star
+Vẽ hình sao đặc.
+@c4d-node-generator-ray | Bắn một tia dò | ray
+Bắn một tia và cho biết khoảng cách chạm.
+@c4d-node-voronoi-noise | Mảnh Voronoi | voronoi vết nứt
+Tạo ô kiểu Voronoi, hợp làm vết nứt.
+@c4d-node-cells | Hoa văn tế bào | cells
+Tạo ô 2D như da, đá lát.
+@c4d-node-random | Màu, số ngẫu nhiên | random
+Tạo màu hoặc số ngẫu nhiên.
+@c4d-node-emission-material | Vật liệu phát sáng | emission
+Vật liệu tự phát sáng, chiếu ra cảnh.
+@c4d-node-cutout-material | Vật liệu ảnh cắt nền | cutout alpha
+Dán ảnh có nền trong, như người, cây.
+@c4d-node-car-paint-material | Sơn xe | car paint
+Vật liệu sơn xe nhiều lớp.
+@c4d-node-concrete-material | Bê tông | concrete
+Vật liệu bê tông có hạt và vết bẩn.
+@c4d-node-rock-material | Đá | rock material
+Vật liệu đá.
+@c4d-node-gold-material | Vàng | gold
+Vật liệu vàng, cần có thứ để phản chiếu.
+@c4d-node-granite-material | Đá granite | granite
+Vật liệu đá hoa cương.
+@c4d-node-wood-material | Gỗ | wood material
+Vật liệu mặt gỗ nhẵn.
+@c4d-node-ceramic-material | Gốm sứ | ceramic
+Vật liệu men sứ cho chén, đĩa.
+@c4d-node-marble-material | Đá cẩm thạch | marble
+Vật liệu đá có vân.
+@c4d-node-metal-material | Kim loại | metal material
+Vật liệu cho nhiều kiểu mặt kim loại.
+@c4d-node-plastic-material | Nhựa | plastic
+Vật liệu nhựa bóng tới nhám.
+@c4d-node-uber-material | Vật liệu đa năng | uber
+Vật liệu có đủ kênh như vật liệu thường, chạy bằng node.
+@c4d-node-projection | Đổi kiểu chiếu | projection
+Tạo UV mới theo kiểu chiếu phẳng, cầu, trụ.
+@c4d-node-set-shading-context | Ghi dữ liệu tính màu | shading context
+Đổi thông tin tại điểm đang tính màu.
+@c4d-node-get-shading-context | Đọc dữ liệu tính màu | shading context normal
+Đọc vị trí, hướng mặt tại điểm đang tính màu.
+@c4d-node-override-shading-context | Thay dữ liệu cho cả nhánh | override context
+Đổi dữ liệu tính màu cho cả một nhánh node.
+@c4d-node-triplanar | Chiếu ba hướng | triplanar không uv
+Phủ texture không cần UV, trộn mềm ở chỗ nối.
+@c4d-node-uv-reprojection | Bẻ UV theo hình | uv reprojection
+Đổi UV sang dạng tròn, xoắn, góc.
+@c4d-node-uv-transform | Dời, xoay UV | uv transform
+Dời, xoay, phóng, lặp UV.
+@c4d-node-uv-distorter | Làm méo UV | uv distorter
+Đẩy UV theo hướng, làm méo texture.
+@c4d-node-uvw-transform | Tọa độ texture ba chiều | uvw
+Đặt vị trí, cỡ, góc cho tọa độ ba chiều.
+@c4d-node-scatter | Rải ảnh trên UV | scatter lá sticker
+Rải nhiều bản của ảnh, đổi cỡ và góc.
+@c4d-node-area-average | Màu trung bình | area average
+Cho màu trung bình của một vùng ảnh.
+@c4d-node-cache | Lưu sẵn thành ảnh | cache bake
+Tính trước một nhánh nặng thành ảnh để render nhanh.
+@c4d-node-kernel | Bộ lọc ảnh | kernel sharpen
+Lọc ảnh bằng ma trận: mờ, nét, tìm viền.
+@c4d-node-blur | Làm mờ | blur
+Làm mờ texture.
+@c4d-node-bsdf | Lớp phản xạ | bsdf
+Định cách bề mặt phản xạ ánh sáng.
+@c4d-node-bump-map | Gồ ghề giả | bump
+Tạo cảm giác lồi lõm mà không đổi hình.
+@c4d-node-emission | Phát sáng | emission node
+Đặt màu và độ mạnh tự phát sáng.
+@c4d-node-material | Vật liệu cuối | material output
+Gom mọi kênh thành vật liệu để gán lên vật.
+@c4d-node-normal-map | Ảnh hướng mặt | normal map
+Đọc ảnh normal map cho chi tiết nhỏ.

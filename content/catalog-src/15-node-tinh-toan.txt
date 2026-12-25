@@ -1,0 +1,463 @@
+# Toán
+@c4d-node-range-mapper | Đổi khoảng giá trị | range mapper remap
+Đổi một khoảng số sang khoảng khác, ví dụ 0–100 thành 0–1.
+? Nối dữ liệu có đơn vị khác nhau: khoảng cách thành độ đậm, thời gian thành góc.
+- Output Min / Output Max = Khoảng kết quả.
+! Kết quả vượt quá khoảng = Thêm Clamp phía sau.
+~ node-fit-range node-clamp node-spline-mapper | SN2
+@c4d-node-fit-range | Đổi khoảng giá trị (Fit Range) | fit range
+Đổi giá trị từ khoảng vào sang khoảng ra, tên cổng rõ ràng.
+? Cùng việc với Range Mapper, dễ đọc hơn khi chỉ có một con số.
+- Input Min / Input Max = Khoảng ban đầu.
+- Output Min / Output Max = Khoảng muốn có.
+! Chia cho 0 = Input Min và Input Max đang bằng nhau.
+~ node-range-mapper node-clamp | SN2
+@c4d-node-arithmetic | Cộng trừ nhân chia | math tính toán
+Bốn phép tính cho số, vector, màu và ma trận.
+? Phép tính cơ bản ở mọi sơ đồ node.
+- Modeling Operation = Chọn phép tính.
+- DataType = Kiểu dữ liệu. Chọn đúng trước khi nối.
+! Vector chỉ còn một số = DataType đang là số đơn. Đổi sang Vector.
+~ node-scale node-float-fornula node-mix | SN2
+@c4d-node-clamp | Chặn trong khoảng | clamp giới hạn
+Giữ giá trị trong khoảng thấp nhất và cao nhất.
+? Tránh số âm, tránh vượt quá 1.
+- DataType = Kiểu dữ liệu cần chặn.
+! Giá trị đứng yên = Đã chạm mép khoảng. Nới khoảng.
+~ node-range-mapper node-smooth-step | SN2
+@c4d-node-mix | Trộn hai giá trị | mix blend
+Chuyển dần giữa hai giá trị, hai vị trí hoặc hai màu.
+? Morph, chuyển màu, chuyển vị trí.
+- Blend = 0 là giá trị đầu, 1 là giá trị sau.
+! Chuyển động quá máy móc = Cho Blend đi qua Spline Mapper.
+~ node-range-mapper node-mix-data-structures | SN2 SN4
+@c4d-node-float-fornula | Viết công thức | float formula nhiều biến
+Gộp nhiều phép tính vào một dòng công thức với các biến tự đặt.
+? Thay cho năm, sáu node Arithmetic nối nhau.
+- Add Input = Thêm biến.
+- Condition = Phép thử đi kèm công thức.
+- Error Message = Báo khi viết sai.
+! Công thức không chạy = Đọc Error Message, kiểm tra tên biến.
+~ node-arithmetic node-trigonometry | SN2
+@c4d-node-spline-mapper | Chỉnh bằng đường cong | spline mapper đường cong
+Đổi giá trị theo một đường cong vẽ tay.
+? Điều khiển độ mạnh dọc theo đường, dọc theo tuổi.
+- Spline = Đường cong. Ngang là đầu vào, dọc là kết quả.
+- Min / Max = Khoảng kết quả.
+! Chỉ thấy hai đầu = Đầu vào chưa nằm trong khoảng 0–1.
+~ node-range-mapper node-smooth-step | SN2 SN3
+@c4d-node-sample-noise | Lấy giá trị nhiễu | sample noise ngẫu nhiên
+Cho giá trị nhiễu tại một vị trí tùy chọn, dùng cho hình, vị trí, chuyển động.
+? Dời điểm, đổi cỡ bản sao loang lổ tự nhiên.
+- Value = Vị trí lấy mẫu.
+- Scale / Time = Cỡ và sự thay đổi theo thời gian.
+- Noise Type / Octaves = Kiểu và độ chi tiết.
+! Mọi bản sao ra cùng một số = Nối vị trí của từng bản vào Value.
+~ node-noise-modifier node-points-modifier | SN3 SN4
+@c4d-node-compose-matrix | Ghép vị trí, góc, cỡ thành ma trận | compose matrix
+Ghép vị trí, độ phóng, góc xoay thành một ma trận.
+? Khi node chỉ nhận ma trận, ví dụ vị trí bản sao.
+- Translation / Scale / Rotation = Ba phần của ma trận.
+! Vật biến mất = Scale đang là 0. Để 1.
+~ node-decompose-matrix node-distribution-function | SN3
+@c4d-node-decompose-matrix | Tách ma trận | decompose matrix
+Lấy vị trí, độ phóng, góc xoay ra khỏi ma trận.
+? Chỉ muốn sửa góc mà giữ vị trí.
+- Translation / Scale / Rotation = Ba kết quả.
+! Sửa xong mà không đổi = Cần Compose Matrix để ghép lại.
+~ node-compose-matrix node-distribution-function | SN3
+@c4d-node-transform-2d | Dời, xoay tọa độ 2D | uv 2d
+Dời, xoay, phóng tọa độ hai chiều, thường dùng cho UV.
+@c4d-node-absolute | Bỏ dấu âm | trị tuyệt đối abs
+Đổi mọi số âm thành dương.
+@c4d-node-distance | Khoảng cách hai điểm | distance
+Đo khoảng cách giữa hai vị trí.
+@c4d-node-distance-to-line | Khoảng cách tới đường | gần đường thẳng
+Tìm điểm trên đoạn thẳng gần vị trí cho trước nhất.
+@c4d-node-atan2 | Góc từ hướng 2D | atan2 góc
+Đổi một hướng phẳng thành góc, đủ cả vòng.
+@c4d-node-alignment | Quay trục về một hướng | alignment nhìn về
+Tạo góc quay để một trục chỉ đúng hướng đã cho.
+@c4d-node-boolean-operator | Và, hoặc, không | and or logic
+Kết hợp các tín hiệu đúng sai.
+@c4d-node-dms-to-angles | Độ phút giây thành góc | dms kinh độ
+Đổi tọa độ kiểu độ, phút, giây thành kinh độ và vĩ độ dạng số.
+@c4d-node-any-all | Kiểm tra có số 0 không | any all
+Kiểm tra các thành phần của vector có bằng 0 không, tránh chia cho 0.
+@c4d-node-exp | Lũy thừa cơ số e | exp
+Tính e mũ giá trị vào, tạo đường tăng nhanh dần.
+@c4d-node-exp2 | Lũy thừa cơ số 2 | exp2
+Tính 2 mũ giá trị vào.
+@c4d-node-spring | Lò xo | spring quán tính đuổi theo
+Cho giá trị đuổi theo vị trí với quán tính và nảy quá đà, không cần mô phỏng.
+@c4d-node-geoposition-on-sphere | Khoảng cách trên quả cầu | đường chim bay
+Đo khoảng cách giữa hai địa điểm dọc theo mặt cầu.
+@c4d-node-in-range | Có nằm trong khoảng không | in range
+Cho biết giá trị có nằm trong khoảng không, và cách mép bao xa.
+@c4d-node-cycle-index | Quay vòng số thứ tự | cycle index lặp
+Đưa số thứ tự về đầu khi vượt quá số lượng.
+@c4d-node-inverse-matrix | Đảo ma trận | inverse matrix
+Đảo ma trận, dùng để đổi từ tọa độ cảnh về tọa độ riêng.
+@c4d-node-invert | Đảo giá trị (1 trừ) | invert đảo
+Lấy 1 trừ giá trị vào: đảo mask, đảo màu, đảo đúng sai.
+@c4d-node-reciprocal | Nghịch đảo (1 chia) | reciprocal
+Lấy 1 chia cho giá trị vào.
+@c4d-node-cross-product | Hướng vuông góc | cross product tích có hướng
+Tìm hướng vuông góc với hai hướng đã cho.
+@c4d-node-log | Logarit tự nhiên | log ln
+Tính logarit tự nhiên, nén khoảng số rất lớn.
+@c4d-node-log2 | Logarit cơ số 2 | log2
+Tính logarit cơ số 2.
+@c4d-node-matrix-from-axis | Xoay quanh trục bất kỳ | matrix from axis
+Tạo góc quay từ một trục và số độ.
+@c4d-node-transform-matrices | Nhân ma trận | transform matrices
+Nhân các ma trận để cộng dồn vị trí và góc.
+@c4d-node-modulo-math | Lấy phần dư | modulo chia dư
+Cho phần dư của phép chia, dùng làm nhịp lặp, sọc, cách quãng.
+@c4d-node-fraction | Lấy phần thập phân | fraction lặp 0-1
+Bỏ phần nguyên, tạo đoạn 0 đến 1 lặp mãi.
+@c4d-node-negate | Đổi dấu | negate âm
+Đổi dương thành âm và ngược lại.
+@c4d-node-not | Phủ định | not đảo đúng sai
+Đổi đúng thành sai.
+@c4d-node-normalize | Đưa hướng về độ dài 1 | normalize
+Giữ hướng của vector, đặt độ dài bằng 1.
+@c4d-node-pivot-transform | Xoay quanh điểm bất kỳ | pivot transform
+Xoay, phóng, dời vị trí quanh một điểm hoặc trục tự chọn.
+@c4d-node-power | Lũy thừa | power mũ
+Tính số mũ, làm đường chuyển gắt hoặc dịu hơn.
+@c4d-node-point-on-circle | Vị trí trên vòng tròn | quỹ đạo tròn
+Cho vị trí trên vòng tròn theo góc hoặc phần trăm.
+@c4d-node-point-on-torus | Vị trí trên vòng xuyến | cuộn dây torus
+Cho vị trí trên mặt vòng xuyến, hợp làm cuộn dây.
+@c4d-node-relax-points | Đẩy điểm ra khỏi nhau | relax tránh chồng
+Dời các điểm cho cách nhau một khoảng tối thiểu.
+@c4d-node-dot-product | Độ cùng hướng | dot product tích vô hướng
+Cho biết hai hướng giống nhau tới đâu.
+@c4d-node-quantize | Chia thành nấc | quantize bậc
+Đưa giá trị về các nấc rời.
+@c4d-node-box-step | Chuyển thẳng giữa hai ngưỡng | box step linear step
+Cho 0 dưới ngưỡng thấp, 1 trên ngưỡng cao, ở giữa tăng đều.
+@c4d-node-reflect | Hướng phản xạ | reflect nảy lại
+Tính hướng nảy lại khi chạm mặt.
+@c4d-node-round | Làm tròn | round floor ceil
+Làm tròn số, chọn lên, xuống hoặc gần nhất.
+@c4d-node-step | Ngưỡng bật tắt | step threshold
+So với một ngưỡng: dưới là 0, trên là 1.
+@c4d-node-scale | Nhân với một số | scale nhân
+Nhân mọi kiểu dữ liệu với một số.
+@c4d-node-smooth-step | Chuyển mềm giữa hai ngưỡng | smoothstep
+Chuyển từ 0 sang 1 giữa hai ngưỡng theo đường cong mềm.
+@c4d-node-strength | Chỉnh độ sáng nhanh | strength cường độ
+Nhân độ sáng của màu hoặc texture.
+@c4d-node-transform-vector | Đổi hệ tọa độ | local global vector
+Đổi vị trí hoặc hướng giữa tọa độ riêng và tọa độ cảnh.
+@c4d-node-vector-length | Độ dài vector | length
+Cho độ dài của vector hoặc tổng các thành phần.
+@c4d-node-from-barycentric | Vị trí trong tam giác | barycentric
+Đổi ba tỉ lệ thành vị trí bên trong tam giác.
+@c4d-node-to-barycentric | Tỉ lệ trong tam giác | barycentric ngược
+Đổi vị trí thành ba tỉ lệ so với ba góc tam giác.
+@c4d-node-sign | Lấy dấu | sign âm dương
+Cho −1, 0 hoặc 1 theo dấu của giá trị vào.
+@c4d-node-smooth-minimum | Lấy số nhỏ hơn, có làm mềm | smooth min
+Lấy giá trị nhỏ hơn nhưng nối mềm ở chỗ giao.
+@c4d-node-value | Giá trị cố định | value hằng số
+Giữ một giá trị cố định, nối được tới nhiều chỗ.
+@c4d-node-angle-to-dms | Góc thành độ phút giây | dms gps
+Đổi số thành cách viết độ, phút, giây.
+@c4d-node-angle-between | Góc giữa hai hướng | angle between
+Đo góc giữa hai hướng.
+@c4d-node-root | Căn bậc hai, bậc ba | root căn
+Tính căn bậc hai hoặc bậc ba.
+@c4d-node-sum | Tổng, trung bình, nhỏ nhất, lớn nhất | sum thống kê
+Gộp nhiều giá trị thành một con số.
+
+# Mảng
+@c4d-node-iterate-collection | Đi qua từng phần tử | vòng lặp iterate
+Đưa từng phần tử của bộ dữ liệu ra lần lượt để tính.
+? Xử lý từng vị trí, từng bản sao. Là vòng lặp của node.
+- Domain = Thông tin vòng lặp: số thứ tự, tổng số.
+- Independent Pass = Báo mỗi lượt không phụ thuộc lượt trước, để tính nhanh hơn.
+! Không gom lại được kết quả = Kết thúc vòng lặp bằng Assemble Collection hoặc Append.
+~ node-range node-assemble-collection node-points-info | SN3
+@c4d-node-get-element | Lấy một phần tử | get element index
+Lấy giá trị ở số thứ tự đã chọn trong mảng.
+? Chọn màu thứ mấy, vị trí thứ mấy.
+- Array = Danh sách.
+- Cycle Indexes = Quay vòng khi số thứ tự vượt quá.
+! Lấy nhầm phần tử đầu = Số thứ tự bắt đầu từ 0, không phải 1.
+~ node-build-array node-switch node-get-count | SN3
+@c4d-node-build-array | Tự nhập danh sách | build array mảng
+Tạo mảng từ các giá trị tự nhập.
+? Bảng màu, danh sách vị trí cố định.
+- Element Type = Kiểu dữ liệu của phần tử.
+- Array / Length = Danh sách và số phần tử.
+! Không nối được = Element Type khác kiểu mà node sau cần.
+~ node-get-element node-append-elements | SN3
+@c4d-node-append-elements | Nối thêm vào mảng | append gom kết quả
+Thêm giá trị vào cuối mảng, hay dùng để gom kết quả của vòng lặp.
+? Gom vị trí tính được trong vòng lặp thành danh sách.
+- Array = Mảng ban đầu, có thể rỗng.
+- Domain = Nối từ node vòng lặp.
+! Mảng chỉ có một phần tử = Chưa nối Domain của vòng lặp.
+~ node-range node-iterate-collection node-build-array | SN3
+@c4d-node-get-count | Đếm phần tử | count số lượng
+Cho biết mảng có bao nhiêu phần tử.
+@c4d-node-array-arithmetic | Thống kê cả mảng | tổng nhỏ nhất lớn nhất
+Tính tổng, tìm số nhỏ nhất hoặc lớn nhất trong mảng.
+@c4d-node-set-arrays | Ghi mảng vào bộ dữ liệu | set arrays
+Ghi mảng của bạn vào một bộ dữ liệu có sẵn.
+@c4d-node-decompose-container | Tách bộ dữ liệu | container tách
+Tách một bộ dữ liệu thành từng phần riêng.
+@c4d-node-compose-container | Gộp thành bộ dữ liệu | container gộp
+Gộp nhiều mảng thành một bộ dữ liệu.
+@c4d-node-pop-element | Lấy và bỏ phần tử cuối | pop
+Lấy phần tử cuối ra và rút ngắn mảng.
+@c4d-node-set-element | Thay một phần tử | set element
+Thay giá trị ở số thứ tự đã chọn.
+@c4d-node-insert-elements | Chèn vào giữa mảng | insert
+Chèn giá trị vào vị trí bất kỳ, phần sau tự lùi.
+@c4d-node-erase-elements | Xóa theo số thứ tự | erase
+Xóa phần tử ở số thứ tự đã chọn.
+@c4d-node-swap-and-erase-elements | Xóa nhanh, không giữ thứ tự | swap erase
+Xóa bằng cách lấy phần tử cuối lấp vào chỗ trống.
+@c4d-node-shift-array | Dịch vòng thứ tự | shift
+Dời các phần tử lên hoặc xuống trong danh sách.
+@c4d-node-shuffle-array | Xáo trộn mảng | shuffle
+Trộn ngẫu nhiên thứ tự các phần tử.
+@c4d-node-fill-array | Mảng một giá trị | fill
+Tạo mảng mà mọi phần tử giống nhau.
+@c4d-node-index-array-from-string | Gõ danh sách số thứ tự | index string
+Đổi dòng số gõ tay thành danh sách số thứ tự, hợp để chọn mặt.
+@c4d-node-shuffle-indexes | Dãy số xáo trộn | shuffle indexes
+Tạo dãy số thứ tự ngẫu nhiên, mỗi số đúng một lần.
+@c4d-node-is-included | Có trong mảng không | tìm trong mảng
+Cho biết mảng có chứa giá trị không và nằm ở đâu.
+@c4d-node-truncate | Cắt đuôi mảng | truncate mảng
+Bỏ một số phần tử ở cuối.
+@c4d-node-get-last-element | Lấy phần tử cuối | last
+Luôn lấy phần tử cuối, dù mảng dài bao nhiêu.
+@c4d-node-get-member | Lấy một mảng trong bộ | get member
+Lấy đúng một mảng ra khỏi bộ dữ liệu.
+@c4d-node-get-member-info | Xem bộ dữ liệu có gì | member info
+Liệt kê tên, kiểu, số lượng mảng trong bộ dữ liệu.
+@c4d-node-mix-data-structures | Trộn hai mảng | mix array morph
+Trộn từng cặp giá trị của hai mảng.
+@c4d-node-assemble-object-package | Đóng gói thành vật | object package
+Gộp hình, màu, vật liệu, vị trí thành một gói để đưa ra cảnh.
+@c4d-node-sort-container | Sắp xếp bộ dữ liệu | sort container
+Sắp một mảng trong bộ, có thể kéo các mảng khác đi theo.
+@c4d-node-assemble-collection | Gom lại thành bộ dữ liệu | assemble collection
+Gom giá trị sau khi xử lý thành bộ dữ liệu.
+@c4d-node-slice-array | Lấy một khúc của mảng | slice
+Lấy các phần tử liền nhau từ số này tới số kia.
+@c4d-node-scalar-arithmetic | Tính trên cả mảng | nhân cộng mảng
+Cộng, nhân mọi phần tử với cùng một giá trị.
+@c4d-node-sort | Sắp thứ tự | sort tăng giảm
+Sắp mảng tăng hoặc giảm dần.
+@c4d-node-sum-stream | Cộng dồn trong vòng lặp | sum stream
+Cộng mọi giá trị vòng lặp đưa ra.
+@c4d-node-reverse | Đảo ngược mảng | reverse
+Đảo thứ tự các phần tử.
+@c4d-node-concatenate | Nối nhiều mảng | concatenate ghép
+Nối nhiều mảng thành một.
+@c4d-node-erase-value | Xóa theo giá trị | erase value
+Tìm và xóa mọi phần tử có giá trị đã cho.
+
+# Điều khiển
+@c4d-node-if | Nếu đúng thì, không thì | if điều kiện
+Chọn một trong hai giá trị theo điều kiện đúng sai.
+? Bật tắt một phần của Capsule, chọn kiểu.
+- DataType = Kiểu dữ liệu của hai lựa chọn.
+! Luôn ra cùng một giá trị = Kiểm tra điều kiện bằng Console Out.
+~ node-compare node-switch | SN2 SN5
+@c4d-node-compare | So sánh | compare lớn hơn nhỏ hơn
+So hai giá trị và trả lời đúng hoặc sai.
+? Tạo điều kiện cho node If.
+- Modeling Operation = Lớn hơn, nhỏ hơn, bằng nhau.
+! So bằng nhau mà không bao giờ đúng = Số lẻ hiếm khi bằng tuyệt đối. Dùng In Range.
+~ node-if node-in-range | SN2
+@c4d-node-switch | Chọn một trong nhiều | switch chọn kiểu
+Chọn đầu vào theo số thứ tự.
+? Capsule có nhiều kiểu dáng để người dùng chọn.
+- Cycle Indexes = Quay vòng khi số quá lớn.
+- Input.1 = Các cổng đầu vào, thêm được.
+! Ra trống = Số thứ tự vượt quá số cổng. Bật Cycle Indexes.
+~ node-if node-get-element | SN5
+@c4d-node-range | Vòng lặp đếm số | range for loop
+Đếm từ số đầu tới số cuối, mỗi lượt đưa ra một số.
+? Lặp một việc nhiều lần khi chưa có sẵn danh sách.
+- Start / End = Khoảng đếm.
+- Result = Số của lượt hiện tại.
+! Nặng máy = Vòng lặp quá dài. Thử với vài chục lượt trước.
+~ node-append-elements node-iterate-collection node-loop-carried-value | SN3
+@c4d-node-loop-carried-value | Nhớ giá trị qua các lượt lặp | loop carried
+Giữ một giá trị từ lượt này sang lượt sau, để cộng dồn.
+@c4d-node-memory | Nhớ giá trị khung trước | memory
+Giữ giá trị của lần tính trước, làm hiệu ứng tích lũy theo thời gian.
+
+# Chữ
+@c4d-node-connect-string | Nối chữ | connect string ghép chữ
+Ghép nhiều đoạn chữ thành một.
+? Ghép số đếm với đơn vị.
+- Add String = Thêm cổng.
+! Thiếu khoảng trắng = Tự thêm một đoạn chỉ có dấu cách.
+~ node-text node-prefix-suffix | SN5
+@c4d-node-output | In chữ ra Console | print console
+In chữ ra Console rồi cho đi qua, dùng để dò lỗi.
+@c4d-node-upper-lower-case | Đổi hoa thường | upper lower
+Đổi chữ hoa, chữ thường hoặc viết hoa đầu câu.
+@c4d-node-truncate-string | Cắt đuôi chữ | hiệu ứng gõ chữ
+Bỏ ký tự ở cuối, hợp làm hiệu ứng gõ chữ.
+@c4d-node-strip-whitespace | Bỏ khoảng trắng | trim space
+Bỏ dấu cách thừa.
+@c4d-node-prefix-suffix | Thêm trước hoặc sau chữ | đơn vị nhãn
+Thêm chữ vào đầu hoặc cuối, ví dụ đơn vị.
+@c4d-node-search-and-replace | Tìm và thay chữ | replace
+Tìm một đoạn chữ rồi thay hoặc xóa.
+@c4d-node-part | Lấy một đoạn chữ | substring
+Lấy ra một khúc theo vị trí và số ký tự.
+@c4d-node-string-length | Đếm ký tự | length chữ
+Cho biết chữ có bao nhiêu ký tự.
+@c4d-node-split-string | Tách chữ thành danh sách | split
+Tách chữ tại dấu phẩy, dấu cách thành danh sách.
+@c4d-node-reverse-string | Đảo ngược chữ | reverse chữ
+Viết ngược thứ tự ký tự.
+@c4d-node-repeat | Lặp lại chữ | repeat
+Lặp đoạn chữ nhiều lần.
+@c4d-node-random-character-generator | Chữ ngẫu nhiên | random text
+Tạo dãy chữ, số, ký hiệu ngẫu nhiên.
+@c4d-node-random-text-from-default | Trộn chữ có sẵn | decoder giải mã
+Xáo ký tự của một đoạn chữ, hợp làm hiệu ứng giải mã.
+@c4d-node-join | Ghép danh sách thành chữ | join
+Ghép danh sách chữ, chèn dấu ngăn ở giữa.
+
+# Đổi kiểu
+@c4d-node-compose-vector2d | Ghép hai số thành vector 2D | uv
+Ghép hai số, thường là U và V.
+@c4d-node-compose-vector3d | Ghép ba số thành vector | xyz
+Ghép ba số thành X, Y, Z.
+? Tính riêng từng trục rồi ghép lại.
+- Ba cổng vào = X, Y, Z theo thứ tự.
+! Vật chỉ chạy một trục = Hai cổng còn lại đang là 0.
+~ node-split-vector node-compose-matrix | SN2
+@c4d-node-split-vector | Tách vector thành từng trục | split vector xyz
+Lấy riêng X, Y, Z của vector.
+? Chỉ dùng chiều cao Y của vị trí.
+- Các cổng ra = Từng thành phần.
+! Muốn ghép lại = Dùng Compose Vector3D.
+~ node-compose-vector3d node-vector-to-float | SN2 SN4
+@c4d-node-compose-vector4d | Ghép bốn số | vector 4d
+Ghép bốn số, ví dụ màu kèm alpha.
+@c4d-node-set-alpha | Thay alpha của màu | set alpha
+Đặt lại độ trong của màu.
+@c4d-node-compose-color | Ghép màu từ RGB | compose color
+Tạo màu từ ba số đỏ, lục, lam.
+@c4d-node-compose-colora | Ghép màu có alpha | compose colora
+Tạo màu từ ba số và alpha.
+@c4d-node-split-color | Tách kênh màu | split color rgb
+Lấy riêng từng kênh màu và alpha.
+@c4d-node-color-to-float | Màu thành số | độ sáng
+Đổi màu thành một con số, ví dụ độ sáng.
+@c4d-node-geoposition-on-sphere-conversion | Kinh vĩ độ thành vị trí trên quả cầu | bản đồ địa cầu
+Đặt điểm đúng địa danh trên quả địa cầu.
+@c4d-node-geoposition-to-rectangular | Kinh vĩ độ thành vị trí trên bản đồ phẳng | bản đồ phẳng
+Đặt điểm đúng địa danh trên bản đồ phẳng.
+@c4d-node-hex-to-colors | Mã màu hex thành màu | hex ff0000
+Đổi mã như FF0000 thành màu.
+@c4d-node-matrix-to-vectors | Tách ma trận thành bốn vector | matrix vectors
+Lấy vị trí và ba hướng trục của ma trận.
+@c4d-node-vector-to-float | Vector thành số | vector to float
+Đổi vector thành một số: độ dài, tổng hoặc một trục.
+@c4d-node-vectors-to-matrix | Ghép bốn vector thành ma trận | vectors matrix
+Dựng ma trận từ vị trí và ba hướng trục.
+@c4d-node-angular-unit | Đổi độ và radian | radian degree
+Đổi qua lại giữa độ và radian.
+
+# Thông tin
+@c4d-node-time | Thời gian (node) | time frame
+Cho thời gian và số khung hiện tại, để chạy hiệu ứng không cần keyframe.
+? Tự xoay, tự chạy, đếm giờ.
+- Scene Time = Thời gian trên Timeline.
+- Frame = Số khung.
+! Chạy khác nhau giữa các máy = Đang dùng System Time. Dùng Scene Time.
+~ time-operator node-spring node-sample-noise | SN4 SN5
+@c4d-node-database-parser | Đọc bảng CSV, JSON | database csv dữ liệu
+Đọc tệp CSV hoặc JSON vào sơ đồ node.
+? Biểu đồ, bản đồ lấy số liệu thật.
+- File = Tệp dữ liệu.
+- First Row as Header = Dòng đầu là tên cột.
+- Delimiter = Dấu ngăn cột.
+! Mọi cột dính thành một = Sai Delimiter.
+~ node-bar-chart node-geoposition-to-rectangular | SN5
+@c4d-node-closest-point | Điểm gần nhất | closest point nearest
+Tìm chỗ gần nhất trên lưới hoặc spline.
+? Hít vào bề mặt, đổi màu khi lại gần.
+- Position = Vị trí đang xét.
+- Cutoff Distance = Xa hơn mức này thì bỏ qua.
+! Kết quả lệch chỗ = Vị trí phải tính theo trục riêng của hình.
+~ node-closest-point-on-surface node-ray-collision | SN4
+@c4d-node-ray-collision | Bắn tia tìm chỗ chạm | raycast
+Bắn một tia vào hình và báo chỗ chạm, hướng mặt.
+? Thả vật xuống mặt đất, đo khoảng cách.
+- Direction = Hướng bắn.
+- Max Distance = Tầm bắn.
+- Collided = Có chạm hay không.
+! Không bao giờ chạm = Kiểm tra hướng tia và Max Distance.
+~ node-closest-point node-geometry-collision | SN4
+@c4d-node-sample-field | Đọc giá trị Field | sample field
+Lấy độ mạnh, màu, hướng của Field tại vị trí bất kỳ.
+? Cho Capsule của bạn chịu Field như deformer thường.
+- Field = Field cần đọc.
+- Location = Vị trí đọc.
+! Kết quả lệch so với Field trong cảnh = Đổi vị trí từ trục riêng sang trục cảnh.
+~ spherical-field node-points-modifier node-transform-vector | SN4
+@c4d-node-command-line-argument | Đọc tham số dòng lệnh | command line
+Đọc giá trị truyền vào khi mở Cinema 4D bằng dòng lệnh.
+@c4d-node-geometry-collision | Hai hình có chạm không | collision
+Kiểm tra hai hình có cắt nhau không và chạm ở đâu.
+@c4d-node-console-out | In giá trị ra Console | debug console
+In mọi kiểu giá trị ra Console để dò lỗi.
+@c4d-node-closest-point-on-surface | Điểm gần nhất trên mặt | closest surface
+Tìm chỗ gần nhất trên bề mặt cho từng vị trí.
+@c4d-node-camera | Thông tin camera (vật liệu node cũ) | camera node
+Đọc vị trí, tiêu cự của camera trong vật liệu node cũ.
+@c4d-node-light | Ánh sáng tại điểm (vật liệu node cũ) | light toon
+Tính sáng tối do đèn, dùng cho kiểu vẽ riêng.
+@c4d-node-mograph | Dữ liệu bản sao (vật liệu node cũ) | mograph clone color
+Đọc màu, số thứ tự của bản sao trong vật liệu node cũ.
+@c4d-node-render-object | Thông tin vật đang render | object id
+Đọc vị trí, cỡ, số ID của vật đang tính màu.
+@c4d-node-ray | Loại tia đang tính | ray type
+Cho biết tia là phản chiếu, khúc xạ hay bóng.
+@c4d-node-scene | Thông tin cảnh (vật liệu node cũ) | scene info
+Đọc độ phân giải, số vật, số đèn của cảnh.
+@c4d-node-scene-object | Đọc một vật vào vật liệu | scene object
+Đọc vị trí, cỡ của một vật trong cảnh.
+@c4d-node-vertex-color | Đọc Vertex Color (vật liệu node cũ) | vertex color
+Đọc màu tô trên điểm vào vật liệu node cũ.
+@c4d-node-vertex-map | Đọc Vertex Map (vật liệu node cũ) | vertex map
+Đọc trọng số điểm vào vật liệu node cũ.
+
+# Tiện ích
+@c4d-node-group | Gộp nhóm node | group gộp
+Gộp nhiều node thành một khối, là cách tạo Capsule.
+? Sơ đồ rối, hoặc muốn dùng lại một cụm.
+- Cổng vào, cổng ra = Nối với bên ngoài nhóm, thành thông số hiện ra ngoài.
+! Người dùng không thấy thông số = Kéo cổng ra cạnh của nhóm.
+~ node-nodes-mesh node-nodes-modifier | SN5
+@c4d-node-debug | Ghi thông tin khi render | debug vật liệu
+Ghi thông tin vật liệu ra Console khi render.
+@c4d-node-displacement-map | Dời bề mặt (vật liệu node cũ) | displacement
+Đưa texture vào phần dời bề mặt của vật liệu node cũ.
+@c4d-node-slider | Thanh trượt | slider thông số
+Tạo một thanh trượt để chỉnh giá trị.
+@c4d-node-sample-shader | Đọc màu từ ảnh hoặc shader | sample shader ảnh
+Đọc màu của ảnh tại vị trí bất kỳ, dùng để điều khiển hình.
+@c4d-node-type-of | Tên kiểu dữ liệu | type of
+Cho biết giá trị đang thuộc kiểu nào.
+@c4d-node-rerout | Điểm bẻ dây | reroute gọn dây
+Bẻ dây nối cho sơ đồ gọn, không đổi kết quả.
+@c4d-node-variadic-count | Đếm số cổng vào | variadic
+Đếm số đầu vào của cổng thêm được.
