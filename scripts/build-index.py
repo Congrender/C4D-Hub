@@ -40,6 +40,18 @@ MORE = [
   (C, "anim", ["Animate"], 1), (C, "anim", ["Animate", "Timeline"], 1), (C, "anim", ["Animate", "Timeline", "Menu"], 1), (C, "anim", ["Animate", "Animate Menu"], 1),
   (C, "xpresso", ["XPresso"], 1), (C, "xpresso", ["XPresso", "XPresso Editor"], 1), (C, "xpresso", ["XPresso", "XPresso Nodes"], 2), (C, "xpresso", ["XPresso", "XPresso Nodes"], 1),
 ]
+# Mục lẻ của Redshift và Octane: đường dẫn -> (loại, tên, nhóm)
+RSO, OCO = "Redshift Objects", "Octane Objects"
+ONE = {
+  "html/Per-Object+Redshift+Options.html": ("scene", "Redshift Object Settings", RSO), "html/Visibility.html": ("scene", "Visibility", RSO), "html/Tessellation+And+Displacement.html": ("scene", "Subdivision and Displacement", RSO),
+  "html/Boolean+Clipper.html": ("scene", "Boolean Clipper", RSO), "html/Matte+Options.html": ("scene", "Matte Options", RSO), "html/Overriding+Proxies.html": ("scene", "Overriding Proxies", RSO), "html/Instances.html": ("scene", "Instances", RSO),
+  "html/Cinema+4D+Particles.html": ("scene", "Cinema 4D Particles", RSO), "html/Cinema+4D+Curves+And+Splines.html": ("scene", "Cinema 4D Curves & Splines", RSO), "html/Cinema+4D+Hair.html": ("scene", "Cinema 4D Hair", RSO), "html/Cinema+4D+MoGraph.html": ("scene", "Cinema 4D MoGraph", RSO),
+  "html/Texture+Options.html": ("texture", "Texture Options", "Texture Topics"), "html/Texture+Processor+Tool.html": ("texture", "Texture Processor Tool", "Texture Topics"), "html/Render+View.html": ("render", "Render View", "Render View"), "html/PostFX.html": ("camera", "PostFX", "Render View"), "html/Output_Node.html": ("material", "Output Node", "Material Shaders"),
+  "InterfaceSettings.html": ("scene", "Octane Object Tag", OCO), "DistributionSettings.html": ("scene", "Octane Scatter", OCO), "ORBXLoader.html": ("scene", "ORBXLoader", OCO), "Vectron.html": ("scene", "Vectron", OCO), "UsingHair.html": ("scene", "Using Hair", OCO),
+  "BlackbodyEmission.html": ("light", "Blackbody Emission", "Understanding Emission"), "TextureEmission.html": ("light", "Texture Emission", "Understanding Emission"), "WorkingwithLightLinking.html": ("light", "Light Linking", "Understanding Emission"),
+  "AILight.html": ("render", "AI Light", "Octane Render"), "OctaneNetworkRender.html": ("render", "Octane Network Render", "Octane Render"), "AnatomyoftheLiveViewer.html": ("render", "Live Viewer", "Octane Render"), "OctaneSceneOptimization.html": ("render", "Octane Scene Optimization", "Octane Render"),
+  "NestedDielectrics.html": ("material", "Nested Dielectrics", "Material Types"), "TextureCompression.html": ("texture", "Texture Compression", "Utilities"), "UsingPyrowithOctane.html": ("volume", "Using Pyro with Octane", "Volume Objects"), "RenderLayer.html": ("aov", "Render Layer", "AOVs and Compositing"),
+}
 # Tên đặt lại cho rõ, khi tên gốc quá chung hoặc trùng với công cụ khác.
 TITLE = {"html/5490.html": "Points Mode", "html/5492.html": "Edges Mode", "html/5491.html": "Polygons Mode", "html/5494.html": "Model Mode", "html/5489.html": "Object Mode", "html/5498.html": "Animation Mode", "html/5495.html": "Texture Mode",
   "html/54037.html": "Tweak Mode", "html/5488.html": "Camera Mode", "html/Symmetry.html": "Symmetry Mode", "html/5499.html": "Axis Lock (X, Y, Z)", "html/5647.html": "Invert Selection", "html/68788.html": "Replace With",
@@ -57,6 +69,12 @@ for turn, (src, d, title, path) in [(0, x) for x in rows] + [(1, x) for x in row
     if turn: title = TITLE.get(path, title)
     else: man[src].append([title, d, path])
     if path in DROP: continue
+    if turn and src != C:
+        if path in ONE:
+            typ, title, grp = ONE[path]; k = f"{src}-{slug(title)}"
+            if k in cat and cat[k][5] != path: k += "-" + typ
+            cat.setdefault(k, [k, src, typ, title, grp, path])
+        continue
     if title in TABS or title.startswith("Introduction") or not path: continue
     for s, typ, pre, depth in (MORE if turn else RULES + ([(src, ONLY[path], st[:-1], 1)] if path in ONLY else [])):
         if s == src and len(st) == len(pre) + depth and st[:len(pre)] == pre:

@@ -1,0 +1,528 @@
+# Tên cho mục đã có
+@rs-basic-render-settings | Thiết lập render cơ bản | render settings cơ bản
+@rs-redshift-live | Redshift Live, xem nhanh | realtime live
+@rs-color-management-ocio-aces | Quản lý màu, ACES | màu aces ocio
+@rs-gi-engines | Các cách tính ánh sáng dội | gi bounce
+@rs-the-brute-force-gi-engine | GI chính xác | brute force
+@rs-photon-mapping-for-caustics | Caustics | vệt sáng xuyên kính photon
+@rs-redshift-proxy | Proxy: vật nặng nạp lúc render | proxy file nặng
+@rs-redshift-camera | Camera Redshift | máy quay
+@rs-photographic-exposure | Phơi sáng như máy ảnh | exposure iso khẩu độ
+@rs-physical-light | Đèn vật lý | area spot point đèn
+@rs-dome-light | Đèn vòm, HDRI | trời hdri dome
+@rs-sun-sky | Mặt trời và bầu trời | nắng sun sky
+@rs-mesh-lights | Biến lưới thành đèn | đèn neon mesh light
+@rs-portal-light | Cửa sổ đón sáng | portal nội thất
+@rs-ies-light | Đèn theo mẫu IES | đèn trần ies
+@rs-light-shadow-linking | Đèn chỉ chiếu vật chọn | light linking loại trừ
+@rs-openpbr-material | Vật liệu OpenPBR | openpbr vật liệu chính
+@rs-standard-material | Vật liệu chính | standard pbr
+@rs-toon-material | Vật liệu hoạt hình | toon cel shading
+@rs-principled-hair | Vật liệu tóc | tóc hair
+@rs-car-paint | Sơn xe | car paint sơn
+@rs-incandescent | Vật liệu phát sáng | phát sáng đèn led
+@rs-material-blender | Trộn nhiều vật liệu | blend trộn
+@rs-sprite-node | Cắt ảnh theo alpha | sprite lá cây alpha
+@rs-ambient-occlusion | Bóng khe kẽ | ao khe bẩn
+@rs-curvature | Tìm cạnh lồi lõm | cạnh mòn xước curvature
+@rs-maxon-noise | Noise của Maxon | nhiễu noise
+@rs-ramp | Dải màu | gradient ramp
+@rs-texture-sampler | Nạp ảnh texture | ảnh texture
+@rs-bump-blender | Trộn nhiều bump | bump trộn
+@rs-bump-map | Bump và normal map | gồ ghề normal
+@rs-displacement | Displacement | nổi thật
+@rs-jitter | Ngẫu nhiên màu theo vật | jitter ngẫu nhiên
+@rs-round-corners | Bo cạnh bằng shader | bo cạnh giả
+@rs-tri-planar | Dán texture không cần UV | triplanar
+@rs-uv-context-projection | Lặp texture mà không lộ | uv projection lặp
+@rs-color-user-data | Đọc màu từ MoGraph, hạt | user data màu
+@rs-color-correct | Chỉnh màu | color correct
+@rs-color-layer | Xếp lớp màu | layer blend mode
+@rs-environment | Môi trường riêng | environment nền
+@rs-volume-object | Vật volume, VDB | vdb khói
+@rs-standard-volume-shader | Vật liệu khói lửa | volume shader
+@rs-volumetric-scattering-and-fog | Sương mù, tia sáng | fog god rays
+@rs-integrated-aovs | AOV có sẵn | aov beauty
+@rs-light-group-aovs | AOV tách theo đèn | light group
+@rs-custom-aovs | AOV tự tạo | custom aov
+@rs-cryptomatte | Mặt nạ tự động | cryptomatte
+
+@rs-advanced-render-settings | Thiết lập render nâng cao | render settings advanced
+Bảng đầy đủ thông số render: sampling, GI, caustics, AOV, bộ nhớ.
+? Ảnh nhiễu ở một chỗ cụ thể, cần chỉnh đúng loại tia.
+? Cảnh hết VRAM hoặc render quá lâu.
+- Sampling = Số mẫu và ngưỡng nhiễu.
+- Global Illumination = Số lần dội và cách tính GI.
+- Optimization = Giới hạn số lần tia đi qua vật liệu.
+- System = Cỡ ô render, bộ nhớ, thiết bị.
+! Chỉnh nhiều thứ mà không biết cái nào có tác dụng = Đổi một thông số mỗi lần, so bằng Snapshot trong Render View.
+~ rs-basic-render-settings rs-gi-engines rs-render-view | L2.3 L3.8
+@rs-redshift-cpu | Render bằng CPU | cpu hybrid
+Cho Redshift chạy bằng CPU, một mình hoặc cùng GPU.
+? Cảnh không vừa VRAM, máy không có GPU phù hợp.
+- Compute Devices = Danh sách GPU và CPU được dùng.
+- Hybrid Rendering = Dùng cả hai cùng lúc.
+! Bật cả hai mà không nhanh hơn = CPU chậm hơn GPU nhiều, phần góp thêm có thể rất nhỏ.
+~ rs-advanced-render-settings | L3.8
+@rs-the-irradiance-point-cloud-gi-engine | GI tính sẵn thành đám điểm | irradiance point cloud ipc
+Tính trước ánh sáng dội thành một đám điểm thô, dùng cho các lần dội sau.
+? Nội thất cần nhiều lần dội mà muốn nhanh.
+- Vị trí dùng = Chọn làm Secondary GI Engine.
+- Screen Radius = Khoảng cách giữa các điểm. Nhỏ thì kỹ hơn.
+- Samples Per Pixel = Số tia khi tính điểm.
+! Tường nhấp nháy trong phim = Đám điểm khác nhau từng frame. Dùng Brute Force cho cả hai.
+~ rs-gi-engines rs-the-brute-force-gi-engine | L4.3 RD2
+@rs-the-irradiance-cache-gi-engine | GI tính sẵn theo điểm thấy được | irradiance cache
+Tính ánh sáng dội ở một số điểm trên bề mặt rồi nội suy phần còn lại.
+? Ảnh tĩnh, bề mặt phẳng lớn, cần nhanh.
+- Vị trí dùng = Chọn làm Primary GI Engine.
+- Min / Max Rate = Mật độ điểm.
+! Loang lổ ở góc và khe = Tăng chất lượng, hoặc chuyển sang Brute Force.
+! Phim bị nhấp nháy = Không hợp với cảnh có vật chuyển động.
+~ rs-gi-engines rs-the-brute-force-gi-engine | L2.3
+@rs-camera-basics | Góc nhìn và tiêu cự | fov focal length
+Giải thích tiêu cự, góc nhìn và cỡ cảm biến ảnh hưởng khung hình ra sao.
+? Cần chọn ống kính cho hợp cảnh.
+- Focal Length = Số lớn thì khung hẹp, vật to.
+- Field of View = Số lớn thì thấy rộng, vật nhỏ.
+- Sensor Size = Đổi cỡ cảm biến thì góc nhìn đổi theo dù tiêu cự giữ nguyên.
+! Phòng trông méo ở mép = Tiêu cự quá ngắn. Nội thất thường dùng khoảng 20 đến 28 mm.
+~ rs-redshift-camera rs-lens-distortion | L1.9 CD2
+@rs-fisheye-camera | Camera mắt cá | fisheye góc siêu rộng
+Góc siêu rộng, ảnh cong tròn.
+? Kiểu quay thể thao, camera an ninh, trình chiếu vòm.
+- Angle of View = Góc nhìn, 180° là cả nửa trước.
+- Horizontal / Vertical Scale = Phóng vào để bỏ phần đen quanh ảnh.
+! Bốn góc bị đen = Chỉnh hai thông số Scale để phóng vào giữa.
+~ rs-spherical-camera rs-redshift-camera | CD2
+@rs-spherical-camera | Camera 360 độ | panorama 360 vr latlong
+Chụp toàn cảnh 360 độ, dùng làm ảnh panorama hoặc HDRI.
+? Ảnh 360 cho công trình, tự tạo HDRI từ cảnh 3D.
+- Render Size = Nên đặt tỉ lệ 2:1, ví dụ 8192 × 4096.
+! Đổi tiêu cự không thấy khác = Loại này luôn chụp đủ 360 × 180 độ.
+~ rs-stereo-spherical-camera rs-dome-light | RD2
+@rs-bokeh | Mờ hậu cảnh | xóa phông dof bokeh
+Làm nét ở một khoảng cách, phần còn lại mờ dần.
+? Tách sản phẩm khỏi nền, tạo cảm giác quay thật.
+- Focus Distance = Khoảng cách nét.
+- Aperture / F-Stop = F nhỏ thì mờ nhiều.
+- Blade Count = Số lá khẩu, quyết định hình đốm sáng.
+! Mọi thứ đều nét = Tiêu cự ngắn hoặc vật ở xa. Giảm F-Stop, dùng tiêu cự dài hơn.
+! Vùng mờ bị hạt = Tăng số mẫu.
+~ rs-redshift-camera rs-photographic-exposure | L1.9
+@rs-lens-distortion | Méo ống kính | lens distortion uv map nuke
+Bẻ cong ảnh render cho khớp độ méo của ống kính thật.
+? Ghép 3D vào cảnh quay thật.
+- Distortion Image = Ảnh UV Map xuất từ Nuke hoặc phần mềm tracking.
+! Vật ghép trượt ở mép khung = Ảnh UV Map phải lấy từ đúng ống kính của cảnh quay.
+~ rs-redshift-camera rs-matte-options | VX2
+@rs-redshift-light | Đèn Redshift | light đèn các loại
+Một vật đèn cho mọi loại: điểm, spot, mặt trời, tấm sáng, vòm, IES.
+? Bước đầu khi thắp sáng cảnh.
+- Type = Point, Spot, Infinite, Area, Dome, IES, Portal, Sun.
+- Intensity / Exposure = Độ sáng. Exposure tăng 1 là sáng gấp đôi.
+- Color = Màu hoặc nhiệt độ màu.
+- Area Shape = Hình tấm sáng: chữ nhật, tròn, cầu, trụ, lưới.
+! Bóng quá gắt = Đèn quá nhỏ. Phóng to Area Light.
+~ rs-physical-light rs-common-redshift-light-parameters rs-dome-light | L3.2
+@rs-common-redshift-light-parameters | Thông số chung của đèn | bóng decay light group
+Các thông số mà hầu hết đèn đều có: bóng, tia, độ suy giảm, nhóm đèn.
+? Muốn đèn không đổ bóng, không hiện trong phản chiếu.
+- Cast Shadow / Transparency / Softness = Có bóng không, bóng đậm bao nhiêu, mép mềm bao nhiêu.
+- Contribution Scale = Đèn tác động bao nhiêu vào từng phần: Camera, Diffuse, Reflection, Global Illumination.
+- Light Group = Tên nhóm để tách AOV theo đèn.
+! Softness không đổi được bóng của Area Light = Bóng của Area Light mềm theo kích thước đèn.
+~ rs-redshift-light rs-light-group-aovs rs-light-shadow-linking | L3.2 RD1
+@rs-physical-sun | Mặt trời riêng | sun nắng gắt
+Đèn mặt trời theo mô hình khí quyển thật, không kèm bầu trời.
+? Cần nắng thật nhưng nền trời là ảnh riêng.
+- Intensity = Độ mạnh.
+- Sun Disk Scale = Cỡ mặt trời, to thì bóng mềm.
+! Ảnh trắng xóa = Mặt trời sáng như thật. Phải bật tone mapping như ACES hoặc chỉnh phơi sáng.
+~ rs-sun-sky rs-physical-sky | RD2
+@rs-material-layer | Phủ một vật liệu lên vật liệu khác | layer phủ mặt nạ
+Đặt một lớp vật liệu lên trên lớp nền, có mặt nạ.
+? Bùn trên giày, tuyết trên mái, sơn bong.
+- Base Material = Lớp nền.
+- Layer Material = Lớp phủ.
+- Layer Material Mask = Đen là lộ nền, trắng là phủ kín.
+! Lớp phủ che hết = Chưa nối mặt nạ.
+~ rs-material-blender rs-curvature rs-ambient-occlusion | RD3
+@rs-substance-3d-material | Nạp file Substance | sbsar substance
+Nạp file SBSAR của Adobe Substance và tự nối vào vật liệu.
+? Có thư viện Substance, muốn chỉnh vân ngay trong Cinema 4D.
+- File = File .sbsar.
+- Resolution = Độ phân giải ảnh sinh ra.
+- Thông số riêng = Tùy từng file.
+! Chỉnh thông số thấy chậm = Hạ Resolution khi thử, tăng lại lúc render.
+~ rs-standard-material rs-texture-sampler | RD4
+@rs-output-node | Đầu ra vật liệu | output node surface
+Điểm cuối của mọi vật liệu Redshift, nơi nhận Surface, Displacement, Volume.
+? Mở Node Editor và cần biết nối vào đâu.
+- Surface = Nối vật liệu chính.
+- Displacement = Nối node Displacement.
+- Volume = Nối vật liệu khói.
+! Displacement không nổi = Nối vào Output, không nối vào vật liệu, và vật cần bật Tessellation, Displacement trong Object Tag.
+~ rs-standard-material rs-displacement | L3.4
+@rs-clouds | Mây | mây bầu trời clouds
+Tạo lớp mây thấp bằng noise và lớp mây cao bằng ảnh, tự trôi theo gió.
+? Cảnh ngoài trời cần bầu trời động.
+- Volumetric Clouds = Bật: mây khối thật, chậm. Tắt: mây nền, nhanh.
+- Coverage / Density = Độ che phủ và độ dày.
+- Wind Speed / Direction = Tốc độ và hướng gió.
+! Mây không bay qua trước máy bay = Kiểu nhanh chỉ là nền. Bật Volumetric Clouds.
+~ rs-sun-sky rs-physical-sky | RD2
+@rs-intro-to-aovs | AOV là gì | bài đọc aov tách lớp
+Trang giới thiệu các loại AOV và cách bật.
+@rs-aov-tutorial | Ghép lại AOV trong Nuke | bài đọc ghép aov
+Bài mẫu xuất đủ AOV rồi cộng lại thành ảnh gốc.
+@rs-exr-topics | EXR nhiều lớp và Deep EXR | exr layer deep
+Cách gộp nhiều AOV vào một file EXR, và EXR có chiều sâu.
+@rs-exr-metadata | Thông tin kèm trong EXR | exr metadata
+Danh sách thông tin Redshift ghi vào file EXR, như máy quay và phiên bản.
+@rs-redshift-camera-tag | Camera Tag đời cũ | camera tag cũ
+Tag camera cũ. Từ 2023.1 dùng Redshift Camera, có nút chuyển đổi trong Project Settings.
+@rs-extra-camera-types | Các kiểu camera khác | bài đọc camera
+Trang gom các camera mắt cá, trụ, cầu và 360 nổi.
+@rs-how-to-change-the-camera-type | Đổi kiểu camera | projection camera
+Chọn kiểu camera ở mục Projection của Redshift Camera.
+@rs-cylindrical-camera | Camera trụ | panorama ngang cylindrical
+Chụp toàn cảnh theo chiều ngang, tự đặt góc ngang và dọc.
+@rs-stereo-spherical-camera | Camera 360 nổi cho VR | vr hai mắt stereo
+Chụp 360 độ riêng cho mắt trái và mắt phải để xem bằng kính VR.
+@rs-standard-volume | Vật liệu volume | khói mây lửa standard volume
+Vật liệu cho khói, mây, lửa, đọc các kênh trong file VDB.
+@rs-material-legacy | Vật liệu đời cũ | material cũ
+Vật liệu cũ, chỉ gặp trong cảnh đời trước. Dự án mới dùng OpenPBR hoặc Standard.
+
+# Texture và node
+@rs-brick | Gạch xây | tường gạch brick
+Tạo tường gạch: gạch, mạch vữa, bẩn, kèm mặt nạ cho từng phần.
+? Tường gạch nhìn gần mà không lặp ảnh.
+- Out Color = Màu gạch hoàn chỉnh.
+- Out Dirt Mask / Out Gaps Mask = Mặt nạ chỗ bẩn và mạch vữa, nối vào Roughness.
+- Out Displacement Color = Độ cao để gạch nổi thật.
+! Gạch phẳng lì = Nối thêm đầu ra Displacement hoặc bump.
+~ rs-tiles rs-pavement rs-displacement | RD4
+@rs-distance | Khoảng cách tới vật khác | distance chạm bẩn
+Đo khoảng cách từ bề mặt tới vật gần nhất để tạo hiệu ứng.
+? Tuyết chảy quanh ngọn lửa, vết ướt quanh chân cốc.
+- Trace Set = Chọn vật nào được tính.
+- Distance Near / Far = Tầm đo gần và xa.
+- Color Near / Far = Màu ở chỗ gần và chỗ xa.
+! Dùng làm bump mà không thấy = Node này chưa chạy với bump. Dùng cho màu, độ nhám, mặt nạ.
+~ rs-ambient-occlusion rs-curvature | RD3
+@rs-flakes | Hạt lấp lánh | kim tuyến sơn xe flakes
+Tạo các hạt phản chiếu lệch hướng: kim tuyến, sơn xe, tuyết, cát.
+? Muốn bề mặt lấp lánh khi máy quay chuyển động.
+- Scale / Density = Cỡ và mật độ hạt.
+- Randomize = Độ lệch hướng. Cao thì lấp lánh rõ.
+! Không thấy hạt = Nối Out Normal thẳng vào ô Bump, không qua node Bump Map.
+~ rs-car-paint rs-bump-blender | RD3
+@rs-fresnel | Đổi theo góc nhìn | fresnel viền sáng
+Cho màu khác nhau giữa chỗ nhìn thẳng và chỗ nhìn xiên.
+? Viền sáng quanh vật, vải nhung, trộn vật liệu theo góc.
+- Facing / Perpendicular Color = Màu khi nhìn thẳng và nhìn xiên.
+- Use Index of Refraction = Tính theo IOR thay vì đường cong đơn giản.
+! Dùng để làm phản chiếu mạnh ở mép = Vật liệu chính đã có sẵn. Chỉ dùng node này cho hiệu ứng riêng.
+~ rs-ramp rs-state rs-material-blender | L2.2
+@rs-pavement | Đá lát, đất nứt | nứt sa mạc pavement
+Tạo mặt đá ghép hoặc đất nứt nẻ, mỗi viên một màu.
+? Sân đá, đất khô, da bò sát.
+- Scale = Cỡ viên. Số nhỏ thì viên nhỏ.
+- Seed = Đổi mẫu.
+- Gaps = Độ rộng, độ mềm, độ cong của khe.
+! Viên đá nào cũng giống nhau = Chỉnh dải màu ở Stone Color để mỗi viên một màu.
+~ rs-brick rs-tiles | RD4
+@rs-scratches | Vết xước | trầy xước kim loại scratches
+Tạo vết xước ngẫu nhiên, hoặc xước dọc một hướng như kim loại chải.
+? Kim loại, nhựa, kính, lớp sơn bóng cần cũ đi.
+- Density / Length / Width = Mật độ, độ dài, độ rộng vết xước.
+- Direction = Hướng ưu tiên cho kim loại chải.
+- Mask = Chỉ xước ở vùng chọn.
+! Xước đều như in = Nối thêm noise vào Mask.
+~ rs-curvature rs-bump-map rs-flakes | RD3
+@rs-tiles | Gạch lát | gạch men tiles sàn
+Tạo gạch lát với nhiều kiểu xếp và ba màu xen kẽ.
+? Sàn, tường nhà tắm, mặt bếp.
+- Tiles Color 1, 2, 3 = Màu hoặc ảnh cho viên gạch.
+- Grout Color = Màu mạch.
+- Randomize Color = Trộn ngẫu nhiên giữa các màu.
+! Ảnh trên viên nào cũng giống nhau = Bật các tùy chọn ngẫu nhiên cho từng viên.
+~ rs-brick rs-pavement | RD4
+@rs-wireframe | Khung lưới | wireframe lưới
+Vẽ các cạnh lưới lên bề mặt khi render.
+? Ảnh trình bày lưới cho portfolio.
+- Polygon / Wire Color = Màu mặt và màu cạnh.
+- Wire Thickness = Độ dày, tính bằng điểm ảnh.
+- Show Hidden Edges = Hiện cả cạnh chia tam giác.
+! Lưới dày đặc vì đã làm mịn = Tắt Show Hidden Edges, hoặc tắt chia mịn khi render lưới.
+~ rs-contour | TD4
+@rs-contour | Nét viền | vẽ viền toon contour outline
+Vẽ nét viền quanh vật và dọc cạnh bên trong.
+? Kiểu truyện tranh, minh họa kỹ thuật.
+- Thickness = Độ dày nét.
+- Internal: Angle / Depth Threshold = Góc gập và độ sâu đủ lớn thì mới vẽ nét bên trong.
+- Color = Màu nét.
+! Nét bị cắt ở mép ngoài = Nét chỉ vẽ được bên trong hình của vật.
+~ rs-toon-material rs-tonemap-pattern rs-wireframe | L5.14
+@rs-matcap | Vật liệu từ ảnh quả cầu | matcap
+Lấy màu từ ảnh một quả cầu đã có ánh sáng, không cần đèn.
+? Xem khối khi dựng, kiểu tạo hình đất sét.
+- Texture = Ảnh quả cầu.
+! Xoay máy quay thì ánh sáng xoay theo = Đúng bản chất. Không hợp với cảnh cần ánh sáng cố định.
+~ rs-toon-material rs-incandescent | L5.14
+@rs-osl | Shader viết bằng OSL | osl code shader
+Chạy đoạn mã OSL tự viết hoặc tải về.
+? Cần hoa văn không node nào có.
+- Source = Text: dán mã vào ô Code. File: đọc từ file.
+- Thông số = Tự hiện theo mã.
+! Node báo lỗi = Mã viết cho renderer khác có thể dùng hàm Redshift không hỗ trợ. Thử bộ shader mẫu của Redshift.
+~ rs-maxon-noise
+@rs-random-color-switch | Ngẫu nhiên từ bảng màu | mỗi vật một màu
+Mỗi vật tự nhận một màu trong bảng bạn chọn, theo tỉ lệ.
+? Đám bản sao nhiều màu nhưng đúng bảng màu thương hiệu.
+- Input ID Mode = Theo tên vật, theo bản sao, hoặc theo User Data.
+- Weight = Tỉ lệ xuất hiện của từng màu.
+- Color Jitter = Lệch nhẹ thêm cho tự nhiên.
+! Cả đám một màu = Đổi Input ID Mode. Với Cloner, dùng ID của bản sao.
+~ rs-random-material-switch rs-color-user-data rs-jitter | L4.4
+@rs-random-material-switch | Ngẫu nhiên vật liệu | mỗi vật một vật liệu
+Mỗi vật tự nhận một vật liệu trong danh sách, theo tỉ lệ.
+? Đống kẹo, rừng cây, gạch ốp nhiều loại.
+- Input ID Mode = Cách phân biệt từng vật.
+- Weight = Tỉ lệ của từng vật liệu.
+- Nối vào Surface = Đầu ra nối thẳng vào Output Node.
+! Render chậm hẳn = Nhiều vật liệu nặng trong một node. Chỉ khác màu thì dùng Random Color Switch.
+~ rs-random-color-switch rs-material-blender | L5.7
+@rs-ray-switch | Khác nhau theo loại tia | ray switch mặt trước sau
+Cho vật liệu khác nhau tùy tia: nhìn thẳng, phản chiếu, ánh sáng dội.
+? Vật chỉ đổi màu trong gương, tăng màu dội mà không đổi màu vật.
+- Camera / Reflection / Refraction / GI = Màu cho từng loại tia.
+- Front / Back = Mặt trước và mặt sau khác nhau, dùng cho giấy, decal.
+! Kết quả trông phi lý = Node này cố tình phá vật lý. Chỉ dùng khi biết rõ cần gì.
+~ rs-visibility rs-state | L3.5
+@rs-reference | Dùng lại vật liệu khác | reference liên kết vật liệu
+Trỏ tới vật liệu có sẵn để dùng lại trong vật liệu này.
+? Một vật liệu gốc, nhiều biến thể có thêm bẩn, thêm lớp phủ.
+- Material = Kéo vật liệu gốc vào.
+! Sửa gốc mà bản kia không đổi = Kiểm tra đã nối đúng đầu ra Surface của node Reference.
+~ rs-material-blender rs-material-layer | DA3
+@rs-store-to-aov | Ghi giá trị ra AOV | custom aov store
+Gửi màu hoặc số từ vật liệu sang một Custom AOV.
+? Xuất mặt nạ riêng: vùng ướt, vùng bẩn, vùng phát sáng.
+- AOV Input = Giá trị cần ghi.
+- AOV Name = Tên Custom AOV, phải tạo trước trong AOV Manager.
+- Vị trí = Đặt giữa vật liệu và Output Node.
+! AOV đen = Sai tên, hoặc sai loại: màu, số thực, số nguyên phải khớp.
+~ rs-custom-aovs rs-integrated-aovs | L4.6
+@rs-state | Thông tin tại điểm tô | state khoảng cách camera
+Cho biết khoảng cách tới máy quay, hướng nhìn, vị trí, hướng mặt tại điểm đang tô.
+? Tự làm lớp chiều sâu, đổi màu theo độ cao.
+- Ray Length = Khoảng cách từ máy quay.
+- Ray Position = Vị trí trong cảnh.
+- Normal = Hướng mặt.
+! Ra trắng xóa = Giá trị là đơn vị cảnh, không phải 0 đến 1. Nối qua Change Range.
+~ rs-math-float-shaders rs-fresnel | L4.6
+@rs-vertex-attribute | Đọc Vertex Map, Vertex Color | vertex map redshift
+Đọc trọng số hoặc màu lưu trên điểm để dùng trong vật liệu.
+? Dùng Vertex Map làm mặt nạ rỉ sét, vùng ướt.
+- Attribute Name = Kéo tag Vertex Map hoặc Vertex Color vào đây.
+- Default Color / Default Scalar = Giá trị khi không tìm thấy dữ liệu.
+! Mép mặt nạ gồ ghề = Lưới quá thưa. Chia thêm mặt.
+~ rs-color-user-data rs-material-layer | MG1 RD3
+@rs-scalar-user-data | Đọc số từ MoGraph, hạt | user data số
+Đọc một con số gắn trên vật, bản sao hoặc hạt.
+? Hạt già thì mờ dần, bản sao sau nhám hơn bản trước.
+- Attribute Name = Chọn từ nút Presets: Index Ratio, Weight, Age, Life.
+- Default = Giá trị khi không tìm thấy.
+! Khói không đọc được = User Data không chạy với volume. Dùng Volume Scalar Attribute.
+~ rs-color-user-data rs-vertex-attribute rs-integer-user-data | L4.4 MP1
+@rs-physical-sky | Bầu trời theo mặt trời | sky hoàng hôn
+Bầu trời tự đổi màu theo độ cao mặt trời.
+? Bình minh, hoàng hôn, trời trong.
+- Intensity Multiplier = Độ sáng.
+- Horizon / Ground = Đường chân trời và màu đất.
+- Sun Direction = Nối theo đèn Physical Sun.
+! Trời không khớp nắng = Dùng Sun & Sky để hai thứ đi cùng nhau.
+~ rs-sun-sky rs-physical-sun | RD2
+
+@rs-camera-map | Chiếu ảnh từ máy quay | camera projection ảnh nền
+Chiếu ảnh nền lên vật theo góc máy, dùng khi ghép 3D vào ảnh thật.
+@rs-noise-texture | Noise đơn giản | nhiễu noise texture
+Noise cơ bản với hai màu. Maxon Noise có nhiều kiểu hơn.
+@rs-scalar-ramp | Dải giá trị đen trắng | ramp số
+Đổi vị trí hoặc giá trị vào thành một con số theo đường cong.
+@rs-tonemap-pattern | Hoa văn cho Toon | gạch chéo halftone toon
+Tạo gạch chéo, chấm tròn theo vùng sáng tối cho Toon Material.
+@rs-displacement-blender | Trộn nhiều displacement | trộn displacement
+Trộn tối đa bốn lớp displacement.
+@rs-distorter | Làm méo texture | distorter bẻ cong uv
+Dùng một ảnh để bẻ cong ảnh khác.
+@rs-ior-to-metal-tints | Màu kim loại từ số đo thật | ior kim loại vàng đồng
+Đổi chỉ số quang học đo được của kim loại thành hai màu dùng cho Standard Material.
+@rs-hair-position | Vị trí dọc sợi tóc | gốc ngọn tóc
+Cho biết đang ở gốc hay ngọn sợi, để tô chuyển màu.
+@rs-hair-random-color | Màu ngẫu nhiên từng sợi tóc | màu tóc ngẫu nhiên
+Làm lệch nhẹ màu của từng sợi cho tự nhiên.
+@rs-c4d-hair-attributes | Lấy màu từ Hair Material | hair material redshift
+Đọc màu và thông số từ vật liệu tóc của Cinema 4D để dùng trong Redshift.
+@rs-shader-switch | Chọn shader theo số | shader switch số thứ tự
+Chọn một trong mười đầu vào theo con số gắn trên vật.
+@rs-surface-tangent | Hướng vệt phản chiếu | anisotropy tangent
+Điều khiển hướng vệt sáng kéo dài của kim loại chải trong OpenPBR.
+@rs-unit-conversion | Đổi đơn vị đo | cm mét unit
+Đổi đơn vị cho thông số vật liệu tính bằng cm, khi cảnh có tỉ lệ đặc biệt.
+@rs-uv-projection | Chiếu texture kiểu cũ | uv projection cũ
+Chiếu ảnh theo hình đơn giản. Nên dùng UV Context Projection thay thế.
+@rs-volume-color-attribute | Đọc kênh màu của VDB | vdb màu
+Đọc kênh màu trong file VDB để dùng trong Standard Volume.
+@rs-volume-scalar-attribute | Đọc kênh số của VDB | vdb density noise
+Đọc kênh như density để trộn thêm noise, tăng chi tiết cho khói.
+@rs-vector-maker | Ghép X, Y, Z thành vector | xyz vector
+Ghép ba con số thành một vector.
+@rs-normal-map-legacy | Normal Map đời cũ | normal map cũ
+Node cũ, đã được Bump Map thay thế.
+@rs-integer-user-data | Đọc số nguyên từ vật | object id
+Đọc số nguyên như Object ID để chọn shader khác nhau.
+@rs-point-attribute | Đọc dữ liệu trên hạt | point attribute hạt
+Đọc màu hoặc số của từng hạt. User Data làm được nhiều hơn.
+@rs-string-user-data | Đọc chữ từ vật | tên file texture
+Đọc một chuỗi chữ gắn trên vật, ví dụ tên file ảnh.
+@rs-vector-user-data | Đọc vector từ vật, hạt | velocity uvw
+Đọc vector như vận tốc hạt hoặc UVW của MoGraph.
+@rs-color-composite | Trộn hai màu | blend mode đơn giản
+Trộn hai màu theo các kiểu quen của Photoshop. Color Layer có nhiều lớp hơn.
+@rs-color-maker | Ghép màu từ R, G, B | rgb ghép màu
+Ghép ba kênh rời và alpha thành một màu.
+@rs-color-splitter | Tách màu thành R, G, B | tách kênh màu
+Tách màu thành từng kênh, tiện khi một ảnh chứa nhiều mặt nạ.
+@rs-color-to-hsv | Đổi RGB sang HSV | rgb hsv
+Đổi màu sang sắc độ, độ rực và độ sáng.
+@rs-general-color-math-shaders | Phép tính trên màu | toán màu change range
+Nhóm node cộng, nhân, đổi khoảng và chỉnh tương phản cho màu.
+@rs-hsv-to-color | Đổi HSV về RGB | hsv rgb
+Đổi sắc độ, độ rực, độ sáng về lại màu.
+@rs-color | Một màu | màu cố định
+Đưa ra một màu cố định, chỉnh một chỗ và dùng nhiều nơi.
+@rs-color-constant | Màu hằng | color constant
+Giống node Color, đưa ra một màu cố định kèm alpha.
+@rs-golaem-hsl | Đổi sắc độ cho đám đông | hsl golaem quần áo
+Dịch sắc độ, độ rực, độ sáng của ảnh, hay dùng để đổi màu áo từng người.
+@rs-value | Một giá trị | value hằng số
+Đưa ra một số, vector, màu hoặc chữ cố định.
+@rs-math-float-shaders | Phép tính trên số | toán cộng nhân change range
+Nhóm node cộng, trừ, nhân, đổi khoảng cho số đơn.
+@rs-math-vector-shaders | Phép tính trên vector | toán vector
+Nhóm node tính với vector: cộng, tích vô hướng, chuẩn hóa.
+@rs-vector-to-scalars | Tách vector thành X, Y, Z | tách xyz
+Tách vector thành ba con số rời.
+@rs-texture-options | Lọc ảnh texture | mipmap filter
+Chỉnh cách làm mượt ảnh khi nhìn xa, gần. Nên để mặc định nếu không có lỗi.
+@rs-texture-processor-tool | Đổi ảnh sang định dạng Redshift | rstexbin chuyển texture
+Chuyển trước ảnh sang định dạng riêng để đỡ phải chờ lúc render, hợp khi dùng ổ mạng.
+
+# Vật thể và cửa sổ
+@rs-visibility | Vật hiện với tia nào | ẩn khỏi camera bóng phản chiếu
+Chọn vật có hiện trước máy quay, có đổ bóng, có phản chiếu hay không.
+? Ẩn tấm phản sáng khỏi khung nhưng vẫn giữ phản chiếu.
+- Override = Phải bật thì các ô bên dưới mới có hiệu lực.
+- Primary Ray Visible = Hiện trước máy quay.
+- Casts Shadow = Có đổ bóng.
+- Casts Caustic Photons = Mặc định tắt, bật để vật tạo caustics.
+! Bỏ dấu mà vật vẫn hiện = Chưa bật Override.
+~ redshift-object-tag rs-ray-switch rs-matte-options | RD1
+@rs-subdivision-and-displacement | Làm mịn và displacement lúc render | tessellation displacement
+Chia mịn lưới lúc render và cho phép displacement.
+? Giữ lưới nhẹ khi làm, render ra vẫn mịn.
+- Mode = Simple: đều nhau. Adaptive World Space: theo cỡ cạnh thật. Adaptive Screen Space: theo cỡ cạnh trên ảnh.
+- Minimum Edge Length = Cạnh dài hơn mức này thì chia tiếp. Nhỏ thì mịn và nặng.
+- Displacement Max = Độ nổi lớn nhất, phải đủ lớn. Auto Displacement Max để máy tự tính.
+! Bề mặt bị xé hoặc cắt cụt = Tăng Displacement Max hoặc bật Auto.
+! Hết VRAM = Tăng Minimum Edge Length, giảm số lần chia.
+~ redshift-object-tag rs-displacement subdivision-surface | L3.4 L3.8
+@rs-boolean-clipper | Cắt vật lúc render | mặt cắt clipper
+Cắt lộ bên trong vật khi render mà không đụng tới lưới.
+? Mặt cắt công trình, sản phẩm mổ xẻ.
+- Vật cắt = Gắn Redshift Object Tag và bật Clipper.
+- Cap = Bịt mặt cắt cho vật trông đặc.
+- Diễn hoạt = Dời vật cắt để mặt cắt chạy.
+! Cắt sai bên = Hướng mặt của vật cắt phải quay ra ngoài hết.
+! Mặt cắt bị nhấp nháy = Đừng để vật cắt trùng khít mặt của vật bị cắt.
+~ boolean-generator oc-clipping-material | L4.3
+@rs-matte-options | Biến vật thành lớp hứng bóng | matte shadow catcher
+Làm vật vô hình trong ảnh nhưng vẫn nhận bóng và phản chiếu.
+? Ghép 3D vào cảnh quay thật.
+- Enable = Bật matte cho vật.
+- Shadow = Hiện bóng trên vật.
+- Affected by Matte Lights = Chọn đèn có tác dụng.
+- Alpha = Cách ghi vào kênh trong suốt.
+! Bóng không khớp cảnh quay = Kiểm tra hướng, độ mềm đèn trước, rồi mới chỉnh matte.
+~ rs-visibility rs-camera-map oc-shadow-catcher-material | VX2
+@rs-overriding-proxies | Đổi vật liệu cho Proxy | proxy material override
+Chọn proxy dùng vật liệu trong file, vật liệu của cảnh hay một vật liệu chung.
+? Rải một loại cây nhưng cần màu lá khác.
+- Proxy File = Dùng vật liệu trong file.
+- Object = Một vật liệu cho cả proxy.
+- Scene = Lấy vật liệu trong cảnh trùng tên.
+! Vật liệu không khớp = Tên trong cảnh phải trùng tên trong file, kể cả tiền tố.
+~ rs-redshift-proxy rs-instances | L5.7
+@rs-instances | Bản sao nhẹ khi render | instance triệu bản sao
+Redshift tự nhận bản sao liên kết của Cinema 4D, hàng triệu bản vẫn nhẹ.
+? Rừng cây, đám đông, đống vật.
+- Instance Object / Cloner = Tự đổi sang instance của Redshift khi được hỗ trợ.
+- Cloner Instance Mode = Render Instance hoặc Multi-Instance.
+! VRAM vẫn đầy = Đèn, volume không dùng được instance. Kiểm tra Cloner còn để Instance thường.
+~ cloner-object instance-object rs-redshift-proxy | L3.8 L5.7
+@rs-cinema-4d-particles | Render hạt | hạt cầu particle redshift
+Cho hạt có hình khi render: cầu, thẻ ảnh hoặc vật riêng.
+? Hạt chỉ hiện chấm trong khung nhìn, render không thấy.
+- Cách bật = Gắn Redshift Object Tag lên emitter hoặc nhóm hạt, mở thẻ Particles.
+- Mode = Sphere Instances, Optimized Spheres, Custom Objects.
+- Scale = Cỡ hạt.
+! Không thấy thẻ Particles = Tag phải nằm trên nguồn hạt.
+~ particle-emitter redshift-object-tag rs-scalar-user-data | L4.5 MP1
+@rs-cinema-4d-curves-splines | Render spline thành sợi | spline dây curve
+Render spline, MoSpline, Tracer thành sợi có độ dày mà không cần Sweep.
+? Vệt sáng, dây mảnh, hàng nghìn sợi.
+- Cách bật = Gắn Redshift Object Tag, mở thẻ Curve.
+- Mode = Hair Strands, Cylinders, Capsules, Boxes.
+- Thickness = Độ dày, có đường cong từ đầu tới cuối.
+! Nhìn gần thấy dẹt = Hair Strands chỉ hợp sợi mảnh. Đổi sang Cylinders.
+~ tracer mospline sweep-object | L5.4
+@rs-cinema-4d-hair | Render tóc bằng Redshift | tóc hair redshift
+Redshift lấy sợi từ Hair của Cinema 4D và tô bằng vật liệu tóc của nó.
+? Tóc, lông, cỏ sợi.
+- Hair Material = Quyết định dáng sợi: dày, xoăn, chụm.
+- RS Hair = Quyết định cách bắt sáng.
+- Generate = Chế độ None để render dạng sợi, nhẹ nhất.
+! Render thiếu tóc = Hiệu ứng Hair Renderer phải còn trong Render Settings.
+~ hair rs-principled-hair rs-hair-random-color | L5.13
+@rs-cinema-4d-mograph | Màu MoGraph trong Redshift | cloner màu effector user data
+Đưa màu, thứ tự, trọng số của bản sao vào vật liệu.
+? Mỗi bản sao một màu, đổi màu theo Effector.
+- Effector = Bật Color Mode trong thẻ Parameter.
+- Color User Data = Đọc màu bản sao trong vật liệu.
+- Scalar User Data = Đọc thứ tự, trọng số.
+! Khung nhìn có màu, render thì không = Vật liệu chưa có node Color User Data.
+~ cloner-object rs-color-user-data rs-random-color-switch | L4.4
+@rs-render-view | Cửa sổ xem trước Redshift | rv ipr render view
+Cửa sổ render thử, cập nhật liên tục khi bạn sửa cảnh.
+? Dùng suốt lúc làm vật liệu và ánh sáng.
+- Start / Stop IPR = Bật tắt cập nhật liên tục.
+- Region = Chỉ render một vùng.
+- AOV Preview = Xem từng AOV.
+- Snapshot = Lưu ảnh để so trước sau.
+- Clay = Xem ánh sáng trên vật liệu xám.
+! Ảnh khác bản render cuối = So lại bằng chế độ render theo ô, và kiểm tra khung hình, độ phân giải.
+~ rs-advanced-render-settings rs-postfx rs-redshift-live | L3.1
+@rs-postfx | Hậu kỳ ngay trong camera | bloom flare lut
+Thêm bloom, lóe sáng, LUT, tương phản ngay khi render.
+? Xem trước không khí của ảnh, chốt nhanh ảnh cho mạng xã hội.
+- LUT = Nạp file .cube hoặc .3dl để đổi tông.
+- Bloom / Flare / Streaks = Quầng, lóe, vệt sáng.
+- Color Controls = Tương phản, đường cong, độ rực.
+! Ghép hậu kỳ thấy cộng AOV không khớp = PostFX đã nướng vào ảnh. Tắt khi xuất để comp.
+~ rs-redshift-camera rs-photographic-exposure | HK1
+@rs-redshift-object-settings | Tùy chọn cho từng vật | bài đọc object tag
+Trang gom mọi tùy chọn riêng của từng vật, đặt trong Redshift Object Tag.

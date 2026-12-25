@@ -135,6 +135,15 @@
   }
  },
  {
+  "id": "scene",
+  "scope": "render",
+  "icon": "Boxes",
+  "title": {
+   "vi": "Vật thể khi render",
+   "en": "Vật thể khi render"
+  }
+ },
+ {
   "id": "material",
   "scope": "render",
   "icon": "Palette",

@@ -109,5 +109,11 @@
  "Component Modes": "Điểm, cạnh, mặt",
  "Coordinates": "Hệ trục",
  "Workplane": "Mặt phẳng làm việc",
- "Selection Filter": "Lọc vùng chọn"
+ "Selection Filter": "Lọc vùng chọn",
+ "Redshift Objects": "Tùy chọn cho vật của Redshift",
+ "Octane Objects": "Vật thể và tag của Octane",
+ "Texture Topics": "Chuẩn bị texture",
+ "Render View": "Cửa sổ xem trước",
+ "Understanding Emission": "Phát sáng của Octane",
+ "Octane Render": "Render với Octane"
 }

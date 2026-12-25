@@ -1726,10 +1726,30 @@
   "when": [
    "Sương trong một vùng, khói từ phần mềm khác."
   ],
-  "params": [],
-  "pitfalls": [],
+  "params": [
+   [
+    "Objects menu",
+    "Trong Live Viewer: Octane Fog Volume hoặc Octane VDB Volume."
+   ],
+   [
+    "Type",
+    "Đổi giữa sương đều, nạp VDB và tạo mây bằng Generator."
+   ],
+   [
+    "Medium",
+    "Thẻ chỉnh màu, độ hút và độ tán sáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khối sương đen kịt",
+    "Tăng Scattering, giảm Absorption, hoặc giảm Density."
+   ]
+  ],
   "related": [
-   "oc-standard-volume-medium"
+   "oc-vdb-loader",
+   "oc-generate",
+   "oc-volume-mediums"
   ],
   "pair": "rs-volume-object",
   "lessons": [
@@ -1925,19 +1945,32 @@
   "when": [
    "Đổi màu một vật ở hậu kỳ."
   ],
-  "params": [],
+  "params": [
+   [
+    "Type",
+    "Tách theo tên vật, theo vật liệu, theo Instance hoặc theo Layer."
+   ],
+   [
+    "EXR",
+    "Phải lưu EXR nhiều lớp thì phần mềm hậu kỳ mới đọc được."
+   ],
+   [
+    "Tên vật",
+    "Đặt tên rõ ràng, mặt nạ gọi theo tên."
+   ]
+  ],
   "pitfalls": [
    [
-    "Không tách được vật",
-    "Vật cần có Octane Object Tag, và file phải là EXR lưu từ Render AOV Manager."
+    "Mặt nạ đổi giữa các frame",
+    "Kiểu dựa trên ID nội bộ không ổn định. Dùng kiểu theo tên, hoặc gắn Octane Object Tag."
    ]
   ],
   "related": [
+   "oc-render-aovs",
    "oc-render-aov-manager"
   ],
   "pair": "rs-cryptomatte",
   "lessons": [
-   "L3.7",
    "L4.6"
   ]
  },
@@ -1975,21 +2008,34 @@
   "when": [
    "Ly nước, trang sức, ánh sáng xuyên kính."
   ],
-  "params": [],
+  "params": [
+   [
+    "Max Samples",
+    "Số mẫu mỗi điểm ảnh."
+   ],
+   [
+    "Diffuse / Specular Depth",
+    "Số lần tia dội trên mặt nhám và mặt bóng, kính."
+   ],
+   [
+    "Photon Depth",
+    "Số lần hạt sáng dội, tăng khi có nhiều lớp kính."
+   ]
+  ],
   "pitfalls": [
    [
-    "Bật rồi mà không có caustics",
-    "Bật Allow Caustics trong vật liệu và tắt Fake Shadows."
+    "Vệt caustics mờ nhạt",
+    "Nguồn sáng quá to. Dùng đèn nhỏ hoặc mặt trời."
    ]
   ],
   "related": [
    "oc-path-tracing",
+   "oc-pmc",
    "oc-specular-material"
   ],
   "pair": "",
   "lessons": [
-   "L3.5",
-   "L3.8"
+   "L3.5"
   ]
  },
  {
@@ -19351,5 +19397,2890 @@
    "c4d-xpresso-pool"
   ],
   "lessons": []
+ },
+ {
+  "id": "rs-advanced-render-settings",
+  "name": "Advanced Render Settings",
+  "what": "Bảng đầy đủ thông số render: sampling, GI, caustics, AOV, bộ nhớ.",
+  "when": [
+   "Ảnh nhiễu ở một chỗ cụ thể, cần chỉnh đúng loại tia.",
+   "Cảnh hết VRAM hoặc render quá lâu."
+  ],
+  "params": [
+   [
+    "Sampling",
+    "Số mẫu và ngưỡng nhiễu."
+   ],
+   [
+    "Global Illumination",
+    "Số lần dội và cách tính GI."
+   ],
+   [
+    "Optimization",
+    "Giới hạn số lần tia đi qua vật liệu."
+   ],
+   [
+    "System",
+    "Cỡ ô render, bộ nhớ, thiết bị."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉnh nhiều thứ mà không biết cái nào có tác dụng",
+    "Đổi một thông số mỗi lần, so bằng Snapshot trong Render View."
+   ]
+  ],
+  "related": [
+   "rs-basic-render-settings",
+   "rs-gi-engines",
+   "rs-render-view"
+  ],
+  "lessons": [
+   "L2.3",
+   "L3.8"
+  ]
+ },
+ {
+  "id": "rs-redshift-cpu",
+  "name": "Redshift CPU",
+  "what": "Cho Redshift chạy bằng CPU, một mình hoặc cùng GPU.",
+  "when": [
+   "Cảnh không vừa VRAM, máy không có GPU phù hợp."
+  ],
+  "params": [
+   [
+    "Compute Devices",
+    "Danh sách GPU và CPU được dùng."
+   ],
+   [
+    "Hybrid Rendering",
+    "Dùng cả hai cùng lúc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bật cả hai mà không nhanh hơn",
+    "CPU chậm hơn GPU nhiều, phần góp thêm có thể rất nhỏ."
+   ]
+  ],
+  "related": [
+   "rs-advanced-render-settings"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "rs-the-irradiance-point-cloud-gi-engine",
+  "name": "The Irradiance Point Cloud GI Engine",
+  "what": "Tính trước ánh sáng dội thành một đám điểm thô, dùng cho các lần dội sau.",
+  "when": [
+   "Nội thất cần nhiều lần dội mà muốn nhanh."
+  ],
+  "params": [
+   [
+    "Vị trí dùng",
+    "Chọn làm Secondary GI Engine."
+   ],
+   [
+    "Screen Radius",
+    "Khoảng cách giữa các điểm. Nhỏ thì kỹ hơn."
+   ],
+   [
+    "Samples Per Pixel",
+    "Số tia khi tính điểm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tường nhấp nháy trong phim",
+    "Đám điểm khác nhau từng frame. Dùng Brute Force cho cả hai."
+   ]
+  ],
+  "related": [
+   "rs-gi-engines",
+   "rs-the-brute-force-gi-engine"
+  ],
+  "lessons": [
+   "L4.3",
+   "RD2"
+  ]
+ },
+ {
+  "id": "rs-the-irradiance-cache-gi-engine",
+  "name": "The Irradiance Cache GI Engine",
+  "what": "Tính ánh sáng dội ở một số điểm trên bề mặt rồi nội suy phần còn lại.",
+  "when": [
+   "Ảnh tĩnh, bề mặt phẳng lớn, cần nhanh."
+  ],
+  "params": [
+   [
+    "Vị trí dùng",
+    "Chọn làm Primary GI Engine."
+   ],
+   [
+    "Min / Max Rate",
+    "Mật độ điểm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Loang lổ ở góc và khe",
+    "Tăng chất lượng, hoặc chuyển sang Brute Force."
+   ],
+   [
+    "Phim bị nhấp nháy",
+    "Không hợp với cảnh có vật chuyển động."
+   ]
+  ],
+  "related": [
+   "rs-gi-engines",
+   "rs-the-brute-force-gi-engine"
+  ],
+  "lessons": [
+   "L2.3"
+  ]
+ },
+ {
+  "id": "rs-camera-basics",
+  "name": "Camera Basics",
+  "what": "Giải thích tiêu cự, góc nhìn và cỡ cảm biến ảnh hưởng khung hình ra sao.",
+  "when": [
+   "Cần chọn ống kính cho hợp cảnh."
+  ],
+  "params": [
+   [
+    "Focal Length",
+    "Số lớn thì khung hẹp, vật to."
+   ],
+   [
+    "Field of View",
+    "Số lớn thì thấy rộng, vật nhỏ."
+   ],
+   [
+    "Sensor Size",
+    "Đổi cỡ cảm biến thì góc nhìn đổi theo dù tiêu cự giữ nguyên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phòng trông méo ở mép",
+    "Tiêu cự quá ngắn. Nội thất thường dùng khoảng 20 đến 28 mm."
+   ]
+  ],
+  "related": [
+   "rs-redshift-camera",
+   "rs-lens-distortion"
+  ],
+  "lessons": [
+   "L1.9",
+   "CD2"
+  ]
+ },
+ {
+  "id": "rs-fisheye-camera",
+  "name": "Fisheye Camera",
+  "what": "Góc siêu rộng, ảnh cong tròn.",
+  "when": [
+   "Kiểu quay thể thao, camera an ninh, trình chiếu vòm."
+  ],
+  "params": [
+   [
+    "Angle of View",
+    "Góc nhìn, 180° là cả nửa trước."
+   ],
+   [
+    "Horizontal / Vertical Scale",
+    "Phóng vào để bỏ phần đen quanh ảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bốn góc bị đen",
+    "Chỉnh hai thông số Scale để phóng vào giữa."
+   ]
+  ],
+  "related": [
+   "rs-spherical-camera",
+   "rs-redshift-camera"
+  ],
+  "lessons": [
+   "CD2"
+  ]
+ },
+ {
+  "id": "rs-spherical-camera",
+  "name": "Spherical Camera",
+  "what": "Chụp toàn cảnh 360 độ, dùng làm ảnh panorama hoặc HDRI.",
+  "when": [
+   "Ảnh 360 cho công trình, tự tạo HDRI từ cảnh 3D."
+  ],
+  "params": [
+   [
+    "Render Size",
+    "Nên đặt tỉ lệ 2:1, ví dụ 8192 × 4096."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi tiêu cự không thấy khác",
+    "Loại này luôn chụp đủ 360 × 180 độ."
+   ]
+  ],
+  "related": [
+   "rs-stereo-spherical-camera",
+   "rs-dome-light"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "rs-bokeh",
+  "name": "Bokeh",
+  "what": "Làm nét ở một khoảng cách, phần còn lại mờ dần.",
+  "when": [
+   "Tách sản phẩm khỏi nền, tạo cảm giác quay thật."
+  ],
+  "params": [
+   [
+    "Focus Distance",
+    "Khoảng cách nét."
+   ],
+   [
+    "Aperture / F-Stop",
+    "F nhỏ thì mờ nhiều."
+   ],
+   [
+    "Blade Count",
+    "Số lá khẩu, quyết định hình đốm sáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi thứ đều nét",
+    "Tiêu cự ngắn hoặc vật ở xa. Giảm F-Stop, dùng tiêu cự dài hơn."
+   ],
+   [
+    "Vùng mờ bị hạt",
+    "Tăng số mẫu."
+   ]
+  ],
+  "related": [
+   "rs-redshift-camera",
+   "rs-photographic-exposure"
+  ],
+  "lessons": [
+   "L1.9"
+  ]
+ },
+ {
+  "id": "rs-lens-distortion",
+  "name": "Lens Distortion",
+  "what": "Bẻ cong ảnh render cho khớp độ méo của ống kính thật.",
+  "when": [
+   "Ghép 3D vào cảnh quay thật."
+  ],
+  "params": [
+   [
+    "Distortion Image",
+    "Ảnh UV Map xuất từ Nuke hoặc phần mềm tracking."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật ghép trượt ở mép khung",
+    "Ảnh UV Map phải lấy từ đúng ống kính của cảnh quay."
+   ]
+  ],
+  "related": [
+   "rs-redshift-camera",
+   "rs-matte-options"
+  ],
+  "lessons": [
+   "VX2"
+  ]
+ },
+ {
+  "id": "rs-redshift-light",
+  "name": "Redshift Light",
+  "what": "Một vật đèn cho mọi loại: điểm, spot, mặt trời, tấm sáng, vòm, IES.",
+  "when": [
+   "Bước đầu khi thắp sáng cảnh."
+  ],
+  "params": [
+   [
+    "Type",
+    "Point, Spot, Infinite, Area, Dome, IES, Portal, Sun."
+   ],
+   [
+    "Intensity / Exposure",
+    "Độ sáng. Exposure tăng 1 là sáng gấp đôi."
+   ],
+   [
+    "Color",
+    "Màu hoặc nhiệt độ màu."
+   ],
+   [
+    "Area Shape",
+    "Hình tấm sáng: chữ nhật, tròn, cầu, trụ, lưới."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bóng quá gắt",
+    "Đèn quá nhỏ. Phóng to Area Light."
+   ]
+  ],
+  "related": [
+   "rs-physical-light",
+   "rs-common-redshift-light-parameters",
+   "rs-dome-light"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "rs-common-redshift-light-parameters",
+  "name": "Common Redshift Light Parameters",
+  "what": "Các thông số mà hầu hết đèn đều có: bóng, tia, độ suy giảm, nhóm đèn.",
+  "when": [
+   "Muốn đèn không đổ bóng, không hiện trong phản chiếu."
+  ],
+  "params": [
+   [
+    "Cast Shadow / Transparency / Softness",
+    "Có bóng không, bóng đậm bao nhiêu, mép mềm bao nhiêu."
+   ],
+   [
+    "Contribution Scale",
+    "Đèn tác động bao nhiêu vào từng phần: Camera, Diffuse, Reflection, Global Illumination."
+   ],
+   [
+    "Light Group",
+    "Tên nhóm để tách AOV theo đèn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Softness không đổi được bóng của Area Light",
+    "Bóng của Area Light mềm theo kích thước đèn."
+   ]
+  ],
+  "related": [
+   "rs-redshift-light",
+   "rs-light-group-aovs",
+   "rs-light-shadow-linking"
+  ],
+  "lessons": [
+   "L3.2",
+   "RD1"
+  ]
+ },
+ {
+  "id": "rs-physical-sun",
+  "name": "Physical Sun",
+  "what": "Đèn mặt trời theo mô hình khí quyển thật, không kèm bầu trời.",
+  "when": [
+   "Cần nắng thật nhưng nền trời là ảnh riêng."
+  ],
+  "params": [
+   [
+    "Intensity",
+    "Độ mạnh."
+   ],
+   [
+    "Sun Disk Scale",
+    "Cỡ mặt trời, to thì bóng mềm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh trắng xóa",
+    "Mặt trời sáng như thật. Phải bật tone mapping như ACES hoặc chỉnh phơi sáng."
+   ]
+  ],
+  "related": [
+   "rs-sun-sky",
+   "rs-physical-sky"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "rs-material-layer",
+  "name": "Material Layer",
+  "what": "Đặt một lớp vật liệu lên trên lớp nền, có mặt nạ.",
+  "when": [
+   "Bùn trên giày, tuyết trên mái, sơn bong."
+  ],
+  "params": [
+   [
+    "Base Material",
+    "Lớp nền."
+   ],
+   [
+    "Layer Material",
+    "Lớp phủ."
+   ],
+   [
+    "Layer Material Mask",
+    "Đen là lộ nền, trắng là phủ kín."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lớp phủ che hết",
+    "Chưa nối mặt nạ."
+   ]
+  ],
+  "related": [
+   "rs-material-blender",
+   "rs-curvature",
+   "rs-ambient-occlusion"
+  ],
+  "lessons": [
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-substance-3d-material",
+  "name": "Substance 3D Material",
+  "what": "Nạp file SBSAR của Adobe Substance và tự nối vào vật liệu.",
+  "when": [
+   "Có thư viện Substance, muốn chỉnh vân ngay trong Cinema 4D."
+  ],
+  "params": [
+   [
+    "File",
+    "File .sbsar."
+   ],
+   [
+    "Resolution",
+    "Độ phân giải ảnh sinh ra."
+   ],
+   [
+    "Thông số riêng",
+    "Tùy từng file."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉnh thông số thấy chậm",
+    "Hạ Resolution khi thử, tăng lại lúc render."
+   ]
+  ],
+  "related": [
+   "rs-standard-material",
+   "rs-texture-sampler"
+  ],
+  "lessons": [
+   "RD4"
+  ]
+ },
+ {
+  "id": "rs-output-node",
+  "name": "Output Node",
+  "what": "Điểm cuối của mọi vật liệu Redshift, nơi nhận Surface, Displacement, Volume.",
+  "when": [
+   "Mở Node Editor và cần biết nối vào đâu."
+  ],
+  "params": [
+   [
+    "Surface",
+    "Nối vật liệu chính."
+   ],
+   [
+    "Displacement",
+    "Nối node Displacement."
+   ],
+   [
+    "Volume",
+    "Nối vật liệu khói."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Displacement không nổi",
+    "Nối vào Output, không nối vào vật liệu, và vật cần bật Tessellation, Displacement trong Object Tag."
+   ]
+  ],
+  "related": [
+   "rs-standard-material",
+   "rs-displacement"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-clouds",
+  "name": "Clouds",
+  "what": "Tạo lớp mây thấp bằng noise và lớp mây cao bằng ảnh, tự trôi theo gió.",
+  "when": [
+   "Cảnh ngoài trời cần bầu trời động."
+  ],
+  "params": [
+   [
+    "Volumetric Clouds",
+    "Bật: mây khối thật, chậm. Tắt: mây nền, nhanh."
+   ],
+   [
+    "Coverage / Density",
+    "Độ che phủ và độ dày."
+   ],
+   [
+    "Wind Speed / Direction",
+    "Tốc độ và hướng gió."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mây không bay qua trước máy bay",
+    "Kiểu nhanh chỉ là nền. Bật Volumetric Clouds."
+   ]
+  ],
+  "related": [
+   "rs-sun-sky",
+   "rs-physical-sky"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "rs-brick",
+  "name": "Brick",
+  "what": "Tạo tường gạch: gạch, mạch vữa, bẩn, kèm mặt nạ cho từng phần.",
+  "when": [
+   "Tường gạch nhìn gần mà không lặp ảnh."
+  ],
+  "params": [
+   [
+    "Out Color",
+    "Màu gạch hoàn chỉnh."
+   ],
+   [
+    "Out Dirt Mask / Out Gaps Mask",
+    "Mặt nạ chỗ bẩn và mạch vữa, nối vào Roughness."
+   ],
+   [
+    "Out Displacement Color",
+    "Độ cao để gạch nổi thật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Gạch phẳng lì",
+    "Nối thêm đầu ra Displacement hoặc bump."
+   ]
+  ],
+  "related": [
+   "rs-tiles",
+   "rs-pavement",
+   "rs-displacement"
+  ],
+  "lessons": [
+   "RD4"
+  ]
+ },
+ {
+  "id": "rs-distance",
+  "name": "Distance",
+  "what": "Đo khoảng cách từ bề mặt tới vật gần nhất để tạo hiệu ứng.",
+  "when": [
+   "Tuyết chảy quanh ngọn lửa, vết ướt quanh chân cốc."
+  ],
+  "params": [
+   [
+    "Trace Set",
+    "Chọn vật nào được tính."
+   ],
+   [
+    "Distance Near / Far",
+    "Tầm đo gần và xa."
+   ],
+   [
+    "Color Near / Far",
+    "Màu ở chỗ gần và chỗ xa."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dùng làm bump mà không thấy",
+    "Node này chưa chạy với bump. Dùng cho màu, độ nhám, mặt nạ."
+   ]
+  ],
+  "related": [
+   "rs-ambient-occlusion",
+   "rs-curvature"
+  ],
+  "lessons": [
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-flakes",
+  "name": "Flakes",
+  "what": "Tạo các hạt phản chiếu lệch hướng: kim tuyến, sơn xe, tuyết, cát.",
+  "when": [
+   "Muốn bề mặt lấp lánh khi máy quay chuyển động."
+  ],
+  "params": [
+   [
+    "Scale / Density",
+    "Cỡ và mật độ hạt."
+   ],
+   [
+    "Randomize",
+    "Độ lệch hướng. Cao thì lấp lánh rõ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy hạt",
+    "Nối Out Normal thẳng vào ô Bump, không qua node Bump Map."
+   ]
+  ],
+  "related": [
+   "rs-car-paint",
+   "rs-bump-blender"
+  ],
+  "lessons": [
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-fresnel",
+  "name": "Fresnel",
+  "what": "Cho màu khác nhau giữa chỗ nhìn thẳng và chỗ nhìn xiên.",
+  "when": [
+   "Viền sáng quanh vật, vải nhung, trộn vật liệu theo góc."
+  ],
+  "params": [
+   [
+    "Facing / Perpendicular Color",
+    "Màu khi nhìn thẳng và nhìn xiên."
+   ],
+   [
+    "Use Index of Refraction",
+    "Tính theo IOR thay vì đường cong đơn giản."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dùng để làm phản chiếu mạnh ở mép",
+    "Vật liệu chính đã có sẵn. Chỉ dùng node này cho hiệu ứng riêng."
+   ]
+  ],
+  "related": [
+   "rs-ramp",
+   "rs-state",
+   "rs-material-blender"
+  ],
+  "lessons": [
+   "L2.2"
+  ]
+ },
+ {
+  "id": "rs-pavement",
+  "name": "Pavement",
+  "what": "Tạo mặt đá ghép hoặc đất nứt nẻ, mỗi viên một màu.",
+  "when": [
+   "Sân đá, đất khô, da bò sát."
+  ],
+  "params": [
+   [
+    "Scale",
+    "Cỡ viên. Số nhỏ thì viên nhỏ."
+   ],
+   [
+    "Seed",
+    "Đổi mẫu."
+   ],
+   [
+    "Gaps",
+    "Độ rộng, độ mềm, độ cong của khe."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Viên đá nào cũng giống nhau",
+    "Chỉnh dải màu ở Stone Color để mỗi viên một màu."
+   ]
+  ],
+  "related": [
+   "rs-brick",
+   "rs-tiles"
+  ],
+  "lessons": [
+   "RD4"
+  ]
+ },
+ {
+  "id": "rs-scratches",
+  "name": "Scratches",
+  "what": "Tạo vết xước ngẫu nhiên, hoặc xước dọc một hướng như kim loại chải.",
+  "when": [
+   "Kim loại, nhựa, kính, lớp sơn bóng cần cũ đi."
+  ],
+  "params": [
+   [
+    "Density / Length / Width",
+    "Mật độ, độ dài, độ rộng vết xước."
+   ],
+   [
+    "Direction",
+    "Hướng ưu tiên cho kim loại chải."
+   ],
+   [
+    "Mask",
+    "Chỉ xước ở vùng chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Xước đều như in",
+    "Nối thêm noise vào Mask."
+   ]
+  ],
+  "related": [
+   "rs-curvature",
+   "rs-bump-map",
+   "rs-flakes"
+  ],
+  "lessons": [
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-tiles",
+  "name": "Tiles",
+  "what": "Tạo gạch lát với nhiều kiểu xếp và ba màu xen kẽ.",
+  "when": [
+   "Sàn, tường nhà tắm, mặt bếp."
+  ],
+  "params": [
+   [
+    "Tiles Color 1, 2, 3",
+    "Màu hoặc ảnh cho viên gạch."
+   ],
+   [
+    "Grout Color",
+    "Màu mạch."
+   ],
+   [
+    "Randomize Color",
+    "Trộn ngẫu nhiên giữa các màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh trên viên nào cũng giống nhau",
+    "Bật các tùy chọn ngẫu nhiên cho từng viên."
+   ]
+  ],
+  "related": [
+   "rs-brick",
+   "rs-pavement"
+  ],
+  "lessons": [
+   "RD4"
+  ]
+ },
+ {
+  "id": "rs-wireframe",
+  "name": "Wireframe",
+  "what": "Vẽ các cạnh lưới lên bề mặt khi render.",
+  "when": [
+   "Ảnh trình bày lưới cho portfolio."
+  ],
+  "params": [
+   [
+    "Polygon / Wire Color",
+    "Màu mặt và màu cạnh."
+   ],
+   [
+    "Wire Thickness",
+    "Độ dày, tính bằng điểm ảnh."
+   ],
+   [
+    "Show Hidden Edges",
+    "Hiện cả cạnh chia tam giác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lưới dày đặc vì đã làm mịn",
+    "Tắt Show Hidden Edges, hoặc tắt chia mịn khi render lưới."
+   ]
+  ],
+  "related": [
+   "rs-contour"
+  ],
+  "lessons": [
+   "TD4"
+  ]
+ },
+ {
+  "id": "rs-contour",
+  "name": "Contour",
+  "what": "Vẽ nét viền quanh vật và dọc cạnh bên trong.",
+  "when": [
+   "Kiểu truyện tranh, minh họa kỹ thuật."
+  ],
+  "params": [
+   [
+    "Thickness",
+    "Độ dày nét."
+   ],
+   [
+    "Internal: Angle / Depth Threshold",
+    "Góc gập và độ sâu đủ lớn thì mới vẽ nét bên trong."
+   ],
+   [
+    "Color",
+    "Màu nét."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nét bị cắt ở mép ngoài",
+    "Nét chỉ vẽ được bên trong hình của vật."
+   ]
+  ],
+  "related": [
+   "rs-toon-material",
+   "rs-tonemap-pattern",
+   "rs-wireframe"
+  ],
+  "lessons": [
+   "L5.14"
+  ]
+ },
+ {
+  "id": "rs-matcap",
+  "name": "Matcap",
+  "what": "Lấy màu từ ảnh một quả cầu đã có ánh sáng, không cần đèn.",
+  "when": [
+   "Xem khối khi dựng, kiểu tạo hình đất sét."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Ảnh quả cầu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Xoay máy quay thì ánh sáng xoay theo",
+    "Đúng bản chất. Không hợp với cảnh cần ánh sáng cố định."
+   ]
+  ],
+  "related": [
+   "rs-toon-material",
+   "rs-incandescent"
+  ],
+  "lessons": [
+   "L5.14"
+  ]
+ },
+ {
+  "id": "rs-osl",
+  "name": "OSL",
+  "what": "Chạy đoạn mã OSL tự viết hoặc tải về.",
+  "when": [
+   "Cần hoa văn không node nào có."
+  ],
+  "params": [
+   [
+    "Source",
+    "Text: dán mã vào ô Code. File: đọc từ file."
+   ],
+   [
+    "Thông số",
+    "Tự hiện theo mã."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Node báo lỗi",
+    "Mã viết cho renderer khác có thể dùng hàm Redshift không hỗ trợ. Thử bộ shader mẫu của Redshift."
+   ]
+  ],
+  "related": [
+   "rs-maxon-noise"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "rs-random-color-switch",
+  "name": "Random Color Switch",
+  "what": "Mỗi vật tự nhận một màu trong bảng bạn chọn, theo tỉ lệ.",
+  "when": [
+   "Đám bản sao nhiều màu nhưng đúng bảng màu thương hiệu."
+  ],
+  "params": [
+   [
+    "Input ID Mode",
+    "Theo tên vật, theo bản sao, hoặc theo User Data."
+   ],
+   [
+    "Weight",
+    "Tỉ lệ xuất hiện của từng màu."
+   ],
+   [
+    "Color Jitter",
+    "Lệch nhẹ thêm cho tự nhiên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả đám một màu",
+    "Đổi Input ID Mode. Với Cloner, dùng ID của bản sao."
+   ]
+  ],
+  "related": [
+   "rs-random-material-switch",
+   "rs-color-user-data",
+   "rs-jitter"
+  ],
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "rs-random-material-switch",
+  "name": "Random Material Switch",
+  "what": "Mỗi vật tự nhận một vật liệu trong danh sách, theo tỉ lệ.",
+  "when": [
+   "Đống kẹo, rừng cây, gạch ốp nhiều loại."
+  ],
+  "params": [
+   [
+    "Input ID Mode",
+    "Cách phân biệt từng vật."
+   ],
+   [
+    "Weight",
+    "Tỉ lệ của từng vật liệu."
+   ],
+   [
+    "Nối vào Surface",
+    "Đầu ra nối thẳng vào Output Node."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render chậm hẳn",
+    "Nhiều vật liệu nặng trong một node. Chỉ khác màu thì dùng Random Color Switch."
+   ]
+  ],
+  "related": [
+   "rs-random-color-switch",
+   "rs-material-blender"
+  ],
+  "lessons": [
+   "L5.7"
+  ]
+ },
+ {
+  "id": "rs-ray-switch",
+  "name": "Ray Switch",
+  "what": "Cho vật liệu khác nhau tùy tia: nhìn thẳng, phản chiếu, ánh sáng dội.",
+  "when": [
+   "Vật chỉ đổi màu trong gương, tăng màu dội mà không đổi màu vật."
+  ],
+  "params": [
+   [
+    "Camera / Reflection / Refraction / GI",
+    "Màu cho từng loại tia."
+   ],
+   [
+    "Front / Back",
+    "Mặt trước và mặt sau khác nhau, dùng cho giấy, decal."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả trông phi lý",
+    "Node này cố tình phá vật lý. Chỉ dùng khi biết rõ cần gì."
+   ]
+  ],
+  "related": [
+   "rs-visibility",
+   "rs-state"
+  ],
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "rs-reference",
+  "name": "Reference",
+  "what": "Trỏ tới vật liệu có sẵn để dùng lại trong vật liệu này.",
+  "when": [
+   "Một vật liệu gốc, nhiều biến thể có thêm bẩn, thêm lớp phủ."
+  ],
+  "params": [
+   [
+    "Material",
+    "Kéo vật liệu gốc vào."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa gốc mà bản kia không đổi",
+    "Kiểm tra đã nối đúng đầu ra Surface của node Reference."
+   ]
+  ],
+  "related": [
+   "rs-material-blender",
+   "rs-material-layer"
+  ],
+  "lessons": [
+   "DA3"
+  ]
+ },
+ {
+  "id": "rs-store-to-aov",
+  "name": "Store To AOV",
+  "what": "Gửi màu hoặc số từ vật liệu sang một Custom AOV.",
+  "when": [
+   "Xuất mặt nạ riêng: vùng ướt, vùng bẩn, vùng phát sáng."
+  ],
+  "params": [
+   [
+    "AOV Input",
+    "Giá trị cần ghi."
+   ],
+   [
+    "AOV Name",
+    "Tên Custom AOV, phải tạo trước trong AOV Manager."
+   ],
+   [
+    "Vị trí",
+    "Đặt giữa vật liệu và Output Node."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "AOV đen",
+    "Sai tên, hoặc sai loại: màu, số thực, số nguyên phải khớp."
+   ]
+  ],
+  "related": [
+   "rs-custom-aovs",
+   "rs-integrated-aovs"
+  ],
+  "lessons": [
+   "L4.6"
+  ]
+ },
+ {
+  "id": "rs-state",
+  "name": "State",
+  "what": "Cho biết khoảng cách tới máy quay, hướng nhìn, vị trí, hướng mặt tại điểm đang tô.",
+  "when": [
+   "Tự làm lớp chiều sâu, đổi màu theo độ cao."
+  ],
+  "params": [
+   [
+    "Ray Length",
+    "Khoảng cách từ máy quay."
+   ],
+   [
+    "Ray Position",
+    "Vị trí trong cảnh."
+   ],
+   [
+    "Normal",
+    "Hướng mặt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ra trắng xóa",
+    "Giá trị là đơn vị cảnh, không phải 0 đến 1. Nối qua Change Range."
+   ]
+  ],
+  "related": [
+   "rs-math-float-shaders",
+   "rs-fresnel"
+  ],
+  "lessons": [
+   "L4.6"
+  ]
+ },
+ {
+  "id": "rs-vertex-attribute",
+  "name": "Vertex Attribute",
+  "what": "Đọc trọng số hoặc màu lưu trên điểm để dùng trong vật liệu.",
+  "when": [
+   "Dùng Vertex Map làm mặt nạ rỉ sét, vùng ướt."
+  ],
+  "params": [
+   [
+    "Attribute Name",
+    "Kéo tag Vertex Map hoặc Vertex Color vào đây."
+   ],
+   [
+    "Default Color / Default Scalar",
+    "Giá trị khi không tìm thấy dữ liệu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mép mặt nạ gồ ghề",
+    "Lưới quá thưa. Chia thêm mặt."
+   ]
+  ],
+  "related": [
+   "rs-color-user-data",
+   "rs-material-layer"
+  ],
+  "lessons": [
+   "MG1",
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-scalar-user-data",
+  "name": "Scalar User Data",
+  "what": "Đọc một con số gắn trên vật, bản sao hoặc hạt.",
+  "when": [
+   "Hạt già thì mờ dần, bản sao sau nhám hơn bản trước."
+  ],
+  "params": [
+   [
+    "Attribute Name",
+    "Chọn từ nút Presets: Index Ratio, Weight, Age, Life."
+   ],
+   [
+    "Default",
+    "Giá trị khi không tìm thấy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khói không đọc được",
+    "User Data không chạy với volume. Dùng Volume Scalar Attribute."
+   ]
+  ],
+  "related": [
+   "rs-color-user-data",
+   "rs-vertex-attribute",
+   "rs-integer-user-data"
+  ],
+  "lessons": [
+   "L4.4",
+   "MP1"
+  ]
+ },
+ {
+  "id": "rs-physical-sky",
+  "name": "Physical Sky",
+  "what": "Bầu trời tự đổi màu theo độ cao mặt trời.",
+  "when": [
+   "Bình minh, hoàng hôn, trời trong."
+  ],
+  "params": [
+   [
+    "Intensity Multiplier",
+    "Độ sáng."
+   ],
+   [
+    "Horizon / Ground",
+    "Đường chân trời và màu đất."
+   ],
+   [
+    "Sun Direction",
+    "Nối theo đèn Physical Sun."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trời không khớp nắng",
+    "Dùng Sun & Sky để hai thứ đi cùng nhau."
+   ]
+  ],
+  "related": [
+   "rs-sun-sky",
+   "rs-physical-sun"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "rs-visibility",
+  "name": "Visibility",
+  "what": "Chọn vật có hiện trước máy quay, có đổ bóng, có phản chiếu hay không.",
+  "when": [
+   "Ẩn tấm phản sáng khỏi khung nhưng vẫn giữ phản chiếu."
+  ],
+  "params": [
+   [
+    "Override",
+    "Phải bật thì các ô bên dưới mới có hiệu lực."
+   ],
+   [
+    "Primary Ray Visible",
+    "Hiện trước máy quay."
+   ],
+   [
+    "Casts Shadow",
+    "Có đổ bóng."
+   ],
+   [
+    "Casts Caustic Photons",
+    "Mặc định tắt, bật để vật tạo caustics."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bỏ dấu mà vật vẫn hiện",
+    "Chưa bật Override."
+   ]
+  ],
+  "related": [
+   "c4d-redshift-object-tag",
+   "rs-ray-switch",
+   "rs-matte-options"
+  ],
+  "lessons": [
+   "RD1"
+  ]
+ },
+ {
+  "id": "rs-subdivision-and-displacement",
+  "name": "Subdivision and Displacement",
+  "what": "Chia mịn lưới lúc render và cho phép displacement.",
+  "when": [
+   "Giữ lưới nhẹ khi làm, render ra vẫn mịn."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Simple: đều nhau. Adaptive World Space: theo cỡ cạnh thật. Adaptive Screen Space: theo cỡ cạnh trên ảnh."
+   ],
+   [
+    "Minimum Edge Length",
+    "Cạnh dài hơn mức này thì chia tiếp. Nhỏ thì mịn và nặng."
+   ],
+   [
+    "Displacement Max",
+    "Độ nổi lớn nhất, phải đủ lớn. Auto Displacement Max để máy tự tính."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt bị xé hoặc cắt cụt",
+    "Tăng Displacement Max hoặc bật Auto."
+   ],
+   [
+    "Hết VRAM",
+    "Tăng Minimum Edge Length, giảm số lần chia."
+   ]
+  ],
+  "related": [
+   "c4d-redshift-object-tag",
+   "rs-displacement",
+   "c4d-subdivision-surface"
+  ],
+  "lessons": [
+   "L3.4",
+   "L3.8"
+  ]
+ },
+ {
+  "id": "rs-boolean-clipper",
+  "name": "Boolean Clipper",
+  "what": "Cắt lộ bên trong vật khi render mà không đụng tới lưới.",
+  "when": [
+   "Mặt cắt công trình, sản phẩm mổ xẻ."
+  ],
+  "params": [
+   [
+    "Vật cắt",
+    "Gắn Redshift Object Tag và bật Clipper."
+   ],
+   [
+    "Cap",
+    "Bịt mặt cắt cho vật trông đặc."
+   ],
+   [
+    "Diễn hoạt",
+    "Dời vật cắt để mặt cắt chạy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cắt sai bên",
+    "Hướng mặt của vật cắt phải quay ra ngoài hết."
+   ],
+   [
+    "Mặt cắt bị nhấp nháy",
+    "Đừng để vật cắt trùng khít mặt của vật bị cắt."
+   ]
+  ],
+  "related": [
+   "c4d-boolean-generator",
+   "oc-clipping-material"
+  ],
+  "lessons": [
+   "L4.3"
+  ]
+ },
+ {
+  "id": "rs-matte-options",
+  "name": "Matte Options",
+  "what": "Làm vật vô hình trong ảnh nhưng vẫn nhận bóng và phản chiếu.",
+  "when": [
+   "Ghép 3D vào cảnh quay thật."
+  ],
+  "params": [
+   [
+    "Enable",
+    "Bật matte cho vật."
+   ],
+   [
+    "Shadow",
+    "Hiện bóng trên vật."
+   ],
+   [
+    "Affected by Matte Lights",
+    "Chọn đèn có tác dụng."
+   ],
+   [
+    "Alpha",
+    "Cách ghi vào kênh trong suốt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bóng không khớp cảnh quay",
+    "Kiểm tra hướng, độ mềm đèn trước, rồi mới chỉnh matte."
+   ]
+  ],
+  "related": [
+   "rs-visibility",
+   "rs-camera-map",
+   "oc-shadow-catcher-material"
+  ],
+  "lessons": [
+   "VX2"
+  ]
+ },
+ {
+  "id": "rs-overriding-proxies",
+  "name": "Overriding Proxies",
+  "what": "Chọn proxy dùng vật liệu trong file, vật liệu của cảnh hay một vật liệu chung.",
+  "when": [
+   "Rải một loại cây nhưng cần màu lá khác."
+  ],
+  "params": [
+   [
+    "Proxy File",
+    "Dùng vật liệu trong file."
+   ],
+   [
+    "Object",
+    "Một vật liệu cho cả proxy."
+   ],
+   [
+    "Scene",
+    "Lấy vật liệu trong cảnh trùng tên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật liệu không khớp",
+    "Tên trong cảnh phải trùng tên trong file, kể cả tiền tố."
+   ]
+  ],
+  "related": [
+   "rs-redshift-proxy",
+   "rs-instances"
+  ],
+  "lessons": [
+   "L5.7"
+  ]
+ },
+ {
+  "id": "rs-instances",
+  "name": "Instances",
+  "what": "Redshift tự nhận bản sao liên kết của Cinema 4D, hàng triệu bản vẫn nhẹ.",
+  "when": [
+   "Rừng cây, đám đông, đống vật."
+  ],
+  "params": [
+   [
+    "Instance Object / Cloner",
+    "Tự đổi sang instance của Redshift khi được hỗ trợ."
+   ],
+   [
+    "Cloner Instance Mode",
+    "Render Instance hoặc Multi-Instance."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "VRAM vẫn đầy",
+    "Đèn, volume không dùng được instance. Kiểm tra Cloner còn để Instance thường."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "c4d-instance-object",
+   "rs-redshift-proxy"
+  ],
+  "lessons": [
+   "L3.8",
+   "L5.7"
+  ]
+ },
+ {
+  "id": "rs-cinema-4d-particles",
+  "name": "Cinema 4D Particles",
+  "what": "Cho hạt có hình khi render: cầu, thẻ ảnh hoặc vật riêng.",
+  "when": [
+   "Hạt chỉ hiện chấm trong khung nhìn, render không thấy."
+  ],
+  "params": [
+   [
+    "Cách bật",
+    "Gắn Redshift Object Tag lên emitter hoặc nhóm hạt, mở thẻ Particles."
+   ],
+   [
+    "Mode",
+    "Sphere Instances, Optimized Spheres, Custom Objects."
+   ],
+   [
+    "Scale",
+    "Cỡ hạt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy thẻ Particles",
+    "Tag phải nằm trên nguồn hạt."
+   ]
+  ],
+  "related": [
+   "c4d-particle-emitter",
+   "c4d-redshift-object-tag",
+   "rs-scalar-user-data"
+  ],
+  "lessons": [
+   "L4.5",
+   "MP1"
+  ]
+ },
+ {
+  "id": "rs-cinema-4d-curves-splines",
+  "name": "Cinema 4D Curves & Splines",
+  "what": "Render spline, MoSpline, Tracer thành sợi có độ dày mà không cần Sweep.",
+  "when": [
+   "Vệt sáng, dây mảnh, hàng nghìn sợi."
+  ],
+  "params": [
+   [
+    "Cách bật",
+    "Gắn Redshift Object Tag, mở thẻ Curve."
+   ],
+   [
+    "Mode",
+    "Hair Strands, Cylinders, Capsules, Boxes."
+   ],
+   [
+    "Thickness",
+    "Độ dày, có đường cong từ đầu tới cuối."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhìn gần thấy dẹt",
+    "Hair Strands chỉ hợp sợi mảnh. Đổi sang Cylinders."
+   ]
+  ],
+  "related": [
+   "c4d-tracer",
+   "c4d-mospline",
+   "c4d-sweep-object"
+  ],
+  "lessons": [
+   "L5.4"
+  ]
+ },
+ {
+  "id": "rs-cinema-4d-hair",
+  "name": "Cinema 4D Hair",
+  "what": "Redshift lấy sợi từ Hair của Cinema 4D và tô bằng vật liệu tóc của nó.",
+  "when": [
+   "Tóc, lông, cỏ sợi."
+  ],
+  "params": [
+   [
+    "Hair Material",
+    "Quyết định dáng sợi: dày, xoăn, chụm."
+   ],
+   [
+    "RS Hair",
+    "Quyết định cách bắt sáng."
+   ],
+   [
+    "Generate",
+    "Chế độ None để render dạng sợi, nhẹ nhất."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render thiếu tóc",
+    "Hiệu ứng Hair Renderer phải còn trong Render Settings."
+   ]
+  ],
+  "related": [
+   "c4d-hair",
+   "rs-principled-hair",
+   "rs-hair-random-color"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "rs-cinema-4d-mograph",
+  "name": "Cinema 4D MoGraph",
+  "what": "Đưa màu, thứ tự, trọng số của bản sao vào vật liệu.",
+  "when": [
+   "Mỗi bản sao một màu, đổi màu theo Effector."
+  ],
+  "params": [
+   [
+    "Effector",
+    "Bật Color Mode trong thẻ Parameter."
+   ],
+   [
+    "Color User Data",
+    "Đọc màu bản sao trong vật liệu."
+   ],
+   [
+    "Scalar User Data",
+    "Đọc thứ tự, trọng số."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn có màu, render thì không",
+    "Vật liệu chưa có node Color User Data."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "rs-color-user-data",
+   "rs-random-color-switch"
+  ],
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "rs-render-view",
+  "name": "Render View",
+  "what": "Cửa sổ render thử, cập nhật liên tục khi bạn sửa cảnh.",
+  "when": [
+   "Dùng suốt lúc làm vật liệu và ánh sáng."
+  ],
+  "params": [
+   [
+    "Start / Stop IPR",
+    "Bật tắt cập nhật liên tục."
+   ],
+   [
+    "Region",
+    "Chỉ render một vùng."
+   ],
+   [
+    "AOV Preview",
+    "Xem từng AOV."
+   ],
+   [
+    "Snapshot",
+    "Lưu ảnh để so trước sau."
+   ],
+   [
+    "Clay",
+    "Xem ánh sáng trên vật liệu xám."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh khác bản render cuối",
+    "So lại bằng chế độ render theo ô, và kiểm tra khung hình, độ phân giải."
+   ]
+  ],
+  "related": [
+   "rs-advanced-render-settings",
+   "rs-postfx",
+   "rs-redshift-live"
+  ],
+  "lessons": [
+   "L3.1"
+  ]
+ },
+ {
+  "id": "rs-postfx",
+  "name": "PostFX",
+  "what": "Thêm bloom, lóe sáng, LUT, tương phản ngay khi render.",
+  "when": [
+   "Xem trước không khí của ảnh, chốt nhanh ảnh cho mạng xã hội."
+  ],
+  "params": [
+   [
+    "LUT",
+    "Nạp file .cube hoặc .3dl để đổi tông."
+   ],
+   [
+    "Bloom / Flare / Streaks",
+    "Quầng, lóe, vệt sáng."
+   ],
+   [
+    "Color Controls",
+    "Tương phản, đường cong, độ rực."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ghép hậu kỳ thấy cộng AOV không khớp",
+    "PostFX đã nướng vào ảnh. Tắt khi xuất để comp."
+   ]
+  ],
+  "related": [
+   "rs-redshift-camera",
+   "rs-photographic-exposure"
+  ],
+  "lessons": [
+   "HK1"
+  ]
+ },
+ {
+  "id": "oc-clipping-material",
+  "name": "Clipping Material",
+  "what": "Vật mang vật liệu này cắt mất phần hình nó đi qua khi render.",
+  "when": [
+   "Mặt cắt sản phẩm, công trình."
+  ],
+  "params": [
+   [
+    "Priority",
+    "Mặc định 100. Cắt những vật có mức ưu tiên thấp hơn."
+   ],
+   [
+    "Số vật cắt",
+    "Dùng nhiều vật cắt cùng lúc được."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật không bị cắt",
+    "Mức ưu tiên của nó đang bằng hoặc cao hơn vật cắt."
+   ]
+  ],
+  "related": [
+   "rs-boolean-clipper",
+   "oc-nested-dielectrics"
+  ],
+  "lessons": [
+   "L4.3"
+  ]
+ },
+ {
+  "id": "oc-null-material",
+  "name": "Null Material",
+  "what": "Bề mặt vô hình nhưng bên trong chứa sương, khói, chất tán sáng.",
+  "when": [
+   "Khối sương có hình bất kỳ."
+  ],
+  "params": [
+   [
+    "Medium",
+    "Nối Scattering, Absorption hoặc Volume Medium."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật biến mất hoàn toàn",
+    "Chưa nối Medium."
+   ]
+  ],
+  "related": [
+   "oc-scattering-medium",
+   "oc-absorption-medium",
+   "oc-standard-volume-medium"
+  ],
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "oc-nested-dielectrics",
+  "name": "Nested Dielectrics",
+  "what": "Cách để Octane hiểu đúng ranh giới giữa các chất trong suốt chồng nhau.",
+  "when": [
+   "Ly thủy tinh có nước và đá."
+  ],
+  "params": [
+   [
+    "Material Priority",
+    "Từ -100 đến 100. Chất ưu tiên cao thắng ở chỗ chồng nhau."
+   ],
+   [
+    "Hình",
+    "Các khối phải kín và lồng vào nhau một chút, không để khe hở."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Có viền đen giữa nước và ly",
+    "Phình khối nước cho lấn vào thành ly, đặt ly ưu tiên cao hơn."
+   ]
+  ],
+  "related": [
+   "oc-specular-material",
+   "oc-clipping-material"
+  ],
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "oc-attribute",
+  "name": "Attribute",
+  "what": "Đọc trọng số, màu lưu trên điểm từ Cinema 4D, Houdini, X-Particles.",
+  "when": [
+   "Dùng Vertex Map làm mặt nạ vật liệu."
+  ],
+  "params": [
+   [
+    "Name",
+    "Tên Vertex Map hoặc kênh dữ liệu."
+   ],
+   [
+    "Type",
+    "Float: số. Color: màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chép vật liệu sang cảnh khác bị hỏng",
+    "Dùng node này thay cho node Vertex Map, vì nó tìm theo tên."
+   ]
+  ],
+  "related": [
+   "oc-vertex-map",
+   "c4d-vertex-map-tag"
+  ],
+  "lessons": [
+   "MG1",
+   "RD3"
+  ]
+ },
+ {
+  "id": "oc-gaussian-spectrum",
+  "name": "Gaussian Spectrum",
+  "what": "Đặt màu bằng bước sóng ánh sáng thật thay vì RGB.",
+  "when": [
+   "Đèn màu rất sáng mà RGB cho ra nhiễu hoặc màu sai."
+  ],
+  "params": [
+   [
+    "Wavelength",
+    "Bước sóng, tức sắc màu."
+   ],
+   [
+    "Width",
+    "Độ rộng dải, hẹp thì màu gắt."
+   ],
+   [
+    "Power",
+    "Độ mạnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khó đoán màu",
+    "Chỉnh Wavelength và nhìn Live Viewer. Với vật liệu thường, RGB là đủ."
+   ]
+  ],
+  "related": [
+   "oc-rgb-spectrum",
+   "oc-blackbody-emission"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-instance-range",
+  "name": "Instance Range",
+  "what": "Đổi số thứ tự của bản sao thành giá trị từ 0 đến 1.",
+  "when": [
+   "Tô chuyển màu dọc đám bản sao."
+  ],
+  "params": [
+   [
+    "Maximum ID",
+    "Số lớn nhất, đặt bằng số bản sao trừ 1."
+   ],
+   [
+    "Nối tiếp",
+    "Qua Gradient để thành màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả đám một màu",
+    "Cloner phải ở chế độ Render Instance hoặc Multi-Instance."
+   ]
+  ],
+  "related": [
+   "oc-instance-color",
+   "oc-random-color",
+   "oc-octane-gradient-map"
+  ],
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "oc-instance-color",
+  "name": "Instance Color",
+  "what": "Lấy màu từng điểm ảnh của một ảnh gán cho từng bản sao.",
+  "when": [
+   "Bảng đèn LED, tranh ghép từ hàng nghìn vật."
+  ],
+  "params": [
+   [
+    "Image",
+    "Ảnh nguồn, số điểm ảnh nên bằng số bản sao."
+   ],
+   [
+    "Thứ tự",
+    "Bắt đầu từ góc dưới bên trái, đi hết hàng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hình bị xô lệch",
+    "Số cột của Cloner phải bằng bề ngang của ảnh."
+   ]
+  ],
+  "related": [
+   "oc-instance-range",
+   "oc-random-color"
+  ],
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "oc-noise-4d",
+  "name": "Noise 4D",
+  "what": "Bản Octane của các kiểu noise trong Cinema 4D.",
+  "when": [
+   "Cần đúng kiểu noise quen thuộc như Displaced Turbulence."
+  ],
+  "params": [
+   [
+    "Noise Type",
+    "Chọn kiểu."
+   ],
+   [
+    "Global Scale / Time",
+    "Cỡ và thời gian để noise chuyển động."
+   ],
+   [
+    "Octaves",
+    "Số lớp chi tiết."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render chậm",
+    "Octane Noise nhanh hơn. Chỉ dùng node này khi cần kiểu riêng."
+   ]
+  ],
+  "related": [
+   "oc-octane-noise",
+   "oc-turbulence"
+  ],
+  "lessons": [
+   "RD3"
+  ]
+ },
+ {
+  "id": "oc-image-adjustment",
+  "name": "Image Adjustment",
+  "what": "Chỉnh sáng, tương phản, màu, độ nét của texture mà không cần Photoshop.",
+  "when": [
+   "Ảnh texture hơi nhạt, lệch màu."
+  ],
+  "params": [
+   [
+    "Input Image",
+    "Ảnh cần chỉnh."
+   ],
+   [
+    "Bypass",
+    "Tạm tắt để so."
+   ],
+   [
+    "Strength",
+    "Độ mạnh chung."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉnh ảnh Roughness mà vật liệu đổi lạ",
+    "Ảnh dữ liệu chỉ nên chỉnh sáng tối, không chỉnh màu."
+   ]
+  ],
+  "related": [
+   "oc-color-correction",
+   "oc-jittered-color-correction"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-mix",
+  "name": "Mix",
+  "what": "Trộn hai texture theo một con số hoặc một mặt nạ.",
+  "when": [
+   "Trộn sạch với bẩn, hai màu theo ảnh đen trắng."
+  ],
+  "params": [
+   [
+    "Texture 1 / Texture 2",
+    "Hai lớp cần trộn."
+   ],
+   [
+    "Amount",
+    "0 là lớp 1, 1 là lớp 2. Nối ảnh vào để làm mặt nạ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn nhiều lớp",
+    "Dùng Composite Texture."
+   ]
+  ],
+  "related": [
+   "oc-composite-texture",
+   "oc-cosine-mix",
+   "oc-multiply"
+  ],
+  "lessons": [
+   "RD3"
+  ]
+ },
+ {
+  "id": "oc-spotlight-distribution",
+  "name": "Spotlight Distribution",
+  "what": "Biến đèn tấm hoặc vật phát sáng thành đèn rọi có góc chiếu.",
+  "when": [
+   "Đèn sân khấu, đèn âm trần từ Area Light."
+  ],
+  "params": [
+   [
+    "Vị trí nối",
+    "Ô Distribution của Blackbody hoặc Texture Emission."
+   ],
+   [
+    "Cone Angle",
+    "Góc chùm sáng."
+   ],
+   [
+    "Hardness",
+    "Mép gắt hay mềm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ánh sáng chiếu sai hướng",
+    "Chỉnh hướng trong node, không chỉ xoay đèn."
+   ]
+  ],
+  "related": [
+   "oc-blackbody-emission",
+   "oc-spot-lights-in-octane"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-ray-switch",
+  "name": "Ray Switch",
+  "what": "Cho kết quả khác nhau tùy tia nhìn thẳng, phản chiếu, khúc xạ hoặc bóng.",
+  "when": [
+   "Vật chỉ hiện trong gương, kính không đổ bóng đen."
+  ],
+  "params": [
+   [
+    "Camera / Shadow / Reflection / Refraction",
+    "Giá trị cho từng loại tia."
+   ],
+   [
+    "Vị trí nối",
+    "Hay dùng nhất ở ô Opacity."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kính vẫn đổ bóng đen",
+    "Đặt Shadow Ray về trong suốt, hoặc bật Fake Shadows trong vật liệu Specular."
+   ]
+  ],
+  "related": [
+   "rs-ray-switch",
+   "oc-specular-material",
+   "oc-octane-object-tag"
+  ],
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "oc-color-space-conversion",
+  "name": "Color Space Conversion",
+  "what": "Đổi hệ màu của texture ngay trong node.",
+  "when": [
+   "Ảnh vào sai hệ màu, cần đổi giữa RGB, HSV, ACEScg."
+  ],
+  "params": [
+   [
+    "Conversion",
+    "Chọn từ hệ nào sang hệ nào."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh bị nhạt hoặc gắt gấp đôi",
+    "Đã đổi hai lần: một lần trong Image Texture, một lần ở đây."
+   ]
+  ],
+  "related": [
+   "oc-image-texture",
+   "oc-color-correction"
+  ],
+  "lessons": [
+   "L2.4"
+  ]
+ },
+ {
+  "id": "oc-osl-vertex-displacement",
+  "name": "OSL & Vertex Displacement",
+  "what": "Dời điểm lưới theo texture bất kỳ, kể cả noise và OSL.",
+  "when": [
+   "Texture Displacement không nhận noise, hoặc cần dời theo nhiều hướng."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Ảnh hoặc shader bất kỳ. Ảnh đặt Gamma là 1."
+   ],
+   [
+    "Height",
+    "Độ nổi."
+   ],
+   [
+    "Subdivision Level",
+    "Mức chia lưới."
+   ],
+   [
+    "Mid Level",
+    "Mức xám được coi là phẳng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt bị nứt",
+    "Cạnh UV hoặc điểm chưa hàn. Hàn lưới bằng Optimize."
+   ]
+  ],
+  "related": [
+   "oc-texture-displacement",
+   "oc-defining-displacement-types"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-mograph-color-shader",
+  "name": "Mograph Color Shader",
+  "what": "Đưa màu do Effector gán cho bản sao vào vật liệu Octane.",
+  "when": [
+   "Shader Effector chiếu ảnh lên đám bản sao."
+  ],
+  "params": [
+   [
+    "Channel",
+    "Chọn kênh màu cần đọc."
+   ],
+   [
+    "Nối vào",
+    "Ô màu của vật liệu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Màu không hiện",
+    "Bật Color Mode trong thẻ Parameter của Effector."
+   ]
+  ],
+  "related": [
+   "c4d-cloner-object",
+   "oc-instance-color",
+   "oc-random-color"
+  ],
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "oc-w-coordinate",
+  "name": "W Coordinate",
+  "what": "Cho biết đang ở gốc hay ngọn sợi tóc, để tô chuyển màu.",
+  "when": [
+   "Tóc gốc sậm ngọn sáng."
+  ],
+  "params": [
+   [
+    "Nối vào",
+    "Ô Texture của Gradient, rồi vào màu của Hair Material."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả sợi một màu",
+    "Thiếu node này trước Gradient."
+   ]
+  ],
+  "related": [
+   "oc-hair-material",
+   "oc-using-hair",
+   "oc-octane-gradient-map"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "oc-using-mediums-with-materials",
+  "name": "Using Mediums with Materials",
+  "what": "Cách đưa tán xạ, hấp thụ vào vật liệu Diffuse, Specular và Universal.",
+  "when": [
+   "Sáp, sữa, ngọc, da, nước có màu."
+  ],
+  "params": [
+   [
+    "Medium",
+    "Ô nối Absorption, Scattering hoặc Random Walk."
+   ],
+   [
+    "Transmission",
+    "Phải lớn hơn 0 thì ánh sáng mới vào được bên trong."
+   ],
+   [
+    "Specular",
+    "Loại dễ chỉnh nhất cho chất trong."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật vẫn đặc",
+    "Tăng Transmission, giảm Density của medium."
+   ]
+  ],
+  "related": [
+   "oc-absorption-medium",
+   "oc-scattering-medium",
+   "oc-random-walk-medium"
+  ],
+  "lessons": [
+   "L3.5"
+  ]
+ },
+ {
+  "id": "oc-generate",
+  "name": "Generate",
+  "what": "Tạo khối mây, khói từ noise mà không cần file VDB.",
+  "when": [
+   "Cần đám mây riêng cho cảnh bay."
+  ],
+  "params": [
+   [
+    "Type",
+    "Chọn Generator trong Octane VDB Loader."
+   ],
+   [
+    "Preset",
+    "Có sẵn vài kiểu mây."
+   ],
+   [
+    "Voxel Size",
+    "Nhỏ thì chi tiết và nặng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mây mờ như sương",
+    "Tăng Density và tăng tương phản của noise."
+   ]
+  ],
+  "related": [
+   "oc-vdb-loader",
+   "oc-creating-loading-volumetrics"
+  ],
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "oc-directional-light",
+  "name": "Directional Light",
+  "what": "Ánh sáng song song từ rất xa, chỉ góc xoay có tác dụng.",
+  "when": [
+   "Nắng đơn giản, không cần bầu trời."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Màu hoặc cường độ."
+   ],
+   [
+    "Power",
+    "Độ sáng."
+   ],
+   [
+    "Spread Angle",
+    "Bóng mềm hay gắt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dời đèn không thay đổi gì",
+    "Đúng bản chất. Hãy xoay."
+   ]
+  ],
+  "related": [
+   "oc-octane-daylight-environment",
+   "oc-octane-area-targeted-area-light"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-toon-light",
+  "name": "Toon Light",
+  "what": "Đèn riêng để Toon Material hoạt động, có loại điểm và loại song song.",
+  "when": [
+   "Dùng Toon Material mà vật đen thui."
+  ],
+  "params": [
+   [
+    "Toon Point Light",
+    "Sáng từ một điểm."
+   ],
+   [
+    "Toon Directional Light",
+    "Sáng song song."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đèn thường không ảnh hưởng vật toon",
+    "Thêm Toon Light, hoặc xem lại phần chọn đèn trong thẻ Toon của vật liệu."
+   ]
+  ],
+  "related": [
+   "oc-toon-material",
+   "oc-toon-ramp"
+  ],
+  "lessons": [
+   "L5.14"
+  ]
+ },
+ {
+  "id": "oc-octane-planetary-environment",
+  "name": "Octane Planetary Environment",
+  "what": "Bầu khí quyển và hành tinh nhìn từ ngoài không gian.",
+  "when": [
+   "Cảnh vệ tinh, phi thuyền quanh Trái Đất."
+  ],
+  "params": [
+   [
+    "Altitude",
+    "Độ cao máy quay."
+   ],
+   [
+    "Star Field",
+    "Trời sao phía sau."
+   ],
+   [
+    "Planetary Surface",
+    "Texture bề mặt hành tinh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật trong cảnh tối đen",
+    "Môi trường này không chiếu sáng vật. Thêm đèn hoặc môi trường thứ hai."
+   ]
+  ],
+  "related": [
+   "oc-octane-daylight-environment",
+   "oc-hdr-texture-environment"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "oc-blackbody-emission",
+  "name": "Blackbody Emission",
+  "what": "Làm vật hoặc đèn phát sáng, màu theo nhiệt độ.",
+  "when": [
+   "Bóng đèn, lửa, kim loại nung."
+  ],
+  "params": [
+   [
+    "Temperature",
+    "Độ Kelvin. 2400 là vàng đèn dây tóc, 6500 là trắng."
+   ],
+   [
+    "Power",
+    "Độ mạnh."
+   ],
+   [
+    "Surface Brightness",
+    "Bật thì độ sáng không đổi theo kích thước vật."
+   ],
+   [
+    "Distribution",
+    "Giới hạn hướng chiếu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật to thì sáng yếu",
+    "Bật Surface Brightness."
+   ]
+  ],
+  "related": [
+   "oc-texture-emission",
+   "oc-spotlight-distribution"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-texture-emission",
+  "name": "Texture Emission",
+  "what": "Làm vật phát sáng theo ảnh hoặc màu.",
+  "when": [
+   "Màn hình, biển hiệu, máy chiếu."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Ảnh hoặc màu."
+   ],
+   [
+    "Power",
+    "Độ mạnh."
+   ],
+   [
+    "Surface Brightness",
+    "Giữ độ sáng đều khi vật to nhỏ khác nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh trên màn hình bị cháy trắng",
+    "Giảm Power."
+   ]
+  ],
+  "related": [
+   "oc-blackbody-emission",
+   "oc-image-texture"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "oc-light-linking",
+  "name": "Light Linking",
+  "what": "Chọn đèn nào không chiếu lên vật nào.",
+  "when": [
+   "Đèn viền chỉ dành cho sản phẩm, không ảnh hưởng nền."
+  ],
+  "params": [
+   [
+    "Light Pass ID",
+    "Đặt số cho từng đèn."
+   ],
+   [
+    "Octane Object Tag",
+    "Thẻ Object Layer của vật, bỏ dấu các đèn cần loại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bỏ đèn mà vật vẫn sáng",
+    "Còn ánh sáng dội từ vật khác, hoặc đèn chưa đặt ID riêng."
+   ]
+  ],
+  "related": [
+   "oc-octane-object-tag",
+   "oc-octane-light-tag-introduction"
+  ],
+  "lessons": [
+   "RD1"
+  ]
+ },
+ {
+  "id": "oc-universal-camera",
+  "name": "Universal Camera",
+  "what": "Camera đầy đủ: thường, vuông góc, mắt cá, 360, có mô phỏng ống kính.",
+  "when": [
+   "Cần hình đốm sáng riêng, méo ống kính, viền tối."
+  ],
+  "params": [
+   [
+    "Camera Mode",
+    "Thin Lens, Orthographic, Fisheye, Equirectangular, Cubemap."
+   ],
+   [
+    "F-Stop",
+    "Nhỏ thì mờ hậu cảnh nhiều."
+   ],
+   [
+    "Aperture Shape",
+    "Hình đốm sáng."
+   ],
+   [
+    "Distortion / Aberration",
+    "Méo và lệch màu ở mép."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có xóa phông",
+    "Giảm F-Stop và đặt Focal Depth đúng vào vật."
+   ]
+  ],
+  "related": [
+   "oc-thinlens",
+   "oc-realistic-lens-camera"
+  ],
+  "lessons": [
+   "CD2"
+  ]
+ },
+ {
+  "id": "oc-panoramic",
+  "name": "Panoramic",
+  "what": "Chụp 360 độ dạng cầu, trụ hoặc hộp.",
+  "when": [
+   "Ảnh VR, tự làm HDRI."
+  ],
+  "params": [
+   [
+    "Camera Mode",
+    "Spherical, Cylindrical, Cube Map."
+   ],
+   [
+    "FOV X / Y",
+    "Góc ngang và dọc, 360 và 180 là trọn vẹn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh bị méo khi xem 360",
+    "Đặt cỡ ảnh tỉ lệ 2:1."
+   ]
+  ],
+  "related": [
+   "oc-universal-camera",
+   "rs-spherical-camera"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "oc-baking-camera",
+  "name": "Baking Camera",
+  "what": "Render ánh sáng và vật liệu thành ảnh trải theo UV.",
+  "when": [
+   "Xuất sang game, web 3D."
+  ],
+  "params": [
+   [
+    "Baking Group ID",
+    "Vật nào được nướng, đặt trong Octane Object Tag."
+   ],
+   [
+    "UV Set",
+    "Bộ UV dùng."
+   ],
+   [
+    "Padding",
+    "Viền thêm quanh mảnh UV."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh có mảng đè nhau",
+    "UV không được chồng."
+   ]
+  ],
+  "related": [
+   "oc-octane-object-tag",
+   "c4d-uv-packing",
+   "oc-baking-texture"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "oc-realistic-lens-camera",
+  "name": "Realistic Lens Camera",
+  "what": "Mô phỏng ống kính thật: bokeh, viền tối, mép mềm, lệch màu.",
+  "when": [
+   "Ảnh cần chất phim, chất ống kính cổ."
+  ],
+  "params": [
+   [
+    "Lens",
+    "Chọn kiểu ống kính."
+   ],
+   [
+    "Aperture",
+    "Độ mở."
+   ],
+   [
+    "Depth of Field",
+    "Khoảng cách nét và độ mờ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tia sáng analytic biến mất",
+    "Loại camera này không render được Light Beams và Fog."
+   ]
+  ],
+  "related": [
+   "oc-universal-camera",
+   "oc-thinlens"
+  ],
+  "lessons": [
+   "CD2"
+  ]
+ },
+ {
+  "id": "oc-ai-up-sampler",
+  "name": "AI Up-sampler",
+  "what": "Render ở cỡ nhỏ rồi phóng lên 2 hoặc 4 lần bằng AI.",
+  "when": [
+   "Cần nhanh, ảnh xem thử hoặc phim gấp."
+  ],
+  "params": [
+   [
+    "Mode",
+    "2x2: giữ chi tiết tốt. 4x4: nhanh hơn, mất nét hơn."
+   ],
+   [
+    "Denoise",
+    "Nên dùng cùng khử nhiễu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hoa văn nhỏ bị bệt",
+    "Về 2x2 hoặc tắt."
+   ]
+  ],
+  "related": [
+   "oc-denoiser",
+   "oc-path-tracing"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "oc-octane-object-tag",
+  "name": "Octane Object Tag",
+  "what": "Tag chỉnh riêng từng vật: hiện ẩn, lớp, motion blur, chia mịn, hạt.",
+  "when": [
+   "Ẩn vật khỏi máy quay, chia mịn lúc render, loại trừ đèn."
+  ],
+  "params": [
+   [
+    "Visibility",
+    "Hiện trước máy quay, có đổ bóng hay không."
+   ],
+   [
+    "Object Layer",
+    "Layer ID, màu, đèn được chiếu."
+   ],
+   [
+    "Motion Blur",
+    "Nhòe theo chuyển động vật hoặc theo điểm."
+   ],
+   [
+    "Subdivision Group",
+    "Chia mịn lúc render, thay cho Subdivision Surface."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đặt tag cho cả nhóm",
+    "Đặt lên vật cha, mọi vật con cùng theo."
+   ]
+  ],
+  "related": [
+   "c4d-redshift-object-tag",
+   "oc-light-linking",
+   "oc-render-layer"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "oc-octane-scatter",
+  "name": "Octane Scatter",
+  "what": "Rải bản sao lên bề mặt, hàng triệu bản vẫn nhẹ.",
+  "when": [
+   "Cỏ, đá, rừng cây khi dùng Octane."
+  ],
+  "params": [
+   [
+    "Distribution",
+    "Vertex: theo điểm. Surface: theo bề mặt. Use CSV File: theo file."
+   ],
+   [
+    "Vertex Map / Shader",
+    "Trọng số hoặc ảnh xám để chỗ dày chỗ thưa."
+   ],
+   [
+    "Effectors",
+    "Dùng Effector của MoGraph."
+   ],
+   [
+    "Display",
+    "Giảm số bản hiện trong khung nhìn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bản sao có chuyển động mà đứng im",
+    "Octane Scatter không hỗ trợ bản sao có diễn hoạt."
+   ]
+  ],
+  "related": [
+   "c4d-scatter-object",
+   "c4d-cloner-object",
+   "oc-random-color"
+  ],
+  "lessons": [
+   "L5.7"
+  ]
+ },
+ {
+  "id": "oc-using-hair",
+  "name": "Using Hair",
+  "what": "Kết hợp Hair của Cinema 4D với vật liệu tóc của Octane.",
+  "when": [
+   "Tóc, lông, cỏ sợi."
+  ],
+  "params": [
+   [
+    "Hair Object",
+    "Sợi dẫn, mật độ, mô phỏng."
+   ],
+   [
+    "Hair Material của Cinema 4D",
+    "Dáng sợi: dày, xoăn, chụm."
+   ],
+   [
+    "Octane Hair Material",
+    "Màu và độ bóng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tóc ra màu lạ",
+    "Gán thêm Octane Hair Material lên cùng vật Hair."
+   ]
+  ],
+  "related": [
+   "c4d-hair",
+   "oc-hair-material",
+   "oc-w-coordinate"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "oc-using-pyro-with-octane",
+  "name": "Using Pyro with Octane",
+  "what": "Octane đọc thẳng Pyro Output, không cần chuyển đổi.",
+  "when": [
+   "Khói lửa mô phỏng trong Cinema 4D."
+  ],
+  "params": [
+   [
+    "Pyro Output",
+    "Gắn Standard Volume Medium vào đây."
+   ],
+   [
+    "Cache VDB",
+    "Bắt buộc khi gửi Render Network hoặc Octane Standalone."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ có khói, không thấy lửa",
+    "Nối kênh Temperature vào phần phát sáng."
+   ]
+  ],
+  "related": [
+   "c4d-pyro-output",
+   "oc-standard-volume-medium"
+  ],
+  "lessons": [
+   "L3.6",
+   "L4.5"
+  ]
+ },
+ {
+  "id": "oc-live-viewer",
+  "name": "Live Viewer",
+  "what": "Cửa sổ render trực tiếp, mọi thay đổi hiện ngay.",
+  "when": [
+   "Dùng suốt lúc làm vật liệu, đèn, khung hình."
+  ],
+  "params": [
+   [
+    "Send Scene",
+    "Bắt đầu gửi cảnh."
+   ],
+   [
+    "Lock Resolution",
+    "Render đúng cỡ ảnh cuối."
+   ],
+   [
+    "Region",
+    "Chỉ render một vùng."
+   ],
+   [
+    "Pick DOF / Select Material",
+    "Bấm vào ảnh để lấy nét hoặc chọn vật liệu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật dời mà ảnh không đổi",
+    "Bấm gửi lại cảnh. Live Viewer không dùng để xem chuyển động."
+   ]
+  ],
+  "related": [
+   "oc-path-tracing",
+   "rs-render-view"
+  ],
+  "lessons": [
+   "L3.1"
+  ]
+ },
+ {
+  "id": "oc-ai-light",
+  "name": "AI Light",
+  "what": "Octane tự học đèn nào quan trọng ở từng vùng để ít nhiễu hơn.",
+  "when": [
+   "Cảnh có rất nhiều đèn nhỏ."
+  ],
+  "params": [
+   [
+    "AI Light",
+    "Bật trong kernel."
+   ],
+   [
+    "Adaptive Sampling",
+    "Nên bật cùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lúc đầu nhiễu nhiều hơn",
+    "Nó cần một số mẫu để học, càng về sau càng tốt."
+   ]
+  ],
+  "related": [
+   "oc-path-tracing",
+   "oc-direct-lighting"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "oc-render-layer",
+  "name": "Render Layer",
+  "what": "Chỉ render các vật có Layer ID đã chọn, kèm bóng và phản chiếu của chúng.",
+  "when": [
+   "Tách nhân vật khỏi nền mà không xóa cảnh."
+  ],
+  "params": [
+   [
+    "Layer ID",
+    "Đặt trong Octane Object Tag, thẻ Object Layer."
+   ],
+   [
+    "Mode",
+    "Giữ hay bỏ phần ảnh hưởng của lớp khác."
+   ],
+   [
+    "Enable",
+    "Bật thì ảnh chính chỉ còn lớp đang chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh thiếu vật",
+    "Render Layer đang bật. Tắt khi xuất ảnh đầy đủ."
+   ]
+  ],
+  "related": [
+   "oc-octane-object-tag",
+   "oc-render-aovs"
+  ],
+  "lessons": [
+   "L4.6"
+  ]
  }
 ]

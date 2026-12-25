@@ -1,0 +1,468 @@
+@oc-direct-lighting | Kernel nhanh, không dội thật | direct lighting nháp
+@oc-path-tracing | Kernel chính | path tracing
+@oc-pmc | Kernel cho cảnh khó | pmc caustics
+@oc-photon-tracing | Kernel cho caustics | photon tracing kính nước
+Kernel của Octane cho caustics và đèn nhỏ.
+? Ly nước, trang sức, ánh sáng xuyên kính.
+- Max Samples = Số mẫu mỗi điểm ảnh.
+- Diffuse / Specular Depth = Số lần tia dội trên mặt nhám và mặt bóng, kính.
+- Photon Depth = Số lần hạt sáng dội, tăng khi có nhiều lớp kính.
+! Vệt caustics mờ nhạt = Nguồn sáng quá to. Dùng đèn nhỏ hoặc mặt trời.
+~ oc-path-tracing oc-pmc oc-specular-material | L3.5
+@oc-motion-blur | Nhòe chuyển động | motion blur octane
+@oc-camera-imager | Tone, phơi sáng, LUT | camera imager
+@oc-denoiser | Khử nhiễu | denoiser ai
+@oc-post-processing | Bloom, lóe sáng | bloom glare
+@oc-thinlens | Camera thường, xóa phông | thinlens dof
+@oc-octane-light-tag-introduction | Tag đèn Octane | light tag
+@oc-octane-area-targeted-area-light | Đèn tấm | area light
+@oc-ies-light | Đèn theo mẫu IES | ies đèn trần
+@oc-spot-lights-in-octane | Đèn rọi | spotlight tia
+@oc-octane-daylight-environment | Trời ban ngày | daylight mặt trời
+@oc-hdr-texture-environment | Môi trường HDRI | hdri nền
+@oc-analytic-fog | Sương giả nhanh | analytic fog
+@oc-glossy-material | Vật liệu bóng | glossy nhựa sơn
+@oc-specular-material | Kính, nước | specular kính trong
+@oc-metallic-material | Kim loại | metallic
+@oc-universal-material | Vật liệu tổng hợp | universal pbr
+@oc-toon-material | Vật liệu hoạt hình | toon octane
+@oc-standard-surface-material | Vật liệu chuẩn Autodesk | standard surface
+@oc-hair-material | Vật liệu tóc | hair octane
+@oc-composite-material | Trộn vật liệu | composite blend
+@oc-layered-material | Xếp lớp vật liệu | layered sơn bóng
+@oc-portal-material | Cửa đón sáng | portal nội thất
+@oc-shadow-catcher-material | Hứng bóng | shadow catcher
+@oc-image-texture | Nạp ảnh | image texture
+@oc-baking-texture | Nướng texture | baking texture
+@oc-image-tiles-udims | UDIM | udim nhiều ô
+@oc-curvature | Tìm cạnh | curvature cạnh mòn
+@oc-dirt | Bẩn khe kẽ | dirt ao
+@oc-falloff | Theo góc nhìn | falloff fresnel
+@oc-octane-noise | Noise của Octane | noise octane
+@oc-random-color | Màu ngẫu nhiên | random color
+@oc-color-correction | Chỉnh màu | color correction
+@oc-octane-gradient-map | Dải màu | gradient map
+@oc-triplanar | Dán không cần UV | triplanar octane
+@oc-chaos-texture | Lặp mà không lộ | chaos texture
+@oc-composite-texture | Xếp lớp texture | composite texture
+@oc-decal-texture | Đề can | decal nhãn
+@oc-texture-displacement | Displacement từ ảnh | texture displacement
+@oc-absorption-medium | Nhuộm màu khi ánh sáng đi qua | absorption kính màu
+@oc-scattering-medium | Ánh sáng tán bên trong | scattering sữa sáp
+@oc-random-walk-medium | Tán xạ da, sáp | sss random walk
+@oc-standard-volume-medium | Vật liệu khói lửa | volume medium
+@oc-vdb-loader | Nạp file VDB | vdb octane
+@oc-output-aovs | Ghép ngay trong Octane | output aov
+@oc-render-aovs | Các lớp AOV | render aov
+@oc-render-aov-manager | Bật và xuất AOV | aov manager
+@oc-creating-loading-volumetrics | Tạo sương, nạp khói | fog volume vdb
+Tạo Fog Volume hoặc nạp file VDB trong Octane.
+? Sương trong một vùng, khói từ phần mềm khác.
+- Objects menu = Trong Live Viewer: Octane Fog Volume hoặc Octane VDB Volume.
+- Type = Đổi giữa sương đều, nạp VDB và tạo mây bằng Generator.
+- Medium = Thẻ chỉnh màu, độ hút và độ tán sáng.
+! Khối sương đen kịt = Tăng Scattering, giảm Absorption, hoặc giảm Density.
+~ oc-vdb-loader oc-generate oc-volume-mediums | L3.6
+@oc-cryptomatte | Mặt nạ tự động | cryptomatte octane
+Mặt nạ tự động cho từng vật hoặc từng vật liệu.
+? Đổi màu một vật ở hậu kỳ.
+- Type = Tách theo tên vật, theo vật liệu, theo Instance hoặc theo Layer.
+- EXR = Phải lưu EXR nhiều lớp thì phần mềm hậu kỳ mới đọc được.
+- Tên vật = Đặt tên rõ ràng, mặt nạ gọi theo tên.
+! Mặt nạ đổi giữa các frame = Kiểu dựa trên ID nội bộ không ổn định. Dùng kiểu theo tên, hoặc gắn Octane Object Tag.
+~ oc-render-aovs oc-render-aov-manager | L4.6
+
+@oc-clipping-material | Vật liệu cắt khối | mặt cắt clipping
+Vật mang vật liệu này cắt mất phần hình nó đi qua khi render.
+? Mặt cắt sản phẩm, công trình.
+- Priority = Mặc định 100. Cắt những vật có mức ưu tiên thấp hơn.
+- Số vật cắt = Dùng nhiều vật cắt cùng lúc được.
+! Vật không bị cắt = Mức ưu tiên của nó đang bằng hoặc cao hơn vật cắt.
+~ rs-boolean-clipper oc-nested-dielectrics | L4.3
+@oc-null-material | Vỏ vô hình chứa medium | null material sương
+Bề mặt vô hình nhưng bên trong chứa sương, khói, chất tán sáng.
+? Khối sương có hình bất kỳ.
+- Medium = Nối Scattering, Absorption hoặc Volume Medium.
+! Vật biến mất hoàn toàn = Chưa nối Medium.
+~ oc-scattering-medium oc-absorption-medium oc-standard-volume-medium | L3.6
+@oc-nested-dielectrics | Kính, nước, đá lồng nhau | priority ly nước
+Cách để Octane hiểu đúng ranh giới giữa các chất trong suốt chồng nhau.
+? Ly thủy tinh có nước và đá.
+- Material Priority = Từ -100 đến 100. Chất ưu tiên cao thắng ở chỗ chồng nhau.
+- Hình = Các khối phải kín và lồng vào nhau một chút, không để khe hở.
+! Có viền đen giữa nước và ly = Phình khối nước cho lấn vào thành ly, đặt ly ưu tiên cao hơn.
+~ oc-specular-material oc-clipping-material | L3.5
+@oc-attribute | Đọc Vertex Map và dữ liệu khác | attribute vertex map octane
+Đọc trọng số, màu lưu trên điểm từ Cinema 4D, Houdini, X-Particles.
+? Dùng Vertex Map làm mặt nạ vật liệu.
+- Name = Tên Vertex Map hoặc kênh dữ liệu.
+- Type = Float: số. Color: màu.
+! Chép vật liệu sang cảnh khác bị hỏng = Dùng node này thay cho node Vertex Map, vì nó tìm theo tên.
+~ oc-vertex-map vertex-map-tag | MG1 RD3
+@oc-gaussian-spectrum | Màu theo bước sóng | gaussian màu đèn rực
+Đặt màu bằng bước sóng ánh sáng thật thay vì RGB.
+? Đèn màu rất sáng mà RGB cho ra nhiễu hoặc màu sai.
+- Wavelength = Bước sóng, tức sắc màu.
+- Width = Độ rộng dải, hẹp thì màu gắt.
+- Power = Độ mạnh.
+! Khó đoán màu = Chỉnh Wavelength và nhìn Live Viewer. Với vật liệu thường, RGB là đủ.
+~ oc-rgb-spectrum oc-blackbody-emission | L3.2
+@oc-instance-range | Số thứ tự bản sao thành xám | instance range cloner màu
+Đổi số thứ tự của bản sao thành giá trị từ 0 đến 1.
+? Tô chuyển màu dọc đám bản sao.
+- Maximum ID = Số lớn nhất, đặt bằng số bản sao trừ 1.
+- Nối tiếp = Qua Gradient để thành màu.
+! Cả đám một màu = Cloner phải ở chế độ Render Instance hoặc Multi-Instance.
+~ oc-instance-color oc-random-color oc-octane-gradient-map | L4.4
+@oc-instance-color | Mỗi bản sao một điểm ảnh | instance color màn hình led
+Lấy màu từng điểm ảnh của một ảnh gán cho từng bản sao.
+? Bảng đèn LED, tranh ghép từ hàng nghìn vật.
+- Image = Ảnh nguồn, số điểm ảnh nên bằng số bản sao.
+- Thứ tự = Bắt đầu từ góc dưới bên trái, đi hết hàng.
+! Hình bị xô lệch = Số cột của Cloner phải bằng bề ngang của ảnh.
+~ oc-instance-range oc-random-color | L4.4
+@oc-noise-4d | Các kiểu Noise của Cinema 4D | noise 4d osl
+Bản Octane của các kiểu noise trong Cinema 4D.
+? Cần đúng kiểu noise quen thuộc như Displaced Turbulence.
+- Noise Type = Chọn kiểu.
+- Global Scale / Time = Cỡ và thời gian để noise chuyển động.
+- Octaves = Số lớp chi tiết.
+! Render chậm = Octane Noise nhanh hơn. Chỉ dùng node này khi cần kiểu riêng.
+~ oc-octane-noise oc-turbulence | RD3
+@oc-image-adjustment | Chỉnh ảnh ngay trong node | image adjustment tương phản
+Chỉnh sáng, tương phản, màu, độ nét của texture mà không cần Photoshop.
+? Ảnh texture hơi nhạt, lệch màu.
+- Input Image = Ảnh cần chỉnh.
+- Bypass = Tạm tắt để so.
+- Strength = Độ mạnh chung.
+! Chỉnh ảnh Roughness mà vật liệu đổi lạ = Ảnh dữ liệu chỉ nên chỉnh sáng tối, không chỉnh màu.
+~ oc-color-correction oc-jittered-color-correction | L3.4
+@oc-mix | Trộn hai texture | mix trộn
+Trộn hai texture theo một con số hoặc một mặt nạ.
+? Trộn sạch với bẩn, hai màu theo ảnh đen trắng.
+- Texture 1 / Texture 2 = Hai lớp cần trộn.
+- Amount = 0 là lớp 1, 1 là lớp 2. Nối ảnh vào để làm mặt nạ.
+! Muốn nhiều lớp = Dùng Composite Texture.
+~ oc-composite-texture oc-cosine-mix oc-multiply | RD3
+@oc-spotlight-distribution | Bẻ ánh sáng thành chùm | spotlight distribution chùm sáng
+Biến đèn tấm hoặc vật phát sáng thành đèn rọi có góc chiếu.
+? Đèn sân khấu, đèn âm trần từ Area Light.
+- Vị trí nối = Ô Distribution của Blackbody hoặc Texture Emission.
+- Cone Angle = Góc chùm sáng.
+- Hardness = Mép gắt hay mềm.
+! Ánh sáng chiếu sai hướng = Chỉnh hướng trong node, không chỉ xoay đèn.
+~ oc-blackbody-emission oc-spot-lights-in-octane | L3.2
+@oc-ray-switch | Khác nhau theo loại tia | ray switch octane
+Cho kết quả khác nhau tùy tia nhìn thẳng, phản chiếu, khúc xạ hoặc bóng.
+? Vật chỉ hiện trong gương, kính không đổ bóng đen.
+- Camera / Shadow / Reflection / Refraction = Giá trị cho từng loại tia.
+- Vị trí nối = Hay dùng nhất ở ô Opacity.
+! Kính vẫn đổ bóng đen = Đặt Shadow Ray về trong suốt, hoặc bật Fake Shadows trong vật liệu Specular.
+~ rs-ray-switch oc-specular-material oc-octane-object-tag | L3.5
+@oc-color-space-conversion | Đổi không gian màu | color space aces acescg
+Đổi hệ màu của texture ngay trong node.
+? Ảnh vào sai hệ màu, cần đổi giữa RGB, HSV, ACEScg.
+- Conversion = Chọn từ hệ nào sang hệ nào.
+! Ảnh bị nhạt hoặc gắt gấp đôi = Đã đổi hai lần: một lần trong Image Texture, một lần ở đây.
+~ oc-image-texture oc-color-correction | L2.4
+@oc-osl-vertex-displacement | Displacement dời điểm thật | vertex displacement
+Dời điểm lưới theo texture bất kỳ, kể cả noise và OSL.
+? Texture Displacement không nhận noise, hoặc cần dời theo nhiều hướng.
+- Texture = Ảnh hoặc shader bất kỳ. Ảnh đặt Gamma là 1.
+- Height = Độ nổi.
+- Subdivision Level = Mức chia lưới.
+- Mid Level = Mức xám được coi là phẳng.
+! Bề mặt bị nứt = Cạnh UV hoặc điểm chưa hàn. Hàn lưới bằng Optimize.
+~ oc-texture-displacement oc-defining-displacement-types | L3.4
+@oc-mograph-color-shader | Màu MoGraph cho Octane | mograph color cloner
+Đưa màu do Effector gán cho bản sao vào vật liệu Octane.
+? Shader Effector chiếu ảnh lên đám bản sao.
+- Channel = Chọn kênh màu cần đọc.
+- Nối vào = Ô màu của vật liệu.
+! Màu không hiện = Bật Color Mode trong thẻ Parameter của Effector.
+~ cloner-object oc-instance-color oc-random-color | L4.4
+@oc-w-coordinate | Vị trí dọc sợi tóc | hair gradient gốc ngọn
+Cho biết đang ở gốc hay ngọn sợi tóc, để tô chuyển màu.
+? Tóc gốc sậm ngọn sáng.
+- Nối vào = Ô Texture của Gradient, rồi vào màu của Hair Material.
+! Cả sợi một màu = Thiếu node này trước Gradient.
+~ oc-hair-material oc-using-hair oc-octane-gradient-map | L5.13
+
+@oc-material-type-overview | Nên chọn vật liệu nào | bài đọc vật liệu octane
+Trang so các loại vật liệu và khi nào dùng loại nào.
+@oc-octane-material | Vật liệu Octane cơ bản | octane material loại
+Vật liệu gốc, đổi loại trong menu: Diffuse, Glossy, Specular, Metallic, Toon, Universal.
+@oc-diffuse-material | Vật liệu mờ | diffuse nhám phấn
+Bề mặt mờ hoàn toàn, không phản chiếu, như phấn hoặc tường quét vôi.
+@oc-mix-material | Trộn hai vật liệu, đời cũ | mix material cũ
+Trộn hai vật liệu. Đã được Composite Material thay thế.
+@oc-substance-painter-export-and-import | Đưa texture từ Substance Painter | bài đọc substance painter
+Hướng dẫn xuất ảnh từ Substance Painter và nối vào vật liệu Octane.
+@oc-redshift-standard-material-support | Đọc vật liệu Redshift Standard | chuyển redshift octane
+Octane render và chuyển đổi được Redshift Standard Material. Loại khác thì không.
+@oc-rgb-spectrum | Một màu RGB | rgb màu
+Đưa một màu RGB vào ô texture bất kỳ.
+@oc-float | Một giá trị xám | float số 0 đến 1
+Đưa một con số từ 0 đến 1 vào ô texture như Roughness, Opacity.
+@oc-custom-texture | Nhóm texture nâng cao | capture math geometric
+Nhóm node ít dùng: tính toán, đọc hình học, ghi ra AOV.
+@oc-checks | Ô bàn cờ, sọc | checker sọc kẻ
+Tạo ô vuông, sọc hoặc lưới.
+@oc-instance-highlight | Tô riêng một bản sao | instance highlight
+Đổi màu đúng một bản sao theo số thứ tự. Cloner phải ở Multi-Instance.
+@oc-object-layer-color | Lấy màu từ Object Tag | object color
+Lấy màu đặt trong Octane Object Tag, dùng một vật liệu cho nhiều vật khác màu.
+@oc-marble | Vân đá | marble cẩm thạch
+Tạo vân đá cẩm thạch. Nối thêm Gradient để có màu.
+@oc-ridged-fractal | Vân gờ núi | ridged fractal
+Tạo hoa văn có gờ sắc như núi, tia sét.
+@oc-sinewave | Sọc sóng | sọc sine saw triangle
+Tạo sọc đều dạng sóng tròn, răng cưa hoặc tam giác.
+@oc-side | Mặt trước, mặt sau | hai mặt side
+Cho đen hoặc trắng tùy mặt trước hay sau, dùng để tô hai mặt khác nhau.
+@oc-turbulence | Nhiễu cuộn | turbulence khói
+Tạo nhiễu dạng cuộn xoáy, khác với Octane Noise.
+@oc-color-key | Tách một màu | color key phông xanh
+Bỏ một màu trong ảnh và thay bằng texture khác.
+@oc-custom-pattern | Hoa văn có sẵn | chainmail vảy
+Bộ hoa văn dựng sẵn như lưới sắt, vảy.
+@oc-toon-ramp | Dải màu cho Toon | toon ramp
+Dải màu quyết định số nấc sáng tối của Toon Material.
+@oc-add-texture | Cộng hai texture | add cộng
+Cộng hai texture, giống chế độ Add của Photoshop.
+@oc-clamp-texture | Chặn giá trị texture | clamp giới hạn
+Giữ texture trong khoảng tối thiểu và tối đa.
+@oc-jittered-color-correction | Chỉnh màu ngẫu nhiên | jitter màu lá cây
+Lệch sáng, sắc độ, độ rực ngẫu nhiên theo Seed.
+@oc-compare-node | So sánh hai texture | compare nếu thì
+So hai texture, đúng thì ra màu này, sai thì ra màu kia.
+@oc-invert | Đảo texture | invert đảo đen trắng
+Đảo đen thành trắng, trắng thành đen.
+@oc-cosine-mix | Trộn mềm hai texture | cosine mix
+Như Mix nhưng chuyển mềm hơn ở hai đầu.
+@oc-subtract | Trừ hai texture | subtract trừ
+Lấy texture này trừ texture kia.
+@oc-multiply | Nhân hai texture | multiply nhân bóng
+Nhân hai texture, giống chế độ Multiply của Photoshop.
+@oc-uvw-transform | Dời, xoay, phóng texture | uvw transform
+Dời, xoay, phóng cả một nhánh node texture cùng lúc.
+@oc-channel-utility-nodes | Tách, đảo, ghép kênh màu | kênh rgb tách
+Nhóm node tách, đảo, đổi chỗ các kênh R, G, B.
+@oc-composite-texture-layer | Một lớp trong Composite Texture | layer blend
+Một lớp trong Composite Texture, có kiểu trộn và mặt nạ riêng.
+@oc-defining-displacement-types | Hai kiểu displacement | bài đọc displacement octane
+So sánh Texture Displacement và Vertex Displacement để chọn cho đúng.
+@oc-displacement-tips | Mẹo làm displacement | bài đọc mẹo displacement
+Các mẹo về ảnh 16 bit, UV và lưới để displacement đẹp.
+@oc-bitmap | Ảnh kiểu Cinema 4D | bitmap cũ
+Nạp ảnh bằng shader của Cinema 4D. Nên dùng Image Texture vì nhẹ VRAM hơn.
+@oc-colorizer | Colorizer của Cinema 4D | colorizer
+Dùng shader Colorizer của Cinema 4D trong Octane.
+@oc-gradient | Gradient của Cinema 4D | gradient c4d
+Dải màu của Cinema 4D. Octane Gradient Map là node gốc và nhẹ hơn.
+@oc-noise | Noise của Cinema 4D | noise c4d cũ
+Shader Noise của Cinema 4D. Nên thử Octane Noise trước vì nhanh và ổn định hơn.
+@oc-vertex-map | Vertex Map | vertex map trực tiếp
+Đọc thẳng một Vertex Map. Vật liệu chép sang cảnh khác sẽ mất liên kết, nên ưu tiên Attribute.
+@oc-ref-shader | Dùng lại shader khác | ref shader
+Lấy lại một shader ở vật liệu khác, sửa gốc thì tất cả đổi theo.
+@oc-cinema-4d-surfaces | Shader Surface của Cinema 4D | surfaces
+Các shader Surface của Cinema 4D. Octane phải nướng thành ảnh nên tốn bộ nhớ.
+@oc-texture-compression | Nén texture để đỡ VRAM | nén bc vram
+Nén ảnh khi nạp, giảm VRAM còn khoảng một phần ba đến một phần tám.
+
+# Medium, đèn, camera
+@oc-using-mediums-with-materials | Gắn medium vào vật liệu | sss medium vật liệu
+Cách đưa tán xạ, hấp thụ vào vật liệu Diffuse, Specular và Universal.
+? Sáp, sữa, ngọc, da, nước có màu.
+- Medium = Ô nối Absorption, Scattering hoặc Random Walk.
+- Transmission = Phải lớn hơn 0 thì ánh sáng mới vào được bên trong.
+- Specular = Loại dễ chỉnh nhất cho chất trong.
+! Vật vẫn đặc = Tăng Transmission, giảm Density của medium.
+~ oc-absorption-medium oc-scattering-medium oc-random-walk-medium | L3.5
+@oc-generate | Tạo mây bằng noise | mây vdb generator
+Tạo khối mây, khói từ noise mà không cần file VDB.
+? Cần đám mây riêng cho cảnh bay.
+- Type = Chọn Generator trong Octane VDB Loader.
+- Preset = Có sẵn vài kiểu mây.
+- Voxel Size = Nhỏ thì chi tiết và nặng.
+! Mây mờ như sương = Tăng Density và tăng tương phản của noise.
+~ oc-vdb-loader oc-creating-loading-volumetrics | L3.6
+@oc-directional-light | Đèn song song | directional mặt trời
+Ánh sáng song song từ rất xa, chỉ góc xoay có tác dụng.
+? Nắng đơn giản, không cần bầu trời.
+- Texture = Màu hoặc cường độ.
+- Power = Độ sáng.
+- Spread Angle = Bóng mềm hay gắt.
+! Dời đèn không thay đổi gì = Đúng bản chất. Hãy xoay.
+~ oc-octane-daylight-environment oc-octane-area-targeted-area-light | L3.2
+@oc-toon-light | Đèn cho Toon | toon light
+Đèn riêng để Toon Material hoạt động, có loại điểm và loại song song.
+? Dùng Toon Material mà vật đen thui.
+- Toon Point Light = Sáng từ một điểm.
+- Toon Directional Light = Sáng song song.
+! Đèn thường không ảnh hưởng vật toon = Thêm Toon Light, hoặc xem lại phần chọn đèn trong thẻ Toon của vật liệu.
+~ oc-toon-material oc-toon-ramp | L5.14
+@oc-octane-planetary-environment | Hành tinh nhìn từ không gian | planetary trái đất
+Bầu khí quyển và hành tinh nhìn từ ngoài không gian.
+? Cảnh vệ tinh, phi thuyền quanh Trái Đất.
+- Altitude = Độ cao máy quay.
+- Star Field = Trời sao phía sau.
+- Planetary Surface = Texture bề mặt hành tinh.
+! Vật trong cảnh tối đen = Môi trường này không chiếu sáng vật. Thêm đèn hoặc môi trường thứ hai.
+~ oc-octane-daylight-environment oc-hdr-texture-environment | RD2
+@oc-blackbody-emission | Phát sáng theo độ Kelvin | blackbody emission nóng sáng
+Làm vật hoặc đèn phát sáng, màu theo nhiệt độ.
+? Bóng đèn, lửa, kim loại nung.
+- Temperature = Độ Kelvin. 2400 là vàng đèn dây tóc, 6500 là trắng.
+- Power = Độ mạnh.
+- Surface Brightness = Bật thì độ sáng không đổi theo kích thước vật.
+- Distribution = Giới hạn hướng chiếu.
+! Vật to thì sáng yếu = Bật Surface Brightness.
+~ oc-texture-emission oc-spotlight-distribution | L3.2
+@oc-texture-emission | Phát sáng theo ảnh | màn hình tivi texture emission
+Làm vật phát sáng theo ảnh hoặc màu.
+? Màn hình, biển hiệu, máy chiếu.
+- Texture = Ảnh hoặc màu.
+- Power = Độ mạnh.
+- Surface Brightness = Giữ độ sáng đều khi vật to nhỏ khác nhau.
+! Ảnh trên màn hình bị cháy trắng = Giảm Power.
+~ oc-blackbody-emission oc-image-texture | L3.2
+@oc-light-linking | Đèn chỉ chiếu vật chọn | light exclude loại trừ
+Chọn đèn nào không chiếu lên vật nào.
+? Đèn viền chỉ dành cho sản phẩm, không ảnh hưởng nền.
+- Light Pass ID = Đặt số cho từng đèn.
+- Octane Object Tag = Thẻ Object Layer của vật, bỏ dấu các đèn cần loại.
+! Bỏ đèn mà vật vẫn sáng = Còn ánh sáng dội từ vật khác, hoặc đèn chưa đặt ID riêng.
+~ oc-octane-object-tag oc-octane-light-tag-introduction | RD1
+@oc-universal-camera | Camera nhiều kiểu trong một | universal camera khẩu độ méo
+Camera đầy đủ: thường, vuông góc, mắt cá, 360, có mô phỏng ống kính.
+? Cần hình đốm sáng riêng, méo ống kính, viền tối.
+- Camera Mode = Thin Lens, Orthographic, Fisheye, Equirectangular, Cubemap.
+- F-Stop = Nhỏ thì mờ hậu cảnh nhiều.
+- Aperture Shape = Hình đốm sáng.
+- Distortion / Aberration = Méo và lệch màu ở mép.
+! Không có xóa phông = Giảm F-Stop và đặt Focal Depth đúng vào vật.
+~ oc-thinlens oc-realistic-lens-camera | CD2
+@oc-panoramic | Camera 360 | panorama vr 360 octane
+Chụp 360 độ dạng cầu, trụ hoặc hộp.
+? Ảnh VR, tự làm HDRI.
+- Camera Mode = Spherical, Cylindrical, Cube Map.
+- FOV X / Y = Góc ngang và dọc, 360 và 180 là trọn vẹn.
+! Ảnh bị méo khi xem 360 = Đặt cỡ ảnh tỉ lệ 2:1.
+~ oc-universal-camera rs-spherical-camera | RD2
+@oc-baking-camera | Camera nướng texture | baking lightmap game
+Render ánh sáng và vật liệu thành ảnh trải theo UV.
+? Xuất sang game, web 3D.
+- Baking Group ID = Vật nào được nướng, đặt trong Octane Object Tag.
+- UV Set = Bộ UV dùng.
+- Padding = Viền thêm quanh mảnh UV.
+! Ảnh có mảng đè nhau = UV không được chồng.
+~ oc-octane-object-tag uv-packing oc-baking-texture | L1.10
+@oc-realistic-lens-camera | Camera ống kính thật | realistic lens bokeh
+Mô phỏng ống kính thật: bokeh, viền tối, mép mềm, lệch màu.
+? Ảnh cần chất phim, chất ống kính cổ.
+- Lens = Chọn kiểu ống kính.
+- Aperture = Độ mở.
+- Depth of Field = Khoảng cách nét và độ mờ.
+! Tia sáng analytic biến mất = Loại camera này không render được Light Beams và Fog.
+~ oc-universal-camera oc-thinlens | CD2
+@oc-ai-up-sampler | Render nhỏ, phóng to bằng AI | upscale ai 2x
+Render ở cỡ nhỏ rồi phóng lên 2 hoặc 4 lần bằng AI.
+? Cần nhanh, ảnh xem thử hoặc phim gấp.
+- Mode = 2x2: giữ chi tiết tốt. 4x4: nhanh hơn, mất nét hơn.
+- Denoise = Nên dùng cùng khử nhiễu.
+! Hoa văn nhỏ bị bệt = Về 2x2 hoặc tắt.
+~ oc-denoiser oc-path-tracing | L3.8
+
+@oc-what-are-mediums | Medium là gì | bài đọc medium
+Trang giải thích cách ánh sáng bị hút và tán bên trong vật.
+@oc-volume-mediums | Medium cho khói, VDB | volume medium
+Chỉnh màu, độ hút, độ tán, phát sáng cho Fog Volume và VDB.
+@oc-octane-environment-lights | Các loại môi trường | bài đọc environment
+Trang gom các môi trường: ban ngày, hành tinh, HDRI, texture.
+@oc-analytic-light-introduction | Đèn tính nhanh | analytic light
+Cách tính đèn lớn nhanh và ít nhiễu, tối đa 48 đèn trong cảnh.
+@oc-analytic-light-beams | Tia sáng giả | light beams god rays
+Vẽ tia sáng bằng hậu kỳ cho đèn chữ nhật và đèn tròn, rất nhanh.
+@oc-camera-type | Chọn loại camera | bài đọc camera octane
+Danh sách bảy loại camera của Octane và chỗ để đổi.
+@oc-depth-of-field | Mờ hậu cảnh | dof xóa phông octane
+Khẩu độ mở lớn thì vùng nét hẹp, hậu cảnh mờ nhiều.
+@oc-osl-camera | Camera viết bằng OSL | osl camera
+Camera tự định nghĩa bằng mã OSL, có sẵn vài mẫu.
+
+# Vật thể, render, AOV
+@oc-octane-object-tag | Tag vật thể Octane | object tag layer subdivision
+Tag chỉnh riêng từng vật: hiện ẩn, lớp, motion blur, chia mịn, hạt.
+? Ẩn vật khỏi máy quay, chia mịn lúc render, loại trừ đèn.
+- Visibility = Hiện trước máy quay, có đổ bóng hay không.
+- Object Layer = Layer ID, màu, đèn được chiếu.
+- Motion Blur = Nhòe theo chuyển động vật hoặc theo điểm.
+- Subdivision Group = Chia mịn lúc render, thay cho Subdivision Surface.
+! Đặt tag cho cả nhóm = Đặt lên vật cha, mọi vật con cùng theo.
+~ redshift-object-tag oc-light-linking oc-render-layer | L3.8
+@oc-octane-scatter | Rải hàng triệu bản sao | octane scatter rải cỏ
+Rải bản sao lên bề mặt, hàng triệu bản vẫn nhẹ.
+? Cỏ, đá, rừng cây khi dùng Octane.
+- Distribution = Vertex: theo điểm. Surface: theo bề mặt. Use CSV File: theo file.
+- Vertex Map / Shader = Trọng số hoặc ảnh xám để chỗ dày chỗ thưa.
+- Effectors = Dùng Effector của MoGraph.
+- Display = Giảm số bản hiện trong khung nhìn.
+! Bản sao có chuyển động mà đứng im = Octane Scatter không hỗ trợ bản sao có diễn hoạt.
+~ scatter-object cloner-object oc-random-color | L5.7
+@oc-using-hair | Render tóc bằng Octane | tóc hair octane
+Kết hợp Hair của Cinema 4D với vật liệu tóc của Octane.
+? Tóc, lông, cỏ sợi.
+- Hair Object = Sợi dẫn, mật độ, mô phỏng.
+- Hair Material của Cinema 4D = Dáng sợi: dày, xoăn, chụm.
+- Octane Hair Material = Màu và độ bóng.
+! Tóc ra màu lạ = Gán thêm Octane Hair Material lên cùng vật Hair.
+~ hair oc-hair-material oc-w-coordinate | L5.13
+@oc-using-pyro-with-octane | Render Pyro bằng Octane | pyro khói lửa octane
+Octane đọc thẳng Pyro Output, không cần chuyển đổi.
+? Khói lửa mô phỏng trong Cinema 4D.
+- Pyro Output = Gắn Standard Volume Medium vào đây.
+- Cache VDB = Bắt buộc khi gửi Render Network hoặc Octane Standalone.
+! Chỉ có khói, không thấy lửa = Nối kênh Temperature vào phần phát sáng.
+~ pyro-output oc-standard-volume-medium | L3.6 L4.5
+@oc-live-viewer | Cửa sổ xem trước Octane | live viewer lv ipr
+Cửa sổ render trực tiếp, mọi thay đổi hiện ngay.
+? Dùng suốt lúc làm vật liệu, đèn, khung hình.
+- Send Scene = Bắt đầu gửi cảnh.
+- Lock Resolution = Render đúng cỡ ảnh cuối.
+- Region = Chỉ render một vùng.
+- Pick DOF / Select Material = Bấm vào ảnh để lấy nét hoặc chọn vật liệu.
+! Vật dời mà ảnh không đổi = Bấm gửi lại cảnh. Live Viewer không dùng để xem chuyển động.
+~ oc-path-tracing rs-render-view | L3.1
+@oc-ai-light | Tự học đèn quan trọng | ai light nhiều đèn
+Octane tự học đèn nào quan trọng ở từng vùng để ít nhiễu hơn.
+? Cảnh có rất nhiều đèn nhỏ.
+- AI Light = Bật trong kernel.
+- Adaptive Sampling = Nên bật cùng.
+! Lúc đầu nhiễu nhiều hơn = Nó cần một số mẫu để học, càng về sau càng tốt.
+~ oc-path-tracing oc-direct-lighting | L3.8
+@oc-octane-scene-optimization | Giảm VRAM | bài đọc tối ưu vram octane
+Trang các cách giảm bộ nhớ: đặt lớp, dùng instance, gộp vật liệu, nén ảnh.
+@oc-octane-network-render | Render bằng nhiều máy | network render
+Dùng GPU của máy khác trong mạng để cùng render một ảnh.
+@oc-orbxloader | Nạp cảnh ORBX | orbx gói cảnh
+Nạp file ORBX, gói chứa cả hình, vật liệu và chuyển động.
+@oc-vectron | Hình tạo bằng công thức | vectron osl
+Hình học tạo bằng mã OSL, gần như không tốn VRAM.
+@oc-info-channels | Kernel thông tin | info channels normal depth
+Kernel chỉ xuất dữ liệu như hướng mặt, chiều sâu, ID vật liệu.
+@oc-aovs-and-composites | AOV của Octane | bài đọc aov octane
+Trang giới thiệu các loại AOV và cách ghép ngay trong Octane.
+@oc-render-aov-manager-tab | Bảng Render AOV | render aov manager
+Nơi bật từng AOV và chọn cách lưu file.
+@oc-global-texture-aovs | AOV từ một texture | global texture aov
+Phủ một texture lên cả cảnh và xuất ra riêng, ví dụ khung lưới, sương theo chiều sâu.
+@oc-render-layer | Tách render theo lớp | render layer id
+Chỉ render các vật có Layer ID đã chọn, kèm bóng và phản chiếu của chúng.
+? Tách nhân vật khỏi nền mà không xóa cảnh.
+- Layer ID = Đặt trong Octane Object Tag, thẻ Object Layer.
+- Mode = Giữ hay bỏ phần ảnh hưởng của lớp khác.
+- Enable = Bật thì ảnh chính chỉ còn lớp đang chọn.
+! Ảnh thiếu vật = Render Layer đang bật. Tắt khi xuất ảnh đầy đủ.
+~ oc-octane-object-tag oc-render-aovs | L4.6

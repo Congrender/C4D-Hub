@@ -2538,5 +2538,1161 @@
  "c4d-vector2real-operator": [
   "Tách vector thành ba số",
   "lấy x y z"
+ ],
+ "rs-basic-render-settings": [
+  "Thiết lập render cơ bản",
+  "render settings cơ bản"
+ ],
+ "rs-redshift-live": [
+  "Redshift Live, xem nhanh",
+  "realtime live"
+ ],
+ "rs-color-management-ocio-aces": [
+  "Quản lý màu, ACES",
+  "màu aces ocio"
+ ],
+ "rs-gi-engines": [
+  "Các cách tính ánh sáng dội",
+  "gi bounce"
+ ],
+ "rs-the-brute-force-gi-engine": [
+  "GI chính xác",
+  "brute force"
+ ],
+ "rs-photon-mapping-for-caustics": [
+  "Caustics",
+  "vệt sáng xuyên kính photon"
+ ],
+ "rs-redshift-proxy": [
+  "Proxy: vật nặng nạp lúc render",
+  "proxy file nặng"
+ ],
+ "rs-redshift-camera": [
+  "Camera Redshift",
+  "máy quay"
+ ],
+ "rs-photographic-exposure": [
+  "Phơi sáng như máy ảnh",
+  "exposure iso khẩu độ"
+ ],
+ "rs-physical-light": [
+  "Đèn vật lý",
+  "area spot point đèn"
+ ],
+ "rs-dome-light": [
+  "Đèn vòm, HDRI",
+  "trời hdri dome"
+ ],
+ "rs-sun-sky": [
+  "Mặt trời và bầu trời",
+  "nắng sun sky"
+ ],
+ "rs-mesh-lights": [
+  "Biến lưới thành đèn",
+  "đèn neon mesh light"
+ ],
+ "rs-portal-light": [
+  "Cửa sổ đón sáng",
+  "portal nội thất"
+ ],
+ "rs-ies-light": [
+  "Đèn theo mẫu IES",
+  "đèn trần ies"
+ ],
+ "rs-light-shadow-linking": [
+  "Đèn chỉ chiếu vật chọn",
+  "light linking loại trừ"
+ ],
+ "rs-openpbr-material": [
+  "Vật liệu OpenPBR",
+  "openpbr vật liệu chính"
+ ],
+ "rs-standard-material": [
+  "Vật liệu chính",
+  "standard pbr"
+ ],
+ "rs-toon-material": [
+  "Vật liệu hoạt hình",
+  "toon cel shading"
+ ],
+ "rs-principled-hair": [
+  "Vật liệu tóc",
+  "tóc hair"
+ ],
+ "rs-car-paint": [
+  "Sơn xe",
+  "car paint sơn"
+ ],
+ "rs-incandescent": [
+  "Vật liệu phát sáng",
+  "phát sáng đèn led"
+ ],
+ "rs-material-blender": [
+  "Trộn nhiều vật liệu",
+  "blend trộn"
+ ],
+ "rs-sprite-node": [
+  "Cắt ảnh theo alpha",
+  "sprite lá cây alpha"
+ ],
+ "rs-ambient-occlusion": [
+  "Bóng khe kẽ",
+  "ao khe bẩn"
+ ],
+ "rs-curvature": [
+  "Tìm cạnh lồi lõm",
+  "cạnh mòn xước curvature"
+ ],
+ "rs-maxon-noise": [
+  "Noise của Maxon",
+  "nhiễu noise"
+ ],
+ "rs-ramp": [
+  "Dải màu",
+  "gradient ramp"
+ ],
+ "rs-texture-sampler": [
+  "Nạp ảnh texture",
+  "ảnh texture"
+ ],
+ "rs-bump-blender": [
+  "Trộn nhiều bump",
+  "bump trộn"
+ ],
+ "rs-bump-map": [
+  "Bump và normal map",
+  "gồ ghề normal"
+ ],
+ "rs-displacement": [
+  "Displacement",
+  "nổi thật"
+ ],
+ "rs-jitter": [
+  "Ngẫu nhiên màu theo vật",
+  "jitter ngẫu nhiên"
+ ],
+ "rs-round-corners": [
+  "Bo cạnh bằng shader",
+  "bo cạnh giả"
+ ],
+ "rs-tri-planar": [
+  "Dán texture không cần UV",
+  "triplanar"
+ ],
+ "rs-uv-context-projection": [
+  "Lặp texture mà không lộ",
+  "uv projection lặp"
+ ],
+ "rs-color-user-data": [
+  "Đọc màu từ MoGraph, hạt",
+  "user data màu"
+ ],
+ "rs-color-correct": [
+  "Chỉnh màu",
+  "color correct"
+ ],
+ "rs-color-layer": [
+  "Xếp lớp màu",
+  "layer blend mode"
+ ],
+ "rs-environment": [
+  "Môi trường riêng",
+  "environment nền"
+ ],
+ "rs-volume-object": [
+  "Vật volume, VDB",
+  "vdb khói"
+ ],
+ "rs-standard-volume-shader": [
+  "Vật liệu khói lửa",
+  "volume shader"
+ ],
+ "rs-volumetric-scattering-and-fog": [
+  "Sương mù, tia sáng",
+  "fog god rays"
+ ],
+ "rs-integrated-aovs": [
+  "AOV có sẵn",
+  "aov beauty"
+ ],
+ "rs-light-group-aovs": [
+  "AOV tách theo đèn",
+  "light group"
+ ],
+ "rs-custom-aovs": [
+  "AOV tự tạo",
+  "custom aov"
+ ],
+ "rs-cryptomatte": [
+  "Mặt nạ tự động",
+  "cryptomatte"
+ ],
+ "rs-advanced-render-settings": [
+  "Thiết lập render nâng cao",
+  "render settings advanced"
+ ],
+ "rs-redshift-cpu": [
+  "Render bằng CPU",
+  "cpu hybrid"
+ ],
+ "rs-the-irradiance-point-cloud-gi-engine": [
+  "GI tính sẵn thành đám điểm",
+  "irradiance point cloud ipc"
+ ],
+ "rs-the-irradiance-cache-gi-engine": [
+  "GI tính sẵn theo điểm thấy được",
+  "irradiance cache"
+ ],
+ "rs-camera-basics": [
+  "Góc nhìn và tiêu cự",
+  "fov focal length"
+ ],
+ "rs-fisheye-camera": [
+  "Camera mắt cá",
+  "fisheye góc siêu rộng"
+ ],
+ "rs-spherical-camera": [
+  "Camera 360 độ",
+  "panorama 360 vr latlong"
+ ],
+ "rs-bokeh": [
+  "Mờ hậu cảnh",
+  "xóa phông dof bokeh"
+ ],
+ "rs-lens-distortion": [
+  "Méo ống kính",
+  "lens distortion uv map nuke"
+ ],
+ "rs-redshift-light": [
+  "Đèn Redshift",
+  "light đèn các loại"
+ ],
+ "rs-common-redshift-light-parameters": [
+  "Thông số chung của đèn",
+  "bóng decay light group"
+ ],
+ "rs-physical-sun": [
+  "Mặt trời riêng",
+  "sun nắng gắt"
+ ],
+ "rs-material-layer": [
+  "Phủ một vật liệu lên vật liệu khác",
+  "layer phủ mặt nạ"
+ ],
+ "rs-substance-3d-material": [
+  "Nạp file Substance",
+  "sbsar substance"
+ ],
+ "rs-output-node": [
+  "Đầu ra vật liệu",
+  "output node surface"
+ ],
+ "rs-clouds": [
+  "Mây",
+  "mây bầu trời clouds"
+ ],
+ "rs-intro-to-aovs": [
+  "AOV là gì",
+  "bài đọc aov tách lớp"
+ ],
+ "rs-aov-tutorial": [
+  "Ghép lại AOV trong Nuke",
+  "bài đọc ghép aov"
+ ],
+ "rs-exr-topics": [
+  "EXR nhiều lớp và Deep EXR",
+  "exr layer deep"
+ ],
+ "rs-exr-metadata": [
+  "Thông tin kèm trong EXR",
+  "exr metadata"
+ ],
+ "rs-redshift-camera-tag": [
+  "Camera Tag đời cũ",
+  "camera tag cũ"
+ ],
+ "rs-extra-camera-types": [
+  "Các kiểu camera khác",
+  "bài đọc camera"
+ ],
+ "rs-how-to-change-the-camera-type": [
+  "Đổi kiểu camera",
+  "projection camera"
+ ],
+ "rs-cylindrical-camera": [
+  "Camera trụ",
+  "panorama ngang cylindrical"
+ ],
+ "rs-stereo-spherical-camera": [
+  "Camera 360 nổi cho VR",
+  "vr hai mắt stereo"
+ ],
+ "rs-standard-volume": [
+  "Vật liệu volume",
+  "khói mây lửa standard volume"
+ ],
+ "rs-material-legacy": [
+  "Vật liệu đời cũ",
+  "material cũ"
+ ],
+ "rs-brick": [
+  "Gạch xây",
+  "tường gạch brick"
+ ],
+ "rs-distance": [
+  "Khoảng cách tới vật khác",
+  "distance chạm bẩn"
+ ],
+ "rs-flakes": [
+  "Hạt lấp lánh",
+  "kim tuyến sơn xe flakes"
+ ],
+ "rs-fresnel": [
+  "Đổi theo góc nhìn",
+  "fresnel viền sáng"
+ ],
+ "rs-pavement": [
+  "Đá lát, đất nứt",
+  "nứt sa mạc pavement"
+ ],
+ "rs-scratches": [
+  "Vết xước",
+  "trầy xước kim loại scratches"
+ ],
+ "rs-tiles": [
+  "Gạch lát",
+  "gạch men tiles sàn"
+ ],
+ "rs-wireframe": [
+  "Khung lưới",
+  "wireframe lưới"
+ ],
+ "rs-contour": [
+  "Nét viền",
+  "vẽ viền toon contour outline"
+ ],
+ "rs-matcap": [
+  "Vật liệu từ ảnh quả cầu",
+  "matcap"
+ ],
+ "rs-osl": [
+  "Shader viết bằng OSL",
+  "osl code shader"
+ ],
+ "rs-random-color-switch": [
+  "Ngẫu nhiên từ bảng màu",
+  "mỗi vật một màu"
+ ],
+ "rs-random-material-switch": [
+  "Ngẫu nhiên vật liệu",
+  "mỗi vật một vật liệu"
+ ],
+ "rs-ray-switch": [
+  "Khác nhau theo loại tia",
+  "ray switch mặt trước sau"
+ ],
+ "rs-reference": [
+  "Dùng lại vật liệu khác",
+  "reference liên kết vật liệu"
+ ],
+ "rs-store-to-aov": [
+  "Ghi giá trị ra AOV",
+  "custom aov store"
+ ],
+ "rs-state": [
+  "Thông tin tại điểm tô",
+  "state khoảng cách camera"
+ ],
+ "rs-vertex-attribute": [
+  "Đọc Vertex Map, Vertex Color",
+  "vertex map redshift"
+ ],
+ "rs-scalar-user-data": [
+  "Đọc số từ MoGraph, hạt",
+  "user data số"
+ ],
+ "rs-physical-sky": [
+  "Bầu trời theo mặt trời",
+  "sky hoàng hôn"
+ ],
+ "rs-camera-map": [
+  "Chiếu ảnh từ máy quay",
+  "camera projection ảnh nền"
+ ],
+ "rs-noise-texture": [
+  "Noise đơn giản",
+  "nhiễu noise texture"
+ ],
+ "rs-scalar-ramp": [
+  "Dải giá trị đen trắng",
+  "ramp số"
+ ],
+ "rs-tonemap-pattern": [
+  "Hoa văn cho Toon",
+  "gạch chéo halftone toon"
+ ],
+ "rs-displacement-blender": [
+  "Trộn nhiều displacement",
+  "trộn displacement"
+ ],
+ "rs-distorter": [
+  "Làm méo texture",
+  "distorter bẻ cong uv"
+ ],
+ "rs-ior-to-metal-tints": [
+  "Màu kim loại từ số đo thật",
+  "ior kim loại vàng đồng"
+ ],
+ "rs-hair-position": [
+  "Vị trí dọc sợi tóc",
+  "gốc ngọn tóc"
+ ],
+ "rs-hair-random-color": [
+  "Màu ngẫu nhiên từng sợi tóc",
+  "màu tóc ngẫu nhiên"
+ ],
+ "rs-c4d-hair-attributes": [
+  "Lấy màu từ Hair Material",
+  "hair material redshift"
+ ],
+ "rs-shader-switch": [
+  "Chọn shader theo số",
+  "shader switch số thứ tự"
+ ],
+ "rs-surface-tangent": [
+  "Hướng vệt phản chiếu",
+  "anisotropy tangent"
+ ],
+ "rs-unit-conversion": [
+  "Đổi đơn vị đo",
+  "cm mét unit"
+ ],
+ "rs-uv-projection": [
+  "Chiếu texture kiểu cũ",
+  "uv projection cũ"
+ ],
+ "rs-volume-color-attribute": [
+  "Đọc kênh màu của VDB",
+  "vdb màu"
+ ],
+ "rs-volume-scalar-attribute": [
+  "Đọc kênh số của VDB",
+  "vdb density noise"
+ ],
+ "rs-vector-maker": [
+  "Ghép X, Y, Z thành vector",
+  "xyz vector"
+ ],
+ "rs-normal-map-legacy": [
+  "Normal Map đời cũ",
+  "normal map cũ"
+ ],
+ "rs-integer-user-data": [
+  "Đọc số nguyên từ vật",
+  "object id"
+ ],
+ "rs-point-attribute": [
+  "Đọc dữ liệu trên hạt",
+  "point attribute hạt"
+ ],
+ "rs-string-user-data": [
+  "Đọc chữ từ vật",
+  "tên file texture"
+ ],
+ "rs-vector-user-data": [
+  "Đọc vector từ vật, hạt",
+  "velocity uvw"
+ ],
+ "rs-color-composite": [
+  "Trộn hai màu",
+  "blend mode đơn giản"
+ ],
+ "rs-color-maker": [
+  "Ghép màu từ R, G, B",
+  "rgb ghép màu"
+ ],
+ "rs-color-splitter": [
+  "Tách màu thành R, G, B",
+  "tách kênh màu"
+ ],
+ "rs-color-to-hsv": [
+  "Đổi RGB sang HSV",
+  "rgb hsv"
+ ],
+ "rs-general-color-math-shaders": [
+  "Phép tính trên màu",
+  "toán màu change range"
+ ],
+ "rs-hsv-to-color": [
+  "Đổi HSV về RGB",
+  "hsv rgb"
+ ],
+ "rs-color": [
+  "Một màu",
+  "màu cố định"
+ ],
+ "rs-color-constant": [
+  "Màu hằng",
+  "color constant"
+ ],
+ "rs-golaem-hsl": [
+  "Đổi sắc độ cho đám đông",
+  "hsl golaem quần áo"
+ ],
+ "rs-value": [
+  "Một giá trị",
+  "value hằng số"
+ ],
+ "rs-math-float-shaders": [
+  "Phép tính trên số",
+  "toán cộng nhân change range"
+ ],
+ "rs-math-vector-shaders": [
+  "Phép tính trên vector",
+  "toán vector"
+ ],
+ "rs-vector-to-scalars": [
+  "Tách vector thành X, Y, Z",
+  "tách xyz"
+ ],
+ "rs-texture-options": [
+  "Lọc ảnh texture",
+  "mipmap filter"
+ ],
+ "rs-texture-processor-tool": [
+  "Đổi ảnh sang định dạng Redshift",
+  "rstexbin chuyển texture"
+ ],
+ "rs-visibility": [
+  "Vật hiện với tia nào",
+  "ẩn khỏi camera bóng phản chiếu"
+ ],
+ "rs-subdivision-and-displacement": [
+  "Làm mịn và displacement lúc render",
+  "tessellation displacement"
+ ],
+ "rs-boolean-clipper": [
+  "Cắt vật lúc render",
+  "mặt cắt clipper"
+ ],
+ "rs-matte-options": [
+  "Biến vật thành lớp hứng bóng",
+  "matte shadow catcher"
+ ],
+ "rs-overriding-proxies": [
+  "Đổi vật liệu cho Proxy",
+  "proxy material override"
+ ],
+ "rs-instances": [
+  "Bản sao nhẹ khi render",
+  "instance triệu bản sao"
+ ],
+ "rs-cinema-4d-particles": [
+  "Render hạt",
+  "hạt cầu particle redshift"
+ ],
+ "rs-cinema-4d-curves-splines": [
+  "Render spline thành sợi",
+  "spline dây curve"
+ ],
+ "rs-cinema-4d-hair": [
+  "Render tóc bằng Redshift",
+  "tóc hair redshift"
+ ],
+ "rs-cinema-4d-mograph": [
+  "Màu MoGraph trong Redshift",
+  "cloner màu effector user data"
+ ],
+ "rs-render-view": [
+  "Cửa sổ xem trước Redshift",
+  "rv ipr render view"
+ ],
+ "rs-postfx": [
+  "Hậu kỳ ngay trong camera",
+  "bloom flare lut"
+ ],
+ "rs-redshift-object-settings": [
+  "Tùy chọn cho từng vật",
+  "bài đọc object tag"
+ ],
+ "oc-direct-lighting": [
+  "Kernel nhanh, không dội thật",
+  "direct lighting nháp"
+ ],
+ "oc-path-tracing": [
+  "Kernel chính",
+  "path tracing"
+ ],
+ "oc-pmc": [
+  "Kernel cho cảnh khó",
+  "pmc caustics"
+ ],
+ "oc-photon-tracing": [
+  "Kernel cho caustics",
+  "photon tracing kính nước"
+ ],
+ "oc-motion-blur": [
+  "Nhòe chuyển động",
+  "motion blur octane"
+ ],
+ "oc-camera-imager": [
+  "Tone, phơi sáng, LUT",
+  "camera imager"
+ ],
+ "oc-denoiser": [
+  "Khử nhiễu",
+  "denoiser ai"
+ ],
+ "oc-post-processing": [
+  "Bloom, lóe sáng",
+  "bloom glare"
+ ],
+ "oc-thinlens": [
+  "Camera thường, xóa phông",
+  "thinlens dof"
+ ],
+ "oc-octane-light-tag-introduction": [
+  "Tag đèn Octane",
+  "light tag"
+ ],
+ "oc-octane-area-targeted-area-light": [
+  "Đèn tấm",
+  "area light"
+ ],
+ "oc-ies-light": [
+  "Đèn theo mẫu IES",
+  "ies đèn trần"
+ ],
+ "oc-spot-lights-in-octane": [
+  "Đèn rọi",
+  "spotlight tia"
+ ],
+ "oc-octane-daylight-environment": [
+  "Trời ban ngày",
+  "daylight mặt trời"
+ ],
+ "oc-hdr-texture-environment": [
+  "Môi trường HDRI",
+  "hdri nền"
+ ],
+ "oc-analytic-fog": [
+  "Sương giả nhanh",
+  "analytic fog"
+ ],
+ "oc-glossy-material": [
+  "Vật liệu bóng",
+  "glossy nhựa sơn"
+ ],
+ "oc-specular-material": [
+  "Kính, nước",
+  "specular kính trong"
+ ],
+ "oc-metallic-material": [
+  "Kim loại",
+  "metallic"
+ ],
+ "oc-universal-material": [
+  "Vật liệu tổng hợp",
+  "universal pbr"
+ ],
+ "oc-toon-material": [
+  "Vật liệu hoạt hình",
+  "toon octane"
+ ],
+ "oc-standard-surface-material": [
+  "Vật liệu chuẩn Autodesk",
+  "standard surface"
+ ],
+ "oc-hair-material": [
+  "Vật liệu tóc",
+  "hair octane"
+ ],
+ "oc-composite-material": [
+  "Trộn vật liệu",
+  "composite blend"
+ ],
+ "oc-layered-material": [
+  "Xếp lớp vật liệu",
+  "layered sơn bóng"
+ ],
+ "oc-portal-material": [
+  "Cửa đón sáng",
+  "portal nội thất"
+ ],
+ "oc-shadow-catcher-material": [
+  "Hứng bóng",
+  "shadow catcher"
+ ],
+ "oc-image-texture": [
+  "Nạp ảnh",
+  "image texture"
+ ],
+ "oc-baking-texture": [
+  "Nướng texture",
+  "baking texture"
+ ],
+ "oc-image-tiles-udims": [
+  "UDIM",
+  "udim nhiều ô"
+ ],
+ "oc-curvature": [
+  "Tìm cạnh",
+  "curvature cạnh mòn"
+ ],
+ "oc-dirt": [
+  "Bẩn khe kẽ",
+  "dirt ao"
+ ],
+ "oc-falloff": [
+  "Theo góc nhìn",
+  "falloff fresnel"
+ ],
+ "oc-octane-noise": [
+  "Noise của Octane",
+  "noise octane"
+ ],
+ "oc-random-color": [
+  "Màu ngẫu nhiên",
+  "random color"
+ ],
+ "oc-color-correction": [
+  "Chỉnh màu",
+  "color correction"
+ ],
+ "oc-octane-gradient-map": [
+  "Dải màu",
+  "gradient map"
+ ],
+ "oc-triplanar": [
+  "Dán không cần UV",
+  "triplanar octane"
+ ],
+ "oc-chaos-texture": [
+  "Lặp mà không lộ",
+  "chaos texture"
+ ],
+ "oc-composite-texture": [
+  "Xếp lớp texture",
+  "composite texture"
+ ],
+ "oc-decal-texture": [
+  "Đề can",
+  "decal nhãn"
+ ],
+ "oc-texture-displacement": [
+  "Displacement từ ảnh",
+  "texture displacement"
+ ],
+ "oc-absorption-medium": [
+  "Nhuộm màu khi ánh sáng đi qua",
+  "absorption kính màu"
+ ],
+ "oc-scattering-medium": [
+  "Ánh sáng tán bên trong",
+  "scattering sữa sáp"
+ ],
+ "oc-random-walk-medium": [
+  "Tán xạ da, sáp",
+  "sss random walk"
+ ],
+ "oc-standard-volume-medium": [
+  "Vật liệu khói lửa",
+  "volume medium"
+ ],
+ "oc-vdb-loader": [
+  "Nạp file VDB",
+  "vdb octane"
+ ],
+ "oc-output-aovs": [
+  "Ghép ngay trong Octane",
+  "output aov"
+ ],
+ "oc-render-aovs": [
+  "Các lớp AOV",
+  "render aov"
+ ],
+ "oc-render-aov-manager": [
+  "Bật và xuất AOV",
+  "aov manager"
+ ],
+ "oc-creating-loading-volumetrics": [
+  "Tạo sương, nạp khói",
+  "fog volume vdb"
+ ],
+ "oc-cryptomatte": [
+  "Mặt nạ tự động",
+  "cryptomatte octane"
+ ],
+ "oc-clipping-material": [
+  "Vật liệu cắt khối",
+  "mặt cắt clipping"
+ ],
+ "oc-null-material": [
+  "Vỏ vô hình chứa medium",
+  "null material sương"
+ ],
+ "oc-nested-dielectrics": [
+  "Kính, nước, đá lồng nhau",
+  "priority ly nước"
+ ],
+ "oc-attribute": [
+  "Đọc Vertex Map và dữ liệu khác",
+  "attribute vertex map octane"
+ ],
+ "oc-gaussian-spectrum": [
+  "Màu theo bước sóng",
+  "gaussian màu đèn rực"
+ ],
+ "oc-instance-range": [
+  "Số thứ tự bản sao thành xám",
+  "instance range cloner màu"
+ ],
+ "oc-instance-color": [
+  "Mỗi bản sao một điểm ảnh",
+  "instance color màn hình led"
+ ],
+ "oc-noise-4d": [
+  "Các kiểu Noise của Cinema 4D",
+  "noise 4d osl"
+ ],
+ "oc-image-adjustment": [
+  "Chỉnh ảnh ngay trong node",
+  "image adjustment tương phản"
+ ],
+ "oc-mix": [
+  "Trộn hai texture",
+  "mix trộn"
+ ],
+ "oc-spotlight-distribution": [
+  "Bẻ ánh sáng thành chùm",
+  "spotlight distribution chùm sáng"
+ ],
+ "oc-ray-switch": [
+  "Khác nhau theo loại tia",
+  "ray switch octane"
+ ],
+ "oc-color-space-conversion": [
+  "Đổi không gian màu",
+  "color space aces acescg"
+ ],
+ "oc-osl-vertex-displacement": [
+  "Displacement dời điểm thật",
+  "vertex displacement"
+ ],
+ "oc-mograph-color-shader": [
+  "Màu MoGraph cho Octane",
+  "mograph color cloner"
+ ],
+ "oc-w-coordinate": [
+  "Vị trí dọc sợi tóc",
+  "hair gradient gốc ngọn"
+ ],
+ "oc-material-type-overview": [
+  "Nên chọn vật liệu nào",
+  "bài đọc vật liệu octane"
+ ],
+ "oc-octane-material": [
+  "Vật liệu Octane cơ bản",
+  "octane material loại"
+ ],
+ "oc-diffuse-material": [
+  "Vật liệu mờ",
+  "diffuse nhám phấn"
+ ],
+ "oc-mix-material": [
+  "Trộn hai vật liệu, đời cũ",
+  "mix material cũ"
+ ],
+ "oc-substance-painter-export-and-import": [
+  "Đưa texture từ Substance Painter",
+  "bài đọc substance painter"
+ ],
+ "oc-redshift-standard-material-support": [
+  "Đọc vật liệu Redshift Standard",
+  "chuyển redshift octane"
+ ],
+ "oc-rgb-spectrum": [
+  "Một màu RGB",
+  "rgb màu"
+ ],
+ "oc-float": [
+  "Một giá trị xám",
+  "float số 0 đến 1"
+ ],
+ "oc-custom-texture": [
+  "Nhóm texture nâng cao",
+  "capture math geometric"
+ ],
+ "oc-checks": [
+  "Ô bàn cờ, sọc",
+  "checker sọc kẻ"
+ ],
+ "oc-instance-highlight": [
+  "Tô riêng một bản sao",
+  "instance highlight"
+ ],
+ "oc-object-layer-color": [
+  "Lấy màu từ Object Tag",
+  "object color"
+ ],
+ "oc-marble": [
+  "Vân đá",
+  "marble cẩm thạch"
+ ],
+ "oc-ridged-fractal": [
+  "Vân gờ núi",
+  "ridged fractal"
+ ],
+ "oc-sinewave": [
+  "Sọc sóng",
+  "sọc sine saw triangle"
+ ],
+ "oc-side": [
+  "Mặt trước, mặt sau",
+  "hai mặt side"
+ ],
+ "oc-turbulence": [
+  "Nhiễu cuộn",
+  "turbulence khói"
+ ],
+ "oc-color-key": [
+  "Tách một màu",
+  "color key phông xanh"
+ ],
+ "oc-custom-pattern": [
+  "Hoa văn có sẵn",
+  "chainmail vảy"
+ ],
+ "oc-toon-ramp": [
+  "Dải màu cho Toon",
+  "toon ramp"
+ ],
+ "oc-add-texture": [
+  "Cộng hai texture",
+  "add cộng"
+ ],
+ "oc-clamp-texture": [
+  "Chặn giá trị texture",
+  "clamp giới hạn"
+ ],
+ "oc-jittered-color-correction": [
+  "Chỉnh màu ngẫu nhiên",
+  "jitter màu lá cây"
+ ],
+ "oc-compare-node": [
+  "So sánh hai texture",
+  "compare nếu thì"
+ ],
+ "oc-invert": [
+  "Đảo texture",
+  "invert đảo đen trắng"
+ ],
+ "oc-cosine-mix": [
+  "Trộn mềm hai texture",
+  "cosine mix"
+ ],
+ "oc-subtract": [
+  "Trừ hai texture",
+  "subtract trừ"
+ ],
+ "oc-multiply": [
+  "Nhân hai texture",
+  "multiply nhân bóng"
+ ],
+ "oc-uvw-transform": [
+  "Dời, xoay, phóng texture",
+  "uvw transform"
+ ],
+ "oc-channel-utility-nodes": [
+  "Tách, đảo, ghép kênh màu",
+  "kênh rgb tách"
+ ],
+ "oc-composite-texture-layer": [
+  "Một lớp trong Composite Texture",
+  "layer blend"
+ ],
+ "oc-defining-displacement-types": [
+  "Hai kiểu displacement",
+  "bài đọc displacement octane"
+ ],
+ "oc-displacement-tips": [
+  "Mẹo làm displacement",
+  "bài đọc mẹo displacement"
+ ],
+ "oc-bitmap": [
+  "Ảnh kiểu Cinema 4D",
+  "bitmap cũ"
+ ],
+ "oc-colorizer": [
+  "Colorizer của Cinema 4D",
+  "colorizer"
+ ],
+ "oc-gradient": [
+  "Gradient của Cinema 4D",
+  "gradient c4d"
+ ],
+ "oc-noise": [
+  "Noise của Cinema 4D",
+  "noise c4d cũ"
+ ],
+ "oc-vertex-map": [
+  "Vertex Map",
+  "vertex map trực tiếp"
+ ],
+ "oc-ref-shader": [
+  "Dùng lại shader khác",
+  "ref shader"
+ ],
+ "oc-cinema-4d-surfaces": [
+  "Shader Surface của Cinema 4D",
+  "surfaces"
+ ],
+ "oc-texture-compression": [
+  "Nén texture để đỡ VRAM",
+  "nén bc vram"
+ ],
+ "oc-using-mediums-with-materials": [
+  "Gắn medium vào vật liệu",
+  "sss medium vật liệu"
+ ],
+ "oc-generate": [
+  "Tạo mây bằng noise",
+  "mây vdb generator"
+ ],
+ "oc-directional-light": [
+  "Đèn song song",
+  "directional mặt trời"
+ ],
+ "oc-toon-light": [
+  "Đèn cho Toon",
+  "toon light"
+ ],
+ "oc-octane-planetary-environment": [
+  "Hành tinh nhìn từ không gian",
+  "planetary trái đất"
+ ],
+ "oc-blackbody-emission": [
+  "Phát sáng theo độ Kelvin",
+  "blackbody emission nóng sáng"
+ ],
+ "oc-texture-emission": [
+  "Phát sáng theo ảnh",
+  "màn hình tivi texture emission"
+ ],
+ "oc-light-linking": [
+  "Đèn chỉ chiếu vật chọn",
+  "light exclude loại trừ"
+ ],
+ "oc-universal-camera": [
+  "Camera nhiều kiểu trong một",
+  "universal camera khẩu độ méo"
+ ],
+ "oc-panoramic": [
+  "Camera 360",
+  "panorama vr 360 octane"
+ ],
+ "oc-baking-camera": [
+  "Camera nướng texture",
+  "baking lightmap game"
+ ],
+ "oc-realistic-lens-camera": [
+  "Camera ống kính thật",
+  "realistic lens bokeh"
+ ],
+ "oc-ai-up-sampler": [
+  "Render nhỏ, phóng to bằng AI",
+  "upscale ai 2x"
+ ],
+ "oc-what-are-mediums": [
+  "Medium là gì",
+  "bài đọc medium"
+ ],
+ "oc-volume-mediums": [
+  "Medium cho khói, VDB",
+  "volume medium"
+ ],
+ "oc-octane-environment-lights": [
+  "Các loại môi trường",
+  "bài đọc environment"
+ ],
+ "oc-analytic-light-introduction": [
+  "Đèn tính nhanh",
+  "analytic light"
+ ],
+ "oc-analytic-light-beams": [
+  "Tia sáng giả",
+  "light beams god rays"
+ ],
+ "oc-camera-type": [
+  "Chọn loại camera",
+  "bài đọc camera octane"
+ ],
+ "oc-depth-of-field": [
+  "Mờ hậu cảnh",
+  "dof xóa phông octane"
+ ],
+ "oc-osl-camera": [
+  "Camera viết bằng OSL",
+  "osl camera"
+ ],
+ "oc-octane-object-tag": [
+  "Tag vật thể Octane",
+  "object tag layer subdivision"
+ ],
+ "oc-octane-scatter": [
+  "Rải hàng triệu bản sao",
+  "octane scatter rải cỏ"
+ ],
+ "oc-using-hair": [
+  "Render tóc bằng Octane",
+  "tóc hair octane"
+ ],
+ "oc-using-pyro-with-octane": [
+  "Render Pyro bằng Octane",
+  "pyro khói lửa octane"
+ ],
+ "oc-live-viewer": [
+  "Cửa sổ xem trước Octane",
+  "live viewer lv ipr"
+ ],
+ "oc-ai-light": [
+  "Tự học đèn quan trọng",
+  "ai light nhiều đèn"
+ ],
+ "oc-octane-scene-optimization": [
+  "Giảm VRAM",
+  "bài đọc tối ưu vram octane"
+ ],
+ "oc-octane-network-render": [
+  "Render bằng nhiều máy",
+  "network render"
+ ],
+ "oc-orbxloader": [
+  "Nạp cảnh ORBX",
+  "orbx gói cảnh"
+ ],
+ "oc-vectron": [
+  "Hình tạo bằng công thức",
+  "vectron osl"
+ ],
+ "oc-info-channels": [
+  "Kernel thông tin",
+  "info channels normal depth"
+ ],
+ "oc-aovs-and-composites": [
+  "AOV của Octane",
+  "bài đọc aov octane"
+ ],
+ "oc-render-aov-manager-tab": [
+  "Bảng Render AOV",
+  "render aov manager"
+ ],
+ "oc-global-texture-aovs": [
+  "AOV từ một texture",
+  "global texture aov"
+ ],
+ "oc-render-layer": [
+  "Tách render theo lớp",
+  "render layer id"
  ]
 }
