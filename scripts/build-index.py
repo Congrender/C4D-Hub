@@ -6,7 +6,7 @@ rows = json.load(open(R / "raw/maxon.json")) + json.load(open(R / "raw/octane.js
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 # Tab lặp lại của mỗi đối tượng: vẫn có trong mục lục, không thành mục Danh mục.
 TABS = {"Basic", "Basic Properties", "Coordinates", "Coord", "Object Properties", "Object", "Inputs", "Outputs", "Preview", "Parameters",
-        "Options", "Base", "Node Properties", "Tag Properties", "Shader Properties", "Context", "Tool", "Fields", "Fields General", "Presets", "Settings"}
+        "Options", "Base", "Node Properties", "Tag Properties", "Shader Properties", "Context", "Tool", "Fields", "Fields General", "Presets", "Settings", "Selection Tag Functions"}
 FIX = {"Loft Objec": "Loft Object", "The UV Editor: Pain Tools Menu": "The UV Editor: Paint Tools Menu", "Intro to Proxies": "Redshift Proxy"}  # lỗi gõ trong mục lục gốc
 C, S, O = "c4d", "rs", "oc"
 SB = ["Simulate Menu", "The Simulation System"]
@@ -31,20 +31,31 @@ RULES = [
   (O, "volume", ["Using Mediums"], 1), (O, "volume", ["Volumetrics", "Volume Objects"], 1), (O, "render", ["Rendering", "Render Kernels"], 1), (O, "aov", ["AOVs and Compositing"], 1),
   (C, "sim", SB + ["The various Simulation Tags"], 1), (C, "sim", SB + ["Particle Emitter"], 1), (C, "generator", ["Volumes"], 1), (C, "tool", ["The UV Editor and Its Tools"], 1), (S, "render", ["Redshift Proxies"], 1),
 ]
+# Nhóm thêm sau. Chạy ở lượt hai để không đổi mã của các mục đã có: mã đã đăng là mã vĩnh viễn.
+MORE = [
+  (C, "common", ["Modes Menu"], 1), (C, "common", ["Modes Menu"], 2), (C, "common", ["Select Menu"], 1), (C, "common", ["Select Menu"], 2),
+  (C, "common", ["Tools Menu"], 1), (C, "common", ["Tools Menu", "Doodle (sketching)"], 1),
+]
+# Tên đặt lại cho rõ, khi tên gốc quá chung hoặc trùng với công cụ khác.
+TITLE = {"html/5490.html": "Points Mode", "html/5492.html": "Edges Mode", "html/5491.html": "Polygons Mode", "html/5494.html": "Model Mode", "html/5489.html": "Object Mode", "html/5498.html": "Animation Mode", "html/5495.html": "Texture Mode",
+  "html/54037.html": "Tweak Mode", "html/5488.html": "Camera Mode", "html/Symmetry.html": "Symmetry Mode", "html/5499.html": "Axis Lock (X, Y, Z)", "html/5647.html": "Invert Selection", "html/68788.html": "Replace With"}
+DROP = {"html/45149.html", "html/68782.html", "html/51894.html", "html/5636.html", "html/32186.html"}  # trang chỉ để gom nhóm
 ONLY = {"html/ONULL.html": "generator", "html/Intro+to+Proxies.html": "render"}  # mục lẻ không theo nhóm nào
 man = collections.defaultdict(list); cat = {}; st = []; cur = None
-for src, d, title, path in rows:
+for turn, (src, d, title, path) in [(0, x) for x in rows] + [(1, x) for x in rows]:
     d = int(d)
-    if src != cur: st, cur = [], src
+    if src != cur or (turn and path == rows[0][3] and d == 0): st, cur = [], src
     st = st[:d] + [title]; path = path.lstrip("/")
-    man[src].append([title, d, path])
+    if turn: title = TITLE.get(path, title)
+    else: man[src].append([title, d, path])
+    if path in DROP: continue
     if title in TABS or title.startswith("Introduction") or not path: continue
-    for s, typ, pre, depth in RULES + ([(src, ONLY[path], st[:-1], 1)] if path in ONLY else []):
+    for s, typ, pre, depth in (MORE if turn else RULES + ([(src, ONLY[path], st[:-1], 1)] if path in ONLY else [])):
         if s == src and len(st) == len(pre) + depth and st[:len(pre)] == pre:
             title = FIX.get(title, title); k = f"{src}-{'node-' if typ == 'node' else ''}{slug(title)}"
             if k in cat and cat[k][5] != path: k += "-" + slug(st[-2])
             if k not in cat and not any(v[5] == path and v[2] == typ for v in cat.values()):
-                cat[k] = [k, src, typ, title, " › ".join(st[max(0, len(pre) - 1):-1]), path]
+                cat[k] = [k, src, typ, title, " › ".join(st[max(0, len(pre) - 1):max(len(pre), 1)] if turn else st[max(0, len(pre) - 1):-1]), path]
 OUT.mkdir(parents=True, exist_ok=True)
 for s, r in man.items(): (OUT / f"manual-{s}.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")))
 (OUT / "catalog.json").write_text(json.dumps(list(cat.values()), ensure_ascii=False, separators=(",", ":")))

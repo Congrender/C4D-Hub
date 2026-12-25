@@ -1,0 +1,481 @@
+# Đã có giải thích, thêm tên
+@c4d-polygon-pen | Vẽ và nối mặt | bút vẽ polygon pen
+@c4d-bevel-tool | Bo cạnh | bo góc vát cạnh bevel
+@c4d-extrude | Đùn mặt | đẩy mặt extrude
+@c4d-inset | Thu mặt vào trong | thu nhỏ mặt inset
+@c4d-line-cut | Cắt bằng nét vẽ | dao cắt knife line cut
+@c4d-close-polygon-hole | Vá lỗ | bịt lỗ thủng close hole
+@c4d-bridge | Nối cầu hai mặt | nối bridge
+@c4d-weld | Hàn điểm | gộp điểm weld
+@c4d-stich-and-sew | Khâu hai mép | khâu stitch sew
+@c4d-dissolve | Xóa mà không thủng | dissolve xóa cạnh
+@c4d-optimize | Dọn điểm trùng | gộp điểm trùng optimize
+@c4d-split | Tách mặt thành vật mới | tách split
+@c4d-disconnect | Rời mặt khỏi lưới | disconnect rời
+@c4d-plane-cut | Cắt bằng mặt phẳng | cắt phẳng plane cut
+@c4d-path-loop-cut | Cắt vòng cạnh | thêm vòng cạnh loop cut
+@c4d-iron | Là phẳng | ủi iron
+@c4d-brush | Cọ nắn lưới | cọ brush
+@c4d-magnet | Hút điểm như nam châm | nam châm magnet
+@c4d-slide-tool | Trượt cạnh | trượt slide
+@c4d-align-normals | Sửa hướng mặt | normal ngược align
+@c4d-spline-pen | Bút vẽ spline | bút vẽ đường pen
+@c4d-chamfer | Bo góc spline | bo góc đường chamfer
+@c4d-create-outline | Tạo đường viền song song | viền outline offset
+@c4d-uv-unwrap-and-relax | Trải UV | trải unwrap relax
+@c4d-automatic-uv | Trải UV tự động | uv tự động
+@c4d-uv-packing | Xếp mảnh UV | xếp gọn packing
+
+# Công cụ lưới, giải thích đủ
+@c4d-volume-mesh | Tạo lưới mới từ voxel | tạo lại lưới volume mesh
+Dựng lại toàn bộ lưới của vật bằng ô voxel đều nhau.
+? Nặn nhiều làm lưới giãn, có chỗ hết điểm để nặn tiếp.
+? Muốn gộp nhiều khối thành một lưới liền trước khi điêu khắc.
+- Voxel Size = Cỡ ô. Nhỏ thì giữ chi tiết nhưng rất nhiều mặt.
+- Subdivide First = Chia mịn vật trước khi đổi sang voxel, cho mặt cong mềm hơn.
+! Mất nét nhọn và chi tiết nhỏ = Giảm Voxel Size, hoặc dùng Remesh để lưới đi theo hình.
+~ remesh volume-mesher volume-builder | L5.6 L5.8
+@c4d-create-point | Thêm điểm | tạo điểm create point
+Thêm điểm mới lên cạnh hoặc giữa mặt.
+? Cần một điểm để nắn thêm chi tiết nhỏ.
+? Chuẩn bị chỗ để cắt hoặc nối cạnh.
+- Type = N-Gon: không thêm cạnh. Triangles hoặc Quadrangles: tự chia mặt quanh điểm mới.
+- Edge Position = Vị trí điểm dọc theo cạnh, tính theo phần trăm.
+! Làm mịn thấy gợn ở điểm vừa thêm = Mặt đang là N-gon. Nối cạnh để về mặt bốn cạnh.
+~ line-cut polygon-pen poke-polygons
+@c4d-matrix-extrude | Đùn nhiều bước | gai xúc tu matrix extrude
+Đùn mặt nhiều lần liên tiếp, mỗi bước dời, xoay và thu nhỏ thêm.
+? Làm gai, xúc tu, sừng, cành cây xoắn.
+? Cần cả đám mặt mọc ra cùng lúc.
+- Steps = Số bước đùn.
+- Move / Scale / Rotate = Thay đổi thêm ở mỗi bước. Trục Z là hướng ra ngoài mặt.
+- Polygon Coordinates = Bật thì mỗi mặt mọc theo hướng của nó. Tắt thì mọi mặt mọc cùng một hướng.
+! Các nhánh xoắn mỗi cái một hướng = Hướng xoay theo thứ tự điểm của từng mặt. Dùng Change Point Order.
+~ extrude change-point-order smooth-shift
+@c4d-smooth-shift | Đùn mượt | đùn cả mảng smooth shift
+Đùn mặt theo hướng của chúng, chỉ tạo cạnh nối ở chỗ gập đủ gắt.
+? Đùn một mảng cong mà không muốn mặt nối thừa ở giữa.
+- Offset = Khoảng đùn.
+- Maximum Angle = Góc giữa hai mặt lớn hơn mức này thì tạo mặt nối.
+- Preserve Groups = Giữ các mặt liền nhau thành một khối.
+! Mảng bị tách thành từng miếng = Tăng Maximum Angle hoặc bật Preserve Groups.
+~ extrude inset normal-move
+@c4d-thicken-mesh-menu | Tạo bề dày cho mặt đã chọn | dày vỏ thicken tool
+Cho các mặt đang chọn có bề dày, kéo chuột để chỉnh.
+? Biến tấm mỏng thành tấm có độ dày ngay trên lưới.
+? Chỉ muốn dày một phần của vật.
+- Mode = Basic: nhanh, hợp vật đơn giản. Advanced: chậm hơn, đúng hơn ở vật phức tạp.
+- Thickness = Độ dày.
+! Mặt trong đâm xuyên nhau = Độ dày lớn hơn khe cong. Giảm Thickness hoặc đổi sang Advanced.
+! Muốn sửa lại sau = Dùng generator Thicken.
+~ thicken extrude
+@c4d-subdivide | Chia nhỏ mặt | chia lưới subdivide
+Chia mỗi mặt thành các mặt nhỏ hơn, thay đổi lưới thật.
+? Cần thêm điểm cho deformer, vải hoặc điêu khắc.
+? Chỉ muốn chia dày một vùng đã chọn.
+- Subdivision = Số lần cắt mỗi cạnh, dùng khi tắt Smooth Subdivision.
+- Pattern = Kiểu chia, ví dụ Catmull-Clark hoặc Loop.
+- Smooth Subdivision = Vừa chia vừa làm cong bề mặt.
+! Máy chậm hẳn sau khi chia = Hoàn tác và chia ít lần hơn. Chỉ cần hình mịn thì dùng Subdivision Surface.
+~ subdivision-surface edge-cut remesh | L1.4
+@c4d-weight-subdivision-surface | Đặt độ cứng cạnh | cạnh cứng sds weight
+Cho cạnh, điểm hoặc mặt cứng hơn hay mềm hơn khi làm mịn.
+? Muốn cạnh sắc hơn mà không thêm vòng cạnh.
+? Chỉnh chỗ cứng chỗ mềm trên khối đang làm mịn.
+- Mode = Set: đặt đúng giá trị. Add và Sub: cộng hoặc bớt dần.
+- Strength = Độ cứng, 100% là sắc hẳn.
+- Kéo chuột = Kéo trong khung nhìn để đổi trực tiếp.
+! Xuất sang phần mềm khác thì cạnh mềm lại = Trọng số nằm trong tag của Cinema 4D. Cần chắc chắn thì thêm vòng cạnh hoặc Bevel.
+~ sds-weighting subdivision-surface bevel-tool | L1.4
+@c4d-melt | Gộp mặt, bỏ cạnh | làm tan xóa cạnh melt
+Bỏ điểm, cạnh đã chọn và gộp các mặt quanh đó, không để lại lỗ.
+? Xóa cạnh thừa mà giữ nguyên bề mặt.
+? Gộp nhiều mặt phẳng thành một mặt.
+- Chế độ điểm = Xóa điểm, các mặt quanh nó thành một mặt.
+- Chế độ cạnh = Xóa cạnh, hai mặt hai bên gộp lại.
+- Chế độ mặt = Gộp các mặt đang chọn.
+! Bề mặt thành N-gon = Đó là kết quả bình thường. Nối lại cạnh nếu còn làm mịn.
+~ dissolve collapse remove-n-gons
+@c4d-collapse | Chụm về một điểm | gộp thành một điểm collapse
+Thu các điểm, cạnh hoặc mặt đã chọn về một điểm rồi hàn lại.
+? Bỏ bớt một vòng cạnh.
+? Khép lỗ nhỏ thành một điểm.
+- Phần chọn = Điểm, cạnh hoặc mặt. Kết quả nằm ở giữa phần chọn.
+! Nhiều vùng chọn bị chụm chung = Chọn và chạy lệnh từng vùng một.
+~ weld melt optimize
+@c4d-resolve-non-manifold | Sửa lưới lỗi non-manifold | lỗi lưới in 3d non manifold
+Tách những chỗ một cạnh có hơn hai mặt dùng chung.
+? Chuẩn bị in 3D, mô phỏng hoặc xuất game.
+? Boolean, bevel báo lỗi hay cho kết quả lạ.
+- Cạnh lỗi = Cạnh nối ba mặt trở lên, hoặc hai khối chỉ chạm nhau tại một điểm.
+! Không biết lỗi nằm đâu = Bật Mesh Checking trong Attribute Manager, Mode, Modeling.
+~ optimize close-polygon-hole align-normals
+@c4d-clone | Nhân mặt quanh trục | nhân bản quạt cầu thang clone
+Nhân các mặt đã chọn, xoay dần quanh trục của vật.
+? Làm cánh quạt, nan hoa, cầu thang xoắn ngay trên lưới.
+- Clones = Số bản.
+- Axis = Trục xoay hoặc trục dời.
+- Offset / Scale / Rotation = Khoảng dời, cỡ và góc của bản cuối. Các bản giữa được chia đều.
+- Holes = Tỉ lệ bản bị bỏ trống.
+! Bản sao xoay lệch tâm = Công cụ xoay quanh trục của vật. Dời trục bằng Enable Axis trước.
+! Muốn sửa số lượng về sau = Dùng Cloner.
+~ array cloner-object array-object
+@c4d-symmetrize | Đối xứng cả lưới | gương đối xứng symmetrize
+Soi gương cả lưới qua một mặt phẳng và hàn đường giữa.
+? Đã sửa một bên và muốn bên kia giống hệt.
+? Cần lưới đối xứng thật, không còn generator.
+- Type = Planar: soi gương. Rotational: lặp quanh trục.
+- Weld Seam = Hàn các điểm trùng ở đường giữa.
+! Đường giữa có khe hở = Tăng Tolerance, hoặc đưa các điểm giữa về đúng mặt phẳng gương.
+~ symmetry-object symmetry-mode | NV1
+@c4d-edge-cut | Thêm điểm trên cạnh | chia cạnh edge cut
+Chia mỗi cạnh đã chọn thành nhiều đoạn, tùy chọn nối thành vòng.
+? Thêm một hay nhiều vòng cạnh đều nhau.
+? Giữ cạnh cứng bằng hai vòng sát mép.
+- Subdivision = Số điểm thêm trên mỗi cạnh.
+- Offset = Dời cả nhóm điểm dọc theo cạnh.
+- Scale = Khoảng cách giữa các điểm.
+- N-gons = None: nối cạnh qua các mặt. All: chỉ thêm điểm, mặt thành N-gon.
+! Chỉ có điểm, không có cạnh nối = Đổi N-gons sang None.
+~ path-loop-cut line-cut subdivide
+@c4d-untriangulate | Gộp tam giác thành tứ giác | tam giác tứ giác quad
+Gộp các mặt tam giác về mặt bốn cạnh hoặc N-gon.
+? Nhận file từ CAD, game, quét 3D toàn tam giác.
+? Muốn làm mịn mà lưới đang là tam giác.
+- Angle = Góc cho phép giữa hai tam giác được gộp. Bắt đầu từ mức nhỏ, khoảng 5°.
+- Create N-gon = Gộp cả vùng phẳng thành một mặt nhiều cạnh.
+! Hình bị biến dạng = Góc cho phép quá lớn. Hạ xuống.
+~ triangulate remesh
+@c4d-fabric-brush | Cọ nặn vải | nếp nhăn vải cọ fabric
+Cọ kéo và làm nhăn lưới như vải thật, không cần chạy mô phỏng.
+? Chỉnh nếp khăn, rèm, quần áo bằng tay.
+? Tạo dáng vải ban đầu rồi mới mô phỏng.
+- Radius = Cỡ cọ.
+- Type = Screen Space: theo màn hình. Volume: trong quả cầu. Surface: lan theo bề mặt.
+- Strength = Lực kéo.
+! Vải chỉ gấp thành góc lớn = Lưới quá thưa. Chia thêm mặt rồi mới dùng cọ.
+~ cloth-tag brush | L5.2
+@c4d-smooth-edges | Làm mượt đường cạnh | cạnh gồ ghề smooth edges
+Làm mượt một chuỗi cạnh, giữ yên hai đầu.
+? Mép cắt lởm chởm sau Boolean hoặc cắt tay.
+- Iterations = Số lần làm mượt. Nhiều quá thì đường co lại.
+- Keep Spacing = Giữ khoảng cách giữa các điểm.
+! Đường cong bị co ngắn = Giảm Iterations.
+~ straighten-edges set-edge-flow fit-circle
+@c4d-straighten-edges | Nắn thẳng cạnh | thẳng hàng straighten
+Đưa các điểm của một chuỗi cạnh về đường thẳng nối hai đầu.
+? Đường cắt bị lượn, cần thẳng lại.
+- Strength = Mức nắn thẳng, kéo chuột để đổi.
+- Equal Spacing = Chia đều khoảng cách giữa các điểm.
+! Không có tác dụng = Chuỗi cạnh phải hở, không khép thành vòng.
+~ smooth-edges flatten equal-spacing
+@c4d-fit-circle | Nắn thành hình tròn | lỗ tròn fit circle
+Nắn vùng đang chọn thành hình tròn.
+? Mở lỗ tròn cho ống, vít trên khối vuông.
+- Strength = 0% giữ nguyên, 100% tròn.
+- Radius = Bán kính chính xác nếu bật Exact Radius.
+- Angle = Xoay các điểm quanh vòng tròn.
+! Hình tròn thành đa giác thô = Vùng chọn có quá ít điểm ở mép. Chia thêm cạnh trước.
+~ inset extrude flatten | DH1
+@c4d-flatten | Ép phẳng | làm phẳng flatten
+Đưa các mặt đã chọn về cùng một mặt phẳng.
+? Mặt cong hoặc vênh cần phẳng để cắt, để ốp.
+? Dọn lưới quét 3D, tường bị lượn.
+- Strength = Mức ép phẳng.
+- Mode = Best Fit: khớp nhất với vùng chọn. View: song song màn hình. Các kiểu khác theo hướng mặt hoặc trục.
+- Position = Vị trí của mặt phẳng, giữ Shift và kéo.
+! Từng mảng cần phẳng riêng = Bật Individual Islands.
+~ set-point-value straighten-edges
+@c4d-set-point-value | Nhập tọa độ điểm | căn điểm bằng số set point value
+Đặt tọa độ các điểm đã chọn bằng con số.
+? Đưa một hàng điểm về đúng một độ cao.
+? Làm tròn vị trí điểm về lưới, hoặc làm nhàu ngẫu nhiên.
+- X / Y / Z = Cách xử lý từng trục: Leave giữ nguyên, Set đặt giá trị, Center căn giữa.
+- Quantize = Làm tròn theo bước.
+- Crumple = Xô lệch ngẫu nhiên.
+! Cả ba trục cùng đổi = Để hai trục còn lại ở Leave.
+~ flatten snapping
+@c4d-set-edge-flow | Cho cạnh theo độ cong | bề mặt cong edge flow
+Dời vòng cạnh cho khớp độ cong của các vòng bên cạnh.
+? Vòng cạnh vừa thêm làm mặt cong bị phẳng.
+- Tension = Mức bám theo độ cong, kéo chuột để đổi.
+- Maximum Angle = Chỉ chỉnh khi bề mặt cong lạ.
+! Không đổi gì = Chỉ chạy ở chế độ cạnh, và hai bên phải có vòng cạnh song song.
+~ equal-spacing path-loop-cut smooth-edges
+@c4d-equal-spacing | Chia đều vòng cạnh | cách đều equal spacing
+Dời vòng cạnh vào giữa hai vòng bên cạnh, vẫn giữ độ cong.
+? Các vòng cạnh chỗ dày chỗ thưa.
+- Strength = Mức dời về giữa.
+- Linear = Làm thẳng luôn, bề mặt sẽ mất cong.
+! Bề mặt bị phẳng = Tắt Linear.
+~ set-edge-flow slide-tool
+@c4d-spin-edge | Xoay cạnh | đổi hướng cạnh spin
+Đổi hướng cạnh nằm giữa hai mặt, nối sang hai điểm kế bên.
+? Sửa dòng chảy của lưới, bớt điểm có năm cạnh trở lên.
+- Phần chọn = Một hay nhiều cạnh, mỗi lần chạy xoay thêm một nấc.
+! Bề mặt có vết bóng sau khi xoay = Chọn các mặt đó và chạy Align Normals.
+~ align-normals line-cut | NV1
+@c4d-change-point-order | Đổi thứ tự điểm của mặt | trục mặt point order
+Đổi thứ tự điểm của mặt, tức là đổi hướng trục riêng của mặt đó.
+? Matrix Extrude làm các nhánh xoắn mỗi cái một hướng.
+? Dữ liệu lưới cần cùng thứ tự để truyền thuộc tính.
+- Move Up / Move Down = Xoay thứ tự một nấc, trục của mặt xoay theo.
+.
+! Bề mặt không thay đổi khi chạy lệnh = Lệnh chỉ đổi trục của mặt. Kết quả thấy được khi đùn.
+~ matrix-extrude reverse-normals
+@c4d-normal-move | Dời mặt theo hướng mặt | phồng mặt normal move
+Dời các mặt đã chọn ra vào theo hướng riêng của chúng, không tạo mặt mới.
+? Làm phồng hoặc lõm một mảng cong.
+- Move = Khoảng dời.
+! Cần thêm thành bên = Dùng Extrude.
+~ normal-scale normal-rotate extrude
+@c4d-normal-scale | Phóng từng mặt tại chỗ | normal scale thu nhỏ
+Phóng hoặc thu từng mặt quanh tâm của chính nó.
+? Thu nhỏ nhiều mặt cùng lúc mà không dồn về một chỗ.
+- Scale = Mức thay đổi, 100% là lớn gấp đôi.
+! Các mặt dính nhau kéo nhau méo = Extrude hoặc Disconnect trước rồi mới phóng.
+~ normal-move inset
+@c4d-normal-rotate | Xoay từng mặt tại chỗ | normal rotate chong chóng
+Xoay từng mặt quanh hướng của chính nó, ra kiểu chong chóng.
+? Tạo hoa văn xoắn trên nhiều mặt.
+- Rotate = Góc xoay.
+! Lưới bị vặn rối = Các mặt đang dùng chung điểm. Extrude trước rồi mới xoay.
+~ normal-move normal-scale
+@c4d-edge-to-spline | Lấy cạnh thành spline | cạnh thành đường edge to spline
+Tạo spline từ các cạnh đang chọn.
+? Cần đường viền, đường chỉ may, ống chạy theo mép vật.
+? Lấy đường dẫn cho Sweep hoặc máy quay từ lưới có sẵn.
+- Phần chọn = Các cạnh liền nhau thành một đoạn spline.
+! Ra nhiều đoạn rời = Các cạnh không liền nhau. Chọn lại, hoặc nối bằng Join Segment.
+~ spline sweep-object join-segment | L1.3
+@c4d-reverse-normals | Lật mặt | đảo hướng mặt reverse normals
+Lật hướng của mặt, trong thành ngoài.
+? Mặt bị tối, trong suốt hoặc đùn ngược chiều.
+- Phần chọn = Không chọn gì thì lật cả vật.
+- Normals = Lật cả hướng lưu trong Normal Tag nếu có.
+! Lật xong lại sai chỗ khác = Vật có mặt lẫn lộn. Dùng Align Normals cho cả vật trước, rồi mới lật nếu cần.
+~ align-normals normal-editing-manager | L1.4
+@c4d-normal-editing-manager | Chỉnh hướng bóng từng điểm | vertex normal game
+Cửa sổ sửa tay hướng bóng ở từng điểm của lưới.
+? Làm vật low poly cho game có bóng đẹp.
+? Sửa vết bóng lạ mà Phong Tag không xử lý được.
+- Normal Tag = Nơi lưu hướng bóng sau khi sửa.
+- Transfer = Phải để Off trong Normal Tag khi đang sửa.
+! Sửa xong mà không giữ được = Transfer đang bật nên hướng bóng bị tính lại.
+~ phong-tag break-phong-shading reverse-normals
+@c4d-break-phong-shading | Làm cứng cạnh bóng | cạnh sắc phong
+Ngắt phần đổ bóng mượt ở các cạnh đã chọn để cạnh trông sắc.
+? Khối cơ khí ít mặt cần cạnh rõ mà không bevel.
+- Phong Tag = Lệnh tự bật Angle Limit trong tag này.
+! Render cận cảnh thấy cạnh sắc giả = Cạnh thật luôn có bo nhẹ. Dùng Bevel hoặc Round Corners.
+~ unbreak-phong-shading phong-tag bevel-tool
+@c4d-reset-scale | Trả trục về chuẩn | scale 1 reset axis
+Đưa trục của vật về tỉ lệ 1 mà không đổi hình.
+? Vật bị méo khi xoay hoặc khi thêm con vào.
+? Trước khi rig, mô phỏng hoặc xuất file.
+- Compensate Points = Bật thì hình giữ nguyên. Tắt thì hình đổi theo trục.
+- Reset Child Objects = Làm luôn cho các vật con.
+! Hình bị méo sau khi chạy = Bật Compensate Points rồi chạy lại.
+~ reset-transform freeze-transformation enable-axis | NV2
+
+# Lệnh nhỏ, chỉ cần tóm tắt
+@c4d-poke-polygons | Chia mặt từ tâm | poke tam giác tâm
+Thêm một điểm ở giữa mỗi mặt đã chọn và nối ra các góc.
+@c4d-array | Xếp mảng trên lưới | nhân mặt array
+Nhân các mặt hoặc điểm đã chọn thành hàng, cột, tầng ngay trong lưới.
+@c4d-connect-points-edges | Nối điểm hoặc cạnh | nối cạnh connect
+Nối các điểm đã chọn bằng một cạnh mới, hoặc nối giữa các cạnh đã chọn.
+@c4d-triangulate | Đổi thành tam giác | tam giác triangulate
+Chia mọi mặt thành tam giác. Thường chỉ dùng khi xuất sang game hoặc phần mềm yêu cầu.
+@c4d-n-gon-triangulation | Tự chia N-gon khi sửa | ngon chia ngầm
+Bật thì N-gon được chia tam giác ngầm lại mỗi lần bạn dời điểm.
+@c4d-retriangulate-n-gons | Chia lại N-gon | ngon chia lại
+Tính lại cách chia tam giác ngầm bên trong N-gon khi đang tắt chế độ tự chia.
+@c4d-remove-n-gons | Bỏ N-gon | ngon tứ giác tam giác
+Đổi mặt nhiều cạnh thành mặt ba và bốn cạnh.
+@c4d-unbreak-phong-shading | Trả lại bóng mượt | phong mượt lại
+Khôi phục đổ bóng mượt ở các cạnh đã bị ngắt. Ngoài chế độ cạnh thì áp cho cả vật.
+@c4d-select-broken-phong-edges | Chọn cạnh bóng cứng | chọn cạnh phong
+Chọn mọi cạnh đang bị ngắt bóng, để kiểm tra hoặc bevel một lượt.
+@c4d-uv-tools-and-commands | Nhóm lệnh UV | uv menu
+Nhóm lệnh tạo và sửa UV nằm trong menu Mesh. Bố cục UVEdit có đủ nút của chúng.
+
+# Công cụ spline
+@c4d-spline-sketch | Vẽ spline tự do | vẽ tay sketch
+Vẽ đường bằng tay trong khung nhìn, hợp với bảng vẽ.
+? Phác nhanh dây leo, chữ viết tay, đường bay.
+? Vẽ lại một đoạn của spline có sẵn.
+- Radius = Vùng quanh con trỏ được phép sửa đường.
+- Stroke Smoothing = Kéo trễ nét vẽ cho bớt run tay.
+- Blend = Mức nối vào đường có sẵn.
+! Đường có quá nhiều điểm = Chạy Spline Smooth, hoặc vẽ lại bằng Spline Pen nếu cần gọn.
+~ spline-pen spline-smooth
+@c4d-spline-arc | Vẽ cung tròn | cung nối spline arc
+Vẽ cung tròn qua ba điểm, nối mềm giữa hai đoạn.
+? Nối hai đường bằng một khúc cong đúng bán kính.
+- First / Middle / End Point = Ba điểm của cung.
+- Radius / Angle = Bán kính và góc, nhập số được.
+! Cung không dính vào đường cũ = Bắt đầu kéo ngay tại điểm đầu mút của đường.
+~ arc-object spline-pen round
+@c4d-spline-smooth | Cọ nắn spline | mượt spline cọ
+Cọ làm mượt, làm phẳng, xoắn hoặc phồng đường vẽ.
+? Đường vẽ tay còn run, đường nhập vào bị gồ ghề.
+- Radius = Cỡ cọ.
+- Strength = Độ mạnh.
+- Modes = Bật các kiểu Smooth, Flatten, Spiral, Inflate, dùng chung được.
+! Đường bị mất chi tiết = Giảm Strength và quét nhiều lượt nhẹ.
+~ spline-sketch round
+@c4d-round | Bo và chia mịn spline | bo tròn điểm round
+Bo tròn và thêm điểm cho đoạn spline đã chọn.
+? Biến đường gấp khúc thành đường cong mềm.
+- Points = Số điểm tạo ra.
+- Type = Kiểu cong của đường mới.
+! Chỉ muốn bo góc theo bán kính = Dùng Chamfer.
+~ chamfer spline-smooth
+@c4d-project | Chiếu spline lên bề mặt | đường bám địa hình project
+Ép đường vẽ nằm sát lên bề mặt vật.
+? Vẽ đường đi trên địa hình từ góc nhìn trên xuống.
+? Cho vật chạy bám theo mặt gồ ghề.
+- Mode = View: theo góc nhìn hiện tại. XY, ZY, XZ: theo một mặt phẳng. Spherical: từ tâm ra.
+! Đường xuyên qua chỗ lồi = Đường có quá ít điểm. Chia thêm điểm rồi chiếu lại.
+! Địa hình đổi mà đường không theo = Đây là lệnh chạy một lần. Chiếu lại sau khi sửa địa hình.
+~ projection-deformer spline align-to-spline-expression
+@c4d-set-first-point | Chọn điểm đầu | điểm bắt đầu spline
+Đặt điểm đang chọn làm điểm bắt đầu của đường.
+? Loft bị xoắn vì các lát cắt bắt đầu lệch nhau.
+? MoSpline hoặc vật chạy theo đường phải xuất phát đúng chỗ.
+- Màu của đường = Màu chuyển dần cho biết đầu và cuối.
+! Có nhiều đoạn trong một spline = Chọn một điểm ở mỗi đoạn rồi chạy lệnh một lần.
+~ reverse-sequence loft-object mospline
+@c4d-reverse-sequence | Đảo chiều spline | ngược chiều đường reverse
+Đổi đầu thành cuối của đường vẽ.
+? Vật chạy ngược chiều, chữ trên đường bị lộn ngược.
+? Extrude hoặc Sweep ra mặt bị ngược.
+- Phần chọn = Chọn một điểm của đoạn cần đảo. Không chọn thì đảo tất cả.
+! Hình có thông số không chạy lệnh được = Dùng ô Reverse trong thông số của nó.
+~ set-first-point spline-wrap
+@c4d-join-segment | Nối hai đoạn spline | nối đường join
+Nối các đoạn rời của một spline thành một đoạn liền.
+? Đường nhập từ Illustrator bị đứt thành nhiều đoạn.
+- Phần chọn = Chọn điểm ở hai đoạn cần nối. Chọn hai điểm đầu mút thì nối đúng hai đầu đó.
+! Hai spline là hai vật khác nhau = Gộp bằng Connect Objects trước, rồi mới nối.
+~ break-segment connect-and-delete-objects
+@c4d-spline-boole-commands | Lệnh cộng trừ spline | spline subtract union
+Cộng, trừ, lấy phần chung của nhiều spline bằng một lệnh, ra ngay kết quả.
+? Dựng logo từ các hình cơ bản và không cần sửa lại hình gốc.
+- Union / Subtract / And / Or / Intersect = Các phép cộng, trừ, giao.
+- Thứ tự chọn = Spline chọn sau cùng là hình đích.
+! Trừ ngược hình = Đổi thứ tự chọn.
+! Muốn sửa lại hình gốc về sau = Dùng Spline Mask.
+~ spline-mask extrude-object | L4.1
+@c4d-cross-section | Vẽ lát cắt ngang | tiết diện cross section
+Kéo một đường ngang qua các spline để tạo lát cắt nối chúng lại.
+@c4d-straighten | Nắn thẳng đoạn spline | thẳng spline
+Đưa các điểm liền nhau của đường về một đường thẳng.
+@c4d-hard-interpolation | Góc nhọn | điểm nhọn tay nắm
+Bỏ tay nắm của điểm đã chọn để đường gấp thành góc nhọn.
+@c4d-soft-interpolation | Góc mềm | điểm cong tay nắm
+Trả lại tay nắm cho điểm đã chọn để đường cong mềm.
+@c4d-equal-tangent-length | Tay nắm dài bằng nhau | tay nắm bezier
+Cho hai tay nắm của mỗi điểm dài bằng nhau.
+@c4d-equal-tangent-direction | Tay nắm thẳng hàng | tay nắm bezier mượt
+Đưa hai tay nắm về một đường thẳng để hết góc gãy.
+@c4d-move-down-sequence | Lùi thứ tự điểm | thứ tự điểm spline
+Xoay thứ tự điểm của đường đi một nấc, theo chiều ngược với Move Up Sequence.
+@c4d-move-up-sequence | Tiến thứ tự điểm | thứ tự điểm spline
+Xoay thứ tự điểm của đường đi một nấc, dùng để đổi điểm bắt đầu.
+@c4d-break-segment | Ngắt spline thành đoạn | cắt đường break
+Tách đường tại điểm đã chọn thành các đoạn rời, vẫn trong cùng một vật.
+@c4d-explode-segments | Tách đoạn thành vật riêng | tách chữ cái explode
+Biến mỗi đoạn của spline thành một vật riêng, ví dụ tách chữ thành từng chữ cái.
+
+# UV
+@c4d-the-uv-editor-file-menu | UV Editor: menu File | uv file ảnh
+Tạo, mở và lưu ảnh dùng làm nền hoặc để vẽ trong UV Editor.
+@c4d-the-uv-editor-view-menu | UV Editor: menu View | uv khung nhìn
+Hoàn tác góc nhìn, đưa mọi mảnh UV vào khung và cấu hình cửa sổ UV.
+@c4d-the-uv-editor-display-menu | UV Editor: menu Display | uv hiển thị giãn chồng
+Chọn cách hiện mảnh UV, gồm cả màu báo chỗ giãn, co hoặc chồng nhau.
+@c4d-the-uv-editor-filter-menu | UV Editor: menu Filter | uv ẩn hiện
+Ẩn hoặc hiện từng thành phần trong cửa sổ UV.
+@c4d-the-uv-editor-textures-menu | UV Editor: menu Textures | uv ô vuông checker
+Chọn ảnh nền cho UV Editor, có sẵn lưới màu và ô bàn cờ để kiểm tra độ giãn.
+@c4d-the-uv-editor-paint-tools-menu | UV Editor: menu Paint Tools | uv vẽ texture
+Nhóm cọ vẽ thẳng lên ảnh texture.
+@c4d-seam-selection | Chọn đường cắt UV | đường may seam
+Đánh dấu cạnh làm đường cắt khi trải UV, giống đường may trên áo.
+? Trải nhân vật, bao bì, chai lọ cần đường cắt giấu chỗ khuất.
+? Muốn UV Unwrap cắt đúng nơi mình chọn.
+- Edge Mode = Công cụ chỉ chạy ở chế độ cạnh.
+- Shift = Chọn cả vòng cạnh.
+- Stop at Seams / Poles / Non-Quads = Dừng vòng chọn khi gặp đường cắt khác, điểm nhiều cạnh hoặc mặt không phải bốn cạnh.
+! UV Projection bỏ qua đường cắt = Đường cắt chỉ được UV Unwrap và các lệnh tương tự dùng tới.
+~ uv-unwrap-and-relax loop-selection | L1.10
+@c4d-uv-projection | Chiếu UV | chiếu hộp trụ cầu uv projection
+Tạo UV mới bằng cách chiếu theo mặt phẳng, hộp, trụ hoặc cầu.
+? Vật đơn giản gần giống hộp, trụ, cầu.
+? Cần UV khởi đầu trước khi trải kỹ hơn.
+- Projection Type = Kiểu chiếu.
+- Create New Tag = Tạo UVW Tag mới thay vì ghi đè tag cũ.
+- Projection Axis = Hướng chiếu khi chọn kiểu chiếu theo trục.
+! Texture không đổi theo UV mới = Material Tag dùng UVW Tag gần nhất bên phải nó. Kiểm tra thứ tự tag.
+~ uv-unwrap-and-relax automatic-uv | L1.10
+@c4d-disconnect-uvs | Tách mảnh UV | tách rời uv
+Tách mặt hoặc cạnh UV đã chọn thành mảnh riêng.
+? Một phần cần xoay, phóng riêng.
+- Gap Size = Khe hở giữa mảnh mới và phần còn lại. Để 0 nếu không muốn xê dịch gì.
+! Mép UV xung quanh bị dời = Gap Size lớn hơn 0 làm dời cả phần bên cạnh.
+~ weld-uv-points-edges seam-selection | L1.10
+@c4d-weld-uv-points-edges | Hàn mảnh UV | nối uv khâu
+Nối lại các mảnh UV rời, có xem trước cạnh sẽ khớp.
+? Đường cắt thừa làm hoa văn bị đứt.
+- Expand Edge Loops = Hàn cả chuỗi cạnh đã chọn.
+- Transform Islands = Kéo cả mảnh lại, không chỉ mép. Tương tự giữ Shift.
+! Mảnh bị giãn sau khi hàn = Bật Transform Islands, hoặc chạy lại UV Unwrap and Relax.
+~ disconnect-uvs uv-unwrap-and-relax
+@c4d-uv-straighten | Nắn thẳng cạnh UV | thẳng uv
+Nắn thẳng chuỗi cạnh UV đã chọn.
+? Vân gỗ, đường kẻ bị lượn sóng.
+- Auto Align = Đưa về đúng phương ngang hoặc dọc.
+- Keep Length = Giữ nguyên chiều dài chuỗi cạnh.
+! Muốn nắn cả dải mặt = Dùng UV Rectangularize.
+~ uv-rectangularize align-uv-island
+@c4d-uv-rectangularize | Nắn UV thành lưới vuông | uv vuông dải thẳng
+Nắn dải mặt bốn cạnh thành hàng cột thẳng trên UV.
+? Dây đai, ống, viền, tay áo cần vân chạy thẳng.
+- Auto Align = Xoay dải về ngang hoặc dọc.
+- Equidistant Distribution = Chia đều các mặt dọc theo dải.
+! Mảnh không nắn được = Vùng chọn phải toàn mặt bốn cạnh và tạo thành dải.
+~ uv-straighten uv-packing | L1.10
+@c4d-get-texel-density | Lấy mật độ texel | texel density độ nét
+Đọc số điểm ảnh trên một đơn vị kích thước của mặt đang chọn.
+? Muốn các vật trong cảnh nét đều nhau.
+- TD = Giá trị hiện ở ô TD phía trên UV Editor.
+- Ảnh đang gán = Mật độ tính theo độ phân giải ảnh, ảnh lớn hơn thì mật độ cao hơn.
+! Đổi ảnh thì con số cũng đổi = Đọc lại TD sau khi thay ảnh có độ phân giải khác.
+~ set-texel-density-selected set-texel-density-all uv-packing
+@c4d-udim-and-uvtile | Nhiều ô ảnh cho một vật | udim uvtile tile
+Chia texture của một vật thành nhiều ảnh, mỗi ảnh một ô UV.
+? Nhân vật, sản phẩm quay cận cần rất nhiều điểm ảnh.
+? Nhận bộ texture đánh số 1001, 1002 từ Substance hoặc Mari.
+- UDIM = Số ô bắt đầu từ 1001, mỗi hàng 10 ô.
+- UVTILE = Đánh số theo cột và hàng, không giới hạn số ô mỗi hàng.
+- Tên file = Trong Redshift thay phần số bằng <UDIM> hoặc <UVTILE>.
+! Chỉ thấy ô đầu tiên = Tên file còn ghi 1001 thay vì <UDIM>.
+~ rs-texture-sampler oc-image-tiles-udims uv-packing | L3.4
+@c4d-align-uv-island | Dựng thẳng mảnh UV | xoay thẳng uv island
+Bấm vào một cạnh để xoay cả mảnh UV cho cạnh đó nằm ngang hoặc dọc.
+@c4d-set-texel-density-selected | Đặt mật độ texel cho phần chọn | texel density
+Phóng hoặc thu các mặt UV đã chọn để đạt mật độ điểm ảnh trong ô TD.
+@c4d-set-texel-density-all | Đặt mật độ texel cho tất cả | texel density đều
+Đưa mọi mặt UV về cùng một mật độ điểm ảnh, không cần chọn trước.
+@c4d-add-uv-pins | Ghim điểm UV | khóa điểm uv pin
+Khóa các điểm UV đã chọn để lệnh trải và kéo không làm chúng xê dịch.
+@c4d-remove-uv-pins | Bỏ ghim UV đã chọn | mở khóa uv pin
+Mở khóa các điểm UV đang chọn.
+@c4d-clear-uv-pins | Bỏ mọi ghim UV | xóa ghim uv
+Mở khóa mọi điểm UV của vật, không cần chọn trước.
+@c4d-transform-uvs | Xoay, lật, dời UV | xoay lật uv
+Xoay từng nấc 90°, lật hoặc chuyển mảnh UV sang ô bên cạnh.
+@c4d-additional-uv-commands | Các lệnh UV khác | uv lệnh phụ
+Nhóm lệnh UV còn lại trong menu Mesh, phần UV.

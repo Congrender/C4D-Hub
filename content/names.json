@@ -646,5 +646,777 @@
  "c4d-scene-nodes-effector": [
   "Effector bằng node",
   "node effector nodes 2027"
+ ],
+ "c4d-polygon-pen": [
+  "Vẽ và nối mặt",
+  "bút vẽ polygon pen"
+ ],
+ "c4d-bevel-tool": [
+  "Bo cạnh",
+  "bo góc vát cạnh bevel"
+ ],
+ "c4d-extrude": [
+  "Đùn mặt",
+  "đẩy mặt extrude"
+ ],
+ "c4d-inset": [
+  "Thu mặt vào trong",
+  "thu nhỏ mặt inset"
+ ],
+ "c4d-line-cut": [
+  "Cắt bằng nét vẽ",
+  "dao cắt knife line cut"
+ ],
+ "c4d-close-polygon-hole": [
+  "Vá lỗ",
+  "bịt lỗ thủng close hole"
+ ],
+ "c4d-bridge": [
+  "Nối cầu hai mặt",
+  "nối bridge"
+ ],
+ "c4d-weld": [
+  "Hàn điểm",
+  "gộp điểm weld"
+ ],
+ "c4d-stich-and-sew": [
+  "Khâu hai mép",
+  "khâu stitch sew"
+ ],
+ "c4d-dissolve": [
+  "Xóa mà không thủng",
+  "dissolve xóa cạnh"
+ ],
+ "c4d-optimize": [
+  "Dọn điểm trùng",
+  "gộp điểm trùng optimize"
+ ],
+ "c4d-split": [
+  "Tách mặt thành vật mới",
+  "tách split"
+ ],
+ "c4d-disconnect": [
+  "Rời mặt khỏi lưới",
+  "disconnect rời"
+ ],
+ "c4d-plane-cut": [
+  "Cắt bằng mặt phẳng",
+  "cắt phẳng plane cut"
+ ],
+ "c4d-path-loop-cut": [
+  "Cắt vòng cạnh",
+  "thêm vòng cạnh loop cut"
+ ],
+ "c4d-iron": [
+  "Là phẳng",
+  "ủi iron"
+ ],
+ "c4d-brush": [
+  "Cọ nắn lưới",
+  "cọ brush"
+ ],
+ "c4d-magnet": [
+  "Hút điểm như nam châm",
+  "nam châm magnet"
+ ],
+ "c4d-slide-tool": [
+  "Trượt cạnh",
+  "trượt slide"
+ ],
+ "c4d-align-normals": [
+  "Sửa hướng mặt",
+  "normal ngược align"
+ ],
+ "c4d-spline-pen": [
+  "Bút vẽ spline",
+  "bút vẽ đường pen"
+ ],
+ "c4d-chamfer": [
+  "Bo góc spline",
+  "bo góc đường chamfer"
+ ],
+ "c4d-create-outline": [
+  "Tạo đường viền song song",
+  "viền outline offset"
+ ],
+ "c4d-uv-unwrap-and-relax": [
+  "Trải UV",
+  "trải unwrap relax"
+ ],
+ "c4d-automatic-uv": [
+  "Trải UV tự động",
+  "uv tự động"
+ ],
+ "c4d-uv-packing": [
+  "Xếp mảnh UV",
+  "xếp gọn packing"
+ ],
+ "c4d-volume-mesh": [
+  "Tạo lưới mới từ voxel",
+  "tạo lại lưới volume mesh"
+ ],
+ "c4d-create-point": [
+  "Thêm điểm",
+  "tạo điểm create point"
+ ],
+ "c4d-matrix-extrude": [
+  "Đùn nhiều bước",
+  "gai xúc tu matrix extrude"
+ ],
+ "c4d-smooth-shift": [
+  "Đùn mượt",
+  "đùn cả mảng smooth shift"
+ ],
+ "c4d-thicken-mesh-menu": [
+  "Tạo bề dày cho mặt đã chọn",
+  "dày vỏ thicken tool"
+ ],
+ "c4d-subdivide": [
+  "Chia nhỏ mặt",
+  "chia lưới subdivide"
+ ],
+ "c4d-weight-subdivision-surface": [
+  "Đặt độ cứng cạnh",
+  "cạnh cứng sds weight"
+ ],
+ "c4d-melt": [
+  "Gộp mặt, bỏ cạnh",
+  "làm tan xóa cạnh melt"
+ ],
+ "c4d-collapse": [
+  "Chụm về một điểm",
+  "gộp thành một điểm collapse"
+ ],
+ "c4d-resolve-non-manifold": [
+  "Sửa lưới lỗi non-manifold",
+  "lỗi lưới in 3d non manifold"
+ ],
+ "c4d-clone": [
+  "Nhân mặt quanh trục",
+  "nhân bản quạt cầu thang clone"
+ ],
+ "c4d-symmetrize": [
+  "Đối xứng cả lưới",
+  "gương đối xứng symmetrize"
+ ],
+ "c4d-edge-cut": [
+  "Thêm điểm trên cạnh",
+  "chia cạnh edge cut"
+ ],
+ "c4d-untriangulate": [
+  "Gộp tam giác thành tứ giác",
+  "tam giác tứ giác quad"
+ ],
+ "c4d-fabric-brush": [
+  "Cọ nặn vải",
+  "nếp nhăn vải cọ fabric"
+ ],
+ "c4d-smooth-edges": [
+  "Làm mượt đường cạnh",
+  "cạnh gồ ghề smooth edges"
+ ],
+ "c4d-straighten-edges": [
+  "Nắn thẳng cạnh",
+  "thẳng hàng straighten"
+ ],
+ "c4d-fit-circle": [
+  "Nắn thành hình tròn",
+  "lỗ tròn fit circle"
+ ],
+ "c4d-flatten": [
+  "Ép phẳng",
+  "làm phẳng flatten"
+ ],
+ "c4d-set-point-value": [
+  "Nhập tọa độ điểm",
+  "căn điểm bằng số set point value"
+ ],
+ "c4d-set-edge-flow": [
+  "Cho cạnh theo độ cong",
+  "bề mặt cong edge flow"
+ ],
+ "c4d-equal-spacing": [
+  "Chia đều vòng cạnh",
+  "cách đều equal spacing"
+ ],
+ "c4d-spin-edge": [
+  "Xoay cạnh",
+  "đổi hướng cạnh spin"
+ ],
+ "c4d-change-point-order": [
+  "Đổi thứ tự điểm của mặt",
+  "trục mặt point order"
+ ],
+ "c4d-normal-move": [
+  "Dời mặt theo hướng mặt",
+  "phồng mặt normal move"
+ ],
+ "c4d-normal-scale": [
+  "Phóng từng mặt tại chỗ",
+  "normal scale thu nhỏ"
+ ],
+ "c4d-normal-rotate": [
+  "Xoay từng mặt tại chỗ",
+  "normal rotate chong chóng"
+ ],
+ "c4d-edge-to-spline": [
+  "Lấy cạnh thành spline",
+  "cạnh thành đường edge to spline"
+ ],
+ "c4d-reverse-normals": [
+  "Lật mặt",
+  "đảo hướng mặt reverse normals"
+ ],
+ "c4d-normal-editing-manager": [
+  "Chỉnh hướng bóng từng điểm",
+  "vertex normal game"
+ ],
+ "c4d-break-phong-shading": [
+  "Làm cứng cạnh bóng",
+  "cạnh sắc phong"
+ ],
+ "c4d-reset-scale": [
+  "Trả trục về chuẩn",
+  "scale 1 reset axis"
+ ],
+ "c4d-poke-polygons": [
+  "Chia mặt từ tâm",
+  "poke tam giác tâm"
+ ],
+ "c4d-array": [
+  "Xếp mảng trên lưới",
+  "nhân mặt array"
+ ],
+ "c4d-connect-points-edges": [
+  "Nối điểm hoặc cạnh",
+  "nối cạnh connect"
+ ],
+ "c4d-triangulate": [
+  "Đổi thành tam giác",
+  "tam giác triangulate"
+ ],
+ "c4d-n-gon-triangulation": [
+  "Tự chia N-gon khi sửa",
+  "ngon chia ngầm"
+ ],
+ "c4d-retriangulate-n-gons": [
+  "Chia lại N-gon",
+  "ngon chia lại"
+ ],
+ "c4d-remove-n-gons": [
+  "Bỏ N-gon",
+  "ngon tứ giác tam giác"
+ ],
+ "c4d-unbreak-phong-shading": [
+  "Trả lại bóng mượt",
+  "phong mượt lại"
+ ],
+ "c4d-select-broken-phong-edges": [
+  "Chọn cạnh bóng cứng",
+  "chọn cạnh phong"
+ ],
+ "c4d-uv-tools-and-commands": [
+  "Nhóm lệnh UV",
+  "uv menu"
+ ],
+ "c4d-spline-sketch": [
+  "Vẽ spline tự do",
+  "vẽ tay sketch"
+ ],
+ "c4d-spline-arc": [
+  "Vẽ cung tròn",
+  "cung nối spline arc"
+ ],
+ "c4d-spline-smooth": [
+  "Cọ nắn spline",
+  "mượt spline cọ"
+ ],
+ "c4d-round": [
+  "Bo và chia mịn spline",
+  "bo tròn điểm round"
+ ],
+ "c4d-project": [
+  "Chiếu spline lên bề mặt",
+  "đường bám địa hình project"
+ ],
+ "c4d-set-first-point": [
+  "Chọn điểm đầu",
+  "điểm bắt đầu spline"
+ ],
+ "c4d-reverse-sequence": [
+  "Đảo chiều spline",
+  "ngược chiều đường reverse"
+ ],
+ "c4d-join-segment": [
+  "Nối hai đoạn spline",
+  "nối đường join"
+ ],
+ "c4d-spline-boole-commands": [
+  "Lệnh cộng trừ spline",
+  "spline subtract union"
+ ],
+ "c4d-cross-section": [
+  "Vẽ lát cắt ngang",
+  "tiết diện cross section"
+ ],
+ "c4d-straighten": [
+  "Nắn thẳng đoạn spline",
+  "thẳng spline"
+ ],
+ "c4d-hard-interpolation": [
+  "Góc nhọn",
+  "điểm nhọn tay nắm"
+ ],
+ "c4d-soft-interpolation": [
+  "Góc mềm",
+  "điểm cong tay nắm"
+ ],
+ "c4d-equal-tangent-length": [
+  "Tay nắm dài bằng nhau",
+  "tay nắm bezier"
+ ],
+ "c4d-equal-tangent-direction": [
+  "Tay nắm thẳng hàng",
+  "tay nắm bezier mượt"
+ ],
+ "c4d-move-down-sequence": [
+  "Lùi thứ tự điểm",
+  "thứ tự điểm spline"
+ ],
+ "c4d-move-up-sequence": [
+  "Tiến thứ tự điểm",
+  "thứ tự điểm spline"
+ ],
+ "c4d-break-segment": [
+  "Ngắt spline thành đoạn",
+  "cắt đường break"
+ ],
+ "c4d-explode-segments": [
+  "Tách đoạn thành vật riêng",
+  "tách chữ cái explode"
+ ],
+ "c4d-the-uv-editor-file-menu": [
+  "UV Editor: menu File",
+  "uv file ảnh"
+ ],
+ "c4d-the-uv-editor-view-menu": [
+  "UV Editor: menu View",
+  "uv khung nhìn"
+ ],
+ "c4d-the-uv-editor-display-menu": [
+  "UV Editor: menu Display",
+  "uv hiển thị giãn chồng"
+ ],
+ "c4d-the-uv-editor-filter-menu": [
+  "UV Editor: menu Filter",
+  "uv ẩn hiện"
+ ],
+ "c4d-the-uv-editor-textures-menu": [
+  "UV Editor: menu Textures",
+  "uv ô vuông checker"
+ ],
+ "c4d-the-uv-editor-paint-tools-menu": [
+  "UV Editor: menu Paint Tools",
+  "uv vẽ texture"
+ ],
+ "c4d-seam-selection": [
+  "Chọn đường cắt UV",
+  "đường may seam"
+ ],
+ "c4d-uv-projection": [
+  "Chiếu UV",
+  "chiếu hộp trụ cầu uv projection"
+ ],
+ "c4d-disconnect-uvs": [
+  "Tách mảnh UV",
+  "tách rời uv"
+ ],
+ "c4d-weld-uv-points-edges": [
+  "Hàn mảnh UV",
+  "nối uv khâu"
+ ],
+ "c4d-uv-straighten": [
+  "Nắn thẳng cạnh UV",
+  "thẳng uv"
+ ],
+ "c4d-uv-rectangularize": [
+  "Nắn UV thành lưới vuông",
+  "uv vuông dải thẳng"
+ ],
+ "c4d-get-texel-density": [
+  "Lấy mật độ texel",
+  "texel density độ nét"
+ ],
+ "c4d-udim-and-uvtile": [
+  "Nhiều ô ảnh cho một vật",
+  "udim uvtile tile"
+ ],
+ "c4d-align-uv-island": [
+  "Dựng thẳng mảnh UV",
+  "xoay thẳng uv island"
+ ],
+ "c4d-set-texel-density-selected": [
+  "Đặt mật độ texel cho phần chọn",
+  "texel density"
+ ],
+ "c4d-set-texel-density-all": [
+  "Đặt mật độ texel cho tất cả",
+  "texel density đều"
+ ],
+ "c4d-add-uv-pins": [
+  "Ghim điểm UV",
+  "khóa điểm uv pin"
+ ],
+ "c4d-remove-uv-pins": [
+  "Bỏ ghim UV đã chọn",
+  "mở khóa uv pin"
+ ],
+ "c4d-clear-uv-pins": [
+  "Bỏ mọi ghim UV",
+  "xóa ghim uv"
+ ],
+ "c4d-transform-uvs": [
+  "Xoay, lật, dời UV",
+  "xoay lật uv"
+ ],
+ "c4d-additional-uv-commands": [
+  "Các lệnh UV khác",
+  "uv lệnh phụ"
+ ],
+ "c4d-points-mode": [
+  "Chế độ điểm",
+  "sửa điểm points"
+ ],
+ "c4d-edges-mode": [
+  "Chế độ cạnh",
+  "sửa cạnh edges"
+ ],
+ "c4d-polygons-mode": [
+  "Chế độ mặt",
+  "sửa mặt polygons"
+ ],
+ "c4d-model-mode": [
+  "Chế độ vật (Model)",
+  "model mode phóng to"
+ ],
+ "c4d-object-mode": [
+  "Chế độ đối tượng (Object)",
+  "object mode scale keyframe"
+ ],
+ "c4d-enable-axis": [
+  "Dời trục của vật",
+  "trục tâm pivot axis"
+ ],
+ "c4d-snapping": [
+  "Bắt dính",
+  "snap hút điểm"
+ ],
+ "c4d-symmetry-mode": [
+  "Sửa đối xứng",
+  "gương symmetry"
+ ],
+ "c4d-workplanes": [
+  "Mặt phẳng làm việc",
+  "workplane lưới nghiêng"
+ ],
+ "c4d-viewport-solo-mode": [
+  "Chỉ hiện vật đang chọn",
+  "solo ẩn vật khác"
+ ],
+ "c4d-coordinate-system": [
+  "Hệ trục riêng hoặc chung",
+  "local world tọa độ"
+ ],
+ "c4d-drawing-pipeline": [
+  "Thứ tự tính trong cảnh",
+  "thứ tự ưu tiên priority"
+ ],
+ "c4d-axis-lock-x-y-z": [
+  "Khóa trục X, Y, Z",
+  "khóa trục"
+ ],
+ "c4d-animation-mode": [
+  "Chế độ đường diễn hoạt",
+  "đường bay animation path"
+ ],
+ "c4d-texture-mode": [
+  "Chế độ texture",
+  "dời texture tay"
+ ],
+ "c4d-tweak-mode": [
+  "Chế độ kéo nhanh",
+  "tweak không cần chọn"
+ ],
+ "c4d-workplane-modes": [
+  "Kiểu mặt phẳng làm việc",
+  "workplane khóa tự động"
+ ],
+ "c4d-camera-mode": [
+  "Điều khiển góc nhìn",
+  "camera khung nhìn"
+ ],
+ "c4d-brush-selection": [
+  "Chọn bằng cọ",
+  "live selection cọ chọn"
+ ],
+ "c4d-rectangle-selection": [
+  "Chọn bằng khung",
+  "khung chữ nhật chọn"
+ ],
+ "c4d-loop-selection": [
+  "Chọn vòng cạnh",
+  "loop vòng cạnh"
+ ],
+ "c4d-ring-selection": [
+  "Chọn dãy cạnh song song",
+  "ring cạnh song song"
+ ],
+ "c4d-outline-selection": [
+  "Lấy viền vùng mặt",
+  "viền outline chọn"
+ ],
+ "c4d-fill-selection": [
+  "Chọn mặt trong viền",
+  "tô vùng fill"
+ ],
+ "c4d-path-selection": [
+  "Chọn theo đường đi",
+  "tìm đường path cạnh"
+ ],
+ "c4d-phong-break-selection": [
+  "Chọn theo cạnh bóng gãy",
+  "phong break cơ khí"
+ ],
+ "c4d-pattern-selection": [
+  "Lặp vùng chọn",
+  "hoa văn lặp chọn"
+ ],
+ "c4d-convert-selection": [
+  "Đổi loại vùng chọn",
+  "điểm sang cạnh sang mặt"
+ ],
+ "c4d-save-selection": [
+  "Lưu vùng chọn",
+  "lưu selection tag"
+ ],
+ "c4d-polygon-selection-tag": [
+  "Tag vùng mặt",
+  "polygon selection tag vật liệu"
+ ],
+ "c4d-set-vertex-weight": [
+  "Đặt trọng số điểm",
+  "vertex map trọng số"
+ ],
+ "c4d-selection-object": [
+  "Nhóm vật để chọn lại",
+  "selection object autokey"
+ ],
+ "c4d-select-connected": [
+  "Chọn phần liền khối",
+  "chọn cả mảnh connected"
+ ],
+ "c4d-grow-selection": [
+  "Nới vùng chọn",
+  "mở rộng grow"
+ ],
+ "c4d-shrink-selection": [
+  "Thu vùng chọn",
+  "thu nhỏ shrink"
+ ],
+ "c4d-lasso-selection": [
+  "Chọn bằng thòng lọng",
+  "lasso khoanh"
+ ],
+ "c4d-polygon-selection": [
+  "Chọn bằng khung nhiều góc",
+  "khung đa giác chọn"
+ ],
+ "c4d-symmetrize-selection": [
+  "Đối xứng vùng chọn",
+  "gương vùng chọn"
+ ],
+ "c4d-selection-filter": [
+  "Lọc loại vật được chọn",
+  "khóa loại vật"
+ ],
+ "c4d-select-all": [
+  "Chọn tất cả",
+  "ctrl a"
+ ],
+ "c4d-deselect-all": [
+  "Bỏ chọn tất cả",
+  "bỏ chọn"
+ ],
+ "c4d-invert-selection": [
+  "Đảo vùng chọn",
+  "ngược vùng chọn"
+ ],
+ "c4d-hide-selected": [
+  "Ẩn phần đang chọn",
+  "ẩn mặt"
+ ],
+ "c4d-hide-unselected": [
+  "Ẩn phần không chọn",
+  "chỉ hiện phần chọn"
+ ],
+ "c4d-show-all": [
+  "Hiện lại tất cả",
+  "hiện mặt ẩn"
+ ],
+ "c4d-invert-visibility": [
+  "Đảo ẩn hiện",
+  "đảo ẩn"
+ ],
+ "c4d-point-selection-tag": [
+  "Tag vùng điểm",
+  "point selection tag"
+ ],
+ "c4d-edge-selection-tag": [
+  "Tag vùng cạnh",
+  "edge selection tag bevel"
+ ],
+ "c4d-convert-vertex-map": [
+  "Đổi Vertex Map và Vertex Color",
+  "vertex color chuyển"
+ ],
+ "c4d-the-commander": [
+  "Ô lệnh nhanh",
+  "tìm lệnh shift c commander"
+ ],
+ "c4d-move": [
+  "Dời",
+  "di chuyển move"
+ ],
+ "c4d-rotate": [
+  "Xoay",
+  "quay rotate"
+ ],
+ "c4d-scale": [
+  "Phóng to, thu nhỏ",
+  "phóng to thu nhỏ scale"
+ ],
+ "c4d-place": [
+  "Đặt lên bề mặt",
+  "đặt vật place"
+ ],
+ "c4d-dynamic-place": [
+  "Thả vật có va chạm",
+  "dynamic place va chạm"
+ ],
+ "c4d-scatter-placement": [
+  "Cọ rải vật",
+  "cọ rải scatter pen"
+ ],
+ "c4d-axis-center": [
+  "Đưa trục về vị trí",
+  "căn trục giữa đáy axis center"
+ ],
+ "c4d-freeze-transformation": [
+  "Đóng băng tọa độ",
+  "freeze rig về 0"
+ ],
+ "c4d-reset-transform": [
+  "Đưa tọa độ về 0",
+  "reset psr"
+ ],
+ "c4d-arrange": [
+  "Xếp vật theo hàng, vòng, đường",
+  "dàn hàng arrange"
+ ],
+ "c4d-duplicate": [
+  "Nhân bản hàng loạt",
+  "duplicate chép nhiều"
+ ],
+ "c4d-transfer": [
+  "Đưa vật tới chỗ vật khác",
+  "psr transfer khớp vị trí"
+ ],
+ "c4d-make-editable": [
+  "Đổi thành lưới sửa được",
+  "phím c editable"
+ ],
+ "c4d-current-state-to-object": [
+  "Chép hình hiện tại thành lưới",
+  "bake deformer lưới"
+ ],
+ "c4d-connect-and-delete-objects": [
+  "Gộp thành một vật",
+  "gộp merge connect delete"
+ ],
+ "c4d-paint": [
+  "Cọ tô Vertex Map",
+  "paint tool vertex map màu"
+ ],
+ "c4d-lighting-tool": [
+  "Đặt đèn bằng con trỏ",
+  "light tool phản chiếu"
+ ],
+ "c4d-name": [
+  "Đổi tên hàng loạt",
+  "đổi tên rename naming"
+ ],
+ "c4d-measure-tool": [
+  "Đo và dựng theo số",
+  "thước đo góc khoảng cách"
+ ],
+ "c4d-guide-object": [
+  "Đường gióng",
+  "guide thước gióng"
+ ],
+ "c4d-resample-textures": [
+  "Chuyển texture sang lưới mới",
+  "resample texture remesh"
+ ],
+ "c4d-scatter-placement-object": [
+  "Vật chứa bản đã rải",
+  "scatter object cọ"
+ ],
+ "c4d-unfreeze-transformation": [
+  "Bỏ đóng băng tọa độ",
+  "unfreeze"
+ ],
+ "c4d-center": [
+  "Căn giữa nhiều vật",
+  "căn lề center align"
+ ],
+ "c4d-randomize-tools-menu": [
+  "Xáo vị trí nhiều vật",
+  "ngẫu nhiên vật randomize"
+ ],
+ "c4d-replace-with": [
+  "Thay vật bằng vật khác",
+  "thay thế replace"
+ ],
+ "c4d-project-object": [
+  "Đẩy vật tới bề mặt",
+  "chiếu vật project"
+ ],
+ "c4d-annotation-tool": [
+  "Ghi chú lên vật",
+  "ghi chú annotation"
+ ],
+ "c4d-guide-draw": [
+  "Vẽ đường gióng",
+  "vẽ guide"
+ ],
+ "c4d-delete-enabled-guides": [
+  "Xóa đường gióng",
+  "xóa guide"
+ ],
+ "c4d-doodle-object": [
+  "Vật chứa nét nháp",
+  "doodle object"
+ ],
+ "c4d-doodle": [
+  "Vẽ nháp lên khung nhìn",
+  "doodle vẽ nháp"
+ ],
+ "c4d-connect-objects": [
+  "Gộp, giữ bản gốc",
+  "connect gộp giữ"
+ ],
+ "c4d-polygon-groups-to-objects": [
+  "Tách mảnh rời thành vật",
+  "tách mảnh islands"
  ]
 }

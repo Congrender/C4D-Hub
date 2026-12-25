@@ -72,6 +72,15 @@
   }
  },
  {
+  "id": "common",
+  "scope": "c4d",
+  "icon": "MousePointerClick",
+  "title": {
+   "vi": "Chọn và công cụ chung",
+   "en": "Chọn và công cụ chung"
+  }
+ },
+ {
   "id": "sim",
   "scope": "c4d",
   "icon": "Atom",

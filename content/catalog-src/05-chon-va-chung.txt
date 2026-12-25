@@ -1,0 +1,427 @@
+# Chế độ làm việc
+@c4d-points-mode | Chế độ điểm | sửa điểm points
+Chuyển sang sửa từng điểm của lưới hoặc spline.
+? Cần dời, hàn, xóa điểm.
+- Ô vuông nhỏ = Mỗi ô là một điểm, điểm đang chọn đổi màu.
+- Shift / Ctrl = Thêm hoặc bớt điểm khỏi vùng chọn. Trên Mac, Ctrl là Cmd.
+! Không thấy điểm nào = Vật còn là khối có thông số. Bấm C để Make Editable.
+~ edges-mode polygons-mode make-editable | L1.4
+@c4d-edges-mode | Chế độ cạnh | sửa cạnh edges
+Chuyển sang sửa cạnh của lưới.
+? Bevel, cắt vòng, nối cạnh.
+- Loop / Ring Selection = Chọn nhanh cả vòng cạnh.
+- Shift / Ctrl = Thêm hoặc bớt cạnh.
+! Bấm Bevel mà cả vật bị bo = Chưa chọn cạnh nào, công cụ áp cho tất cả.
+~ points-mode polygons-mode loop-selection | L1.4
+@c4d-polygons-mode | Chế độ mặt | sửa mặt polygons
+Chuyển sang sửa mặt của lưới.
+? Đùn, thu mặt, gán vật liệu cho một vùng.
+- Tam giác / Tứ giác / N-gon = Ba loại mặt, theo số cạnh.
+- Shift / Ctrl = Thêm hoặc bớt mặt.
+! Kéo vật liệu vào mà cả vật đổi = Phải chọn mặt trước khi thả vật liệu.
+~ points-mode edges-mode extrude | L1.4
+@c4d-model-mode | Chế độ vật (Model) | model mode phóng to
+Dời, xoay, phóng cả vật, hình thay đổi còn trục giữ chuẩn.
+? Dùng hằng ngày khi dựng cảnh.
+- Scale = Phóng to thì các điểm dời đi, tỉ lệ trục vẫn là 1.
+! Diễn hoạt phóng to bằng keyframe không được như ý = Dùng Object Mode, vì ở đó Scale là một thông số có keyframe.
+~ object-mode enable-axis reset-scale | L1.1
+@c4d-object-mode | Chế độ đối tượng (Object) | object mode scale keyframe
+Dời, xoay, phóng vật bằng trục của nó, hình bên trong đi theo.
+? Đặt keyframe cho kích thước.
+- Scale = Đổi tỉ lệ của trục, vật con cũng phóng theo.
+! Vật con bị méo khi xoay = Trục cha có tỉ lệ không đều. Chạy Reset Scale.
+~ model-mode reset-scale | L1.8
+@c4d-enable-axis | Dời trục của vật | trục tâm pivot axis
+Bật lên để dời hoặc xoay trục mà hình không đi theo.
+? Cửa cần xoay quanh bản lề, kim đồng hồ quay quanh gốc.
+? Sửa lưới và muốn xoay quanh một điểm tạm.
+- L = Phím tắt bật tắt.
+- Với lưới = Trục mới được giữ lại.
+! Quên tắt nên kéo mãi chỉ thấy trục chạy = Bấm L lần nữa.
+! Khối có thông số không dời trục được = Make Editable, hoặc đặt vật trong một Null rồi xoay Null.
+~ axis-center null | L1.1
+@c4d-snapping | Bắt dính | snap hút điểm
+Cho vật hoặc điểm tự dính vào điểm, cạnh, mặt, lưới gần đó.
+? Xếp vật khít nhau, vẽ theo lưới.
+- Snap Mode = Tự động, 2D theo màn hình hoặc 3D.
+- Vertex / Edge / Polygon / Grid = Chọn thứ được phép dính vào.
+- Radius = Khoảng cách bắt đầu dính.
+! Vật nhảy lung tung khi kéo = Đang bật quá nhiều loại đích. Chỉ để một hoặc hai loại.
+~ workplanes guide-object measure-tool | DH2
+@c4d-symmetry-mode | Sửa đối xứng | gương symmetry
+Sửa một bên thì bên kia tự đổi theo, dùng chung cho nhiều công cụ.
+? Dựng mặt, thân người, sản phẩm cân hai bên.
+- Biểu tượng con bướm = Bật tắt và chỉnh.
+- Type = Planar: soi gương. Radial: lặp quanh trục. Topology: theo cấu trúc lưới, dùng khi vật đã bị uốn.
+- Size = Sai số cho phép khi hai bên không khớp tuyệt đối.
+! Bên kia không đổi = Hai bên lệch quá Size, hoặc trục vật không nằm giữa.
+~ symmetrize symmetry-object symmetrize-selection | NV1
+@c4d-workplanes | Mặt phẳng làm việc | workplane lưới nghiêng
+Mặt lưới tự đặt để vẽ, bắt dính và đặt vật theo một hướng riêng.
+? Vẽ hoặc dựng trên mái nghiêng, mặt bàn xoay.
+- Align to Selection = Đặt mặt phẳng theo mặt đang chọn.
+- Lock Workplane = Giữ yên, không tự đổi theo góc nhìn.
+! Vật mới tạo nằm ở chỗ lạ = Mặt phẳng làm việc đang bị dời. Đưa về World.
+~ workplane-modes snapping
+@c4d-viewport-solo-mode | Chỉ hiện vật đang chọn | solo ẩn vật khác
+Ẩn tạm mọi thứ trừ vật đang chọn.
+? Cảnh đông, cần tập trung vào một vật.
+- Off / Single / Hierarchy = Tắt, chỉ vật đang chọn, hoặc cả vật con.
+- Viewport Solo Automatic = Bật thì vật được hiện tự đổi theo vật đang chọn.
+! Cảnh bỗng trống trơn = Solo đang bật. Đưa về Off. Render không bị ảnh hưởng.
+~ selection-filter hide-unselected | L1.1
+@c4d-coordinate-system | Hệ trục riêng hoặc chung | local world tọa độ
+Chọn kéo vật theo trục riêng của nó hay theo trục chung của cảnh.
+? Vật đang nghiêng mà cần kéo thẳng đứng, hoặc kéo dọc theo chính nó.
+- Object = Theo trục của vật.
+- World = Theo trục của cảnh.
+! Trục trên vật bỗng đổi hướng = Bạn đang chuyển sang hệ kia. Bấm lại nút hệ trục trên thanh công cụ.
+~ axis-lock-x-y-z move | L1.1
+@c4d-drawing-pipeline | Thứ tự tính trong cảnh | thứ tự ưu tiên priority
+Bảng quy định việc nào tính trước: animation, expression, dynamics hay deformer.
+@c4d-axis-lock-x-y-z | Khóa trục X, Y, Z | khóa trục
+Tắt bớt trục để chỉ kéo, xoay hoặc phóng theo trục còn bật.
+@c4d-animation-mode | Chế độ đường diễn hoạt | đường bay animation path
+Dời, xoay hoặc phóng cả đường chuyển động của vật cùng lúc.
+@c4d-texture-mode | Chế độ texture | dời texture tay
+Dời, xoay, phóng phần chiếu texture trên vật bằng tay.
+@c4d-tweak-mode | Chế độ kéo nhanh | tweak không cần chọn
+Đưa chuột vào điểm, cạnh, mặt là kéo được ngay, không cần chọn trước.
+@c4d-workplane-modes | Kiểu mặt phẳng làm việc | workplane khóa tự động
+Chọn mặt phẳng làm việc đứng yên hay tự đổi theo góc nhìn.
+@c4d-camera-mode | Điều khiển góc nhìn | camera khung nhìn
+Dùng công cụ dời, xoay để lái máy quay của khung nhìn thay vì vật.
+
+# Chọn
+@c4d-brush-selection | Chọn bằng cọ | live selection cọ chọn
+Quét cọ lên điểm, cạnh, mặt để chọn. Đây là công cụ chọn mặc định.
+? Chọn nhanh một vùng bằng tay.
+? Tô trọng số điểm vào Vertex Map.
+- Size = Cỡ cọ.
+- Only Select Visible Elements = Bật thì không chọn nhầm mặt sau.
+- Mode = Normal: chọn thường. Soft Selection: vùng ảnh hưởng mềm. Vertex Painting: tô trọng số.
+! Kéo điểm mà mặt sau cũng bị kéo = Bật Only Select Visible Elements rồi chọn lại.
+~ rectangle-selection lasso-selection set-vertex-weight | L1.4
+@c4d-rectangle-selection | Chọn bằng khung | khung chữ nhật chọn
+Kéo khung chữ nhật để chọn mọi thứ bên trong.
+? Chọn cả hàng điểm, cả nhóm vật.
+- Tolerant Selection = Bật thì chạm khung là được chọn. Tắt thì phải nằm trọn bên trong.
+- Visible Only = Chỉ chọn phần nhìn thấy.
+! Thiếu mặt sau của vật = Tắt Visible Only.
+~ brush-selection lasso-selection polygon-selection | L1.4
+@c4d-loop-selection | Chọn vòng cạnh | loop vòng cạnh
+Bấm một lần để chọn cả vòng cạnh, điểm hoặc mặt nối tiếp nhau.
+? Bevel, cắt, hoặc xóa cả vòng.
+- Stop at Boundary Edges / Selections / Non-Quads / Poles = Dừng vòng chọn khi gặp mép, vùng đã chọn, mặt không phải bốn cạnh, hoặc điểm nhiều cạnh.
+! Vòng chọn đứt giữa chừng = Có mặt tam giác hoặc N-gon chặn đường. Sửa lưới chỗ đó.
+~ ring-selection path-loop-cut path-selection | L1.4
+@c4d-ring-selection | Chọn dãy cạnh song song | ring cạnh song song
+Chọn các cạnh song song chạy quanh vật, như các bậc thang.
+? Chia thêm vòng cạnh, dàn đều khoảng cách.
+- Stop at Selections / Non-Quads = Dừng khi gặp vùng đã chọn hoặc mặt không phải bốn cạnh.
+! Lẫn với Loop = Loop chạy dọc theo cạnh. Ring chạy ngang qua các cạnh.
+~ loop-selection edge-cut equal-spacing
+@c4d-outline-selection | Lấy viền vùng mặt | viền outline chọn
+Từ vùng mặt đã chọn, lấy các cạnh viền quanh nó.
+? Muốn bevel hoặc tạo spline theo mép một vùng.
+- Thao tác = Đưa chuột vào vùng đã chọn, cạnh viền đổi màu thì bấm.
+! Không có gì đổi màu = Phải có sẵn một vùng mặt đang được chọn.
+~ fill-selection edge-to-spline
+@c4d-fill-selection | Chọn mặt trong viền | tô vùng fill
+Từ một vòng cạnh kín, chọn hết các mặt nằm bên trong.
+? Chọn nhanh một mảng lớn: vẽ viền trước, đổ vùng sau.
+? Trong UV Editor, chọn trọn một mảnh UV.
+- Thao tác = Đưa chuột vào phía trong viền, vùng đổi màu thì bấm. Tự chuyển sang chế độ mặt.
+! Cả vật bị chọn = Vòng cạnh còn hở. Khép kín rồi thử lại.
+~ outline-selection loop-selection
+@c4d-path-selection | Chọn theo đường đi | tìm đường path cạnh
+Vẽ một đường dọc theo cạnh, hoặc bấm hai đầu để máy nối đường ở giữa.
+? Chọn đường cắt UV, đường may quanh co.
+- Mode = Simple Edge Loop: cả vòng. Live Path: theo nét kéo. Line Fitted Path: bám theo đường nối hai điểm bấm.
+- Selection Tag = Lưu ngay vùng chọn vào tag.
+! Đường đi vòng sai chỗ = Bấm thêm điểm trung gian để dẫn đường.
+~ loop-selection seam-selection edge-to-spline | L1.10
+@c4d-phong-break-selection | Chọn theo cạnh bóng gãy | phong break cơ khí
+Chọn cạnh sắc hoặc cả mảng mặt nằm giữa các cạnh sắc.
+? Vật CAD, vật cơ khí ít mặt, chọn từng mảng phẳng.
+- Edge Mode = Chọn các cạnh sắc.
+- Polygon Mode = Chọn cả mảng tới khi gặp cạnh sắc.
+! Chọn tràn sang mảng khác = Phong Tag đang để Angle quá lớn. Giảm góc xuống.
+~ phong-tag select-broken-phong-edges
+@c4d-pattern-selection | Lặp vùng chọn | hoa văn lặp chọn
+Lặp lại vùng mặt đã chọn sang các hướng bên cạnh.
+? Chọn đều các ô cửa sổ, khe thông gió.
+- Repeat Count = Số lần lặp.
+- Margin = Số mặt chừa giữa các lần.
+- Mirror = Lật gương xen kẽ.
+! Vùng lặp lệch ở chỗ cong = Lưới phải đều và toàn mặt bốn cạnh.
+~ grow-selection extrude
+@c4d-convert-selection | Đổi loại vùng chọn | điểm sang cạnh sang mặt
+Đổi vùng chọn từ điểm sang cạnh, sang mặt hoặc ngược lại.
+? Chọn mặt rồi cần các cạnh của chúng.
+- Cột trái / Cột phải = Loại đang có và loại muốn đổi sang.
+- Tolerant = Lấy rộng hơn, cả phần chỉ chạm một điểm.
+- Ctrl + bấm chế độ = Cách nhanh: giữ Ctrl và bấm biểu tượng điểm, cạnh hoặc mặt.
+! Ra quá nhiều mặt = Tắt Tolerant.
+~ points-mode edges-mode polygons-mode
+@c4d-save-selection | Lưu vùng chọn | lưu selection tag
+Lưu vùng chọn vào một tag để dùng lại.
+? Gán vật liệu cho một phần, giới hạn deformer, bevel.
+- Bấm đúp vào tag = Chọn lại đúng vùng đó.
+- Giữ Shift khi chạy lệnh = Ghi đè tag đang chọn.
+! Vùng chọn lệch sau khi sửa lưới = Tag nhớ theo số thứ tự. Lưu lại sau khi thêm, bớt mặt nhiều.
+~ polygon-selection-tag edge-selection-tag point-selection-tag | L1.4
+@c4d-polygon-selection-tag | Tag vùng mặt | polygon selection tag vật liệu
+Lưu một vùng mặt để gán vật liệu hoặc giới hạn công cụ.
+? Một vật nhiều vật liệu.
+? Cho Voronoi, Hair, Cloth chỉ chạy trên một vùng.
+- Restore Selection = Chọn lại vùng đã lưu.
+- Tên tag = Ghi vào ô Selection của Material Tag để giới hạn vật liệu.
+! Vật liệu phủ cả vật = Ô Selection của Material Tag đang trống hoặc sai tên.
+~ save-selection edge-selection-tag | L3.3
+@c4d-set-vertex-weight | Đặt trọng số điểm | vertex map trọng số
+Gán con số trọng số cho các điểm đang chọn, lưu vào Vertex Map.
+? Giới hạn deformer hoặc Field theo vùng.
+- Value = Trọng số, từ 0% đến 100%.
+- Mode = Set: đặt đúng số. Brighten: cộng thêm. Darken: bớt đi.
+! Muốn chuyển mềm = Dùng Paint Tool để tô, hoặc kéo Field vào Vertex Map.
+~ vertex-map-tag paint variable-tag-field-layer | MG1
+@c4d-selection-object | Nhóm vật để chọn lại | selection object autokey
+Vật nhớ danh sách vật khác, để chọn lại hoặc giới hạn ghi keyframe tự động.
+? Rig nhiều bộ điều khiển, chỉ muốn Autokey ghi vài cái.
+- List = Danh sách vật.
+- Restore Selection = Chọn hết vật trong danh sách.
+! Autokey vẫn ghi vật khác = Kiểm tra trong bảng Animation đã chọn đúng Selection Object làm bộ lọc chưa.
+~ selection-filter null | NV4
+@c4d-select-connected | Chọn phần liền khối | chọn cả mảnh connected
+Từ một điểm, cạnh hoặc mặt, chọn hết phần dính liền với nó.
+@c4d-grow-selection | Nới vùng chọn | mở rộng grow
+Mở vùng chọn thêm một vòng ra xung quanh.
+@c4d-shrink-selection | Thu vùng chọn | thu nhỏ shrink
+Bỏ một vòng ngoài cùng của vùng chọn.
+@c4d-lasso-selection | Chọn bằng thòng lọng | lasso khoanh
+Vẽ một vòng tự do quanh phần cần chọn, thả chuột là vòng tự khép.
+@c4d-polygon-selection | Chọn bằng khung nhiều góc | khung đa giác chọn
+Bấm từng góc để vẽ khung nhiều cạnh quanh phần cần chọn.
+@c4d-symmetrize-selection | Đối xứng vùng chọn | gương vùng chọn
+Chọn thêm phần tương ứng ở bên kia mặt phẳng gương.
+@c4d-selection-filter | Lọc loại vật được chọn | khóa loại vật
+Chọn loại vật nào bấm được trong khung nhìn, ví dụ khóa đèn và máy quay.
+@c4d-select-all | Chọn tất cả | ctrl a
+Chọn mọi điểm, cạnh, mặt hoặc vật, tùy chế độ đang dùng.
+@c4d-deselect-all | Bỏ chọn tất cả | bỏ chọn
+Bỏ chọn mọi thứ. Nhiều công cụ hiểu là áp cho cả vật khi không có gì được chọn.
+@c4d-invert-selection | Đảo vùng chọn | ngược vùng chọn
+Chọn phần chưa chọn và bỏ phần đang chọn.
+@c4d-hide-selected | Ẩn phần đang chọn | ẩn mặt
+Ẩn tạm các điểm, cạnh, mặt đang chọn để dễ làm phần còn lại.
+@c4d-hide-unselected | Ẩn phần không chọn | chỉ hiện phần chọn
+Chỉ để lại phần đang chọn, ẩn phần còn lại của lưới.
+@c4d-show-all | Hiện lại tất cả | hiện mặt ẩn
+Hiện lại mọi điểm, cạnh, mặt đã ẩn.
+@c4d-invert-visibility | Đảo ẩn hiện | đảo ẩn
+Phần đang ẩn hiện ra, phần đang hiện bị ẩn.
+@c4d-point-selection-tag | Tag vùng điểm | point selection tag
+Lưu một nhóm điểm trên vật. Bấm đúp vào tag để chọn lại.
+@c4d-edge-selection-tag | Tag vùng cạnh | edge selection tag bevel
+Lưu một nhóm cạnh, hay dùng để giới hạn Bevel Deformer hoặc giữ đường cắt UV.
+@c4d-convert-vertex-map | Đổi Vertex Map và Vertex Color | vertex color chuyển
+Đổi tối đa bốn Vertex Map thành một Vertex Color, hoặc tách ngược lại theo kênh màu.
+
+# Công cụ chung
+@c4d-the-commander | Ô lệnh nhanh | tìm lệnh shift c commander
+Gõ tên để tìm và chạy bất kỳ lệnh, vật, tag nào.
+? Không nhớ lệnh nằm ở menu nào.
+? Theo dõi hướng dẫn mà giao diện của mình khác.
+- Shift + C = Mở ô lệnh.
+- Enter = Chạy lệnh đang chọn.
+- Kéo thả = Kéo lệnh ra thanh công cụ để giữ lại.
+! Gõ tiếng Việt không ra = Phần mềm chỉ tìm theo tên tiếng Anh. Tra tên ở Danh mục này trước.
+~ make-editable | L1.1
+@c4d-move | Dời | di chuyển move
+Kéo vật hoặc điểm theo các trục.
+? Đặt vật vào vị trí, dời điểm khi sửa lưới.
+- E = Phím tắt.
+- Shift khi kéo = Đi theo bước đều.
+- Soft Selection = Kéo mềm, vùng xung quanh đi theo.
+! Kéo mà vật không chạy = Có trục đang bị khóa, hoặc đang bật Enable Axis.
+~ rotate scale snapping | L1.1
+@c4d-rotate | Xoay | quay rotate
+Xoay vật hoặc điểm quanh trục.
+? Đổi hướng vật, xoay một phần lưới.
+- R = Phím tắt.
+- Shift khi kéo = Xoay theo nấc.
+- Modeling Axis = Đổi tâm xoay khi sửa lưới.
+! Xoay lệch tâm = Dời trục của vật bằng Enable Axis.
+~ move scale enable-axis | L1.1
+@c4d-scale | Phóng to, thu nhỏ | phóng to thu nhỏ scale
+Phóng to hoặc thu nhỏ vật hay phần đang chọn.
+? Chỉnh cỡ vật, ép phẳng một hàng điểm.
+- T = Phím tắt.
+- Khối có thông số = Công cụ đổi thẳng thông số kích thước.
+- Coordinate Manager = Nhập đúng số đo.
+! Ép phẳng một hàng điểm = Phóng theo một trục về 0%.
+~ move rotate model-mode | L1.1
+@c4d-place | Đặt lên bề mặt | đặt vật place
+Kéo vật tới đâu thì nó nằm úp lên bề mặt ở đó, tự nghiêng theo.
+? Bày đồ lên bàn, gắn đèn lên tường.
+- Reference Point = Điểm chạm mặt: trục của vật hoặc đáy hộp bao.
+- Tay nắm = Xoay và phóng ngay tại chỗ.
+- Ctrl khi kéo = Nhân thêm bản mới.
+! Vật chìm một nửa xuống mặt = Trục nằm giữa vật. Đổi Reference Point sang Bounding Box.
+~ dynamic-place scatter-placement axis-center | DH2
+@c4d-dynamic-place | Thả vật có va chạm | dynamic place va chạm
+Kéo vật và nó tự va, tựa, trượt lên vật khác.
+? Xếp sách nghiêng, chất đồ trong hộp, để bút vào cốc.
+- Preserve Orientation = Cố giữ hướng ban đầu của vật.
+- Rotation Mode = Cách nhiều vật xoay cùng lúc: quanh tâm chung hay từng vật riêng.
+! Muốn cả đống tự rơi và xếp chồng = Dùng Rigid Body, công cụ này chỉ cho vật bạn đang kéo.
+~ place rigid-body | L5.1
+@c4d-scatter-placement | Cọ rải vật | cọ rải scatter pen
+Quét cọ để rải bản sao lên bề mặt, tự tránh chồng nhau.
+? Trồng cỏ, rải đá, bày đồ theo ý tay.
+- Mode = Add: rải thêm. Remove: xóa bớt.
+- Radius / Distance = Cỡ cọ và khoảng cách giữa các bản.
+- Object = Danh sách vật dùng để rải, đổi cỡ và góc ngẫu nhiên.
+! Rải đều cả vùng lớn = Dùng Scatter Object, nhanh và sửa được bằng thông số.
+~ scatter-object scatter-placement-object place | L5.7
+@c4d-axis-center | Đưa trục về vị trí | căn trục giữa đáy axis center
+Đưa trục của lưới về giữa, xuống đáy hoặc một chỗ định sẵn.
+? Vật nhập từ ngoài có trục nằm rất xa.
+? Muốn trục ở đáy để đặt vật xuống sàn.
+- Action = Dời trục, hay dời vật.
+- X / Y / Z = Vị trí theo hộp bao. Y bằng -100% là đáy.
+- Include Children = Tính cả vật con.
+! Chạy lệnh mà trục không đổi = Khối còn thông số không dời trục được. Make Editable trước.
+~ enable-axis center | L1.1
+@c4d-freeze-transformation | Đóng băng tọa độ | freeze rig về 0
+Cất vị trí hiện tại làm mốc để tọa độ hiển thị về 0.
+? Làm bộ điều khiển rig, gõ 0 là về dáng gốc.
+- Freeze All = Cất cả vị trí, tỉ lệ, góc xoay.
+- P / S / R = Cất riêng từng loại.
+! Gõ 0 mà vật nhảy chỗ khác = Chưa đóng băng ở dáng gốc.
+~ unfreeze-transformation reset-transform | NV4
+@c4d-reset-transform | Đưa tọa độ về 0 | reset psr
+Đưa vị trí và góc về 0, tỉ lệ về 1.
+? Đưa vật về gốc cảnh hoặc về đúng tâm của vật cha.
+- Bấm thường = Về 0 so với vật cha.
+- Ctrl = Về 0 của cả cảnh.
+- Shift = Về 0 so với vật trên cùng của cây.
+! Vật vẫn lệch khỏi tâm = Hình nằm xa trục của nó. Dùng Axis Center.
+~ freeze-transformation axis-center transfer
+@c4d-arrange | Xếp vật theo hàng, vòng, đường | dàn hàng arrange
+Xếp nhiều vật có sẵn theo hàng, vòng tròn hoặc spline.
+? Bày loạt sản phẩm khác nhau cho đều.
+- Mode = Linear, Circle hoặc Along Spline.
+- Per Step = Giá trị tính cho từng khoảng thay vì cho cả hàng.
+- Position / Scale / Rotation = Thay đổi trên mỗi vật.
+! Chỉnh thông số mà vật không dời = Bấm Apply để bắt đầu xếp.
+~ duplicate center cloner-object
+@c4d-duplicate | Nhân bản hàng loạt | duplicate chép nhiều
+Tạo nhiều bản của vật và xếp theo hàng, vòng hoặc spline.
+? Cần các bản sao thật để sửa riêng từng cái.
+- Copies = Số bản.
+- Clone Mode = Copies: bản thật. Instance và Render Instance: bản liên kết, nhẹ hơn.
+- Mode = Linear, Circle, Along Spline.
+! Muốn chỉnh số lượng về sau = Dùng Cloner.
+~ cloner-object arrange instance-object
+@c4d-transfer | Đưa vật tới chỗ vật khác | psr transfer khớp vị trí
+Cho vật nhảy tới đúng vị trí, góc, cỡ của vật đích.
+? Đặt đèn đúng chỗ máy quay, khớp vật vào xương.
+- Transfer To = Vật đích, hoặc bấm vào vật trong khung nhìn.
+- Position / Scale / Rotation = Chọn thứ cần chép.
+! Vật đích dời thì vật không theo = Đây là lệnh một lần. Cần dính mãi thì dùng Constraint.
+~ constraint reset-transform
+@c4d-make-editable | Đổi thành lưới sửa được | phím c editable
+Biến khối có thông số thành lưới có điểm, cạnh, mặt.
+? Cần sửa từng điểm, cạnh, mặt.
+? Tách Cloner, generator thành vật thật.
+- C = Phím tắt.
+! Muốn quay lại chỉnh thông số = Không quay lại được, chỉ có Undo. Giữ một bản sao trước khi bấm C.
+~ current-state-to-object polygon-object-mesh | L1.4
+@c4d-current-state-to-object | Chép hình hiện tại thành lưới | bake deformer lưới
+Tạo bản lưới đúng như hình đang thấy, vật gốc còn nguyên.
+? Chốt hình sau deformer mà vẫn giữ bản gốc.
+? Lấy hình tại một frame của mô phỏng.
+- Kết quả = Một vật mới, không còn deformer.
+! Lấy nhầm frame = Kéo thanh thời gian tới đúng frame trước khi chạy lệnh.
+~ make-editable connect-objects | L1.5
+@c4d-connect-and-delete-objects | Gộp thành một vật | gộp merge connect delete
+Gộp các vật đang chọn thành một và xóa bản gốc.
+? Dọn cảnh nhiều mảnh, chuẩn bị xuất file.
+- Vùng chọn và vật liệu = Được giữ và gộp theo.
+- Điểm trùng = Không tự hàn. Chạy Optimize sau đó.
+! Cần giữ bản gốc = Dùng Connect Objects, hoặc generator Connect.
+~ connect-objects connect-object optimize
+@c4d-paint | Cọ tô Vertex Map | paint tool vertex map màu
+Tô trọng số hoặc màu trực tiếp lên điểm của lưới.
+? Vẽ vùng ướt, vùng có cỏ, vùng bị deformer tác động.
+- Paint Mode = Vertex Map: tô trọng số. Vertex Color: tô màu.
+- Radius / Opacity = Cỡ và độ đậm của cọ.
+- Mode = Add: cộng thêm. Absolute: đặt đúng giá trị. Smooth: làm mềm ranh giới. Giữ Ctrl để bớt.
+! Nét tô rất thô = Giá trị lưu ở điểm, nên lưới phải đủ dày.
+~ vertex-map-tag set-vertex-weight weight | MG1
+@c4d-lighting-tool | Đặt đèn bằng con trỏ | light tool phản chiếu
+Bấm vào chỗ muốn có vệt sáng, đèn tự tìm vị trí.
+? Đặt đèn viền, đèn phản chiếu trên chai, xe.
+- Mode = Trackball: đèn quay quanh vật. Diffuse Placement: chiếu thẳng vào chỗ trỏ. Specular Placement: đặt vệt phản chiếu ngay chỗ trỏ.
+- Shift / Ctrl khi kéo = Đổi khoảng cách đèn, đổi độ sáng.
+! Vệt phản chiếu không hiện đúng chỗ = Đổi Mode sang Specular Placement.
+~ rs-physical-light target-expression | RD1
+@c4d-name | Đổi tên hàng loạt | đổi tên rename naming
+Đổi tên nhiều vật, tag, vật liệu cùng lúc theo mẫu.
+? Đặt tên xương trái phải, dọn cảnh nhập về.
+- Replace = Tìm và thay chữ trong tên.
+- Prefix / Suffix = Thêm chữ vào đầu hoặc cuối.
+- Apply To = Áp cho vật, tag, vật liệu, layer hay Take.
+! Đổi nhầm cả vật con = Kiểm tra phạm vi Apply To trước khi bấm.
+~ selection-object | NV2
+@c4d-measure-tool | Đo và dựng theo số | thước đo góc khoảng cách
+Đo khoảng cách, góc giữa điểm, cạnh, vật và chỉnh theo số đo.
+? Dựng nội thất, sản phẩm đúng kích thước.
+- New Measure = Tạo một phép đo mới, nhiều phép đo giữ được cùng lúc.
+- Distance / Angle = Gõ số mới để dời vật cho đúng.
+! Không đo được = Công cụ không chạy với khối có thông số. Make Editable trước.
+~ guide-object snapping | DH2
+@c4d-guide-object | Đường gióng | guide thước gióng
+Đường hoặc mặt gióng nằm lại trong cảnh để bắt dính.
+? Dựng theo trục, theo khung như trong phần mềm CAD.
+- Type = Line: đường. Plane: mặt phẳng.
+- Snapping = Phải bật Guide Snap thì vật mới dính vào.
+! Render có thấy không = Không. Đường gióng chỉ hiện trong khung nhìn.
+~ guide-draw snapping workplanes
+@c4d-resample-textures | Chuyển texture sang lưới mới | resample texture remesh
+Chép texture từ lưới cũ sang lưới mới sau khi Remesh.
+? Vật quét 3D hoặc tạo bằng AI, đã Remesh và mất texture.
+- Source UVW Tag = UV của vật gốc.
+- Target Object = Vật nhận. Remesh phải Make Editable trước.
+- Reproject UV = Tạo UV mới cho vật nhận. Tắt nếu bạn đã tự trải UV.
+! Lệnh không chạy = Texture Output Directory là ô bắt buộc, phải chọn thư mục ghi được.
+~ remesh uv-packing uv-unwrap-and-relax
+@c4d-scatter-placement-object | Vật chứa bản đã rải | scatter object cọ
+Giữ các bản sao do cọ rải tạo ra. Bật Edit Mode để dời, xóa hoặc thay từng bản.
+@c4d-unfreeze-transformation | Bỏ đóng băng tọa độ | unfreeze
+Trả tọa độ đã cất về tọa độ chính.
+@c4d-center | Căn giữa nhiều vật | căn lề center align
+Căn các vật đang chọn vào giữa hoặc về một cạnh của khung chung.
+@c4d-randomize-tools-menu | Xáo vị trí nhiều vật | ngẫu nhiên vật randomize
+Dời, xoay, phóng ngẫu nhiên các vật đang chọn, tối đa bằng số đã nhập.
+@c4d-replace-with | Thay vật bằng vật khác | thay thế replace
+Thay vật đang chọn bằng vật bấm tiếp theo, giữ nguyên vị trí và chỗ trong cây.
+@c4d-project-object | Đẩy vật tới bề mặt | chiếu vật project
+Đẩy vật theo hướng nhìn cho tới khi chạm bề mặt đầu tiên.
+@c4d-annotation-tool | Ghi chú lên vật | ghi chú annotation
+Bấm vào vật để gắn một dòng ghi chú hiện trong khung nhìn.
+@c4d-guide-draw | Vẽ đường gióng | vẽ guide
+Kéo trong khung nhìn để vẽ đường gióng, dính được vào điểm có sẵn.
+@c4d-delete-enabled-guides | Xóa đường gióng | xóa guide
+Xóa một lượt mọi đường gióng đang bật.
+@c4d-doodle-object | Vật chứa nét nháp | doodle object
+Giữ các nét vẽ nháp theo từng frame, kèm ô tiêu đề và mô tả.
+@c4d-doodle | Vẽ nháp lên khung nhìn | doodle vẽ nháp
+Vẽ đè lên khung nhìn theo từng frame để phác chuyển động hoặc góp ý.
+@c4d-connect-objects | Gộp, giữ bản gốc | connect gộp giữ
+Gộp các vật đang chọn thành một vật mới, bản gốc vẫn còn.
+@c4d-polygon-groups-to-objects | Tách mảnh rời thành vật | tách mảnh islands
+Tách mỗi phần không dính liền của lưới thành một vật riêng.
