@@ -13,11 +13,12 @@ const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return
 const exp = json("explained"), deep = json("deep"), deepIds = json("deep-ids"), topics = json("topics").topics;
 const list = Array.isArray(exp) ? exp : Object.entries(exp).map(([id, v]) => ({ id, ...v }));
 const ids = new Set(list.map((e) => e.id));
+const sums = json("summary");
 const lessons = new Set(json("lessons").map((l) => l.id));
 if (ids.size !== list.length) bad("explained", "có mã bị trùng");
 for (const e of list) {
   if (!/^(c4d|rs|oc)-/.test(e.id)) bad(e.id, "mã phải bắt đầu bằng c4d-, rs- hoặc oc-");
-  for (const r of e.related ?? []) { if (!ids.has(r)) bad(e.id, `liên quan tới mục không có: ${r}`); if (r === e.id) bad(e.id, "liên quan tới chính nó"); }
+  for (const r of e.related ?? []) { if (!ids.has(r) && !sums[r]) bad(e.id, `liên quan tới mục không có: ${r}`); if (r === e.id) bad(e.id, "liên quan tới chính nó"); }
   for (const l of e.lessons ?? []) if (!lessons.has(l)) bad(e.id, `bài không có: ${l}`);
   if (e.pair && !ids.has(e.pair)) bad(e.id, `cặp không có: ${e.pair}`);
 }
@@ -41,7 +42,13 @@ const practice = json("practice"), body = (id) => has(id) ? readFileSync(`conten
 for (const [id, set] of Object.entries(practice)) { if (!body(id).includes("<Practice />")) bad(id, "có bài tập riêng nhưng trong bài chưa đặt <Practice />"); for (const t of tracks) { const use = main.get(t.id).includes(id); if (use && !set[t.id]) bad(id, `thiếu bài tập cho lộ trình ${t.id}`); } for (const t of Object.keys(set)) if (!main.has(t)) bad(id, `bài tập cho lộ trình không có: ${t}`); }
 for (const id of lessons) if (body(id).includes("<Practice />") && !practice[id]) bad(id, "đặt <Practice /> nhưng chưa có bài tập trong practice.json");
 const inTopic = new Set(topics.flatMap((t) => t.tools));
-for (const id of ids) if (!inTopic.has(id)) bad(id, "chưa thuộc chủ đề nào");
+for (const id of deepIds) if (!inTopic.has(id)) bad(id, "có đào sâu nhưng chưa thuộc chủ đề nào");
+// Danh mục: mọi mục có tiếng Việt phải có tên Việt; mục đã giải thích phải đủ phần; câu tóm tắt ngắn gọn.
+const cat = JSON.parse(readFileSync("public/data/catalog.json", "utf8")), catIds = new Set(cat.map((r) => r[0])), typeOf = new Map(cat.map((r) => [r[0], r[2]])), names = json("names"), summary = json("summary"), groups = json("catalog-groups"), DONE = json("catalog-done"), SAME = new Set(["Spline", "Mesh", "Deformer", "Effectors"]);
+for (const [id, s] of Object.entries(summary)) { if (!catIds.has(id)) bad(id, "có tóm tắt nhưng không có trong Danh mục"); if (ids.has(id)) bad(id, "vừa có tóm tắt vừa có giải thích"); if (s.length > 170) bad(id, `tóm tắt dài ${s.length} ký tự, tối đa 170`); if (!names[id]) bad(id, "có tóm tắt nhưng thiếu tên tiếng Việt"); }
+for (const id of Object.keys(names)) if (!catIds.has(id)) bad(id, "có tên tiếng Việt nhưng không có trong Danh mục");
+for (const e of list) { if (!catIds.has(e.id)) bad(e.id, "có giải thích nhưng không có trong Danh mục"); if (!deepIds.includes(e.id) && DONE.includes(typeOf.get(e.id)) && (!e.when?.length || !e.params?.length)) bad(e.id, "giải thích thiếu “Dùng khi nào” hoặc thông số"); if (e.what.length > 170) bad(e.id, `câu mở đầu dài ${e.what.length} ký tự, tối đa 170`); }
+for (const [id, , ty, , crumb] of cat) { if (DONE.includes(ty) && !(names[id] && (ids.has(id) || summary[id]))) bad(id, "thuộc nhóm đã làm xong nhưng còn thiếu tiếng Việt"); if (!groups[crumb.split(" › ").at(-1)] && !SAME.has(crumb.split(" › ").at(-1))) bad(id, `nhóm “${crumb}” chưa có tên tiếng Việt`); }
 for (const id of deepIds) { if (!deep[id]) bad(id, "có trong deep-ids nhưng không có nội dung"); if (!ids.has(id)) bad(id, "đào sâu nhưng chưa có mục giải thích"); }
 for (const [id, d] of Object.entries(deep)) for (const g of d.groups) for (const x of g.items)
   if (x.f && !x.f.startsWith("svg:")) x.c.forEach((_, i) => { const f = `public/fig/${x.f}-${i}.webp`; if (!existsSync(f)) bad(id, `thiếu ảnh ${f}`); });

@@ -1,0 +1,302 @@
+# Field
+@c4d-linear-field | Vùng chuyển dần theo đường | tuyến tính linear
+@c4d-radial-field | Vùng quét theo góc | xoay quạt radial
+@c4d-spherical-field | Vùng hình cầu | cầu spherical
+@c4d-box-field | Vùng hình hộp | hộp box
+@c4d-random-field | Vùng ngẫu nhiên | noise ngẫu nhiên random
+@c4d-shader-field | Vùng theo texture | ảnh shader
+@c4d-sound-field | Vùng theo âm thanh | nhạc sound
+@c4d-group-field | Nhóm field | gom group
+@c4d-point-object-field-layer | Vùng quanh vật | khoảng cách vật point object
+@c4d-spline-field-layer | Vùng quanh spline | dọc đường spline
+@c4d-time-field-layer | Thay đổi theo thời gian | thời gian time
+@c4d-decay | Tắt dần | lưu vết decay
+@c4d-freeze | Đóng băng, lan dần | grow lan freeze
+@c4d-curve | Chỉnh bằng đường cong | đường cong curve
+@c4d-cylinder-field | Vùng hình trụ | trụ cột cylinder field
+Giới hạn tác dụng trong một vùng hình trụ.
+? Vùng ảnh hưởng dạng cột, ống, giếng.
+? Muốn mọi thứ quanh một trục đứng bị tác động.
+- Height / Radius = Chiều cao và bán kính vùng.
+- Direction = Hướng của trụ.
+- Clip to Shape = Cắt đúng theo hình, bên ngoài không còn giá trị.
+- Remapping = Đổi độ chuyển từ trong ra ngoài.
+! Ranh giới quá gắt = Tăng Inner Offset hoặc chỉnh đường cong ở thẻ Remapping.
+~ spherical-field capsule-field box-field | MG1
+@c4d-cone-field | Vùng hình nón | nón đèn pin cone field
+Giới hạn tác dụng trong một vùng hình nón.
+? Giả vùng chiếu của đèn pin, vùng nhìn của mắt.
+? Cần vùng ảnh hưởng rộng dần theo khoảng cách.
+- Height / Radius = Chiều cao và bán kính đáy.
+- Direction = Hướng của nón.
+- Clip to Shape = Cắt đúng theo hình.
+! Nón quay ngược = Đổi Direction thay vì xoay tay.
+~ cylinder-field spherical-field | MG1
+@c4d-capsule-field | Vùng hình viên nang | capsule field dài tròn
+Giới hạn tác dụng trong một vùng dài có hai đầu tròn.
+? Vùng quanh cánh tay, thanh dài, vệt quét.
+? Cần vùng dài mà hai đầu mềm, không cụt như hình trụ.
+- Height / Radius = Chiều dài và bán kính vùng.
+- Direction = Hướng của vùng.
+- Remapping = Độ chuyển từ trong ra ngoài.
+! Nhầm với Capsule của Scene Nodes = Đây chỉ là hình của vùng. Muốn Field bằng node thì dùng Scene Nodes Field.
+~ cylinder-field spherical-field capsule-object
+@c4d-torus-field | Vùng hình vòng | vành ring torus field
+Giới hạn tác dụng trong một vùng hình chiếc vòng.
+? Làm vòng sóng lan ra bằng cách phóng to bán kính.
+? Tác động theo vành quanh một tâm.
+- Radius = Bán kính vòng. Đặt keyframe để sóng lan.
+- Thickness = Độ dày của vành.
+- Direction = Hướng của vòng.
+! Chỉ một phần vật bị tác động = Vòng nằm lệch mặt phẳng. Đổi Direction cho khớp.
+~ spherical-field radial-field | MG1
+@c4d-formula-field | Vùng theo công thức | công thức sóng formula field
+Tính độ mạnh cho từng vật bằng công thức toán.
+? Cần sóng chạy hoặc nhịp lặp đúng số.
+? Muốn mỗi bản sao có giá trị theo số thứ tự.
+- Formula = Công thức, dùng được các biến có sẵn.
+- Variables = Danh sách biến như id, count, vị trí, thời gian.
+- Subfields = Dùng field khác làm một biến trong công thức.
+! Biến không có tác dụng = Không phải biến nào cũng dùng được mọi chỗ. Trong deformer, điểm không có góc xoay hay màu.
+~ formula formula-effectors random-field | MG1
+@c4d-python-field | Field viết bằng Python | code field python
+Tính vùng ảnh hưởng bằng mã Python, có vị trí riêng trong không gian.
+? Cần kiểu ảnh hưởng mà các field có sẵn không làm được.
+? Muốn field có tay nắm và tự vẽ trong khung nhìn.
+- Code = Chỗ viết mã.
+- Reset on Frame 0 = Xóa biến về ban đầu khi về frame 0.
+- Open Python Editor = Mở cửa sổ soạn mã rộng hơn.
+! Chỉ cần sửa giá trị của lớp bên dưới = Dùng lớp Python cho gọn, không cần vị trí trong cảnh.
+~ python python-effector formula-field | PY1
+@c4d-scene-nodes-field | Field bằng node | node field nodes 2027
+Field tự làm bằng node: bạn nối node để định nghĩa vùng ảnh hưởng.
+? Cần field riêng nhưng không muốn viết mã.
+? Muốn tính theo cả danh sách vật cùng lúc.
+- Biểu tượng của field = Bấm đúp trong Object Manager để mở Node Editor.
+- Array Mode = Tắt: tính từng vật một. Bật: nhận cả danh sách, kết quả cũng phải trả về danh sách.
+- Direction = Chỉnh độ dài vector nếu field xuất hướng.
+! Bật Array Mode thì không còn kết quả = Đầu ra phải là mảng, cùng số phần tử với đầu vào.
+~ formula-field python-field scene-nodes-effector | SN3
+@c4d-convert | Đổi kênh | kênh màu giá trị hướng convert
+Đổi kênh này của field thành kênh khác, ví dụ màu đỏ thành độ mạnh.
+? Có bản đồ màu nhưng cần độ mạnh, hoặc ngược lại.
+? Muốn lấy riêng một thành phần của hướng.
+- Source = Chứa các field con làm nguồn.
+- Value / Color / Direction = Chọn kênh nguồn cho từng kênh ra.
+- Solid = Ra thẳng giá trị 100%, hay dùng cho Alpha.
+! Vertex Color không thấy gì = Alpha đang là 0%. Chọn Solid cho kênh Alpha.
+~ colorizer range-map variable-tag-field-layer | MG1
+@c4d-solid-field-layer | Giá trị cố định | đều hằng số solid
+Một lớp có giá trị bằng nhau ở mọi nơi.
+? Cần mức nền để các field khác cộng thêm hoặc trừ bớt.
+? Muốn deformer có tác dụng nhẹ khắp nơi, mạnh hơn ở một vùng.
+- Value = Giá trị cố định.
+- Color = Màu cố định.
+- Direction = Hướng cố định, dùng cho Field Force.
+! Thêm lớp 100% mà không thấy khác = Danh sách trống vốn đã tác dụng 100%. Lớp này chỉ có nghĩa khi trộn với lớp khác.
+~ linear-field clamp | MG1
+@c4d-mograph-field-layer | Lấy trọng số từ MoGraph | mograph layer matrix trọng số
+Lấy giá trị và màu từ một Cloner hoặc Matrix để áp cho vật khác.
+? Muốn đám bản sao này đổi theo đám bản sao kia.
+? Cần truyền màu giữa hai hệ MoGraph.
+- Mode = Index: theo số thứ tự. Nearest: bản sao gần nhất. Average và Max: tính trong một bán kính.
+- Radius = Bán kính dò quanh mỗi bản sao.
+! Hai đám khác số lượng thì lệch = Đổi Mode từ Index sang Nearest.
+~ matrix-object cloner-object point-object-field-layer
+@c4d-particle-field-layer | Vùng quanh hạt | hạt particle field
+Biến vùng quanh các hạt thành vùng ảnh hưởng.
+? Hạt chạm đâu thì chỗ đó ướt, cháy hoặc lún.
+? Dùng dòng hạt để điều khiển Effector hoặc Vertex Map.
+- Mode = Cách lấy giá trị từ hạt: hạt gần nhất, theo số thứ tự, hoặc trong bán kính.
+- Radius = Vùng ảnh hưởng của mỗi hạt.
+- Distance Falloff = Giảm dần theo khoảng cách.
+! Cả vật bị tác động = Mode Nearest không giới hạn khoảng cách. Chọn kiểu có bán kính, hoặc nhân thêm một field khác.
+~ particle-emitter vertex-map-tag freeze | MP1
+@c4d-step-field-layer | Tăng dần theo thứ tự | bậc thang step field
+Chia giá trị từ 0 đến 1 theo số thứ tự của bản sao hoặc điểm.
+? Muốn bản sao đầu không đổi, bản sao cuối đổi nhiều nhất.
+? Cần trộn thứ tự với một field khác trong cùng danh sách.
+- Thứ tự = Lấy theo số thứ tự bên trong của Cloner.
+- Curve = Trộn thêm lớp Curve ở trên để đổi nhịp tăng.
+! Không có tác dụng trên hiệu ứng thể tích = Thứ không có số thứ tự thì lớp này không tính được.
+~ step curve quantize | L1.7
+@c4d-track | Lấy từ keyframe | track animation field
+Đưa giá trị của một đường keyframe vào danh sách field.
+? Vật chạy nhanh thì hiệu ứng mạnh, đứng yên thì tắt.
+? Muốn nối diễn hoạt có sẵn với deformer hoặc Effector.
+- Track = Kéo đường diễn hoạt từ Timeline vào đây.
+- Type = Value: giá trị. Speed: tốc độ đổi. Acceleration: gia tốc.
+- Absolute Value = Không nhận số âm.
+! Giá trị lúc nào cũng đầy = Số gốc vượt xa 1. Dùng phần Remapping để đưa về khoảng 0 đến 1.
+~ time-field-layer range-map
+@c4d-variable-tag-field-layer | Lấy từ tag | vertex map selection tag field
+Đưa Vertex Map, Selection hoặc các tag tương tự vào danh sách field.
+? Vẽ trọng số bằng cọ rồi dùng nó để giới hạn deformer.
+? Muốn hiệu ứng chỉ có trên vùng mặt đã chọn.
+- Tag = Kéo tag thẳng vào danh sách field.
+- Mode = Cách truyền giá trị sang vật khác lưới: theo số thứ tự, theo điểm gần nhất, hoặc trung bình.
+- Radius = Vùng dò với các kiểu cần khoảng cách.
+! Truyền sang vật khác thì loang lổ = Hai lưới khác nhau, đừng dùng Index. Chọn Nearest hoặc Average.
+~ vertex-map-tag convert weight | MG1
+@c4d-volume-object-field-layer | Lấy từ khối voxel | volume vdb field
+Đọc giá trị của khối volume để làm vùng ảnh hưởng.
+? Dùng khói hoặc khối VDB để điều khiển bản sao, điểm.
+? Cần vùng ảnh hưởng có hình phức tạp từ Volume Builder.
+- Sample Mode = Lấy ô voxel gần nhất, hoặc pha trộn giữa các ô cho mượt.
+- Volume = Kéo Volume Builder, Volume Set hoặc file VDB vào.
+! Giá trị nhảy bậc = Đổi Sample Mode sang Linear, hoặc giảm cỡ voxel.
+~ volume-builder volume-loader point-object-field-layer
+@c4d-range-map | Đổi khoảng giá trị | remap khoảng range map
+Đổi khoảng giá trị này sang khoảng khác, tính trên mọi lớp nằm dưới nó.
+? Field chỉ ra từ 40% đến 60%, cần kéo giãn thành 0% đến 100%.
+? Muốn thu hẹp để hiệu ứng nhẹ lại.
+- Min Input / Max Input = Khoảng giá trị đang có.
+- Min Output / Max Output = Khoảng muốn đổi thành.
+! Đặt ra ngoài 0% đến 100% mà không thấy khác = Effector tự giới hạn trong khoảng này. Tắt giới hạn đó trong Effector.
+~ clamp remap curve | MG1
+@c4d-clamp | Giới hạn giá trị | chặn cắt clamp
+Chặn giá trị không vượt quá mức trên hoặc thấp hơn mức dưới.
+? Cộng nhiều field làm hiệu ứng quá mạnh.
+? Muốn luôn giữ lại một mức tối thiểu.
+- Minimum / Maximum = Mức dưới và mức trên.
+- Clamp Min / Clamp Max = Bật từng giới hạn.
+! Hiệu ứng bị phẳng ở vùng mạnh = Phần vượt mức bị cắt bằng nhau. Muốn giữ chuyển độ thì dùng Range Map.
+~ range-map solid-field-layer
+@c4d-colorizer | Tô màu theo dải | gradient tô màu colorizer
+Đổi giá trị của field thành màu theo một dải màu.
+? Bản sao gần tâm màu nóng, xa tâm màu lạnh.
+? Tô màu theo hướng hoặc theo màu của lớp dưới.
+- Source = Lấy theo Value, Color hay Direction.
+- Gradient = Dải màu dùng để tô.
+- Cycle = Dải màu chạy vòng theo thời gian.
+! Bản sao không đổi màu = Trong Effector, thẻ Parameter, đặt Color Mode là Fields Color.
+~ color-filter spherical-field plain | MG1
+@c4d-color-filter | Lọc màu | đơn sắc hai màu color filter
+Đưa màu của các field về một tông hoặc hai tông.
+? Nhiều field trộn ra màu lòe loẹt, cần gọn lại.
+? Muốn cả đám theo bảng màu thương hiệu.
+- Một màu = Mọi thứ thành sắc độ của một màu.
+- Hai màu = Vùng tối và vùng sáng mỗi bên một màu.
+! Không thấy đổi = Đặt lớp này phía trên các lớp có màu.
+~ colorizer convert
+@c4d-formula | Lớp công thức | formula layer công thức
+Sửa giá trị của các lớp bên dưới bằng công thức toán.
+? Muốn nhân, lấy sin, đảo giá trị theo số thứ tự.
+? Cần phép tính mà Curve và Range Map không làm được.
+- Formula = Ví dụ sin(id/count*180) cho giá trị lên rồi xuống dọc dãy.
+- Variables = r, g, b là màu. px, py, pz là vị trí. id và count là thứ tự và tổng số.
+! Nhầm với Formula Field = Lớp này chỉ sửa giá trị có sẵn, không có vị trí trong cảnh.
+~ formula-field curve python
+@c4d-invert | Đảo ngược | đảo invert
+Đảo giá trị: chỗ mạnh thành không, chỗ không thành mạnh.
+? Muốn hiệu ứng ở ngoài vùng thay vì bên trong.
+? Cần hai vật phản ứng trái nhau với cùng một field.
+- Vị trí lớp = Chỉ đảo các lớp nằm dưới nó.
+! Đảo nhầm cả những field khác = Gom field cần đảo và lớp Invert vào một thư mục trong danh sách.
+~ range-map clamp curve
+@c4d-noise-remap | Làm nhiễu giá trị | noise remap hữu cơ
+Xáo giá trị của các lớp dưới theo một đường nhiễu.
+? Ranh giới field quá đều, cần loang lổ tự nhiên.
+? Muốn hiệu ứng lúc mạnh lúc yếu dọc theo vùng chuyển.
+- Noise Type = Kiểu nhiễu.
+- Scale = Nhỏ thì đổi nhiều lần trong một khoảng ngắn.
+- Animation Speed = Lớn hơn 0 thì nhiễu tự chạy.
+- Seed = Đổi mẫu ngẫu nhiên.
+! Vùng đều giá trị thì vẫn đều = Lớp này xáo theo giá trị, không theo vị trí. Cần nhiễu theo không gian thì dùng Random Field.
+~ random-field curve
+@c4d-python | Lớp Python | python layer code
+Sửa giá trị của các lớp khác bằng mã Python.
+? Cần phép tính riêng ngay trong danh sách field.
+? Không cần vị trí hay tay nắm trong cảnh.
+- Code = Chỗ viết mã.
+- Reset on Frame 0 = Xóa biến về ban đầu khi về frame 0.
+- Open Python Editor = Mở cửa sổ soạn mã.
+! Cần vẽ tay nắm hoặc đặt vị trí = Dùng Python Field.
+~ python-field formula | PY1
+@c4d-quantize | Chia bậc | bậc thang quantize
+Đổi vùng chuyển mượt thành vài nấc rõ rệt.
+? Muốn địa hình bậc thang, hiệu ứng nhảy nấc.
+? Cần mỗi nhóm bản sao có đúng một mức.
+- Steps = Số nấc.
+! Chỉ thấy một mức = Giá trị bên dưới nằm trong khoảng hẹp. Tăng Steps, hoặc thêm Range Map ở dưới.
+~ range-map step-field-layer curve
+@c4d-remap | Chỉnh lại tổng thể | remap contour
+Bộ chỉnh độ mạnh và đường chuyển, áp cho mọi lớp nằm dưới.
+? Muốn chỉnh chung cả nhóm field thay vì từng field.
+? Cần kiểu Contour như Step, Quadratic, Curve cho tổng.
+- Strength = Độ mạnh chung.
+- Inner Offset = Phần lõi giữ nguyên 100%.
+- Contour Mode = Dạng đường chuyển.
+- Min / Max = Khoảng giá trị ra.
+! Chỉnh rồi mà field riêng lẻ vẫn lệch = Mỗi field còn thẻ Remapping riêng, chạy trước lớp này.
+~ range-map curve clamp
+@c4d-delay | Trễ và nảy theo thời gian | delay trễ lò xo field
+Làm thay đổi của field chậm lại theo thời gian, có kiểu nảy như lò xo.
+? Field quét qua, vật đổi từ từ rồi mới về.
+? Muốn bản sao nảy nhẹ sau khi bị tác động.
+- Mode = Linear: đổi đều. Smooth: chậm dần, tạo độ trễ. Spring: nảy qua lại rồi dừng.
+- Effect Strength = Độ trễ.
+! Kiểu Spring không nảy quá mức 100% = Tắt giới hạn giá trị, vì phần vượt đang bị cắt.
+! Tua ngược thì sai = Kết quả phụ thuộc các frame trước. Chạy lại từ đầu, hoặc dùng cache.
+~ decay delay-effectors | L4.4
+
+# Effector
+@c4d-plain | Đổi đều tất cả | plain cơ bản
+@c4d-delay-effectors | Làm trễ, nảy | trễ lò xo delay
+@c4d-inheritance | Thừa hưởng chuyển động | inheritance chép chuyển động
+@c4d-push-apart | Đẩy cho khỏi chồng nhau | push apart tách
+@c4d-randomize | Ngẫu nhiên | random lộn xộn
+@c4d-reeffector | Trả về ban đầu | reeffector xóa
+@c4d-shader | Theo ảnh hoặc shader | shader effector ảnh
+@c4d-sound | Theo âm thanh | sound nhạc equalizer
+@c4d-spline-effectors | Xếp theo spline | spline effector đường
+@c4d-step | Tăng dần theo thứ tự | step bậc
+@c4d-target | Quay mặt về đích | target nhìn theo
+@c4d-time | Tự chạy theo thời gian | time xoay đều
+@c4d-formula-effectors | Theo công thức | formula effector sóng
+Dời, phóng, xoay bản sao theo công thức toán.
+? Cần sóng chạy qua cả đám bản sao.
+? Muốn xếp theo quy luật đúng số.
+- Formula = Công thức, biến t là thời gian, id là số thứ tự.
+- Strength = Độ mạnh.
+- Parameter = Chọn đổi vị trí, cỡ, góc hay màu.
+- Transform Mode = Relative: cộng thêm. Absolute: lấy thẳng giá trị. Remap: tính lại từ 0.
+! Muốn giới hạn theo vùng và trộn nhiều lớp = Dùng Formula Field, gọn hơn trong hệ Fields.
+~ formula-field shader time | L1.7
+@c4d-python-effector | Effector viết bằng Python | python effector code
+Điều khiển từng bản sao bằng mã Python.
+? Cần quy luật mà các Effector có sẵn không có.
+? Muốn đọc và sửa thẳng vị trí, màu, trọng số.
+- Mode = Parameter Control: trả về một giá trị cho mỗi bản sao. Full Control: tự sửa toàn bộ dữ liệu.
+- Code = Chỗ viết mã.
+- Strength = Độ mạnh.
+! Bản sao không đổi ở Parameter Control = Bật ít nhất một mục trong thẻ Parameter để giá trị trả về có chỗ dùng.
+~ python-generator python-field formula-effectors | PY1
+@c4d-volume | Trong lòng một vật | volume effector bên trong
+Chỉ tác động lên bản sao nằm trong lòng một vật kín.
+? Cho vật vô hình lướt qua, bản sao bên trong đổi.
+? Cần vùng ảnh hưởng đúng theo hình một vật.
+- Volume Object = Vật kín làm vùng.
+- Strength = Độ mạnh.
+- Parameter = Đổi vị trí, cỡ, góc hoặc màu.
+! Kết quả lốm đốm = Vật làm vùng phải kín, không hở mặt.
+! Cần vùng chuyển mềm = Kéo vật thẳng vào danh sách Fields để có Point Object Layer, nhiều tùy chọn hơn.
+~ point-object-field-layer plain spherical-field
+@c4d-group | Gom nhiều Effector | group effector nhóm
+Gom nhiều Effector thành một, dùng lại cho nhiều Cloner.
+? Có bộ Effector ưng ý và muốn gán một lần.
+? Cần chỉnh độ mạnh chung cho cả bộ.
+- Effectors = Danh sách Effector trong nhóm.
+- Strength = Độ mạnh chung.
+- Selection = Chỉ áp cho nhóm bản sao đã chọn.
+! Effector chạy hai lần = Nó vừa nằm trong nhóm vừa gán riêng vào Cloner. Bỏ một chỗ.
+~ plain step randomize | L1.7
+@c4d-scene-nodes-effector | Effector bằng node | node effector nodes 2027
+Effector tự làm bằng node: nối node để đổi vị trí, cỡ, góc, màu bản sao.
+? Cần quy luật riêng cho bản sao mà không viết mã.
+? Muốn đóng gói một kiểu chuyển động để dùng lại.
+- Biểu tượng của Effector = Mở trong Node Editor để nối node.
+- Custom Strength Handling = Đưa Strength vào trong node để tự xử lý.
+- Deformer = Dùng Effector này làm deformer: theo vật, theo điểm hoặc theo mặt.
+! Chỉnh Strength không đổi gì = Custom Strength Handling đang bật mà trong node chưa dùng đầu vào Strength.
+~ scene-nodes-field plain python-effector | SN3

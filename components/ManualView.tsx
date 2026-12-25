@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronRight, Search } from "lucide-react";
 import lessonsJson from "@/content/lessons.json";
-import explainedJson from "@/content/explained.json";
 import { SOURCES, STATS, engineSrcs, fold, nf, type Src } from "@/lib/app";
 import { useCatalog, useManual } from "@/lib/data";
 import { useHydrated, useStore } from "@/lib/store";
@@ -12,7 +11,6 @@ import { DocLink, PageHead } from "./bits";
 
 const LESSONS: Record<string, string[]> = {};
 for (const l of lessonsJson) for (const s of l.sources) (LESSONS[s.path] ??= []).push(l.id);
-const EXPL = new Set(explainedJson.map((e) => e.id));
 /** Mục lục ba bộ tài liệu, đúng thứ tự gốc, mở từng nhánh. Bấm vào mở trang gốc. */
 export default function ManualView({ lang, ready }: { lang: Lang; ready: string[] }) {
   const h = useHydrated();
@@ -22,7 +20,7 @@ export default function ManualView({ lang, ready }: { lang: Lang; ready: string[
   const src = srcs.includes(pick) ? pick : "c4d";
   const rows = useManual(src);
   const cat = useCatalog();
-  const byPath = useMemo(() => Object.fromEntries((cat ?? []).filter((r) => r[1] === src && EXPL.has(r[0])).map((r) => [r[5], r[0]])), [cat, src]);
+  const byPath = useMemo(() => Object.fromEntries((cat ?? []).filter((r) => r[1] === src && r[9] > 0).map((r) => [r[5], r[0]])), [cat, src]);
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(200);

@@ -1,0 +1,650 @@
+{
+ "c4d-cube-object": [
+  "Khối hộp",
+  "hộp vuông lập phương cube"
+ ],
+ "c4d-cylinder-object": [
+  "Khối trụ",
+  "trụ tròn cylinder"
+ ],
+ "c4d-plane-object": [
+  "Mặt phẳng",
+  "tấm phẳng sàn plane"
+ ],
+ "c4d-sphere-object": [
+  "Khối cầu",
+  "quả cầu bóng sphere"
+ ],
+ "c4d-landscape-object": [
+  "Địa hình",
+  "núi đồi landscape"
+ ],
+ "c4d-platonic-object": [
+  "Khối đa diện đều",
+  "đa diện platonic"
+ ],
+ "c4d-torus-object": [
+  "Khối xuyến",
+  "bánh donut vòng torus"
+ ],
+ "c4d-text": [
+  "Chữ 3D MoText",
+  "chữ nổi text motext"
+ ],
+ "c4d-disc-object": [
+  "Đĩa tròn",
+  "đĩa phẳng vành khăn disc"
+ ],
+ "c4d-polygon-object": [
+  "Một mặt đơn",
+  "mặt tam giác tứ giác polygon"
+ ],
+ "c4d-capsule-object": [
+  "Khối viên nang",
+  "viên thuốc con nhộng capsule"
+ ],
+ "c4d-cone-object": [
+  "Khối nón",
+  "hình nón phễu nón cụt cone"
+ ],
+ "c4d-figure-object": [
+  "Người mẫu đơn giản",
+  "hình nhân manocanh figure"
+ ],
+ "c4d-oil-tank-object": [
+  "Khối bồn dầu",
+  "bồn chứa đinh tán oil tank"
+ ],
+ "c4d-pyramid-object": [
+  "Khối chóp",
+  "kim tự tháp pyramid"
+ ],
+ "c4d-tube-object": [
+  "Khối ống",
+  "ống nước vòng đệm tube"
+ ],
+ "c4d-bezier-object": [
+  "Mặt cong Bezier",
+  "tấm cong nurbs bezier"
+ ],
+ "c4d-polygon-object-mesh": [
+  "Lưới polygon",
+  "lưới mesh editable polygon object"
+ ],
+ "c4d-circle-object": [
+  "Hình tròn",
+  "đường tròn elip circle"
+ ],
+ "c4d-helix-object": [
+  "Đường xoắn ốc",
+  "lò xo xoắn helix"
+ ],
+ "c4d-rectangle-object": [
+  "Hình chữ nhật",
+  "khung vuông rectangle"
+ ],
+ "c4d-text-spline-object": [
+  "Chữ dạng spline",
+  "chữ viền text spline"
+ ],
+ "c4d-arc-object": [
+  "Cung tròn",
+  "cung quạt vành arc"
+ ],
+ "c4d-n-side-object": [
+  "Đa giác đều",
+  "lục giác bát giác n-side"
+ ],
+ "c4d-4-sided-object": [
+  "Hình bốn cạnh",
+  "thoi diều hình thang bình hành"
+ ],
+ "c4d-cissoid-object": [
+  "Đường cong toán học",
+  "số 8 lemniscate strophoid"
+ ],
+ "c4d-cogwheel-object": [
+  "Bánh răng",
+  "cogwheel gear nhông răng cưa"
+ ],
+ "c4d-cycloid-object": [
+  "Đường lăn",
+  "cycloid epicycloid hypocycloid"
+ ],
+ "c4d-flower-object": [
+  "Hình bông hoa",
+  "cánh hoa flower"
+ ],
+ "c4d-profile": [
+  "Tiết diện dầm",
+  "thép hình H I T L U profile"
+ ],
+ "c4d-star-object": [
+  "Hình ngôi sao",
+  "sao lưỡi cưa star"
+ ],
+ "c4d-formula-object": [
+  "Spline theo công thức",
+  "sóng sin đồ thị formula spline"
+ ],
+ "c4d-spline": [
+  "Spline trống",
+  "đường vẽ cong bezier spline"
+ ],
+ "c4d-null": [
+  "Vật rỗng",
+  "nhóm group null"
+ ],
+ "c4d-subdivision-surface": [
+  "Làm mịn lưới",
+  "mịn bo tròn subdivision sds"
+ ],
+ "c4d-extrude-object": [
+  "Đùn khối từ spline",
+  "đùn dày logo extrude"
+ ],
+ "c4d-lathe-object": [
+  "Xoay tròn quanh trục",
+  "tiện chai ly lathe"
+ ],
+ "c4d-loft-object": [
+  "Phủ da qua nhiều lát cắt",
+  "loft thân thuyền"
+ ],
+ "c4d-sweep-object": [
+  "Kéo tiết diện theo đường",
+  "dây ống sweep"
+ ],
+ "c4d-boolean-generator": [
+  "Cắt gọt khối",
+  "trừ khối khoét lỗ boolean"
+ ],
+ "c4d-connect-object": [
+  "Hàn các mảnh thành một",
+  "nối gộp connect"
+ ],
+ "c4d-thicken": [
+  "Tạo bề dày",
+  "dày vỏ thicken"
+ ],
+ "c4d-symmetry-object": [
+  "Đối xứng gương",
+  "gương soi mirror symmetry"
+ ],
+ "c4d-instance-object": [
+  "Bản sao liên kết",
+  "instance bản sao"
+ ],
+ "c4d-array-object": [
+  "Nhân bản vòng tròn",
+  "mảng array"
+ ],
+ "c4d-atom-array": [
+  "Khung thanh và nút",
+  "khung dây atom lattice"
+ ],
+ "c4d-remesh": [
+  "Tạo lại lưới đều",
+  "lưới lại remesh retopo"
+ ],
+ "c4d-polygon-reduction-generator": [
+  "Giảm số mặt",
+  "giảm polygon nhẹ lưới"
+ ],
+ "c4d-lod": [
+  "Độ chi tiết theo khoảng cách",
+  "lod level of detail"
+ ],
+ "c4d-cloner-object": [
+  "Bộ nhân bản",
+  "cloner nhân bản"
+ ],
+ "c4d-matrix-object": [
+  "Điểm nhân bản vô hình",
+  "matrix điểm"
+ ],
+ "c4d-scatter-object": [
+  "Rải vật lên bề mặt",
+  "rải cây cỏ scatter"
+ ],
+ "c4d-fracture-object": [
+  "Tách mảnh cho MoGraph",
+  "fracture mảnh"
+ ],
+ "c4d-voronoi-fracture": [
+  "Làm vỡ vật",
+  "vỡ nứt voronoi"
+ ],
+ "c4d-moinstance": [
+  "Bản sao để lại vệt",
+  "moinstance vệt"
+ ],
+ "c4d-tracer": [
+  "Vẽ vệt chuyển động",
+  "vệt sáng tracer"
+ ],
+ "c4d-mospline": [
+  "Spline tự mọc",
+  "dây leo mospline"
+ ],
+ "c4d-volume-builder": [
+  "Trộn khối bằng voxel",
+  "volume voxel đất sét"
+ ],
+ "c4d-volume-mesher": [
+  "Đổi volume thành lưới",
+  "mesher voxel lưới"
+ ],
+ "c4d-volume-loader": [
+  "Nạp file VDB",
+  "vdb khói loader"
+ ],
+ "c4d-cloth-surface": [
+  "Làm mịn và dày vải",
+  "vải cloth surface"
+ ],
+ "c4d-spline-mask": [
+  "Cộng trừ spline",
+  "cắt đường spline boole mask"
+ ],
+ "c4d-boole-object-legacy": [
+  "Boole kiểu cũ",
+  "cắt khối boole cũ"
+ ],
+ "c4d-metaball-object": [
+  "Giọt dính nhau",
+  "metaball giọt nước thủy ngân"
+ ],
+ "c4d-relief-object": [
+  "Địa hình từ ảnh",
+  "heightmap bản đồ độ cao relief"
+ ],
+ "c4d-vectorizer": [
+  "Đổi ảnh thành spline",
+  "trace ảnh vector logo"
+ ],
+ "c4d-architectural-grass": [
+  "Cỏ kiến trúc",
+  "cỏ sân vườn grass"
+ ],
+ "c4d-python-generator": [
+  "Generator viết bằng Python",
+  "code tạo hình python"
+ ],
+ "c4d-plant-object": [
+  "Cây cỏ có thông số",
+  "cây hoa laubwerk plant"
+ ],
+ "c4d-fur": [
+  "Lông phủ bề mặt",
+  "lông thú thảm fur redshift"
+ ],
+ "c4d-redshift-matrix-scatter": [
+  "Rải điểm bằng Matrix cho Redshift",
+  "matrix scatter redshift hạt cầu"
+ ],
+ "c4d-redshift-volume": [
+  "Khói VDB cho Redshift",
+  "vdb khói mây lửa redshift volume"
+ ],
+ "c4d-volume-filter": [
+  "Bộ lọc volume",
+  "làm mịn volume smooth dilate"
+ ],
+ "c4d-bend-object": [
+  "Uốn cong",
+  "bẻ cong bend"
+ ],
+ "c4d-bulge-object": [
+  "Phình hoặc thắt giữa",
+  "phình bulge"
+ ],
+ "c4d-shear-object": [
+  "Xô nghiêng",
+  "nghiêng shear"
+ ],
+ "c4d-taper-object": [
+  "Thuôn một đầu",
+  "thon taper"
+ ],
+ "c4d-twist-object": [
+  "Xoắn quanh trục",
+  "xoắn twist"
+ ],
+ "c4d-ffd-object": [
+  "Nắn bằng khung lưới",
+  "lồng ffd"
+ ],
+ "c4d-mesh-deformer": [
+  "Nắn bằng lưới bao",
+  "cage mesh deformer"
+ ],
+ "c4d-explosion-fx-object": [
+  "Nổ thành mảnh có khối",
+  "nổ explosion fx"
+ ],
+ "c4d-jiggle": [
+  "Rung lắc theo quán tính",
+  "rung jiggle"
+ ],
+ "c4d-squash-and-stretch": [
+  "Ép dẹt và kéo giãn",
+  "nảy hoạt hình squash"
+ ],
+ "c4d-collision-deformer": [
+  "Lún khi va chạm",
+  "lún dấu chân collision"
+ ],
+ "c4d-shrinkwrap-deformer": [
+  "Ép sát bề mặt",
+  "dán bọc shrinkwrap"
+ ],
+ "c4d-spherify-deformer": [
+  "Nắn thành cầu",
+  "tròn spherify"
+ ],
+ "c4d-delta-mush": [
+  "Làm mượt mà giữ nét",
+  "delta mush khớp da"
+ ],
+ "c4d-smoothing-deformer": [
+  "Làm mượt bề mặt",
+  "mượt smoothing"
+ ],
+ "c4d-surface-deformer": [
+  "Bám theo bề mặt",
+  "bám cúc áo surface"
+ ],
+ "c4d-spline-wrap": [
+  "Uốn vật theo spline",
+  "chạy theo đường spline wrap"
+ ],
+ "c4d-displacer-object": [
+  "Lồi lõm theo ảnh",
+  "gồ ghề displacer"
+ ],
+ "c4d-bevel-deformer": [
+  "Bo cạnh sửa được",
+  "bo góc bevel"
+ ],
+ "c4d-camera-deformer": [
+  "Nắn theo góc máy",
+  "camera deformer méo"
+ ],
+ "c4d-correction-deformer": [
+  "Sửa điểm sau biến dạng",
+  "sửa lỗi correction"
+ ],
+ "c4d-melt-object": [
+  "Tan chảy",
+  "chảy kem nến melt"
+ ],
+ "c4d-explosion": [
+  "Nổ tung từng mặt",
+  "nổ vỡ explosion"
+ ],
+ "c4d-shatter-object": [
+  "Vỡ vụn rơi xuống",
+  "rã rụng shatter"
+ ],
+ "c4d-wrap-object": [
+  "Cuốn tròn",
+  "cuộn dán nhãn wrap"
+ ],
+ "c4d-projection-deformer": [
+  "Chiếu lên bề mặt",
+  "trải đường áp projection"
+ ],
+ "c4d-spline-deformer": [
+  "Nắn theo hai spline",
+  "spline deformer nắn đường"
+ ],
+ "c4d-spline-rail-object": [
+  "Ép vật giữa các đường ray",
+  "rail phễu bóp spline"
+ ],
+ "c4d-formula-object-deformer": [
+  "Biến dạng theo công thức",
+  "sóng gợn formula deformer"
+ ],
+ "c4d-morph-deformer": [
+  "Trộn dáng theo vùng",
+  "morph vùng fields"
+ ],
+ "c4d-point-cache-deformer": [
+  "Phát lại cache điểm",
+  "point cache phát lại"
+ ],
+ "c4d-wind-object": [
+  "Gió làm phất cờ",
+  "sóng cờ bay wind"
+ ],
+ "c4d-linear-field": [
+  "Vùng chuyển dần theo đường",
+  "tuyến tính linear"
+ ],
+ "c4d-radial-field": [
+  "Vùng quét theo góc",
+  "xoay quạt radial"
+ ],
+ "c4d-spherical-field": [
+  "Vùng hình cầu",
+  "cầu spherical"
+ ],
+ "c4d-box-field": [
+  "Vùng hình hộp",
+  "hộp box"
+ ],
+ "c4d-random-field": [
+  "Vùng ngẫu nhiên",
+  "noise ngẫu nhiên random"
+ ],
+ "c4d-shader-field": [
+  "Vùng theo texture",
+  "ảnh shader"
+ ],
+ "c4d-sound-field": [
+  "Vùng theo âm thanh",
+  "nhạc sound"
+ ],
+ "c4d-group-field": [
+  "Nhóm field",
+  "gom group"
+ ],
+ "c4d-point-object-field-layer": [
+  "Vùng quanh vật",
+  "khoảng cách vật point object"
+ ],
+ "c4d-spline-field-layer": [
+  "Vùng quanh spline",
+  "dọc đường spline"
+ ],
+ "c4d-time-field-layer": [
+  "Thay đổi theo thời gian",
+  "thời gian time"
+ ],
+ "c4d-decay": [
+  "Tắt dần",
+  "lưu vết decay"
+ ],
+ "c4d-freeze": [
+  "Đóng băng, lan dần",
+  "grow lan freeze"
+ ],
+ "c4d-curve": [
+  "Chỉnh bằng đường cong",
+  "đường cong curve"
+ ],
+ "c4d-cylinder-field": [
+  "Vùng hình trụ",
+  "trụ cột cylinder field"
+ ],
+ "c4d-cone-field": [
+  "Vùng hình nón",
+  "nón đèn pin cone field"
+ ],
+ "c4d-capsule-field": [
+  "Vùng hình viên nang",
+  "capsule field dài tròn"
+ ],
+ "c4d-torus-field": [
+  "Vùng hình vòng",
+  "vành ring torus field"
+ ],
+ "c4d-formula-field": [
+  "Vùng theo công thức",
+  "công thức sóng formula field"
+ ],
+ "c4d-python-field": [
+  "Field viết bằng Python",
+  "code field python"
+ ],
+ "c4d-scene-nodes-field": [
+  "Field bằng node",
+  "node field nodes 2027"
+ ],
+ "c4d-convert": [
+  "Đổi kênh",
+  "kênh màu giá trị hướng convert"
+ ],
+ "c4d-solid-field-layer": [
+  "Giá trị cố định",
+  "đều hằng số solid"
+ ],
+ "c4d-mograph-field-layer": [
+  "Lấy trọng số từ MoGraph",
+  "mograph layer matrix trọng số"
+ ],
+ "c4d-particle-field-layer": [
+  "Vùng quanh hạt",
+  "hạt particle field"
+ ],
+ "c4d-step-field-layer": [
+  "Tăng dần theo thứ tự",
+  "bậc thang step field"
+ ],
+ "c4d-track": [
+  "Lấy từ keyframe",
+  "track animation field"
+ ],
+ "c4d-variable-tag-field-layer": [
+  "Lấy từ tag",
+  "vertex map selection tag field"
+ ],
+ "c4d-volume-object-field-layer": [
+  "Lấy từ khối voxel",
+  "volume vdb field"
+ ],
+ "c4d-range-map": [
+  "Đổi khoảng giá trị",
+  "remap khoảng range map"
+ ],
+ "c4d-clamp": [
+  "Giới hạn giá trị",
+  "chặn cắt clamp"
+ ],
+ "c4d-colorizer": [
+  "Tô màu theo dải",
+  "gradient tô màu colorizer"
+ ],
+ "c4d-color-filter": [
+  "Lọc màu",
+  "đơn sắc hai màu color filter"
+ ],
+ "c4d-formula": [
+  "Lớp công thức",
+  "formula layer công thức"
+ ],
+ "c4d-invert": [
+  "Đảo ngược",
+  "đảo invert"
+ ],
+ "c4d-noise-remap": [
+  "Làm nhiễu giá trị",
+  "noise remap hữu cơ"
+ ],
+ "c4d-python": [
+  "Lớp Python",
+  "python layer code"
+ ],
+ "c4d-quantize": [
+  "Chia bậc",
+  "bậc thang quantize"
+ ],
+ "c4d-remap": [
+  "Chỉnh lại tổng thể",
+  "remap contour"
+ ],
+ "c4d-delay": [
+  "Trễ và nảy theo thời gian",
+  "delay trễ lò xo field"
+ ],
+ "c4d-plain": [
+  "Đổi đều tất cả",
+  "plain cơ bản"
+ ],
+ "c4d-delay-effectors": [
+  "Làm trễ, nảy",
+  "trễ lò xo delay"
+ ],
+ "c4d-inheritance": [
+  "Thừa hưởng chuyển động",
+  "inheritance chép chuyển động"
+ ],
+ "c4d-push-apart": [
+  "Đẩy cho khỏi chồng nhau",
+  "push apart tách"
+ ],
+ "c4d-randomize": [
+  "Ngẫu nhiên",
+  "random lộn xộn"
+ ],
+ "c4d-reeffector": [
+  "Trả về ban đầu",
+  "reeffector xóa"
+ ],
+ "c4d-shader": [
+  "Theo ảnh hoặc shader",
+  "shader effector ảnh"
+ ],
+ "c4d-sound": [
+  "Theo âm thanh",
+  "sound nhạc equalizer"
+ ],
+ "c4d-spline-effectors": [
+  "Xếp theo spline",
+  "spline effector đường"
+ ],
+ "c4d-step": [
+  "Tăng dần theo thứ tự",
+  "step bậc"
+ ],
+ "c4d-target": [
+  "Quay mặt về đích",
+  "target nhìn theo"
+ ],
+ "c4d-time": [
+  "Tự chạy theo thời gian",
+  "time xoay đều"
+ ],
+ "c4d-formula-effectors": [
+  "Theo công thức",
+  "formula effector sóng"
+ ],
+ "c4d-python-effector": [
+  "Effector viết bằng Python",
+  "python effector code"
+ ],
+ "c4d-volume": [
+  "Trong lòng một vật",
+  "volume effector bên trong"
+ ],
+ "c4d-group": [
+  "Gom nhiều Effector",
+  "group effector nhóm"
+ ],
+ "c4d-scene-nodes-effector": [
+  "Effector bằng node",
+  "node effector nodes 2027"
+ ]
+}

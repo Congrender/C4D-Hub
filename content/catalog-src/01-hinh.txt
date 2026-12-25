@@ -1,0 +1,214 @@
+# Khối cơ bản
+@c4d-cube-object | Khối hộp | hộp vuông lập phương cube
+@c4d-cylinder-object | Khối trụ | trụ tròn cylinder
+@c4d-plane-object | Mặt phẳng | tấm phẳng sàn plane
+@c4d-sphere-object | Khối cầu | quả cầu bóng sphere
+@c4d-landscape-object | Địa hình | núi đồi landscape
+@c4d-platonic-object | Khối đa diện đều | đa diện platonic
+@c4d-torus-object | Khối xuyến | bánh donut vòng torus
+@c4d-text | Chữ 3D MoText | chữ nổi text motext
+@c4d-disc-object | Đĩa tròn | đĩa phẳng vành khăn disc
+Tấm phẳng hình tròn, có thể khoét lỗ ở giữa để thành vành khăn.
+? Cần mặt đáy tròn, nắp phẳng hoặc bệ tròn mỏng.
+? Cần một lưới chia theo vòng tròn để uốn hoặc gợn sóng.
+- Inner Radius / Outer Radius = Bán kính trong và ngoài. Bán kính trong lớn hơn 0 thì đĩa có lỗ.
+- Disc Segments = Số vòng chia từ tâm ra mép.
+- Rotation Segments = Số đoạn chia quanh vòng tròn, càng cao mép càng tròn.
+! Deformer không làm đĩa gợn sóng = Tăng Disc Segments. Đĩa ít vòng chia thì ở giữa không có điểm để dời.
+~ cylinder-object tube-object arc-object
+@c4d-polygon-object | Một mặt đơn | mặt tam giác tứ giác polygon
+Một mặt phẳng tối giản, hình chữ nhật hoặc tam giác.
+? Cần tấm phẳng nhẹ nhất để dán ảnh hoặc làm vật cho Cloner.
+? Cần mặt tam giác, thứ Plane không có sẵn.
+- Width / Height = Hai cạnh của mặt.
+- Segments = Số lần chia nhỏ mặt.
+- Triangle = Đổi mặt chữ nhật thành tam giác.
+! Nhầm với Polygon Object rỗng = Mục này là khối cơ bản có thông số. Polygon Object còn lại là lưới trống để tự vẽ.
+~ plane-object polygon-object-mesh
+@c4d-capsule-object | Khối viên nang | viên thuốc con nhộng capsule
+Khối trụ có hai đầu là nửa hình cầu, giống viên thuốc con nhộng.
+? Dựng viên thuốc, bình chứa, ngón tay hoặc tay chân dạng đơn giản.
+? Cần thanh trụ đầu tròn, không có cạnh sắc.
+- Radius = Bán kính thân, cũng là bán kính hai đầu.
+- Height = Chiều cao tính cả hai đầu.
+- Height Segments / Cap Segments = Số đoạn chia ở thân và ở hai đầu.
+- Rotation Segments = Số đoạn chia quanh thân, càng cao càng tròn.
+! Hạ Height mà vật thành quả cầu = Height gồm cả hai đầu. Muốn còn đoạn thân thẳng, Height phải lớn hơn hai lần Radius.
+! Nhầm với Capsule của Scene Nodes = Hai thứ chỉ trùng tên. Capsule bên Scene Nodes là công cụ đóng gói bằng node.
+~ cylinder-object oil-tank-object capsule-field
+@c4d-cone-object | Khối nón | hình nón phễu nón cụt cone
+Khối nón, chỉnh được cả bán kính đầu trên nên làm được nón cụt.
+? Dựng phễu, chao đèn, cọc tiêu, xô, ly giấy.
+? Cần khối thuôn dần mà vẫn sửa được số đo.
+- Top Radius / Bottom Radius = Bán kính trên và dưới. Trên bằng 0 thì nhọn, hai số bằng nhau thì thành trụ.
+- Height = Chiều cao khối.
+- Height Segments / Rotation Segments = Số đoạn chia dọc thân và quanh thân.
+- Caps = Đóng nắp hai đầu và bo tròn mép.
+! Đỉnh nhọn bị gợn khi làm mịn = Cho Top Radius lớn hơn 0 một chút rồi bo mép ở thẻ Caps.
+~ cylinder-object pyramid-object cone-field
+@c4d-figure-object | Người mẫu đơn giản | hình nhân manocanh figure
+Hình người ghép từ các khối đơn giản, có sẵn cây khớp để tạo dáng.
+? Đặt vào cảnh để ước lượng tỉ lệ bàn ghế, cửa, phòng.
+? Phác nhanh vị trí người trong khung hình trước khi có nhân vật thật.
+- Height = Chiều cao cả người, các phần co giãn theo.
+- Segments = Độ mịn của mọi khối trên người.
+! Không xoay riêng được tay chân = Bấm Make Editable (phím C). Lúc đó cây các phần thân mới hiện ra trong Object Manager.
+~ null capsule-object | NV1
+@c4d-oil-tank-object | Khối bồn dầu | bồn chứa đinh tán oil tank
+Khối trụ có hai nắp cong, chỉnh được độ phồng của nắp.
+? Dựng bồn chứa, đinh tán, nút bấm, viên nén dẹt.
+? Cần nắp hơi phồng, chưa tới mức nửa hình cầu như khối viên nang.
+- Radius = Bán kính thân.
+- Height = Chiều dài tính cả hai nắp.
+- Cap Height = Độ phồng của nắp. Bằng 0 là phẳng, bằng Radius là nửa hình cầu.
+- Cap Segments / Rotation Segments = Độ mịn của nắp và quanh thân.
+! Chỗ nối thân và nắp có cạnh gãy = Đây là đặc điểm của khối này. Muốn liền mạch thì cho Cap Height bằng Radius, hoặc dùng Capsule.
+~ capsule-object cylinder-object
+@c4d-pyramid-object | Khối chóp | kim tự tháp pyramid
+Khối chóp đáy vuông, bốn mặt bên.
+? Dựng mái nhà, gai tán, biểu tượng hình học.
+? Cần mũi nhọn bốn cạnh thay vì nón tròn.
+- Size = Kích thước theo X, Y, Z.
+- Segments = Số lần chia nhỏ các mặt.
+- Orientation = Hướng đỉnh chóp mà không phải xoay trục vật.
+! Cảnh cũ có nút Switch to Updated Pyramid = Nút này đổi sang khối chóp mới có UV tốt hơn. Vật tạo mới đã dùng sẵn bản đó.
+~ cone-object platonic-object
+@c4d-tube-object | Khối ống | ống nước vòng đệm tube
+Khối trụ rỗng, chỉnh được độ dày thành ống.
+? Dựng ống nước, vòng đệm, nhẫn, thành ly.
+? Cần ống thẳng có bề dày mà không phải vẽ tiết diện.
+- Inner Radius / Outer Radius = Bán kính lòng và vỏ. Hiệu hai số là độ dày thành.
+- Height = Chiều dài ống.
+- Rotation Segments = Số đoạn chia quanh ống.
+- Fillet = Bo tròn các mép, Segments và Radius chỉnh độ mịn và cỡ bo.
+! Cần ống uốn theo đường = Khối này chỉ thẳng. Dùng Sweep với tiết diện là spline tròn.
+~ cylinder-object sweep-object disc-object
+@c4d-bezier-object | Mặt cong Bezier | tấm cong nurbs bezier
+Tấm mặt cong được kéo bởi một lưới điểm điều khiển, như tấm vải bị nam châm hút.
+? Dựng mặt cong mềm như vỏ xe, cánh buồm, tấm vải tĩnh.
+? Muốn mặt trơn mà chỉ phải dời vài điểm.
+- Subdivision X / Y = Độ mịn của mặt.
+- Grid Points X / Y = Số điểm điều khiển, càng nhiều càng nắn được chi tiết.
+- Closed X / Closed Y = Nối kín mặt theo một chiều, dùng làm ống.
+! Đổi số Grid Points thì mất hình đã nắn = Đổi số điểm là mặt về trạng thái ban đầu. Chọn đủ điểm trước khi nắn.
+~ loft-object ffd-object
+@c4d-polygon-object-mesh | Lưới polygon | lưới mesh editable polygon object
+Vật chứa điểm, cạnh và mặt để sửa tay. Mọi khối đều về dạng này sau khi Make Editable.
+? Muốn sửa từng điểm, cạnh, mặt.
+? Tạo lưới trống rồi vẽ hình từ đầu bằng Polygon Pen.
+- Point / Edge / Polygon = Ba chế độ chọn khi sửa lưới.
+- N-gon = Mặt có nhiều hơn 4 cạnh, tiện khi dựng nhưng dễ gợn khi làm mịn.
+- Normal = Hướng mặt ngoài của từng mặt, do thứ tự điểm quyết định.
+! Tạo Polygon Object mà không thấy gì = Lưới mới tạo là trống. Vào chế độ điểm rồi dùng Polygon Pen để vẽ.
+! Mặt bị tối hoặc biến mất = Hướng mặt bị ngược. Dùng Align Normals.
+~ polygon-pen align-normals subdivision-surface | L1.4
+
+# Spline
+@c4d-circle-object | Hình tròn | đường tròn elip circle
+@c4d-helix-object | Đường xoắn ốc | lò xo xoắn helix
+@c4d-rectangle-object | Hình chữ nhật | khung vuông rectangle
+@c4d-text-spline-object | Chữ dạng spline | chữ viền text spline
+@c4d-arc-object | Cung tròn | cung quạt vành arc
+Đường spline hình cung, hình quạt, hình viên phân hoặc vành khăn.
+? Vẽ mặt đồng hồ đo, biểu đồ tròn, vòm cửa.
+? Cần đường dẫn là một đoạn vòng tròn chính xác.
+- Type = Arc: cung hở. Sector: miếng quạt. Segment: cung nối thẳng hai đầu. Ring: vành khăn.
+- Radius = Bán kính. Ring có thêm Inner Radius cho mép trong.
+- Start Angle / End Angle = Góc bắt đầu và kết thúc. 0° là trục X dương.
+- Plane = Mặt phẳng đặt đường vẽ.
+! Extrude ra tấm không có nắp = Arc là đường hở. Chọn Sector, Segment hoặc Ring để có hình kín.
+~ circle-object sweep-object
+@c4d-n-side-object | Đa giác đều | lục giác bát giác n-side
+Đường kín hình đa giác đều, có thể bo tròn góc.
+? Làm tiết diện đai ốc, bút chì, ống lục giác.
+? Cần hình đều cạnh, đổi số cạnh lúc nào cũng được.
+- Radius = Bán kính vòng tròn bao quanh hình.
+- Sides = Số cạnh. Nhập 2 thì ra một đoạn thẳng.
+- Rounding / Radius = Bo tròn góc và cỡ bo.
+! Ống Sweep quá nặng = Giảm Sides của tiết diện, ví dụ còn 6 đến 8 cạnh, rồi để Phong Tag làm mịn.
+~ circle-object star-object sweep-object
+@c4d-4-sided-object | Hình bốn cạnh | thoi diều hình thang bình hành
+Đường kín bốn cạnh dạng thoi, cánh diều, bình hành hoặc hình thang.
+? Vẽ nhanh hình thang, hình thoi để đùn khối.
+? Cần hình bốn cạnh xiên mà Rectangle không làm được.
+- Type = Diamond: thoi. Kite: cánh diều. Parallelogram: bình hành. Trapezium: hình thang.
+- a / b / Angle = Hai cạnh và góc. Ý nghĩa đổi theo Type đang chọn.
+- Plane = Mặt phẳng đặt đường vẽ.
+! Đổi Type thì hình méo khác ý = a, b và Angle mang nghĩa khác ở mỗi loại. Chọn Type trước rồi mới nhập số.
+~ rectangle-object n-side-object extrude-object
+@c4d-cissoid-object | Đường cong toán học | số 8 lemniscate strophoid
+Ba đường cong toán học: Cissoid, Lemniscate hình số 8 nằm và Strophoid.
+? Cần đường chạy hình số 8 cho máy quay hoặc vật.
+? Vẽ hoa văn uốn lượn mà không kéo tay.
+- Type = Loại đường cong. Lemniscate là hình số 8 nằm.
+- Width = Độ rộng của đường.
+- Tension = Độ siết của nhánh cong, chỉ có tác dụng với Cissoid và Strophoid.
+! Đổi Tension không thấy gì = Lemniscate không dùng Tension. Đổi Width để co giãn.
+~ cycloid-object formula-object
+@c4d-cogwheel-object | Bánh răng | cogwheel gear nhông răng cưa
+Vẽ hình bánh răng, đổi được số răng, kiểu răng, lỗ giữa và nan hoa.
+? Cần bánh răng để đùn khối hoặc cho quay ăn khớp với nhau.
+? Dựng bánh cóc, lưỡi cưa tròn, núm vặn.
+- Teeth = Số răng.
+- Type = Involute: răng cơ khí thật. Ratchet: bánh cóc. Flat: răng thẳng. None: bỏ răng, chỉ còn phần giữa.
+- Outer Radius / Inner Radius = Vòng đỉnh răng và vòng chân răng.
+- Module / Pressure Angle = Cỡ răng và góc ăn khớp của kiểu Involute.
+! Hai bánh răng không ăn khớp = Đặt cùng Module và cùng Pressure Angle cho cả hai.
+! Đổi một bán kính thì số khác đổi theo = Kiểu Involute giữ đúng dạng răng nên các số ràng buộc nhau. Chọn Flat nếu chỉ cần hình.
+~ star-object flower-object extrude-object
+@c4d-cycloid-object | Đường lăn | cycloid epicycloid hypocycloid
+Đường do một điểm trên bánh xe vẽ ra khi bánh xe lăn.
+? Cần quỹ đạo của điểm trên vật đang lăn.
+? Vẽ hoa văn kiểu thước xoắn ốc.
+- Type = Cycloid: lăn trên đường thẳng. Epicycloid: lăn quanh ngoài vòng tròn. Hypocycloid: lăn bên trong vòng tròn.
+- Radius (R) / r = Vòng tròn lớn và vòng tròn lăn.
+- a = Khoảng cách từ tâm bánh tới điểm vẽ.
+- End Angle = Lăn bao nhiêu vòng.
+! Đường không khép kín = Tăng End Angle, hoặc chọn R chia hết cho r.
+~ cissoid-object formula-object
+@c4d-flower-object | Hình bông hoa | cánh hoa flower
+Đường kín hình bông hoa, đổi được số cánh.
+? Làm khuôn bánh, hoa văn, núm vặn có múi.
+? Cần hình lượn sóng khép kín quanh vòng tròn.
+- Inner Radius / Outer Radius = Chỗ cánh bắt đầu và đỉnh cánh. Chênh nhiều thì cánh dài.
+- Petals = Số cánh.
+- Plane = Mặt phẳng đặt đường vẽ.
+! Cánh hoa bị gấp khúc = Đổi Interpolation sang Subdivided hoặc tăng số điểm trung gian.
+~ star-object circle-object
+@c4d-profile | Tiết diện dầm | thép hình H I T L U profile
+Tiết diện thép hình có sẵn như chữ H, I, T, L và U.
+? Dựng dầm, cột thép, khung nhôm, ray trượt.
+? Làm tiết diện cho Sweep mà không vẽ tay.
+- Type = Dạng tiết diện.
+- Height / b / s / t = Chiều cao, bề rộng và độ dày các bản. Ý nghĩa thay đổi theo dạng.
+- Plane = Mặt phẳng đặt đường vẽ.
+! Sweep ra dầm nằm sai chiều = Đổi Plane của tiết diện, hoặc xoay spline tiết diện.
+~ rectangle-object sweep-object extrude-object
+@c4d-star-object | Hình ngôi sao | sao lưỡi cưa star
+Đường kín hình ngôi sao, đổi được số cánh và vặn xéo.
+? Vẽ sao, huy hiệu, nhãn giá, lưỡi cưa.
+? Cần hình răng nhọn đều quanh vòng tròn.
+- Inner Radius / Outer Radius = Vòng tròn chứa góc lõm và vòng tròn chứa đỉnh nhọn.
+- Points = Số cánh.
+- Twist = Vặn cánh sang một bên, từ -100% đến 100%, ra hình lưỡi cưa.
+! Sao gần như tròn = Kéo Inner Radius nhỏ hẳn so với Outer Radius.
+~ flower-object cogwheel-object n-side-object
+@c4d-formula-object | Spline theo công thức | sóng sin đồ thị formula spline
+Vẽ đường cong từ công thức toán cho X, Y và Z.
+? Cần đường sóng sin, xoắn ốc hoặc đồ thị đúng số.
+? Muốn đường đổi hình bằng cách sửa một con số.
+- X(t) / Y(t) / Z(t) = Công thức cho từng trục theo biến t.
+- Tmin / Tmax = Khoảng chạy của t. Khoảng rộng thì đường dài thêm.
+- Samples = Số đoạn chia. Ít quá thì đường gãy khúc.
+! Kéo dài đường thì sóng bị gãy = Tăng Samples cùng lúc với khoảng Tmin và Tmax.
+~ cissoid-object formula-object-deformer
+@c4d-spline | Spline trống | đường vẽ cong bezier spline
+Đường vẽ tay từ các điểm, là nền chung của mọi loại spline.
+? Vẽ nét riêng bằng Spline Pen thay vì dùng hình có sẵn.
+? Đổi cách đường cong đi qua điểm sau khi vẽ.
+- Type = Linear: nối thẳng. Cubic và Akima: cong, đi qua mọi điểm. B-Spline: cong mềm, chỉ đi gần điểm. Bezier: có tay nắm để chỉnh độ cong.
+- Close Spline = Nối điểm cuối về điểm đầu.
+- Intermediate Points = Cách chia điểm khi generator dùng đường này.
+! Đường vọt quá điểm ở khúc cua = Cubic hay vọt lố. Đổi sang Akima hoặc Bezier.
+! Extrude không có nắp = Đường còn hở. Bật Close Spline.
+~ spline-pen extrude-object sweep-object | L1.3

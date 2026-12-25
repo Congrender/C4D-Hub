@@ -8,16 +8,14 @@ import news from "@/content/news.json";
 import topics from "@/content/topics.json";
 import keys from "@/content/shortcuts.json";
 import glossary from "@/content/glossary.json";
-import explainedJson from "@/content/explained.json";
 import { ALIASES, SOURCES, docUrl, engineSrcs, fold, type Src } from "@/lib/app";
-import { useCatalog, useManual, type CatRow, type ManRow } from "@/lib/data";
+import { rankItem, useCatalog, useManual, type CatRow, type ManRow } from "@/lib/data";
 import type { Lang, SearchDoc } from "@/lib/types";
 import { t } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 
 export const openSearch = "c4dhub:search";
 type Hit = { group: string; id: string; title: string; sub: string; href: string; score: number };
-const WHAT = Object.fromEntries(explainedJson.map((e) => [e.id, e.what]));
 const GROUP: Record<string, { icon: string; label: string; limit: number }> = {
   lesson: { icon: "BookOpen", label: "Bài học", limit: 5 },
   topic: { icon: "GraduationCap", label: "Kiến thức", limit: 3 },
@@ -54,10 +52,11 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
     const pts = (name: string, extra: string) => Math.max(score(name, extra, words, k), ...(alias.length ? [Math.max(...alias.map((a) => (fold(name).split(/[^a-z0-9]+/).some((w) => w.startsWith(a)) ? 50 : 0)))] : [0]));
     const out: Hit[] = [];
     for (const d of docs) { const s = pts(d.title, d.sub); if (s) out.push({ group: "lesson", id: d.id, title: d.title, sub: d.sub, href: d.href, score: s }); }
-    for (const [id, src, , name, crumb, path] of (cat ?? []) as CatRow[]) {
+    for (const r of (cat ?? []) as CatRow[]) {
+      const [id, src, , name, crumb, path, vi, what, , level] = r;
       if (!srcs.includes(src)) continue;
-      const s = pts(name, WHAT[id] ?? "");
-      if (s) out.push({ group: "catalog", id, title: name, sub: `${SOURCES[src].name} · ${WHAT[id] ?? crumb}`, href: WHAT[id] ? `/${lang}/catalog/${id}/` : docUrl(src, path), score: s + (WHAT[id] ? 12 : 0) });
+      const s = Math.max(pts(name, ""), rankItem(r, q.trim()));
+      if (s) out.push({ group: "catalog", id, title: name, sub: [SOURCES[src].name, vi, what || crumb].filter(Boolean).join(" · "), href: level ? `/${lang}/catalog/${id}/` : docUrl(src, path), score: s + (level > 1 ? 12 : level * 6) });
     }
     for (const d of diagnose) { const s = Math.max(score(d.name, `${d.kw} ${d.sub}`, words, k), d.kw.includes(k) ? 45 : 0); if (s) out.push({ group: "help", id: d.id, title: d.name, sub: d.sub, href: `/${lang}/help/#${d.id}`, score: s }); }
     for (const x of topics.topics) { const s = score(x.name, `${x.sub} ${x.pick.map((p) => `${p.when} ${p.use}`).join(" ")}`, words, k); if (s) out.push({ group: "topic", id: x.id, title: x.name, sub: x.sub, href: `/${lang}/topics/${x.id}/`, score: s }); }
@@ -69,7 +68,10 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
       if (!srcs.includes(src)) continue;
       rows?.forEach(([title, , path], i) => { const s = score(title, "", words, k); const href = docUrl(src, path); if (s && !seen.has(href)) { seen.add(href); out.push({ group: "manual", id: src + i, title, sub: SOURCES[src].name, href, score: s }); } });
     }
-    return Object.keys(GROUP).flatMap((g) => out.filter((o) => o.group === g).sort((a, b) => b.score - a.score).slice(0, GROUP[g].limit));
+    const best = (g: string) => Math.max(0, ...out.filter((o) => o.group === g).map((o) => o.score));
+    // Gõ đúng tên một công cụ thì công cụ đó lên trước bài học chỉ khớp chữ rời.
+    const order = Object.keys(GROUP); if (best("catalog") >= 70 && best("catalog") > Math.max(best("lesson"), best("topic"), best("key"))) order.unshift(...order.splice(order.indexOf("catalog"), 1));
+    return order.flatMap((g) => out.filter((o) => o.group === g).sort((a, b) => b.score - a.score).slice(0, GROUP[g].limit));
   }, [q, docs, cat, mc, mr, mo, engine, lang]);
 
   useEffect(() => { input.current?.focus(); const p = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { document.body.style.overflow = p; }; }, []);

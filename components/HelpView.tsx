@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, CircleCheck, ExternalLink, Search } from "lucide-react";
 import data from "@/content/diagnose.json";
-import explained from "@/content/explained.json";
 import { ENGINES, fold } from "@/lib/app";
+import { usePitfalls } from "@/lib/data";
 import { askFeedback } from "@/lib/feedback";
 import { resolve } from "@/lib/links";
 import { useHydrated, useStore } from "@/lib/store";
@@ -12,7 +12,7 @@ import EngineSwitch from "./EngineSwitch";
 import Icon from "./Icon";
 import { PageHead } from "./bits";
 type Check = { q: string; why: string; fix: string; only?: string; link: string }; type Sym = Omit<(typeof data)[number], "checks"> & { checks: Check[] };
-const SYM = data as Sym[], GROUPS = [...new Set(SYM.map((s) => s.group))], PIT = explained.flatMap((e) => e.pitfalls.map(([a, b]) => ({ id: e.id, name: e.name, a, b }))), ON: Record<string, string> = { redshift: "Redshift", octane: "Octane" };
+const SYM = data as Sym[], GROUPS = [...new Set(SYM.map((s) => s.group))], ON: Record<string, string> = { redshift: "Redshift", octane: "Octane" };
 export function To({ to, lang, className = "" }: { to: string; lang: string; className?: string }) { const l = resolve(to, lang); if (!l) return null; const c = `inline-flex items-center gap-1 text-link underline ${className}`; return l.ext ? <a href={l.href} target="_blank" rel="noopener" className={c}>{l.label}<ExternalLink size={13} aria-hidden /></a> : <Link href={l.href} className={c}>{l.label}</Link>; }
 function Diagnose({ s, lang, engine, back }: { s: Sym; lang: string; engine: string; back: () => void }) {
   const list = s.checks.filter((c) => !c.only || engine === "both" || c.only === engine), [i, setI] = useState(0), [hit, setHit] = useState(false), [ok, setOk] = useState(false), [all, setAll] = useState(false), top = useRef<HTMLHeadingElement>(null);
@@ -40,7 +40,8 @@ export default function HelpView({ lang }: { lang: string }) {
   const h = useHydrated(), st = useStore((s) => s.engine), engine = h ? st : "redshift", [id, setId] = useState(""), [q, setQ] = useState(""), [more, setMore] = useState(false);
   useEffect(() => { const f = () => setId(location.hash.slice(1)); f(); addEventListener("hashchange", f); addEventListener("popstate", f); return () => { removeEventListener("hashchange", f); removeEventListener("popstate", f); }; }, []);
   const cur = SYM.find((s) => s.id === id), k = fold(q.trim()), w = k.split(/\s+/).filter(Boolean), has = (t: string) => w.every((x) => fold(t).includes(x));
-  const pits = useMemo(() => { const src = ENGINES.find((e) => e.id === engine)!.srcs; return PIT.filter((p) => src.some((s) => p.id.startsWith(s + "-")) && (!k || has(`${p.a} ${p.name}`))); }, [k, engine]); // eslint-disable-line react-hooks/exhaustive-deps
+  const raw = usePitfalls();
+  const pits = useMemo(() => { const src = ENGINES.find((e) => e.id === engine)!.srcs; return (raw ?? []).map(([id, name, a, b]) => ({ id, name, a, b })).filter((p) => src.some((s) => p.id.startsWith(s + "-")) && (!k || has(`${p.a} ${p.name}`))); }, [k, engine, raw]); // eslint-disable-line react-hooks/exhaustive-deps
   const syms = SYM.filter((s) => !k || has(`${s.name} ${s.sub} ${s.kw}`));
   if (cur) return <Diagnose key={cur.id} s={cur} lang={lang} engine={engine} back={() => { history.pushState(null, "", location.pathname); setId(""); }} />;
   return (

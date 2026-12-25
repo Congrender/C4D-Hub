@@ -5,6 +5,7 @@
   "description": "Tự học và tra cứu Cinema 4D, Redshift, Octane. Dùng khung Hub chung với TabTab và Buddini.",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-view.mjs",
     "build": "next build && node scripts/offline.mjs",
     "start": "npx serve out",
     "lint": "tsc --noEmit",

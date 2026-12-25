@@ -582,18 +582,33 @@
   "name": "Loft Object",
   "what": "Phủ một lớp da qua nhiều tiết diện xếp lần lượt.",
   "when": [
-   "Thân tàu, thân máy bay, phễu, chai có thân đổi dáng."
+   "Thân tàu, thân máy bay, phễu, chai có thân đổi dáng.",
+   "Cần khối chuyển từ tiết diện vuông sang tròn."
   ],
-  "params": [],
+  "params": [
+   [
+    "Subdivision U",
+    "Số đoạn chia quanh tiết diện."
+   ],
+   [
+    "Subdivision V",
+    "Số đoạn chia dọc theo thân."
+   ],
+   [
+    "Organic Form",
+    "Bật thì mặt mềm hơn nhưng không đi sát từng điểm của spline."
+   ]
+  ],
   "pitfalls": [
    [
-    "Bề mặt bị xoắn hoặc tự cắt nhau",
-    "Loft nối các spline theo thứ tự trong cây. Sắp lại đúng thứ tự từ đầu này sang đầu kia."
+    "Bề mặt bị xoắn",
+    "Các spline phải cùng chiều và có điểm đầu thẳng hàng."
    ]
   ],
   "related": [
    "c4d-sweep-object",
-   "c4d-lathe-object"
+   "c4d-lathe-object",
+   "c4d-spline"
   ],
   "pair": "",
   "lessons": [
@@ -605,17 +620,32 @@
   "name": "Twist Object",
   "what": "Xoắn vật quanh trục Y, có tay nắm kéo trên khung nhìn.",
   "when": [
-   "Mũi khoan, cột xoắn, kẹo xoắn."
+   "Mũi khoan, cột xoắn, kẹo xoắn.",
+   "Cho vật vặn dần bằng một keyframe."
   ],
-  "params": [],
+  "params": [
+   [
+    "Angle",
+    "Góc xoắn, có thể quá 360°."
+   ],
+   [
+    "Size",
+    "Kích thước khung ảnh hưởng."
+   ],
+   [
+    "Mode",
+    "Limited: chỉ xoắn trong khung, phần ngoài xoay theo. Within Box: chỉ phần trong khung. Unlimited: xoắn cả vật."
+   ]
+  ],
   "pitfalls": [
    [
-    "Bề mặt gãy khúc khi xoắn nhiều",
-    "Càng xoắn nhiều càng cần nhiều phân đoạn. Tăng số segment của vật gốc."
+    "Xoắn ra góc gãy",
+    "Tăng số đoạn chia của vật dọc theo trục xoắn."
    ]
   ],
   "related": [
-   "c4d-bend-object"
+   "c4d-bend-object",
+   "c4d-taper-object"
   ],
   "pair": "",
   "lessons": [
@@ -9732,6 +9762,2871 @@
   "pair": "rs-volume-object",
   "lessons": [
    "L3.6"
+  ]
+ },
+ {
+  "id": "c4d-disc-object",
+  "name": "Disc Object",
+  "what": "Tấm phẳng hình tròn, có thể khoét lỗ ở giữa để thành vành khăn.",
+  "when": [
+   "Cần mặt đáy tròn, nắp phẳng hoặc bệ tròn mỏng.",
+   "Cần một lưới chia theo vòng tròn để uốn hoặc gợn sóng."
+  ],
+  "params": [
+   [
+    "Inner Radius / Outer Radius",
+    "Bán kính trong và ngoài. Bán kính trong lớn hơn 0 thì đĩa có lỗ."
+   ],
+   [
+    "Disc Segments",
+    "Số vòng chia từ tâm ra mép."
+   ],
+   [
+    "Rotation Segments",
+    "Số đoạn chia quanh vòng tròn, càng cao mép càng tròn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Deformer không làm đĩa gợn sóng",
+    "Tăng Disc Segments. Đĩa ít vòng chia thì ở giữa không có điểm để dời."
+   ]
+  ],
+  "related": [
+   "c4d-cylinder-object",
+   "c4d-tube-object",
+   "c4d-arc-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-polygon-object",
+  "name": "Polygon Object",
+  "what": "Một mặt phẳng tối giản, hình chữ nhật hoặc tam giác.",
+  "when": [
+   "Cần tấm phẳng nhẹ nhất để dán ảnh hoặc làm vật cho Cloner.",
+   "Cần mặt tam giác, thứ Plane không có sẵn."
+  ],
+  "params": [
+   [
+    "Width / Height",
+    "Hai cạnh của mặt."
+   ],
+   [
+    "Segments",
+    "Số lần chia nhỏ mặt."
+   ],
+   [
+    "Triangle",
+    "Đổi mặt chữ nhật thành tam giác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhầm với Polygon Object rỗng",
+    "Mục này là khối cơ bản có thông số. Polygon Object còn lại là lưới trống để tự vẽ."
+   ]
+  ],
+  "related": [
+   "c4d-plane-object",
+   "c4d-polygon-object-mesh"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-capsule-object",
+  "name": "Capsule Object",
+  "what": "Khối trụ có hai đầu là nửa hình cầu, giống viên thuốc con nhộng.",
+  "when": [
+   "Dựng viên thuốc, bình chứa, ngón tay hoặc tay chân dạng đơn giản.",
+   "Cần thanh trụ đầu tròn, không có cạnh sắc."
+  ],
+  "params": [
+   [
+    "Radius",
+    "Bán kính thân, cũng là bán kính hai đầu."
+   ],
+   [
+    "Height",
+    "Chiều cao tính cả hai đầu."
+   ],
+   [
+    "Height Segments / Cap Segments",
+    "Số đoạn chia ở thân và ở hai đầu."
+   ],
+   [
+    "Rotation Segments",
+    "Số đoạn chia quanh thân, càng cao càng tròn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạ Height mà vật thành quả cầu",
+    "Height gồm cả hai đầu. Muốn còn đoạn thân thẳng, Height phải lớn hơn hai lần Radius."
+   ],
+   [
+    "Nhầm với Capsule của Scene Nodes",
+    "Hai thứ chỉ trùng tên. Capsule bên Scene Nodes là công cụ đóng gói bằng node."
+   ]
+  ],
+  "related": [
+   "c4d-cylinder-object",
+   "c4d-oil-tank-object",
+   "c4d-capsule-field"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-cone-object",
+  "name": "Cone Object",
+  "what": "Khối nón, chỉnh được cả bán kính đầu trên nên làm được nón cụt.",
+  "when": [
+   "Dựng phễu, chao đèn, cọc tiêu, xô, ly giấy.",
+   "Cần khối thuôn dần mà vẫn sửa được số đo."
+  ],
+  "params": [
+   [
+    "Top Radius / Bottom Radius",
+    "Bán kính trên và dưới. Trên bằng 0 thì nhọn, hai số bằng nhau thì thành trụ."
+   ],
+   [
+    "Height",
+    "Chiều cao khối."
+   ],
+   [
+    "Height Segments / Rotation Segments",
+    "Số đoạn chia dọc thân và quanh thân."
+   ],
+   [
+    "Caps",
+    "Đóng nắp hai đầu và bo tròn mép."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đỉnh nhọn bị gợn khi làm mịn",
+    "Cho Top Radius lớn hơn 0 một chút rồi bo mép ở thẻ Caps."
+   ]
+  ],
+  "related": [
+   "c4d-cylinder-object",
+   "c4d-pyramid-object",
+   "c4d-cone-field"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-figure-object",
+  "name": "Figure Object",
+  "what": "Hình người ghép từ các khối đơn giản, có sẵn cây khớp để tạo dáng.",
+  "when": [
+   "Đặt vào cảnh để ước lượng tỉ lệ bàn ghế, cửa, phòng.",
+   "Phác nhanh vị trí người trong khung hình trước khi có nhân vật thật."
+  ],
+  "params": [
+   [
+    "Height",
+    "Chiều cao cả người, các phần co giãn theo."
+   ],
+   [
+    "Segments",
+    "Độ mịn của mọi khối trên người."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không xoay riêng được tay chân",
+    "Bấm Make Editable (phím C). Lúc đó cây các phần thân mới hiện ra trong Object Manager."
+   ]
+  ],
+  "related": [
+   "c4d-null",
+   "c4d-capsule-object"
+  ],
+  "lessons": [
+   "NV1"
+  ]
+ },
+ {
+  "id": "c4d-oil-tank-object",
+  "name": "Oil Tank Object",
+  "what": "Khối trụ có hai nắp cong, chỉnh được độ phồng của nắp.",
+  "when": [
+   "Dựng bồn chứa, đinh tán, nút bấm, viên nén dẹt.",
+   "Cần nắp hơi phồng, chưa tới mức nửa hình cầu như khối viên nang."
+  ],
+  "params": [
+   [
+    "Radius",
+    "Bán kính thân."
+   ],
+   [
+    "Height",
+    "Chiều dài tính cả hai nắp."
+   ],
+   [
+    "Cap Height",
+    "Độ phồng của nắp. Bằng 0 là phẳng, bằng Radius là nửa hình cầu."
+   ],
+   [
+    "Cap Segments / Rotation Segments",
+    "Độ mịn của nắp và quanh thân."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỗ nối thân và nắp có cạnh gãy",
+    "Đây là đặc điểm của khối này. Muốn liền mạch thì cho Cap Height bằng Radius, hoặc dùng Capsule."
+   ]
+  ],
+  "related": [
+   "c4d-capsule-object",
+   "c4d-cylinder-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-pyramid-object",
+  "name": "Pyramid Object",
+  "what": "Khối chóp đáy vuông, bốn mặt bên.",
+  "when": [
+   "Dựng mái nhà, gai tán, biểu tượng hình học.",
+   "Cần mũi nhọn bốn cạnh thay vì nón tròn."
+  ],
+  "params": [
+   [
+    "Size",
+    "Kích thước theo X, Y, Z."
+   ],
+   [
+    "Segments",
+    "Số lần chia nhỏ các mặt."
+   ],
+   [
+    "Orientation",
+    "Hướng đỉnh chóp mà không phải xoay trục vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cảnh cũ có nút Switch to Updated Pyramid",
+    "Nút này đổi sang khối chóp mới có UV tốt hơn. Vật tạo mới đã dùng sẵn bản đó."
+   ]
+  ],
+  "related": [
+   "c4d-cone-object",
+   "c4d-platonic-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-tube-object",
+  "name": "Tube Object",
+  "what": "Khối trụ rỗng, chỉnh được độ dày thành ống.",
+  "when": [
+   "Dựng ống nước, vòng đệm, nhẫn, thành ly.",
+   "Cần ống thẳng có bề dày mà không phải vẽ tiết diện."
+  ],
+  "params": [
+   [
+    "Inner Radius / Outer Radius",
+    "Bán kính lòng và vỏ. Hiệu hai số là độ dày thành."
+   ],
+   [
+    "Height",
+    "Chiều dài ống."
+   ],
+   [
+    "Rotation Segments",
+    "Số đoạn chia quanh ống."
+   ],
+   [
+    "Fillet",
+    "Bo tròn các mép, Segments và Radius chỉnh độ mịn và cỡ bo."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cần ống uốn theo đường",
+    "Khối này chỉ thẳng. Dùng Sweep với tiết diện là spline tròn."
+   ]
+  ],
+  "related": [
+   "c4d-cylinder-object",
+   "c4d-sweep-object",
+   "c4d-disc-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-bezier-object",
+  "name": "Bezier Object",
+  "what": "Tấm mặt cong được kéo bởi một lưới điểm điều khiển, như tấm vải bị nam châm hút.",
+  "when": [
+   "Dựng mặt cong mềm như vỏ xe, cánh buồm, tấm vải tĩnh.",
+   "Muốn mặt trơn mà chỉ phải dời vài điểm."
+  ],
+  "params": [
+   [
+    "Subdivision X / Y",
+    "Độ mịn của mặt."
+   ],
+   [
+    "Grid Points X / Y",
+    "Số điểm điều khiển, càng nhiều càng nắn được chi tiết."
+   ],
+   [
+    "Closed X / Closed Y",
+    "Nối kín mặt theo một chiều, dùng làm ống."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi số Grid Points thì mất hình đã nắn",
+    "Đổi số điểm là mặt về trạng thái ban đầu. Chọn đủ điểm trước khi nắn."
+   ]
+  ],
+  "related": [
+   "c4d-loft-object",
+   "c4d-ffd-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-polygon-object-mesh",
+  "name": "Polygon Object",
+  "what": "Vật chứa điểm, cạnh và mặt để sửa tay. Mọi khối đều về dạng này sau khi Make Editable.",
+  "when": [
+   "Muốn sửa từng điểm, cạnh, mặt.",
+   "Tạo lưới trống rồi vẽ hình từ đầu bằng Polygon Pen."
+  ],
+  "params": [
+   [
+    "Point / Edge / Polygon",
+    "Ba chế độ chọn khi sửa lưới."
+   ],
+   [
+    "N-gon",
+    "Mặt có nhiều hơn 4 cạnh, tiện khi dựng nhưng dễ gợn khi làm mịn."
+   ],
+   [
+    "Normal",
+    "Hướng mặt ngoài của từng mặt, do thứ tự điểm quyết định."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tạo Polygon Object mà không thấy gì",
+    "Lưới mới tạo là trống. Vào chế độ điểm rồi dùng Polygon Pen để vẽ."
+   ],
+   [
+    "Mặt bị tối hoặc biến mất",
+    "Hướng mặt bị ngược. Dùng Align Normals."
+   ]
+  ],
+  "related": [
+   "c4d-polygon-pen",
+   "c4d-align-normals",
+   "c4d-subdivision-surface"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-arc-object",
+  "name": "Arc Object",
+  "what": "Đường spline hình cung, hình quạt, hình viên phân hoặc vành khăn.",
+  "when": [
+   "Vẽ mặt đồng hồ đo, biểu đồ tròn, vòm cửa.",
+   "Cần đường dẫn là một đoạn vòng tròn chính xác."
+  ],
+  "params": [
+   [
+    "Type",
+    "Arc: cung hở. Sector: miếng quạt. Segment: cung nối thẳng hai đầu. Ring: vành khăn."
+   ],
+   [
+    "Radius",
+    "Bán kính. Ring có thêm Inner Radius cho mép trong."
+   ],
+   [
+    "Start Angle / End Angle",
+    "Góc bắt đầu và kết thúc. 0° là trục X dương."
+   ],
+   [
+    "Plane",
+    "Mặt phẳng đặt đường vẽ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Extrude ra tấm không có nắp",
+    "Arc là đường hở. Chọn Sector, Segment hoặc Ring để có hình kín."
+   ]
+  ],
+  "related": [
+   "c4d-circle-object",
+   "c4d-sweep-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-n-side-object",
+  "name": "n-Side Object",
+  "what": "Đường kín hình đa giác đều, có thể bo tròn góc.",
+  "when": [
+   "Làm tiết diện đai ốc, bút chì, ống lục giác.",
+   "Cần hình đều cạnh, đổi số cạnh lúc nào cũng được."
+  ],
+  "params": [
+   [
+    "Radius",
+    "Bán kính vòng tròn bao quanh hình."
+   ],
+   [
+    "Sides",
+    "Số cạnh. Nhập 2 thì ra một đoạn thẳng."
+   ],
+   [
+    "Rounding / Radius",
+    "Bo tròn góc và cỡ bo."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ống Sweep quá nặng",
+    "Giảm Sides của tiết diện, ví dụ còn 6 đến 8 cạnh, rồi để Phong Tag làm mịn."
+   ]
+  ],
+  "related": [
+   "c4d-circle-object",
+   "c4d-star-object",
+   "c4d-sweep-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-4-sided-object",
+  "name": "4-Sided Object",
+  "what": "Đường kín bốn cạnh dạng thoi, cánh diều, bình hành hoặc hình thang.",
+  "when": [
+   "Vẽ nhanh hình thang, hình thoi để đùn khối.",
+   "Cần hình bốn cạnh xiên mà Rectangle không làm được."
+  ],
+  "params": [
+   [
+    "Type",
+    "Diamond: thoi. Kite: cánh diều. Parallelogram: bình hành. Trapezium: hình thang."
+   ],
+   [
+    "a / b / Angle",
+    "Hai cạnh và góc. Ý nghĩa đổi theo Type đang chọn."
+   ],
+   [
+    "Plane",
+    "Mặt phẳng đặt đường vẽ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi Type thì hình méo khác ý",
+    "a, b và Angle mang nghĩa khác ở mỗi loại. Chọn Type trước rồi mới nhập số."
+   ]
+  ],
+  "related": [
+   "c4d-rectangle-object",
+   "c4d-n-side-object",
+   "c4d-extrude-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-cissoid-object",
+  "name": "Cissoid Object",
+  "what": "Ba đường cong toán học: Cissoid, Lemniscate hình số 8 nằm và Strophoid.",
+  "when": [
+   "Cần đường chạy hình số 8 cho máy quay hoặc vật.",
+   "Vẽ hoa văn uốn lượn mà không kéo tay."
+  ],
+  "params": [
+   [
+    "Type",
+    "Loại đường cong. Lemniscate là hình số 8 nằm."
+   ],
+   [
+    "Width",
+    "Độ rộng của đường."
+   ],
+   [
+    "Tension",
+    "Độ siết của nhánh cong, chỉ có tác dụng với Cissoid và Strophoid."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi Tension không thấy gì",
+    "Lemniscate không dùng Tension. Đổi Width để co giãn."
+   ]
+  ],
+  "related": [
+   "c4d-cycloid-object",
+   "c4d-formula-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-cogwheel-object",
+  "name": "Cogwheel Object",
+  "what": "Vẽ hình bánh răng, đổi được số răng, kiểu răng, lỗ giữa và nan hoa.",
+  "when": [
+   "Cần bánh răng để đùn khối hoặc cho quay ăn khớp với nhau.",
+   "Dựng bánh cóc, lưỡi cưa tròn, núm vặn."
+  ],
+  "params": [
+   [
+    "Teeth",
+    "Số răng."
+   ],
+   [
+    "Type",
+    "Involute: răng cơ khí thật. Ratchet: bánh cóc. Flat: răng thẳng. None: bỏ răng, chỉ còn phần giữa."
+   ],
+   [
+    "Outer Radius / Inner Radius",
+    "Vòng đỉnh răng và vòng chân răng."
+   ],
+   [
+    "Module / Pressure Angle",
+    "Cỡ răng và góc ăn khớp của kiểu Involute."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hai bánh răng không ăn khớp",
+    "Đặt cùng Module và cùng Pressure Angle cho cả hai."
+   ],
+   [
+    "Đổi một bán kính thì số khác đổi theo",
+    "Kiểu Involute giữ đúng dạng răng nên các số ràng buộc nhau. Chọn Flat nếu chỉ cần hình."
+   ]
+  ],
+  "related": [
+   "c4d-star-object",
+   "c4d-flower-object",
+   "c4d-extrude-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-cycloid-object",
+  "name": "Cycloid Object",
+  "what": "Đường do một điểm trên bánh xe vẽ ra khi bánh xe lăn.",
+  "when": [
+   "Cần quỹ đạo của điểm trên vật đang lăn.",
+   "Vẽ hoa văn kiểu thước xoắn ốc."
+  ],
+  "params": [
+   [
+    "Type",
+    "Cycloid: lăn trên đường thẳng. Epicycloid: lăn quanh ngoài vòng tròn. Hypocycloid: lăn bên trong vòng tròn."
+   ],
+   [
+    "Radius (R) / r",
+    "Vòng tròn lớn và vòng tròn lăn."
+   ],
+   [
+    "a",
+    "Khoảng cách từ tâm bánh tới điểm vẽ."
+   ],
+   [
+    "End Angle",
+    "Lăn bao nhiêu vòng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đường không khép kín",
+    "Tăng End Angle, hoặc chọn R chia hết cho r."
+   ]
+  ],
+  "related": [
+   "c4d-cissoid-object",
+   "c4d-formula-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-flower-object",
+  "name": "Flower Object",
+  "what": "Đường kín hình bông hoa, đổi được số cánh.",
+  "when": [
+   "Làm khuôn bánh, hoa văn, núm vặn có múi.",
+   "Cần hình lượn sóng khép kín quanh vòng tròn."
+  ],
+  "params": [
+   [
+    "Inner Radius / Outer Radius",
+    "Chỗ cánh bắt đầu và đỉnh cánh. Chênh nhiều thì cánh dài."
+   ],
+   [
+    "Petals",
+    "Số cánh."
+   ],
+   [
+    "Plane",
+    "Mặt phẳng đặt đường vẽ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cánh hoa bị gấp khúc",
+    "Đổi Interpolation sang Subdivided hoặc tăng số điểm trung gian."
+   ]
+  ],
+  "related": [
+   "c4d-star-object",
+   "c4d-circle-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-profile",
+  "name": "Profile",
+  "what": "Tiết diện thép hình có sẵn như chữ H, I, T, L và U.",
+  "when": [
+   "Dựng dầm, cột thép, khung nhôm, ray trượt.",
+   "Làm tiết diện cho Sweep mà không vẽ tay."
+  ],
+  "params": [
+   [
+    "Type",
+    "Dạng tiết diện."
+   ],
+   [
+    "Height / b / s / t",
+    "Chiều cao, bề rộng và độ dày các bản. Ý nghĩa thay đổi theo dạng."
+   ],
+   [
+    "Plane",
+    "Mặt phẳng đặt đường vẽ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sweep ra dầm nằm sai chiều",
+    "Đổi Plane của tiết diện, hoặc xoay spline tiết diện."
+   ]
+  ],
+  "related": [
+   "c4d-rectangle-object",
+   "c4d-sweep-object",
+   "c4d-extrude-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-star-object",
+  "name": "Star Object",
+  "what": "Đường kín hình ngôi sao, đổi được số cánh và vặn xéo.",
+  "when": [
+   "Vẽ sao, huy hiệu, nhãn giá, lưỡi cưa.",
+   "Cần hình răng nhọn đều quanh vòng tròn."
+  ],
+  "params": [
+   [
+    "Inner Radius / Outer Radius",
+    "Vòng tròn chứa góc lõm và vòng tròn chứa đỉnh nhọn."
+   ],
+   [
+    "Points",
+    "Số cánh."
+   ],
+   [
+    "Twist",
+    "Vặn cánh sang một bên, từ -100% đến 100%, ra hình lưỡi cưa."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sao gần như tròn",
+    "Kéo Inner Radius nhỏ hẳn so với Outer Radius."
+   ]
+  ],
+  "related": [
+   "c4d-flower-object",
+   "c4d-cogwheel-object",
+   "c4d-n-side-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-formula-object",
+  "name": "Formula Object",
+  "what": "Vẽ đường cong từ công thức toán cho X, Y và Z.",
+  "when": [
+   "Cần đường sóng sin, xoắn ốc hoặc đồ thị đúng số.",
+   "Muốn đường đổi hình bằng cách sửa một con số."
+  ],
+  "params": [
+   [
+    "X(t) / Y(t) / Z(t)",
+    "Công thức cho từng trục theo biến t."
+   ],
+   [
+    "Tmin / Tmax",
+    "Khoảng chạy của t. Khoảng rộng thì đường dài thêm."
+   ],
+   [
+    "Samples",
+    "Số đoạn chia. Ít quá thì đường gãy khúc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo dài đường thì sóng bị gãy",
+    "Tăng Samples cùng lúc với khoảng Tmin và Tmax."
+   ]
+  ],
+  "related": [
+   "c4d-cissoid-object",
+   "c4d-formula-object-deformer"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-spline",
+  "name": "Spline",
+  "what": "Đường vẽ tay từ các điểm, là nền chung của mọi loại spline.",
+  "when": [
+   "Vẽ nét riêng bằng Spline Pen thay vì dùng hình có sẵn.",
+   "Đổi cách đường cong đi qua điểm sau khi vẽ."
+  ],
+  "params": [
+   [
+    "Type",
+    "Linear: nối thẳng. Cubic và Akima: cong, đi qua mọi điểm. B-Spline: cong mềm, chỉ đi gần điểm. Bezier: có tay nắm để chỉnh độ cong."
+   ],
+   [
+    "Close Spline",
+    "Nối điểm cuối về điểm đầu."
+   ],
+   [
+    "Intermediate Points",
+    "Cách chia điểm khi generator dùng đường này."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đường vọt quá điểm ở khúc cua",
+    "Cubic hay vọt lố. Đổi sang Akima hoặc Bezier."
+   ],
+   [
+    "Extrude không có nắp",
+    "Đường còn hở. Bật Close Spline."
+   ]
+  ],
+  "related": [
+   "c4d-spline-pen",
+   "c4d-extrude-object",
+   "c4d-sweep-object"
+  ],
+  "lessons": [
+   "L1.3"
+  ]
+ },
+ {
+  "id": "c4d-cloth-surface",
+  "name": "Cloth Surface",
+  "what": "Chia mịn lưới vải đang mô phỏng và cho nó bề dày.",
+  "when": [
+   "Vải mô phỏng bằng lưới thưa cho nhanh, lúc render cần mịn hơn.",
+   "Vải mỏng như tờ giấy, cần có độ dày."
+  ],
+  "params": [
+   [
+    "Subdivisions",
+    "Số lần chia nhỏ. Mỗi mức nhân số mặt lên bốn."
+   ],
+   [
+    "Factor",
+    "Mức làm cong mặt khi chia mịn. 0% là chia mà vẫn phẳng, 100% là cong mềm nhất."
+   ],
+   [
+    "Thickness",
+    "Bề dày của vải."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn rất chậm khi chạy mô phỏng",
+    "Hạ Subdivisions lúc chỉnh, chỉ tăng trước khi render."
+   ]
+  ],
+  "related": [
+   "c4d-cloth-tag",
+   "c4d-thicken",
+   "c4d-subdivision-surface"
+  ],
+  "lessons": [
+   "L5.2"
+  ]
+ },
+ {
+  "id": "c4d-spline-mask",
+  "name": "Spline Mask",
+  "what": "Cộng, trừ hoặc lấy phần giao của các spline phẳng để ra đường mới.",
+  "when": [
+   "Khoét lỗ, gộp hình khi làm logo mà vẫn sửa được từng hình gốc.",
+   "Cần hai hình trùm nhau thành một đường viền duy nhất."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Union: gộp. A subtract B: lấy hình trên cùng trừ các hình dưới. And: lấy phần chung. Or: bỏ phần chung."
+   ],
+   [
+    "Axis",
+    "Mặt phẳng chứa các spline, phải khớp thì kết quả mới đúng."
+   ],
+   [
+    "Create Cap",
+    "Tạo thêm một mặt kín từ đường kết quả."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả rối hoặc không cắt",
+    "Các spline phải phẳng và nằm cùng một mặt phẳng. Kiểm tra Axis."
+   ]
+  ],
+  "related": [
+   "c4d-boolean-generator",
+   "c4d-extrude-object",
+   "c4d-rectangle-object"
+  ],
+  "lessons": [
+   "L4.1"
+  ]
+ },
+ {
+  "id": "c4d-boole-object-legacy",
+  "name": "Boole Object (legacy)",
+  "what": "Cộng trừ hai khối theo cách cũ, giữ lại để mở được cảnh đời trước.",
+  "when": [
+   "Mở cảnh cũ có sẵn Boole và cần hiểu hoặc sửa nó.",
+   "Dự án mới thì dùng Boolean Generator, có từ bản 2025.1."
+  ],
+  "params": [
+   [
+    "Boolean Type",
+    "Gộp, trừ, lấy phần chung, hoặc khoét lỗ mà không bịt."
+   ],
+   [
+    "High Quality",
+    "Thuật toán cho lưới sạch hơn, chạy chậm hơn với vật phức tạp."
+   ],
+   [
+    "Create single object",
+    "Gộp thành một vật khi Make Editable."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mặt cắt có vết bóng lạ",
+    "Bật High Quality, bật Create single object, hoặc chuyển sang Boolean Generator."
+   ]
+  ],
+  "related": [
+   "c4d-boolean-generator",
+   "c4d-volume-builder"
+  ],
+  "lessons": [
+   "DH1"
+  ]
+ },
+ {
+  "id": "c4d-metaball-object",
+  "name": "Metaball Object",
+  "what": "Bọc một lớp da co giãn quanh các vật con, vật lại gần thì dính vào nhau.",
+  "when": [
+   "Làm giọt chất lỏng, thủy ngân, khối nhầy hòa vào nhau.",
+   "Cần khối mềm nối liền mà không chạy mô phỏng."
+  ],
+  "params": [
+   [
+    "Hull Value",
+    "Độ bó của lớp da. Cao thì bó sát vật con."
+   ],
+   [
+    "Subdivision Viewport / Renderer",
+    "Cỡ ô lưới, tính bằng khoảng cách. Số nhỏ thì mịn hơn, ngược với thói quen."
+   ],
+   [
+    "Exponential Falloff",
+    "Lực hút giảm nhanh theo khoảng cách, các giọt ít kéo nhau từ xa."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn bị treo khi tăng số Subdivision ngược tay",
+    "Ở đây số càng nhỏ càng nặng. Để khoảng 40 khi xem, khoảng 5 khi render."
+   ],
+   [
+    "Cần kiểm soát nhiều hơn",
+    "Dùng Volume Builder rồi Volume Mesher, làm được hình tương tự và đa dạng hơn."
+   ]
+  ],
+  "related": [
+   "c4d-volume-builder",
+   "c4d-volume-mesher",
+   "c4d-sphere-object"
+  ],
+  "lessons": [
+   "L5.6"
+  ]
+ },
+ {
+  "id": "c4d-relief-object",
+  "name": "Relief Object",
+  "what": "Biến ảnh thành địa hình: chỗ sáng nhô cao, chỗ tối nằm thấp.",
+  "when": [
+   "Có ảnh bản đồ độ cao và muốn ra ngọn đồi ngay.",
+   "Làm phù điêu nông từ ảnh đen trắng."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Ảnh dùng để tạo độ cao."
+   ],
+   [
+    "Size",
+    "Kích thước tấm địa hình, chiều Y là độ cao tối đa."
+   ],
+   [
+    "Width / Depth Segments",
+    "Số đoạn chia. Ít thì mất chi tiết của ảnh."
+   ],
+   [
+    "Bottom Level / Top Level",
+    "Cắt phẳng phần thấp thành mặt nước, phần cao thành đỉnh bằng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt có bậc thang",
+    "Ảnh 8 bit không đủ mức xám. Dùng ảnh 16 bit, hoặc dùng Displacer với một lớp làm mịn."
+   ]
+  ],
+  "related": [
+   "c4d-displacer-object",
+   "c4d-landscape-object",
+   "c4d-plane-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-vectorizer",
+  "name": "Vectorizer",
+  "what": "Dò viền trong ảnh rồi vẽ thành spline.",
+  "when": [
+   "Chỉ có logo dạng ảnh và cần đường viền để đùn khối.",
+   "Muốn hình trong ảnh thành đường vẽ có thể diễn hoạt."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Ảnh nguồn. Chỉ màu đen tuyệt đối được coi là nền."
+   ],
+   [
+    "Width",
+    "Bề ngang kết quả, chiều cao tính theo tỉ lệ ảnh."
+   ],
+   [
+    "Tolerance",
+    "Độ làm trơn. Cao thì mượt nhưng mất chi tiết."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đường viền bị răng cưa",
+    "Dùng ảnh lớn hơn rồi mới tăng Tolerance."
+   ],
+   [
+    "Có thêm khung viền quanh ảnh",
+    "Nền không phải đen tuyệt đối. Sửa nền về đen RGB 0, 0, 0."
+   ]
+  ],
+  "related": [
+   "c4d-extrude-object",
+   "c4d-spline",
+   "c4d-spline-mask"
+  ],
+  "lessons": [
+   "L4.1"
+  ]
+ },
+ {
+  "id": "c4d-architectural-grass",
+  "name": "Architectural Grass",
+  "what": "Cỏ dựng nhanh cho sân vườn, bên trong là hệ Hair với thông số riêng.",
+  "when": [
+   "Cần thảm cỏ cho phối cảnh kiến trúc mà không tự dựng sợi.",
+   "Đọc cảnh cũ có vật liệu Grass và cần biết nó gồm gì."
+  ],
+  "params": [
+   [
+    "Grow Grass",
+    "Lệnh tạo cỏ. Nó thêm cùng lúc vật liệu, tag và phần render Hair."
+   ],
+   [
+    "Grass material",
+    "Chỗ chỉnh màu, độ dài, độ dày của cỏ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy cỏ trong khung nhìn hoặc trong renderer khác",
+    "Cỏ này phụ thuộc Hair renderer. Với Redshift và Octane, rải cụm cỏ bằng Scatter Object."
+   ]
+  ],
+  "related": [
+   "c4d-scatter-object",
+   "c4d-fur",
+   "c4d-plant-object"
+  ],
+  "lessons": [
+   "L5.7"
+  ]
+ },
+ {
+  "id": "c4d-python-generator",
+  "name": "Python Generator",
+  "what": "Tạo hình bằng đoạn mã Python, chạy lại mỗi khi cảnh cập nhật.",
+  "when": [
+   "Cần hình theo quy luật mà không generator nào có sẵn.",
+   "Muốn thử ý tưởng nhanh, chưa cần viết plugin."
+  ],
+  "params": [
+   [
+    "Code",
+    "Chỗ viết mã, hàm trả về vật đã tạo."
+   ],
+   [
+    "Optimize Cache",
+    "Chỉ tính lại khi thông số đổi. Nên bật nếu mã chạy lâu."
+   ],
+   [
+    "Reset on Frame 0",
+    "Xóa mọi biến về ban đầu khi về frame 0."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật không đổi khi sửa cảnh",
+    "Optimize Cache đang giữ bản cũ. Bấm Force Update hoặc tắt tùy chọn này."
+   ]
+  ],
+  "related": [
+   "c4d-python-effector",
+   "c4d-python-field"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-plant-object",
+  "name": "Plant Object",
+  "what": "Tạo cây từ thư viện, chỉnh được tuổi, mùa và mức chi tiết.",
+  "when": [
+   "Cần cây cho cảnh kiến trúc, sân vườn.",
+   "Muốn một loại cây có nhiều dáng khác nhau để rải."
+  ],
+  "params": [
+   [
+    "Plant",
+    "Chọn loại cây trong Asset Browser."
+   ],
+   [
+    "Minimum Branch Thickness",
+    "Cắt cành mảnh hơn mức này để giảm số mặt."
+   ],
+   [
+    "Maximum Branch Depth",
+    "Giới hạn số lần phân nhánh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cảnh quá nặng khi rải nhiều cây",
+    "Hạ mức chi tiết cho cây ở xa và rải bằng bản sao liên kết."
+   ]
+  ],
+  "related": [
+   "c4d-scatter-object",
+   "c4d-instance-object",
+   "c4d-lod"
+  ],
+  "lessons": [
+   "L5.7"
+  ]
+ },
+ {
+  "id": "c4d-fur",
+  "name": "Fur",
+  "what": "Mọc sợi lông phủ kín bề mặt vật, dùng cho Redshift.",
+  "when": [
+   "Làm thảm, khăn bông, thú bông mà không cần chải từng nhúm.",
+   "Cần lông đều và nhanh, chỉnh bằng vài thông số."
+  ],
+  "params": [
+   [
+    "Source Object",
+    "Vật để mọc lông."
+   ],
+   [
+    "Density",
+    "Số sợi trên một đơn vị diện tích."
+   ],
+   [
+    "Length / Thickness",
+    "Độ dài và độ dày sợi."
+   ],
+   [
+    "Maps",
+    "Dùng ảnh xám để chỗ dày chỗ thưa. Đen là không có lông."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bản đồ mật độ không có tác dụng",
+    "Vật nguồn phải có UV."
+   ],
+   [
+    "Cần tạo kiểu, chải, buộc",
+    "Công cụ này chỉ phủ đều. Dùng hệ Hair."
+   ]
+  ],
+  "related": [
+   "c4d-scatter-object",
+   "c4d-architectural-grass",
+   "rs-principled-hair"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "c4d-redshift-matrix-scatter",
+  "name": "Redshift Matrix Scatter",
+  "what": "Matrix có gắn sẵn Redshift Object Tag, nên các điểm vô hình được render thành hình.",
+  "when": [
+   "Cần rất nhiều quả cầu hoặc vật nhỏ mà cảnh vẫn nhẹ.",
+   "Muốn điều khiển đám rải bằng Effector nhưng không cần Cloner."
+  ],
+  "params": [
+   [
+    "Matrix Object",
+    "Chỗ xếp điểm, giống Cloner."
+   ],
+   [
+    "Redshift Object Tag",
+    "Chọn hình cho mỗi điểm: cầu, vật khác hoặc thẻ ảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn chỉ thấy ô vuông nhỏ",
+    "Hình thật chỉ hiện trong Redshift RenderView."
+   ]
+  ],
+  "related": [
+   "c4d-matrix-object",
+   "c4d-redshift-object-tag",
+   "c4d-scatter-object"
+  ],
+  "lessons": [
+   "L5.7"
+  ]
+ },
+ {
+  "id": "c4d-redshift-volume",
+  "name": "Redshift Volume",
+  "what": "Nạp file VDB hoặc cache Pyro để Redshift render khói, mây, lửa.",
+  "when": [
+   "Có file VDB tải về hoặc xuất từ phần mềm khác.",
+   "Render khói cục bộ, khác với sương mù phủ cả cảnh."
+  ],
+  "params": [
+   [
+    "File",
+    "File VDB đầu tiên của chuỗi."
+   ],
+   [
+    "Animation",
+    "Tốc độ và thứ tự chạy chuỗi file."
+   ],
+   [
+    "Material",
+    "Cần vật liệu Redshift Volume hoặc Redshift Pyro thì mới thấy màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render dừng vì hết VRAM",
+    "Khối VDB phải nằm trọn trong bộ nhớ GPU. Giảm độ phân giải hoặc số khối."
+   ],
+   [
+    "Khối vô hình",
+    "Chưa gán vật liệu Volume, hoặc tên kênh trong vật liệu không khớp kênh trong file."
+   ]
+  ],
+  "related": [
+   "rs-volume-object",
+   "rs-standard-volume-shader",
+   "c4d-volume-loader"
+  ],
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "c4d-volume-filter",
+  "name": "Volume Filter",
+  "what": "Một lớp trong Volume Builder để làm mịn, phình ra hoặc co vào khối voxel.",
+  "when": [
+   "Chỗ giao giữa các khối còn gắt, cần mềm như nặn đất sét.",
+   "Muốn khối to ra hoặc nhỏ lại một lớp đều."
+  ],
+  "params": [
+   [
+    "Type",
+    "Smooth: làm mịn. Dilate / Erode: phình hoặc co. Close / Open: lấp khe hoặc bỏ gai nhỏ."
+   ],
+   [
+    "Strength",
+    "Độ mạnh."
+   ],
+   [
+    "Offset",
+    "Khoảng phình hoặc co, âm và dương ngược chiều nhau."
+   ],
+   [
+    "Fields",
+    "Chỉ lọc ở một vùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi loại Volume thì bộ lọc mất tác dụng",
+    "Bộ lọc SDF không chạy với Fog và ngược lại. Tạo bộ lọc mới đúng loại."
+   ]
+  ],
+  "related": [
+   "c4d-volume-builder",
+   "c4d-volume-mesher"
+  ],
+  "lessons": [
+   "L5.6"
+  ]
+ },
+ {
+  "id": "c4d-camera-deformer",
+  "name": "Camera Deformer",
+  "what": "Nắn hình bằng một lưới điểm gắn với khung hình của máy quay.",
+  "when": [
+   "Muốn chỉnh dáng vật cho đẹp ở đúng một góc máy.",
+   "Làm méo kiểu hoạt hình, lực kéo giãn theo khung hình."
+  ],
+  "params": [
+   [
+    "Camera",
+    "Máy quay dùng để nắn."
+   ],
+   [
+    "Strength",
+    "Độ mạnh."
+   ],
+   [
+    "Grid X / Grid Y",
+    "Số điểm lưới ngang và dọc."
+   ],
+   [
+    "Reset",
+    "Đưa các điểm về vị trí ban đầu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhìn góc khác thì hình méo xấu",
+    "Đúng bản chất: chỉ đẹp ở góc máy đã gán. Chuyển cảnh thì tắt đi."
+   ]
+  ],
+  "related": [
+   "c4d-ffd-object",
+   "c4d-mesh-deformer"
+  ],
+  "lessons": [
+   "CD2"
+  ]
+ },
+ {
+  "id": "c4d-correction-deformer",
+  "name": "Correction Deformer",
+  "what": "Cho sửa điểm trên hình đã bị uốn, mà không phá thông số gốc.",
+  "when": [
+   "Bend, Skin hoặc Cloth cho ra vài điểm xấu cần nắn tay.",
+   "Muốn dời điểm của khối có thông số mà không Make Editable."
+  ],
+  "params": [
+   [
+    "Lock",
+    "Khóa lại để không lỡ tay dời điểm."
+   ],
+   [
+    "Mapping",
+    "UV: nhớ vị trí theo UV, nhanh và chính xác nếu UV không chồng nhau. Nearest: theo điểm gần nhất."
+   ],
+   [
+    "Scale",
+    "Phần đã sửa co giãn theo vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa xong, đổi thông số vật thì chỗ sửa nhảy lung tung",
+    "Vật cần UV liền và không chồng nhau, chọn Mapping là UV."
+   ]
+  ],
+  "related": [
+   "c4d-smoothing-deformer",
+   "c4d-pose-morph",
+   "c4d-delta-mush"
+  ],
+  "lessons": [
+   "NV5"
+  ]
+ },
+ {
+  "id": "c4d-melt-object",
+  "name": "Melt Object",
+  "what": "Cho vật chảy xẹp xuống và loang ra mặt phẳng, đặt keyframe được.",
+  "when": [
+   "Làm kem, nến, viên đá tan mà không cần mô phỏng.",
+   "Cần chuyển cảnh kiểu vật tan mất."
+  ],
+  "params": [
+   [
+    "Strength",
+    "0% còn nguyên, 100% tan hết."
+   ],
+   [
+    "Radius",
+    "Phần trong bán kính này tan chậm hơn."
+   ],
+   [
+    "Melted Size",
+    "Bề rộng vũng sau khi tan, mặc định 400%."
+   ],
+   [
+    "Vertical / Radial Randomness",
+    "Độ lệch ngẫu nhiên khi chảy xuống và loang ra."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tan ra thành miếng gãy góc",
+    "Tăng số đoạn chia của vật."
+   ]
+  ],
+  "related": [
+   "c4d-explosion",
+   "c4d-shatter-object",
+   "c4d-squash-and-stretch"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-explosion",
+  "name": "Explosion",
+  "what": "Làm vật bung ra thành từng mặt polygon bay khỏi tâm.",
+  "when": [
+   "Cần vụ nổ nhanh, điều khiển bằng một keyframe.",
+   "Làm hiệu ứng vật rã ra, chạy ngược thì thành ghép lại."
+  ],
+  "params": [
+   [
+    "Strength",
+    "Diễn tiến vụ nổ, từ 0% đến 100%."
+   ],
+   [
+    "Speed",
+    "Quãng bay xa nhất của mảnh."
+   ],
+   [
+    "Angle Speed",
+    "Mỗi mảnh xoay bao nhiêu độ."
+   ],
+   [
+    "End Size",
+    "Cỡ mảnh lúc cuối. Bằng 0 thì mảnh tan biến."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mảnh mỏng như giấy",
+    "Deformer này chỉ tách mặt. Cần mảnh có bề dày thì dùng Explosion FX hoặc Voronoi Fracture."
+   ]
+  ],
+  "related": [
+   "c4d-explosion-fx-object",
+   "c4d-shatter-object",
+   "c4d-voronoi-fracture"
+  ],
+  "lessons": [
+   "L5.3"
+  ]
+ },
+ {
+  "id": "c4d-shatter-object",
+  "name": "Shatter Object",
+  "what": "Làm vật rã thành từng mặt, rơi xuống và trải ra nền.",
+  "when": [
+   "Cần vật sụp thành vụn mà không chạy mô phỏng.",
+   "Làm chuyển cảnh kiểu rụng rời."
+  ],
+  "params": [
+   [
+    "Strength",
+    "0% còn nguyên, 100% mọi mảnh nằm trên nền."
+   ],
+   [
+    "Angle Speed",
+    "Mỗi mảnh xoay bao nhiêu khi rơi."
+   ],
+   [
+    "End Size",
+    "Cỡ mảnh lúc cuối."
+   ],
+   [
+    "Randomness",
+    "Độ chênh tốc độ giữa các mảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mảnh xuyên qua vật khác",
+    "Đây không phải mô phỏng, mảnh không biết va chạm. Cần va chạm thì dùng Voronoi Fracture với Rigid Body."
+   ]
+  ],
+  "related": [
+   "c4d-explosion",
+   "c4d-melt-object",
+   "c4d-voronoi-fracture"
+  ],
+  "lessons": [
+   "L5.3"
+  ]
+ },
+ {
+  "id": "c4d-wrap-object",
+  "name": "Wrap Object",
+  "what": "Uốn tấm phẳng thành mặt cong hình trụ hoặc hình cầu.",
+  "when": [
+   "Quấn nhãn quanh chai, chữ quanh trụ.",
+   "Bẻ một dãy vật phẳng thành vòng cung lớn."
+  ],
+  "params": [
+   [
+    "Width / Height",
+    "Vùng phẳng sẽ được cuốn."
+   ],
+   [
+    "Radius",
+    "Bán kính trụ hoặc cầu."
+   ],
+   [
+    "Wrap",
+    "Cylindrical: cuốn trụ. Spherical: cuốn cầu."
+   ],
+   [
+    "Longitude Start / End",
+    "Góc bắt đầu và kết thúc quanh trụ. 180° đến 360° là nửa vòng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật bay lệch xa chỗ cũ",
+    "Đặt Wrap cùng vị trí với vật. Nó uốn quanh trục của chính nó."
+   ],
+   [
+    "Nhãn không vòng kín",
+    "Chỉnh Longitude Start, End, hoặc cho Width bằng đúng bề ngang vật."
+   ]
+  ],
+  "related": [
+   "c4d-bend-object",
+   "c4d-shrinkwrap-deformer",
+   "c4d-spherify-deformer"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-projection-deformer",
+  "name": "Projection Deformer",
+  "what": "Đẩy các điểm của vật theo một hướng cho tới khi chạm bề mặt đích.",
+  "when": [
+   "Trải con đường, vạch kẻ lên đồi gồ ghề.",
+   "Áp hoa văn phẳng lên vật cong."
+  ],
+  "params": [
+   [
+    "Target Object",
+    "Bề mặt đích, phải là vật có mặt polygon."
+   ],
+   [
+    "Projection Mode",
+    "Parallel: chiếu theo một hướng. Directional: chiếu tỏa ra từ tâm deformer."
+   ],
+   [
+    "Orientation",
+    "Hướng chiếu khi dùng Parallel."
+   ],
+   [
+    "Hierarchical",
+    "Tính cả các vật con của đích."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có gì xảy ra",
+    "Deformer phải là con của vật cần chiếu, và hướng chiếu phải trúng đích. Spline không dùng làm đích được."
+   ]
+  ],
+  "related": [
+   "c4d-shrinkwrap-deformer",
+   "c4d-surface-deformer",
+   "c4d-wrap-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-spline-deformer",
+  "name": "Spline Deformer",
+  "what": "Dời bề mặt theo khoảng lệch giữa đường gốc và đường đích.",
+  "when": [
+   "Kéo khóe miệng, nếp gấp bằng một đường vẽ.",
+   "Nắn dòng sông, bờ đất trên địa hình."
+  ],
+  "params": [
+   [
+    "Original Spline",
+    "Đường gốc, nằm trên bề mặt."
+   ],
+   [
+    "Modifying Spline",
+    "Đường đích, là bản sao đã nắn lại."
+   ],
+   [
+    "Radius",
+    "Vùng ảnh hưởng tính từ đường."
+   ],
+   [
+    "Use Length",
+    "Bật khi hai đường có số điểm khác nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt vặn lạ",
+    "Hai đường phải cùng chiều. Đảo chiều một đường, hoặc bật Use Length."
+   ]
+  ],
+  "related": [
+   "c4d-spline-wrap",
+   "c4d-ffd-object",
+   "c4d-spline-rail-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-spline-rail-object",
+  "name": "Spline Rail Object",
+  "what": "Ép vật nằm vừa trong khung tạo bởi tối đa bốn spline.",
+  "when": [
+   "Cho vật chui qua phễu, qua cổ chai và bóp lại theo.",
+   "Cần dáng thuôn theo hai mép tự vẽ."
+  ],
+  "params": [
+   [
+    "Z Spline Left / Right",
+    "Hai đường ray trái và phải."
+   ],
+   [
+    "Reference",
+    "Vật làm mốc hướng, bỏ trống thì dùng chính deformer."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật bị lật hoặc xoắn",
+    "Các đường phải cùng chiều, đi từ -Z sang +Z của vật mốc."
+   ],
+   [
+    "Vật gãy khúc",
+    "Tăng số đoạn chia của vật dọc theo đường ray."
+   ]
+  ],
+  "related": [
+   "c4d-spline-wrap",
+   "c4d-spline-deformer"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-formula-object-deformer",
+  "name": "Formula Object",
+  "what": "Dời bề mặt theo công thức toán, có sẵn sóng tròn chuyển động.",
+  "when": [
+   "Cần gợn sóng nước tỏa tròn ngay lập tức.",
+   "Muốn chuyển động đúng theo hàm số."
+  ],
+  "params": [
+   [
+    "Effect",
+    "Dạng lan: Spherical, Cylindrical, theo một trục, hoặc Manual để viết riêng cho X, Y, Z."
+   ],
+   [
+    "d(u,v,x,y,z,t)",
+    "Công thức. Biến t là thời gian, có t thì sóng tự chạy."
+   ],
+   [
+    "Size",
+    "Kích thước vùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy sóng",
+    "Tăng số đoạn chia của vật. Kiểm tra công thức có biến t nếu muốn nó chuyển động."
+   ]
+  ],
+  "related": [
+   "c4d-wind-object",
+   "c4d-displacer-object",
+   "c4d-formula-field"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-morph-deformer",
+  "name": "Morph Deformer",
+  "what": "Dùng các dáng trong Pose Morph Tag nhưng chỉ ở vùng Field chỉ định.",
+  "when": [
+   "Muốn mặt nhăn lan dần từ một phía, không đổi cả khối cùng lúc.",
+   "Cho cả đám vật đổi dáng khi Field quét qua."
+  ],
+  "params": [
+   [
+    "Morph Tag",
+    "Tag Pose Morph chứa các dáng."
+   ],
+   [
+    "Targets",
+    "Độ mạnh từng dáng."
+   ],
+   [
+    "Strength",
+    "Độ mạnh chung."
+   ],
+   [
+    "Fields",
+    "Vùng có tác dụng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dùng nhiều Morph Deformer cùng một tag mà chỉ cái đầu chạy",
+    "Tắt Apply Base Pose."
+   ]
+  ],
+  "related": [
+   "c4d-pose-morph",
+   "c4d-spherical-field",
+   "c4d-correction-deformer"
+  ],
+  "lessons": [
+   "NV5"
+  ]
+ },
+ {
+  "id": "c4d-point-cache-deformer",
+  "name": "Point Cache",
+  "what": "Phát lại chuyển động đã ghi trong Point Cache Tag dưới dạng một deformer.",
+  "when": [
+   "Muốn dùng Field để chỉ phát cache ở một vùng.",
+   "Trộn chuyển động đã ghi với deformer khác."
+  ],
+  "params": [
+   [
+    "Tag",
+    "Point Cache Tag cần phát."
+   ],
+   [
+    "Fields",
+    "Giới hạn vùng phát lại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không chuyển động",
+    "Tag nguồn phải đã tính cache. Vật nhận phải cùng số điểm với lúc ghi."
+   ]
+  ],
+  "related": [
+   "c4d-morph-deformer",
+   "c4d-jiggle"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-wind-object",
+  "name": "Wind object",
+  "what": "Tạo sóng gợn chạy sẵn trên bề mặt, như cờ bay hoặc mặt nước.",
+  "when": [
+   "Cần lá cờ, rèm, mặt nước động mà không mô phỏng vải.",
+   "Làm nền chuyển động nhẹ, lặp lại."
+  ],
+  "params": [
+   [
+    "Amplitude",
+    "Độ cao sóng."
+   ],
+   [
+    "Size",
+    "Bước sóng, chỉnh cỡ gợn trên bề mặt."
+   ],
+   [
+    "Frequency",
+    "Tốc độ sóng chạy."
+   ],
+   [
+    "Turbulence",
+    "Thêm sóng phụ cho bớt đều."
+   ],
+   [
+    "Flag",
+    "Giữ yên mép nằm trên trục Y, đúng kiểu cờ buộc vào cột."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cờ bay cả mép buộc cột",
+    "Bật Flag và đặt trục Y của deformer trùng cột cờ."
+   ],
+   [
+    "Mặt gãy góc",
+    "Tăng số đoạn chia của tấm phẳng."
+   ]
+  ],
+  "related": [
+   "c4d-formula-object-deformer",
+   "c4d-cloth-tag",
+   "c4d-wind-object-forces"
+  ],
+  "lessons": [
+   "L5.2"
+  ]
+ },
+ {
+  "id": "c4d-cylinder-field",
+  "name": "Cylinder Field",
+  "what": "Giới hạn tác dụng trong một vùng hình trụ.",
+  "when": [
+   "Vùng ảnh hưởng dạng cột, ống, giếng.",
+   "Muốn mọi thứ quanh một trục đứng bị tác động."
+  ],
+  "params": [
+   [
+    "Height / Radius",
+    "Chiều cao và bán kính vùng."
+   ],
+   [
+    "Direction",
+    "Hướng của trụ."
+   ],
+   [
+    "Clip to Shape",
+    "Cắt đúng theo hình, bên ngoài không còn giá trị."
+   ],
+   [
+    "Remapping",
+    "Đổi độ chuyển từ trong ra ngoài."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ranh giới quá gắt",
+    "Tăng Inner Offset hoặc chỉnh đường cong ở thẻ Remapping."
+   ]
+  ],
+  "related": [
+   "c4d-spherical-field",
+   "c4d-capsule-field",
+   "c4d-box-field"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-cone-field",
+  "name": "Cone Field",
+  "what": "Giới hạn tác dụng trong một vùng hình nón.",
+  "when": [
+   "Giả vùng chiếu của đèn pin, vùng nhìn của mắt.",
+   "Cần vùng ảnh hưởng rộng dần theo khoảng cách."
+  ],
+  "params": [
+   [
+    "Height / Radius",
+    "Chiều cao và bán kính đáy."
+   ],
+   [
+    "Direction",
+    "Hướng của nón."
+   ],
+   [
+    "Clip to Shape",
+    "Cắt đúng theo hình."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nón quay ngược",
+    "Đổi Direction thay vì xoay tay."
+   ]
+  ],
+  "related": [
+   "c4d-cylinder-field",
+   "c4d-spherical-field"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-capsule-field",
+  "name": "Capsule Field",
+  "what": "Giới hạn tác dụng trong một vùng dài có hai đầu tròn.",
+  "when": [
+   "Vùng quanh cánh tay, thanh dài, vệt quét.",
+   "Cần vùng dài mà hai đầu mềm, không cụt như hình trụ."
+  ],
+  "params": [
+   [
+    "Height / Radius",
+    "Chiều dài và bán kính vùng."
+   ],
+   [
+    "Direction",
+    "Hướng của vùng."
+   ],
+   [
+    "Remapping",
+    "Độ chuyển từ trong ra ngoài."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhầm với Capsule của Scene Nodes",
+    "Đây chỉ là hình của vùng. Muốn Field bằng node thì dùng Scene Nodes Field."
+   ]
+  ],
+  "related": [
+   "c4d-cylinder-field",
+   "c4d-spherical-field",
+   "c4d-capsule-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-torus-field",
+  "name": "Torus Field",
+  "what": "Giới hạn tác dụng trong một vùng hình chiếc vòng.",
+  "when": [
+   "Làm vòng sóng lan ra bằng cách phóng to bán kính.",
+   "Tác động theo vành quanh một tâm."
+  ],
+  "params": [
+   [
+    "Radius",
+    "Bán kính vòng. Đặt keyframe để sóng lan."
+   ],
+   [
+    "Thickness",
+    "Độ dày của vành."
+   ],
+   [
+    "Direction",
+    "Hướng của vòng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ một phần vật bị tác động",
+    "Vòng nằm lệch mặt phẳng. Đổi Direction cho khớp."
+   ]
+  ],
+  "related": [
+   "c4d-spherical-field",
+   "c4d-radial-field"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-formula-field",
+  "name": "Formula Field",
+  "what": "Tính độ mạnh cho từng vật bằng công thức toán.",
+  "when": [
+   "Cần sóng chạy hoặc nhịp lặp đúng số.",
+   "Muốn mỗi bản sao có giá trị theo số thứ tự."
+  ],
+  "params": [
+   [
+    "Formula",
+    "Công thức, dùng được các biến có sẵn."
+   ],
+   [
+    "Variables",
+    "Danh sách biến như id, count, vị trí, thời gian."
+   ],
+   [
+    "Subfields",
+    "Dùng field khác làm một biến trong công thức."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Biến không có tác dụng",
+    "Không phải biến nào cũng dùng được mọi chỗ. Trong deformer, điểm không có góc xoay hay màu."
+   ]
+  ],
+  "related": [
+   "c4d-formula",
+   "c4d-formula-effectors",
+   "c4d-random-field"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-python-field",
+  "name": "Python Field",
+  "what": "Tính vùng ảnh hưởng bằng mã Python, có vị trí riêng trong không gian.",
+  "when": [
+   "Cần kiểu ảnh hưởng mà các field có sẵn không làm được.",
+   "Muốn field có tay nắm và tự vẽ trong khung nhìn."
+  ],
+  "params": [
+   [
+    "Code",
+    "Chỗ viết mã."
+   ],
+   [
+    "Reset on Frame 0",
+    "Xóa biến về ban đầu khi về frame 0."
+   ],
+   [
+    "Open Python Editor",
+    "Mở cửa sổ soạn mã rộng hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ cần sửa giá trị của lớp bên dưới",
+    "Dùng lớp Python cho gọn, không cần vị trí trong cảnh."
+   ]
+  ],
+  "related": [
+   "c4d-python",
+   "c4d-python-effector",
+   "c4d-formula-field"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-scene-nodes-field",
+  "name": "Scene Nodes Field",
+  "what": "Field tự làm bằng node: bạn nối node để định nghĩa vùng ảnh hưởng.",
+  "when": [
+   "Cần field riêng nhưng không muốn viết mã.",
+   "Muốn tính theo cả danh sách vật cùng lúc."
+  ],
+  "params": [
+   [
+    "Biểu tượng của field",
+    "Bấm đúp trong Object Manager để mở Node Editor."
+   ],
+   [
+    "Array Mode",
+    "Tắt: tính từng vật một. Bật: nhận cả danh sách, kết quả cũng phải trả về danh sách."
+   ],
+   [
+    "Direction",
+    "Chỉnh độ dài vector nếu field xuất hướng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bật Array Mode thì không còn kết quả",
+    "Đầu ra phải là mảng, cùng số phần tử với đầu vào."
+   ]
+  ],
+  "related": [
+   "c4d-formula-field",
+   "c4d-python-field",
+   "c4d-scene-nodes-effector"
+  ],
+  "lessons": [
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-convert",
+  "name": "Convert",
+  "what": "Đổi kênh này của field thành kênh khác, ví dụ màu đỏ thành độ mạnh.",
+  "when": [
+   "Có bản đồ màu nhưng cần độ mạnh, hoặc ngược lại.",
+   "Muốn lấy riêng một thành phần của hướng."
+  ],
+  "params": [
+   [
+    "Source",
+    "Chứa các field con làm nguồn."
+   ],
+   [
+    "Value / Color / Direction",
+    "Chọn kênh nguồn cho từng kênh ra."
+   ],
+   [
+    "Solid",
+    "Ra thẳng giá trị 100%, hay dùng cho Alpha."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vertex Color không thấy gì",
+    "Alpha đang là 0%. Chọn Solid cho kênh Alpha."
+   ]
+  ],
+  "related": [
+   "c4d-colorizer",
+   "c4d-range-map",
+   "c4d-variable-tag-field-layer"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-solid-field-layer",
+  "name": "Solid Field Layer",
+  "what": "Một lớp có giá trị bằng nhau ở mọi nơi.",
+  "when": [
+   "Cần mức nền để các field khác cộng thêm hoặc trừ bớt.",
+   "Muốn deformer có tác dụng nhẹ khắp nơi, mạnh hơn ở một vùng."
+  ],
+  "params": [
+   [
+    "Value",
+    "Giá trị cố định."
+   ],
+   [
+    "Color",
+    "Màu cố định."
+   ],
+   [
+    "Direction",
+    "Hướng cố định, dùng cho Field Force."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thêm lớp 100% mà không thấy khác",
+    "Danh sách trống vốn đã tác dụng 100%. Lớp này chỉ có nghĩa khi trộn với lớp khác."
+   ]
+  ],
+  "related": [
+   "c4d-linear-field",
+   "c4d-clamp"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-mograph-field-layer",
+  "name": "MoGraph Field Layer",
+  "what": "Lấy giá trị và màu từ một Cloner hoặc Matrix để áp cho vật khác.",
+  "when": [
+   "Muốn đám bản sao này đổi theo đám bản sao kia.",
+   "Cần truyền màu giữa hai hệ MoGraph."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Index: theo số thứ tự. Nearest: bản sao gần nhất. Average và Max: tính trong một bán kính."
+   ],
+   [
+    "Radius",
+    "Bán kính dò quanh mỗi bản sao."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hai đám khác số lượng thì lệch",
+    "Đổi Mode từ Index sang Nearest."
+   ]
+  ],
+  "related": [
+   "c4d-matrix-object",
+   "c4d-cloner-object",
+   "c4d-point-object-field-layer"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-particle-field-layer",
+  "name": "Particle Field Layer",
+  "what": "Biến vùng quanh các hạt thành vùng ảnh hưởng.",
+  "when": [
+   "Hạt chạm đâu thì chỗ đó ướt, cháy hoặc lún.",
+   "Dùng dòng hạt để điều khiển Effector hoặc Vertex Map."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Cách lấy giá trị từ hạt: hạt gần nhất, theo số thứ tự, hoặc trong bán kính."
+   ],
+   [
+    "Radius",
+    "Vùng ảnh hưởng của mỗi hạt."
+   ],
+   [
+    "Distance Falloff",
+    "Giảm dần theo khoảng cách."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả vật bị tác động",
+    "Mode Nearest không giới hạn khoảng cách. Chọn kiểu có bán kính, hoặc nhân thêm một field khác."
+   ]
+  ],
+  "related": [
+   "c4d-particle-emitter",
+   "c4d-vertex-map-tag",
+   "c4d-freeze"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-step-field-layer",
+  "name": "Step Field Layer",
+  "what": "Chia giá trị từ 0 đến 1 theo số thứ tự của bản sao hoặc điểm.",
+  "when": [
+   "Muốn bản sao đầu không đổi, bản sao cuối đổi nhiều nhất.",
+   "Cần trộn thứ tự với một field khác trong cùng danh sách."
+  ],
+  "params": [
+   [
+    "Thứ tự",
+    "Lấy theo số thứ tự bên trong của Cloner."
+   ],
+   [
+    "Curve",
+    "Trộn thêm lớp Curve ở trên để đổi nhịp tăng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có tác dụng trên hiệu ứng thể tích",
+    "Thứ không có số thứ tự thì lớp này không tính được."
+   ]
+  ],
+  "related": [
+   "c4d-step",
+   "c4d-curve",
+   "c4d-quantize"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-track",
+  "name": "Track",
+  "what": "Đưa giá trị của một đường keyframe vào danh sách field.",
+  "when": [
+   "Vật chạy nhanh thì hiệu ứng mạnh, đứng yên thì tắt.",
+   "Muốn nối diễn hoạt có sẵn với deformer hoặc Effector."
+  ],
+  "params": [
+   [
+    "Track",
+    "Kéo đường diễn hoạt từ Timeline vào đây."
+   ],
+   [
+    "Type",
+    "Value: giá trị. Speed: tốc độ đổi. Acceleration: gia tốc."
+   ],
+   [
+    "Absolute Value",
+    "Không nhận số âm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Giá trị lúc nào cũng đầy",
+    "Số gốc vượt xa 1. Dùng phần Remapping để đưa về khoảng 0 đến 1."
+   ]
+  ],
+  "related": [
+   "c4d-time-field-layer",
+   "c4d-range-map"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-variable-tag-field-layer",
+  "name": "Variable Tag Field Layer",
+  "what": "Đưa Vertex Map, Selection hoặc các tag tương tự vào danh sách field.",
+  "when": [
+   "Vẽ trọng số bằng cọ rồi dùng nó để giới hạn deformer.",
+   "Muốn hiệu ứng chỉ có trên vùng mặt đã chọn."
+  ],
+  "params": [
+   [
+    "Tag",
+    "Kéo tag thẳng vào danh sách field."
+   ],
+   [
+    "Mode",
+    "Cách truyền giá trị sang vật khác lưới: theo số thứ tự, theo điểm gần nhất, hoặc trung bình."
+   ],
+   [
+    "Radius",
+    "Vùng dò với các kiểu cần khoảng cách."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Truyền sang vật khác thì loang lổ",
+    "Hai lưới khác nhau, đừng dùng Index. Chọn Nearest hoặc Average."
+   ]
+  ],
+  "related": [
+   "c4d-vertex-map-tag",
+   "c4d-convert",
+   "c4d-weight"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-volume-object-field-layer",
+  "name": "Volume Object Field Layer",
+  "what": "Đọc giá trị của khối volume để làm vùng ảnh hưởng.",
+  "when": [
+   "Dùng khói hoặc khối VDB để điều khiển bản sao, điểm.",
+   "Cần vùng ảnh hưởng có hình phức tạp từ Volume Builder."
+  ],
+  "params": [
+   [
+    "Sample Mode",
+    "Lấy ô voxel gần nhất, hoặc pha trộn giữa các ô cho mượt."
+   ],
+   [
+    "Volume",
+    "Kéo Volume Builder, Volume Set hoặc file VDB vào."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Giá trị nhảy bậc",
+    "Đổi Sample Mode sang Linear, hoặc giảm cỡ voxel."
+   ]
+  ],
+  "related": [
+   "c4d-volume-builder",
+   "c4d-volume-loader",
+   "c4d-point-object-field-layer"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-range-map",
+  "name": "Range Map",
+  "what": "Đổi khoảng giá trị này sang khoảng khác, tính trên mọi lớp nằm dưới nó.",
+  "when": [
+   "Field chỉ ra từ 40% đến 60%, cần kéo giãn thành 0% đến 100%.",
+   "Muốn thu hẹp để hiệu ứng nhẹ lại."
+  ],
+  "params": [
+   [
+    "Min Input / Max Input",
+    "Khoảng giá trị đang có."
+   ],
+   [
+    "Min Output / Max Output",
+    "Khoảng muốn đổi thành."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đặt ra ngoài 0% đến 100% mà không thấy khác",
+    "Effector tự giới hạn trong khoảng này. Tắt giới hạn đó trong Effector."
+   ]
+  ],
+  "related": [
+   "c4d-clamp",
+   "c4d-remap",
+   "c4d-curve"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-clamp",
+  "name": "Clamp",
+  "what": "Chặn giá trị không vượt quá mức trên hoặc thấp hơn mức dưới.",
+  "when": [
+   "Cộng nhiều field làm hiệu ứng quá mạnh.",
+   "Muốn luôn giữ lại một mức tối thiểu."
+  ],
+  "params": [
+   [
+    "Minimum / Maximum",
+    "Mức dưới và mức trên."
+   ],
+   [
+    "Clamp Min / Clamp Max",
+    "Bật từng giới hạn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hiệu ứng bị phẳng ở vùng mạnh",
+    "Phần vượt mức bị cắt bằng nhau. Muốn giữ chuyển độ thì dùng Range Map."
+   ]
+  ],
+  "related": [
+   "c4d-range-map",
+   "c4d-solid-field-layer"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-colorizer",
+  "name": "Colorizer",
+  "what": "Đổi giá trị của field thành màu theo một dải màu.",
+  "when": [
+   "Bản sao gần tâm màu nóng, xa tâm màu lạnh.",
+   "Tô màu theo hướng hoặc theo màu của lớp dưới."
+  ],
+  "params": [
+   [
+    "Source",
+    "Lấy theo Value, Color hay Direction."
+   ],
+   [
+    "Gradient",
+    "Dải màu dùng để tô."
+   ],
+   [
+    "Cycle",
+    "Dải màu chạy vòng theo thời gian."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bản sao không đổi màu",
+    "Trong Effector, thẻ Parameter, đặt Color Mode là Fields Color."
+   ]
+  ],
+  "related": [
+   "c4d-color-filter",
+   "c4d-spherical-field",
+   "c4d-plain"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-color-filter",
+  "name": "Color Filter",
+  "what": "Đưa màu của các field về một tông hoặc hai tông.",
+  "when": [
+   "Nhiều field trộn ra màu lòe loẹt, cần gọn lại.",
+   "Muốn cả đám theo bảng màu thương hiệu."
+  ],
+  "params": [
+   [
+    "Một màu",
+    "Mọi thứ thành sắc độ của một màu."
+   ],
+   [
+    "Hai màu",
+    "Vùng tối và vùng sáng mỗi bên một màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy đổi",
+    "Đặt lớp này phía trên các lớp có màu."
+   ]
+  ],
+  "related": [
+   "c4d-colorizer",
+   "c4d-convert"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-formula",
+  "name": "Formula",
+  "what": "Sửa giá trị của các lớp bên dưới bằng công thức toán.",
+  "when": [
+   "Muốn nhân, lấy sin, đảo giá trị theo số thứ tự.",
+   "Cần phép tính mà Curve và Range Map không làm được."
+  ],
+  "params": [
+   [
+    "Formula",
+    "Ví dụ sin(id/count*180) cho giá trị lên rồi xuống dọc dãy."
+   ],
+   [
+    "Variables",
+    "r, g, b là màu. px, py, pz là vị trí. id và count là thứ tự và tổng số."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhầm với Formula Field",
+    "Lớp này chỉ sửa giá trị có sẵn, không có vị trí trong cảnh."
+   ]
+  ],
+  "related": [
+   "c4d-formula-field",
+   "c4d-curve",
+   "c4d-python"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-invert",
+  "name": "Invert",
+  "what": "Đảo giá trị: chỗ mạnh thành không, chỗ không thành mạnh.",
+  "when": [
+   "Muốn hiệu ứng ở ngoài vùng thay vì bên trong.",
+   "Cần hai vật phản ứng trái nhau với cùng một field."
+  ],
+  "params": [
+   [
+    "Vị trí lớp",
+    "Chỉ đảo các lớp nằm dưới nó."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đảo nhầm cả những field khác",
+    "Gom field cần đảo và lớp Invert vào một thư mục trong danh sách."
+   ]
+  ],
+  "related": [
+   "c4d-range-map",
+   "c4d-clamp",
+   "c4d-curve"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-noise-remap",
+  "name": "Noise Remap",
+  "what": "Xáo giá trị của các lớp dưới theo một đường nhiễu.",
+  "when": [
+   "Ranh giới field quá đều, cần loang lổ tự nhiên.",
+   "Muốn hiệu ứng lúc mạnh lúc yếu dọc theo vùng chuyển."
+  ],
+  "params": [
+   [
+    "Noise Type",
+    "Kiểu nhiễu."
+   ],
+   [
+    "Scale",
+    "Nhỏ thì đổi nhiều lần trong một khoảng ngắn."
+   ],
+   [
+    "Animation Speed",
+    "Lớn hơn 0 thì nhiễu tự chạy."
+   ],
+   [
+    "Seed",
+    "Đổi mẫu ngẫu nhiên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vùng đều giá trị thì vẫn đều",
+    "Lớp này xáo theo giá trị, không theo vị trí. Cần nhiễu theo không gian thì dùng Random Field."
+   ]
+  ],
+  "related": [
+   "c4d-random-field",
+   "c4d-curve"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-python",
+  "name": "Python",
+  "what": "Sửa giá trị của các lớp khác bằng mã Python.",
+  "when": [
+   "Cần phép tính riêng ngay trong danh sách field.",
+   "Không cần vị trí hay tay nắm trong cảnh."
+  ],
+  "params": [
+   [
+    "Code",
+    "Chỗ viết mã."
+   ],
+   [
+    "Reset on Frame 0",
+    "Xóa biến về ban đầu khi về frame 0."
+   ],
+   [
+    "Open Python Editor",
+    "Mở cửa sổ soạn mã."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cần vẽ tay nắm hoặc đặt vị trí",
+    "Dùng Python Field."
+   ]
+  ],
+  "related": [
+   "c4d-python-field",
+   "c4d-formula"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-quantize",
+  "name": "Quantize",
+  "what": "Đổi vùng chuyển mượt thành vài nấc rõ rệt.",
+  "when": [
+   "Muốn địa hình bậc thang, hiệu ứng nhảy nấc.",
+   "Cần mỗi nhóm bản sao có đúng một mức."
+  ],
+  "params": [
+   [
+    "Steps",
+    "Số nấc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ thấy một mức",
+    "Giá trị bên dưới nằm trong khoảng hẹp. Tăng Steps, hoặc thêm Range Map ở dưới."
+   ]
+  ],
+  "related": [
+   "c4d-range-map",
+   "c4d-step-field-layer",
+   "c4d-curve"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-remap",
+  "name": "Remap",
+  "what": "Bộ chỉnh độ mạnh và đường chuyển, áp cho mọi lớp nằm dưới.",
+  "when": [
+   "Muốn chỉnh chung cả nhóm field thay vì từng field.",
+   "Cần kiểu Contour như Step, Quadratic, Curve cho tổng."
+  ],
+  "params": [
+   [
+    "Strength",
+    "Độ mạnh chung."
+   ],
+   [
+    "Inner Offset",
+    "Phần lõi giữ nguyên 100%."
+   ],
+   [
+    "Contour Mode",
+    "Dạng đường chuyển."
+   ],
+   [
+    "Min / Max",
+    "Khoảng giá trị ra."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉnh rồi mà field riêng lẻ vẫn lệch",
+    "Mỗi field còn thẻ Remapping riêng, chạy trước lớp này."
+   ]
+  ],
+  "related": [
+   "c4d-range-map",
+   "c4d-curve",
+   "c4d-clamp"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-delay",
+  "name": "Delay",
+  "what": "Làm thay đổi của field chậm lại theo thời gian, có kiểu nảy như lò xo.",
+  "when": [
+   "Field quét qua, vật đổi từ từ rồi mới về.",
+   "Muốn bản sao nảy nhẹ sau khi bị tác động."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Linear: đổi đều. Smooth: chậm dần, tạo độ trễ. Spring: nảy qua lại rồi dừng."
+   ],
+   [
+    "Effect Strength",
+    "Độ trễ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kiểu Spring không nảy quá mức 100%",
+    "Tắt giới hạn giá trị, vì phần vượt đang bị cắt."
+   ],
+   [
+    "Tua ngược thì sai",
+    "Kết quả phụ thuộc các frame trước. Chạy lại từ đầu, hoặc dùng cache."
+   ]
+  ],
+  "related": [
+   "c4d-decay",
+   "c4d-delay-effectors"
+  ],
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "c4d-formula-effectors",
+  "name": "Formula",
+  "what": "Dời, phóng, xoay bản sao theo công thức toán.",
+  "when": [
+   "Cần sóng chạy qua cả đám bản sao.",
+   "Muốn xếp theo quy luật đúng số."
+  ],
+  "params": [
+   [
+    "Formula",
+    "Công thức, biến t là thời gian, id là số thứ tự."
+   ],
+   [
+    "Strength",
+    "Độ mạnh."
+   ],
+   [
+    "Parameter",
+    "Chọn đổi vị trí, cỡ, góc hay màu."
+   ],
+   [
+    "Transform Mode",
+    "Relative: cộng thêm. Absolute: lấy thẳng giá trị. Remap: tính lại từ 0."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn giới hạn theo vùng và trộn nhiều lớp",
+    "Dùng Formula Field, gọn hơn trong hệ Fields."
+   ]
+  ],
+  "related": [
+   "c4d-formula-field",
+   "c4d-shader",
+   "c4d-time"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-python-effector",
+  "name": "Python Effector",
+  "what": "Điều khiển từng bản sao bằng mã Python.",
+  "when": [
+   "Cần quy luật mà các Effector có sẵn không có.",
+   "Muốn đọc và sửa thẳng vị trí, màu, trọng số."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Parameter Control: trả về một giá trị cho mỗi bản sao. Full Control: tự sửa toàn bộ dữ liệu."
+   ],
+   [
+    "Code",
+    "Chỗ viết mã."
+   ],
+   [
+    "Strength",
+    "Độ mạnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bản sao không đổi ở Parameter Control",
+    "Bật ít nhất một mục trong thẻ Parameter để giá trị trả về có chỗ dùng."
+   ]
+  ],
+  "related": [
+   "c4d-python-generator",
+   "c4d-python-field",
+   "c4d-formula-effectors"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-volume",
+  "name": "Volume",
+  "what": "Chỉ tác động lên bản sao nằm trong lòng một vật kín.",
+  "when": [
+   "Cho vật vô hình lướt qua, bản sao bên trong đổi.",
+   "Cần vùng ảnh hưởng đúng theo hình một vật."
+  ],
+  "params": [
+   [
+    "Volume Object",
+    "Vật kín làm vùng."
+   ],
+   [
+    "Strength",
+    "Độ mạnh."
+   ],
+   [
+    "Parameter",
+    "Đổi vị trí, cỡ, góc hoặc màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả lốm đốm",
+    "Vật làm vùng phải kín, không hở mặt."
+   ],
+   [
+    "Cần vùng chuyển mềm",
+    "Kéo vật thẳng vào danh sách Fields để có Point Object Layer, nhiều tùy chọn hơn."
+   ]
+  ],
+  "related": [
+   "c4d-point-object-field-layer",
+   "c4d-plain",
+   "c4d-spherical-field"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-group",
+  "name": "Group",
+  "what": "Gom nhiều Effector thành một, dùng lại cho nhiều Cloner.",
+  "when": [
+   "Có bộ Effector ưng ý và muốn gán một lần.",
+   "Cần chỉnh độ mạnh chung cho cả bộ."
+  ],
+  "params": [
+   [
+    "Effectors",
+    "Danh sách Effector trong nhóm."
+   ],
+   [
+    "Strength",
+    "Độ mạnh chung."
+   ],
+   [
+    "Selection",
+    "Chỉ áp cho nhóm bản sao đã chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Effector chạy hai lần",
+    "Nó vừa nằm trong nhóm vừa gán riêng vào Cloner. Bỏ một chỗ."
+   ]
+  ],
+  "related": [
+   "c4d-plain",
+   "c4d-step",
+   "c4d-randomize"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-scene-nodes-effector",
+  "name": "Scene Nodes Effector",
+  "what": "Effector tự làm bằng node: nối node để đổi vị trí, cỡ, góc, màu bản sao.",
+  "when": [
+   "Cần quy luật riêng cho bản sao mà không viết mã.",
+   "Muốn đóng gói một kiểu chuyển động để dùng lại."
+  ],
+  "params": [
+   [
+    "Biểu tượng của Effector",
+    "Mở trong Node Editor để nối node."
+   ],
+   [
+    "Custom Strength Handling",
+    "Đưa Strength vào trong node để tự xử lý."
+   ],
+   [
+    "Deformer",
+    "Dùng Effector này làm deformer: theo vật, theo điểm hoặc theo mặt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉnh Strength không đổi gì",
+    "Custom Strength Handling đang bật mà trong node chưa dùng đầu vào Strength."
+   ]
+  ],
+  "related": [
+   "c4d-scene-nodes-field",
+   "c4d-plain",
+   "c4d-python-effector"
+  ],
+  "lessons": [
+   "SN3"
   ]
  }
 ]

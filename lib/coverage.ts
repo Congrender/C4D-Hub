@@ -3,7 +3,7 @@ import path from "node:path";
 import conf from "@/content/coverage.json";
 import deepJson from "@/content/deep.json";
 import { SOURCES, splitKey, type Src } from "./app";
-import { catalogRows, explained, getLessons, readLesson } from "./content";
+import { catalogRows, explained, getLessons, readLesson, summary } from "./content";
 import { HUB_MAIN, HUB_SUPPORT } from "./hub";
 import { topicKey } from "./topic";
 /** Độ phủ, tính lại mỗi lần build từ nội dung thật. Chỉ content/coverage.json là khai báo tay: mục tiêu, chương không làm, bài nên thử trước. */
@@ -17,6 +17,7 @@ export function coverage() {
   const rows = new Map(catalogRows().map((r) => [r[0], r])), used: Record<Src, Record<string, Use>> = { c4d: {}, rs: {}, oc: {} };
   for (const l of ready) for (const s of l.sources) { const { src, path: p } = splitKey(s.path), u = (used[src][topicKey(p)] ??= {}); (u.l ??= []).push(l.id); if (tested.has(l.id)) u.v = 1; }
   for (const e of explained) { const r = rows.get(e.id)!; (used[r[1]][topicKey(r[5])] ??= {}).e = e.id; }
+  for (const id of Object.keys(summary)) { const r = rows.get(id)!; (used[r[1]][topicKey(r[5])] ??= {}).e ??= id; }
   const books = (Object.keys(SOURCES) as Src[]).map((src) => {
     const toc = read<[string, number, string][]>(`manual-${src}`), seen = new Set<string>(), ch: Chapter[] = []; let cur: Chapter | null = null;
     for (const [name, level, p] of toc) { if (level === 0 || !cur) { cur = [name, 0, 0, 0, 0, conf.skip.find((s) => s[0] === src && s[1] === name)?.[2] ?? ""]; ch.push(cur); }
@@ -33,6 +34,7 @@ export function coverage() {
     { id: "lessons", label: "Bài học", done: ready.length, total: lessons.length, note: `Lý thuyết ${theory}/${theoryAll}, dự án ${proj}/${projAll}` },
     { id: "sandbox", label: "Phần tương tác trong kế hoạch", done: conf.sandboxes.length - missing.length, total: conf.sandboxes.length, note: `${missing.length ? `Thiếu: ${missing.join(", ")}. ` : ""}Đã làm thêm ${extra} cái ngoài kế hoạch` },
     { id: "pages", label: "Trang trong menu", done: nav.filter((n) => n.ready).length, total: nav.length, note: nav.some((n) => !n.ready) ? `Chưa có: ${nav.filter((n) => !n.ready).map((n) => n.label.vi).join(", ")}` : undefined },
+    { id: "summary", label: "Mục có tiếng Việt", done: explained.length + Object.keys(summary).length, total: conf.targets.summary },
     { id: "explained", label: "Mục có giải thích riêng", done: explained.length, total: conf.targets.explained },
     { id: "deep", label: "Mục đào sâu từng tham số", done: deep, total: conf.targets.deep },
     { id: "tested", label: "Bài đã thử trong phần mềm", done: tested.size, total: lessons.length },

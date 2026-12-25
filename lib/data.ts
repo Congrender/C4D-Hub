@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Src } from "./app";
-/** [id, nguồn, loại, tên, nhóm, đường dẫn] */
-export type CatRow = [string, Src, string, string, string, string];
+import { fold, type Src } from "./app";
+/** [id, nguồn, loại, tên, nhóm, đường dẫn, tên Việt, câu tóm tắt, từ khóa, mức]. Mức: 0 chưa có tiếng Việt, 1 tóm tắt, 2 giải thích, 3 đào sâu. Sinh bởi scripts/build-view.mjs. */
+export type CatRow = [string, Src, string, string, string, string, string, string, string, number];
 /** [tiêu đề, cấp, đường dẫn] */
 export type ManRow = [string, number, string];
 const cache: Record<string, Promise<unknown>> = {};
@@ -12,5 +12,23 @@ function useJson<T>(f: string | null) {
   useEffect(() => { let live = true; if (f) load<T>(f).then((v) => live && setD({ f, v })).catch(() => { delete cache[f]; }); return () => { live = false; }; }, [f]);
   return d && d.f === f ? d.v : null;
 }
-export const useCatalog = () => useJson<CatRow[]>("catalog");
+export const useCatalog = () => useJson<CatRow[]>("view")
+/** [id, tên, hiện tượng, cách xử lý] */
+export const usePitfalls = () => useJson<[string, string, string, string][]>("pitfalls");
 export const useManual = (s: Src | null) => useJson<ManRow[]>(s ? `manual-${s}` : null);
+const low = (s: string) => s.normalize("NFC").toLowerCase();
+const starts = (s: string, w: string) => ` ${s.replace(/[^a-z0-9]+/g, " ")}`.includes(` ${w}`);
+/** Điểm khớp một mục Danh mục với câu gõ. Đúng dấu và đúng cụm được ưu tiên, 0 là không khớp. */
+export function rankItem([, , , name, crumb, , vi, what, kw]: CatRow, q: string) {
+  const f = fold(q), ws = f.split(/\s+/), head = fold(`${name} ${vi} ${kw}`), all = `${head} ${fold(`${crumb} ${what}`)}`;
+  if (!ws.every((w) => all.includes(w))) return 0;
+  const bare = fold(name).replace(/ object$/, ""), l = low(q);
+  if (bare === f || low(vi) === l) return 100;
+  if (bare.startsWith(f)) return 84;
+  if (low(vi).startsWith(l)) return 82;
+  if (starts(fold(`${vi} ${kw}`), f) && low(`${vi} ${kw}`).includes(l)) return 72;
+  if (starts(head, f)) return 64;
+  if (ws.every((w) => starts(head, w))) return 52;
+  if (low(what).includes(l)) return 40;
+  return ws.every((w) => head.includes(w)) ? 30 : 12;
+}

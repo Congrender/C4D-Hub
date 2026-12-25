@@ -1,0 +1,315 @@
+# Generator
+@c4d-null | Vật rỗng | nhóm group null
+@c4d-subdivision-surface | Làm mịn lưới | mịn bo tròn subdivision sds
+@c4d-extrude-object | Đùn khối từ spline | đùn dày logo extrude
+@c4d-lathe-object | Xoay tròn quanh trục | tiện chai ly lathe
+@c4d-loft-object | Phủ da qua nhiều lát cắt | loft thân thuyền
+Phủ một lớp da qua nhiều tiết diện xếp lần lượt.
+? Thân tàu, thân máy bay, phễu, chai có thân đổi dáng.
+? Cần khối chuyển từ tiết diện vuông sang tròn.
+- Subdivision U = Số đoạn chia quanh tiết diện.
+- Subdivision V = Số đoạn chia dọc theo thân.
+- Organic Form = Bật thì mặt mềm hơn nhưng không đi sát từng điểm của spline.
+! Bề mặt bị xoắn = Các spline phải cùng chiều và có điểm đầu thẳng hàng.
+~ sweep-object lathe-object spline | L1.3
+@c4d-sweep-object | Kéo tiết diện theo đường | dây ống sweep
+@c4d-boolean-generator | Cắt gọt khối | trừ khối khoét lỗ boolean
+@c4d-connect-object | Hàn các mảnh thành một | nối gộp connect
+@c4d-thicken | Tạo bề dày | dày vỏ thicken
+@c4d-symmetry-object | Đối xứng gương | gương soi mirror symmetry
+@c4d-instance-object | Bản sao liên kết | instance bản sao
+@c4d-array-object | Nhân bản vòng tròn | mảng array
+@c4d-atom-array | Khung thanh và nút | khung dây atom lattice
+@c4d-remesh | Tạo lại lưới đều | lưới lại remesh retopo
+@c4d-polygon-reduction-generator | Giảm số mặt | giảm polygon nhẹ lưới
+@c4d-lod | Độ chi tiết theo khoảng cách | lod level of detail
+@c4d-cloner-object | Bộ nhân bản | cloner nhân bản
+@c4d-matrix-object | Điểm nhân bản vô hình | matrix điểm
+@c4d-scatter-object | Rải vật lên bề mặt | rải cây cỏ scatter
+@c4d-fracture-object | Tách mảnh cho MoGraph | fracture mảnh
+@c4d-voronoi-fracture | Làm vỡ vật | vỡ nứt voronoi
+@c4d-moinstance | Bản sao để lại vệt | moinstance vệt
+@c4d-tracer | Vẽ vệt chuyển động | vệt sáng tracer
+@c4d-mospline | Spline tự mọc | dây leo mospline
+@c4d-volume-builder | Trộn khối bằng voxel | volume voxel đất sét
+@c4d-volume-mesher | Đổi volume thành lưới | mesher voxel lưới
+@c4d-volume-loader | Nạp file VDB | vdb khói loader
+@c4d-cloth-surface | Làm mịn và dày vải | vải cloth surface
+Chia mịn lưới vải đang mô phỏng và cho nó bề dày.
+? Vải mô phỏng bằng lưới thưa cho nhanh, lúc render cần mịn hơn.
+? Vải mỏng như tờ giấy, cần có độ dày.
+- Subdivisions = Số lần chia nhỏ. Mỗi mức nhân số mặt lên bốn.
+- Factor = Mức làm cong mặt khi chia mịn. 0% là chia mà vẫn phẳng, 100% là cong mềm nhất.
+- Thickness = Bề dày của vải.
+! Khung nhìn rất chậm khi chạy mô phỏng = Hạ Subdivisions lúc chỉnh, chỉ tăng trước khi render.
+~ cloth-tag thicken subdivision-surface | L5.2
+@c4d-spline-mask | Cộng trừ spline | cắt đường spline boole mask
+Cộng, trừ hoặc lấy phần giao của các spline phẳng để ra đường mới.
+? Khoét lỗ, gộp hình khi làm logo mà vẫn sửa được từng hình gốc.
+? Cần hai hình trùm nhau thành một đường viền duy nhất.
+- Mode = Union: gộp. A subtract B: lấy hình trên cùng trừ các hình dưới. And: lấy phần chung. Or: bỏ phần chung.
+- Axis = Mặt phẳng chứa các spline, phải khớp thì kết quả mới đúng.
+- Create Cap = Tạo thêm một mặt kín từ đường kết quả.
+! Kết quả rối hoặc không cắt = Các spline phải phẳng và nằm cùng một mặt phẳng. Kiểm tra Axis.
+~ boolean-generator extrude-object rectangle-object | L4.1
+@c4d-boole-object-legacy | Boole kiểu cũ | cắt khối boole cũ
+Cộng trừ hai khối theo cách cũ, giữ lại để mở được cảnh đời trước.
+? Mở cảnh cũ có sẵn Boole và cần hiểu hoặc sửa nó.
+? Dự án mới thì dùng Boolean Generator, có từ bản 2025.1.
+- Boolean Type = Gộp, trừ, lấy phần chung, hoặc khoét lỗ mà không bịt.
+- High Quality = Thuật toán cho lưới sạch hơn, chạy chậm hơn với vật phức tạp.
+- Create single object = Gộp thành một vật khi Make Editable.
+! Mặt cắt có vết bóng lạ = Bật High Quality, bật Create single object, hoặc chuyển sang Boolean Generator.
+~ boolean-generator volume-builder | DH1
+@c4d-metaball-object | Giọt dính nhau | metaball giọt nước thủy ngân
+Bọc một lớp da co giãn quanh các vật con, vật lại gần thì dính vào nhau.
+? Làm giọt chất lỏng, thủy ngân, khối nhầy hòa vào nhau.
+? Cần khối mềm nối liền mà không chạy mô phỏng.
+- Hull Value = Độ bó của lớp da. Cao thì bó sát vật con.
+- Subdivision Viewport / Renderer = Cỡ ô lưới, tính bằng khoảng cách. Số nhỏ thì mịn hơn, ngược với thói quen.
+- Exponential Falloff = Lực hút giảm nhanh theo khoảng cách, các giọt ít kéo nhau từ xa.
+! Khung nhìn bị treo khi tăng số Subdivision ngược tay = Ở đây số càng nhỏ càng nặng. Để khoảng 40 khi xem, khoảng 5 khi render.
+! Cần kiểm soát nhiều hơn = Dùng Volume Builder rồi Volume Mesher, làm được hình tương tự và đa dạng hơn.
+~ volume-builder volume-mesher sphere-object | L5.6
+@c4d-relief-object | Địa hình từ ảnh | heightmap bản đồ độ cao relief
+Biến ảnh thành địa hình: chỗ sáng nhô cao, chỗ tối nằm thấp.
+? Có ảnh bản đồ độ cao và muốn ra ngọn đồi ngay.
+? Làm phù điêu nông từ ảnh đen trắng.
+- Texture = Ảnh dùng để tạo độ cao.
+- Size = Kích thước tấm địa hình, chiều Y là độ cao tối đa.
+- Width / Depth Segments = Số đoạn chia. Ít thì mất chi tiết của ảnh.
+- Bottom Level / Top Level = Cắt phẳng phần thấp thành mặt nước, phần cao thành đỉnh bằng.
+! Bề mặt có bậc thang = Ảnh 8 bit không đủ mức xám. Dùng ảnh 16 bit, hoặc dùng Displacer với một lớp làm mịn.
+~ displacer-object landscape-object plane-object
+@c4d-vectorizer | Đổi ảnh thành spline | trace ảnh vector logo
+Dò viền trong ảnh rồi vẽ thành spline.
+? Chỉ có logo dạng ảnh và cần đường viền để đùn khối.
+? Muốn hình trong ảnh thành đường vẽ có thể diễn hoạt.
+- Texture = Ảnh nguồn. Chỉ màu đen tuyệt đối được coi là nền.
+- Width = Bề ngang kết quả, chiều cao tính theo tỉ lệ ảnh.
+- Tolerance = Độ làm trơn. Cao thì mượt nhưng mất chi tiết.
+! Đường viền bị răng cưa = Dùng ảnh lớn hơn rồi mới tăng Tolerance.
+! Có thêm khung viền quanh ảnh = Nền không phải đen tuyệt đối. Sửa nền về đen RGB 0, 0, 0.
+~ extrude-object spline spline-mask | L4.1
+@c4d-architectural-grass | Cỏ kiến trúc | cỏ sân vườn grass
+Cỏ dựng nhanh cho sân vườn, bên trong là hệ Hair với thông số riêng.
+? Cần thảm cỏ cho phối cảnh kiến trúc mà không tự dựng sợi.
+? Đọc cảnh cũ có vật liệu Grass và cần biết nó gồm gì.
+- Grow Grass = Lệnh tạo cỏ. Nó thêm cùng lúc vật liệu, tag và phần render Hair.
+- Grass material = Chỗ chỉnh màu, độ dài, độ dày của cỏ.
+! Không thấy cỏ trong khung nhìn hoặc trong renderer khác = Cỏ này phụ thuộc Hair renderer. Với Redshift và Octane, rải cụm cỏ bằng Scatter Object.
+~ scatter-object fur plant-object | L5.7
+@c4d-python-generator | Generator viết bằng Python | code tạo hình python
+Tạo hình bằng đoạn mã Python, chạy lại mỗi khi cảnh cập nhật.
+? Cần hình theo quy luật mà không generator nào có sẵn.
+? Muốn thử ý tưởng nhanh, chưa cần viết plugin.
+- Code = Chỗ viết mã, hàm trả về vật đã tạo.
+- Optimize Cache = Chỉ tính lại khi thông số đổi. Nên bật nếu mã chạy lâu.
+- Reset on Frame 0 = Xóa mọi biến về ban đầu khi về frame 0.
+! Vật không đổi khi sửa cảnh = Optimize Cache đang giữ bản cũ. Bấm Force Update hoặc tắt tùy chọn này.
+~ python-effector python-field | PY1
+@c4d-plant-object | Cây cỏ có thông số | cây hoa laubwerk plant
+Tạo cây từ thư viện, chỉnh được tuổi, mùa và mức chi tiết.
+? Cần cây cho cảnh kiến trúc, sân vườn.
+? Muốn một loại cây có nhiều dáng khác nhau để rải.
+- Plant = Chọn loại cây trong Asset Browser.
+- Minimum Branch Thickness = Cắt cành mảnh hơn mức này để giảm số mặt.
+- Maximum Branch Depth = Giới hạn số lần phân nhánh.
+! Cảnh quá nặng khi rải nhiều cây = Hạ mức chi tiết cho cây ở xa và rải bằng bản sao liên kết.
+~ scatter-object instance-object lod | L5.7
+@c4d-fur | Lông phủ bề mặt | lông thú thảm fur redshift
+Mọc sợi lông phủ kín bề mặt vật, dùng cho Redshift.
+? Làm thảm, khăn bông, thú bông mà không cần chải từng nhúm.
+? Cần lông đều và nhanh, chỉnh bằng vài thông số.
+- Source Object = Vật để mọc lông.
+- Density = Số sợi trên một đơn vị diện tích.
+- Length / Thickness = Độ dài và độ dày sợi.
+- Maps = Dùng ảnh xám để chỗ dày chỗ thưa. Đen là không có lông.
+! Bản đồ mật độ không có tác dụng = Vật nguồn phải có UV.
+! Cần tạo kiểu, chải, buộc = Công cụ này chỉ phủ đều. Dùng hệ Hair.
+~ scatter-object architectural-grass rs-principled-hair | L5.13
+@c4d-redshift-matrix-scatter | Rải điểm bằng Matrix cho Redshift | matrix scatter redshift hạt cầu
+Matrix có gắn sẵn Redshift Object Tag, nên các điểm vô hình được render thành hình.
+? Cần rất nhiều quả cầu hoặc vật nhỏ mà cảnh vẫn nhẹ.
+? Muốn điều khiển đám rải bằng Effector nhưng không cần Cloner.
+- Matrix Object = Chỗ xếp điểm, giống Cloner.
+- Redshift Object Tag = Chọn hình cho mỗi điểm: cầu, vật khác hoặc thẻ ảnh.
+! Khung nhìn chỉ thấy ô vuông nhỏ = Hình thật chỉ hiện trong Redshift RenderView.
+~ matrix-object redshift-object-tag scatter-object | L5.7
+@c4d-redshift-volume | Khói VDB cho Redshift | vdb khói mây lửa redshift volume
+Nạp file VDB hoặc cache Pyro để Redshift render khói, mây, lửa.
+? Có file VDB tải về hoặc xuất từ phần mềm khác.
+? Render khói cục bộ, khác với sương mù phủ cả cảnh.
+- File = File VDB đầu tiên của chuỗi.
+- Animation = Tốc độ và thứ tự chạy chuỗi file.
+- Material = Cần vật liệu Redshift Volume hoặc Redshift Pyro thì mới thấy màu.
+! Render dừng vì hết VRAM = Khối VDB phải nằm trọn trong bộ nhớ GPU. Giảm độ phân giải hoặc số khối.
+! Khối vô hình = Chưa gán vật liệu Volume, hoặc tên kênh trong vật liệu không khớp kênh trong file.
+~ rs-volume-object rs-standard-volume-shader volume-loader | L3.6
+@c4d-volume-filter | Bộ lọc volume | làm mịn volume smooth dilate
+Một lớp trong Volume Builder để làm mịn, phình ra hoặc co vào khối voxel.
+? Chỗ giao giữa các khối còn gắt, cần mềm như nặn đất sét.
+? Muốn khối to ra hoặc nhỏ lại một lớp đều.
+- Type = Smooth: làm mịn. Dilate / Erode: phình hoặc co. Close / Open: lấp khe hoặc bỏ gai nhỏ.
+- Strength = Độ mạnh.
+- Offset = Khoảng phình hoặc co, âm và dương ngược chiều nhau.
+- Fields = Chỉ lọc ở một vùng.
+! Đổi loại Volume thì bộ lọc mất tác dụng = Bộ lọc SDF không chạy với Fog và ngược lại. Tạo bộ lọc mới đúng loại.
+~ volume-builder volume-mesher | L5.6
+
+# Deformer
+@c4d-bend-object | Uốn cong | bẻ cong bend
+@c4d-bulge-object | Phình hoặc thắt giữa | phình bulge
+@c4d-shear-object | Xô nghiêng | nghiêng shear
+@c4d-taper-object | Thuôn một đầu | thon taper
+@c4d-twist-object | Xoắn quanh trục | xoắn twist
+Xoắn vật quanh trục Y, có tay nắm kéo trên khung nhìn.
+? Mũi khoan, cột xoắn, kẹo xoắn.
+? Cho vật vặn dần bằng một keyframe.
+- Angle = Góc xoắn, có thể quá 360°.
+- Size = Kích thước khung ảnh hưởng.
+- Mode = Limited: chỉ xoắn trong khung, phần ngoài xoay theo. Within Box: chỉ phần trong khung. Unlimited: xoắn cả vật.
+! Xoắn ra góc gãy = Tăng số đoạn chia của vật dọc theo trục xoắn.
+~ bend-object taper-object | L1.5
+@c4d-ffd-object | Nắn bằng khung lưới | lồng ffd
+@c4d-mesh-deformer | Nắn bằng lưới bao | cage mesh deformer
+@c4d-explosion-fx-object | Nổ thành mảnh có khối | nổ explosion fx
+@c4d-jiggle | Rung lắc theo quán tính | rung jiggle
+@c4d-squash-and-stretch | Ép dẹt và kéo giãn | nảy hoạt hình squash
+@c4d-collision-deformer | Lún khi va chạm | lún dấu chân collision
+@c4d-shrinkwrap-deformer | Ép sát bề mặt | dán bọc shrinkwrap
+@c4d-spherify-deformer | Nắn thành cầu | tròn spherify
+@c4d-delta-mush | Làm mượt mà giữ nét | delta mush khớp da
+@c4d-smoothing-deformer | Làm mượt bề mặt | mượt smoothing
+@c4d-surface-deformer | Bám theo bề mặt | bám cúc áo surface
+@c4d-spline-wrap | Uốn vật theo spline | chạy theo đường spline wrap
+@c4d-displacer-object | Lồi lõm theo ảnh | gồ ghề displacer
+@c4d-bevel-deformer | Bo cạnh sửa được | bo góc bevel
+@c4d-camera-deformer | Nắn theo góc máy | camera deformer méo
+Nắn hình bằng một lưới điểm gắn với khung hình của máy quay.
+? Muốn chỉnh dáng vật cho đẹp ở đúng một góc máy.
+? Làm méo kiểu hoạt hình, lực kéo giãn theo khung hình.
+- Camera = Máy quay dùng để nắn.
+- Strength = Độ mạnh.
+- Grid X / Grid Y = Số điểm lưới ngang và dọc.
+- Reset = Đưa các điểm về vị trí ban đầu.
+! Nhìn góc khác thì hình méo xấu = Đúng bản chất: chỉ đẹp ở góc máy đã gán. Chuyển cảnh thì tắt đi.
+~ ffd-object mesh-deformer | CD2
+@c4d-correction-deformer | Sửa điểm sau biến dạng | sửa lỗi correction
+Cho sửa điểm trên hình đã bị uốn, mà không phá thông số gốc.
+? Bend, Skin hoặc Cloth cho ra vài điểm xấu cần nắn tay.
+? Muốn dời điểm của khối có thông số mà không Make Editable.
+- Lock = Khóa lại để không lỡ tay dời điểm.
+- Mapping = UV: nhớ vị trí theo UV, nhanh và chính xác nếu UV không chồng nhau. Nearest: theo điểm gần nhất.
+- Scale = Phần đã sửa co giãn theo vật.
+! Sửa xong, đổi thông số vật thì chỗ sửa nhảy lung tung = Vật cần UV liền và không chồng nhau, chọn Mapping là UV.
+~ smoothing-deformer pose-morph delta-mush | NV5
+@c4d-melt-object | Tan chảy | chảy kem nến melt
+Cho vật chảy xẹp xuống và loang ra mặt phẳng, đặt keyframe được.
+? Làm kem, nến, viên đá tan mà không cần mô phỏng.
+? Cần chuyển cảnh kiểu vật tan mất.
+- Strength = 0% còn nguyên, 100% tan hết.
+- Radius = Phần trong bán kính này tan chậm hơn.
+- Melted Size = Bề rộng vũng sau khi tan, mặc định 400%.
+- Vertical / Radial Randomness = Độ lệch ngẫu nhiên khi chảy xuống và loang ra.
+! Tan ra thành miếng gãy góc = Tăng số đoạn chia của vật.
+~ explosion shatter-object squash-and-stretch
+@c4d-explosion | Nổ tung từng mặt | nổ vỡ explosion
+Làm vật bung ra thành từng mặt polygon bay khỏi tâm.
+? Cần vụ nổ nhanh, điều khiển bằng một keyframe.
+? Làm hiệu ứng vật rã ra, chạy ngược thì thành ghép lại.
+- Strength = Diễn tiến vụ nổ, từ 0% đến 100%.
+- Speed = Quãng bay xa nhất của mảnh.
+- Angle Speed = Mỗi mảnh xoay bao nhiêu độ.
+- End Size = Cỡ mảnh lúc cuối. Bằng 0 thì mảnh tan biến.
+! Mảnh mỏng như giấy = Deformer này chỉ tách mặt. Cần mảnh có bề dày thì dùng Explosion FX hoặc Voronoi Fracture.
+~ explosion-fx-object shatter-object voronoi-fracture | L5.3
+@c4d-shatter-object | Vỡ vụn rơi xuống | rã rụng shatter
+Làm vật rã thành từng mặt, rơi xuống và trải ra nền.
+? Cần vật sụp thành vụn mà không chạy mô phỏng.
+? Làm chuyển cảnh kiểu rụng rời.
+- Strength = 0% còn nguyên, 100% mọi mảnh nằm trên nền.
+- Angle Speed = Mỗi mảnh xoay bao nhiêu khi rơi.
+- End Size = Cỡ mảnh lúc cuối.
+- Randomness = Độ chênh tốc độ giữa các mảnh.
+! Mảnh xuyên qua vật khác = Đây không phải mô phỏng, mảnh không biết va chạm. Cần va chạm thì dùng Voronoi Fracture với Rigid Body.
+~ explosion melt-object voronoi-fracture | L5.3
+@c4d-wrap-object | Cuốn tròn | cuộn dán nhãn wrap
+Uốn tấm phẳng thành mặt cong hình trụ hoặc hình cầu.
+? Quấn nhãn quanh chai, chữ quanh trụ.
+? Bẻ một dãy vật phẳng thành vòng cung lớn.
+- Width / Height = Vùng phẳng sẽ được cuốn.
+- Radius = Bán kính trụ hoặc cầu.
+- Wrap = Cylindrical: cuốn trụ. Spherical: cuốn cầu.
+- Longitude Start / End = Góc bắt đầu và kết thúc quanh trụ. 180° đến 360° là nửa vòng.
+! Vật bay lệch xa chỗ cũ = Đặt Wrap cùng vị trí với vật. Nó uốn quanh trục của chính nó.
+! Nhãn không vòng kín = Chỉnh Longitude Start, End, hoặc cho Width bằng đúng bề ngang vật.
+~ bend-object shrinkwrap-deformer spherify-deformer
+@c4d-projection-deformer | Chiếu lên bề mặt | trải đường áp projection
+Đẩy các điểm của vật theo một hướng cho tới khi chạm bề mặt đích.
+? Trải con đường, vạch kẻ lên đồi gồ ghề.
+? Áp hoa văn phẳng lên vật cong.
+- Target Object = Bề mặt đích, phải là vật có mặt polygon.
+- Projection Mode = Parallel: chiếu theo một hướng. Directional: chiếu tỏa ra từ tâm deformer.
+- Orientation = Hướng chiếu khi dùng Parallel.
+- Hierarchical = Tính cả các vật con của đích.
+! Không có gì xảy ra = Deformer phải là con của vật cần chiếu, và hướng chiếu phải trúng đích. Spline không dùng làm đích được.
+~ shrinkwrap-deformer surface-deformer wrap-object
+@c4d-spline-deformer | Nắn theo hai spline | spline deformer nắn đường
+Dời bề mặt theo khoảng lệch giữa đường gốc và đường đích.
+? Kéo khóe miệng, nếp gấp bằng một đường vẽ.
+? Nắn dòng sông, bờ đất trên địa hình.
+- Original Spline = Đường gốc, nằm trên bề mặt.
+- Modifying Spline = Đường đích, là bản sao đã nắn lại.
+- Radius = Vùng ảnh hưởng tính từ đường.
+- Use Length = Bật khi hai đường có số điểm khác nhau.
+! Bề mặt vặn lạ = Hai đường phải cùng chiều. Đảo chiều một đường, hoặc bật Use Length.
+~ spline-wrap ffd-object spline-rail-object
+@c4d-spline-rail-object | Ép vật giữa các đường ray | rail phễu bóp spline
+Ép vật nằm vừa trong khung tạo bởi tối đa bốn spline.
+? Cho vật chui qua phễu, qua cổ chai và bóp lại theo.
+? Cần dáng thuôn theo hai mép tự vẽ.
+- Z Spline Left / Right = Hai đường ray trái và phải.
+- Reference = Vật làm mốc hướng, bỏ trống thì dùng chính deformer.
+! Vật bị lật hoặc xoắn = Các đường phải cùng chiều, đi từ -Z sang +Z của vật mốc.
+! Vật gãy khúc = Tăng số đoạn chia của vật dọc theo đường ray.
+~ spline-wrap spline-deformer
+@c4d-formula-object-deformer | Biến dạng theo công thức | sóng gợn formula deformer
+Dời bề mặt theo công thức toán, có sẵn sóng tròn chuyển động.
+? Cần gợn sóng nước tỏa tròn ngay lập tức.
+? Muốn chuyển động đúng theo hàm số.
+- Effect = Dạng lan: Spherical, Cylindrical, theo một trục, hoặc Manual để viết riêng cho X, Y, Z.
+- d(u,v,x,y,z,t) = Công thức. Biến t là thời gian, có t thì sóng tự chạy.
+- Size = Kích thước vùng.
+! Không thấy sóng = Tăng số đoạn chia của vật. Kiểm tra công thức có biến t nếu muốn nó chuyển động.
+~ wind-object displacer-object formula-field
+@c4d-morph-deformer | Trộn dáng theo vùng | morph vùng fields
+Dùng các dáng trong Pose Morph Tag nhưng chỉ ở vùng Field chỉ định.
+? Muốn mặt nhăn lan dần từ một phía, không đổi cả khối cùng lúc.
+? Cho cả đám vật đổi dáng khi Field quét qua.
+- Morph Tag = Tag Pose Morph chứa các dáng.
+- Targets = Độ mạnh từng dáng.
+- Strength = Độ mạnh chung.
+- Fields = Vùng có tác dụng.
+! Dùng nhiều Morph Deformer cùng một tag mà chỉ cái đầu chạy = Tắt Apply Base Pose.
+~ pose-morph spherical-field correction-deformer | NV5
+@c4d-point-cache-deformer | Phát lại cache điểm | point cache phát lại
+Phát lại chuyển động đã ghi trong Point Cache Tag dưới dạng một deformer.
+? Muốn dùng Field để chỉ phát cache ở một vùng.
+? Trộn chuyển động đã ghi với deformer khác.
+- Tag = Point Cache Tag cần phát.
+- Fields = Giới hạn vùng phát lại.
+! Không chuyển động = Tag nguồn phải đã tính cache. Vật nhận phải cùng số điểm với lúc ghi.
+~ morph-deformer jiggle
+@c4d-wind-object | Gió làm phất cờ | sóng cờ bay wind
+Tạo sóng gợn chạy sẵn trên bề mặt, như cờ bay hoặc mặt nước.
+? Cần lá cờ, rèm, mặt nước động mà không mô phỏng vải.
+? Làm nền chuyển động nhẹ, lặp lại.
+- Amplitude = Độ cao sóng.
+- Size = Bước sóng, chỉnh cỡ gợn trên bề mặt.
+- Frequency = Tốc độ sóng chạy.
+- Turbulence = Thêm sóng phụ cho bớt đều.
+- Flag = Giữ yên mép nằm trên trục Y, đúng kiểu cờ buộc vào cột.
+! Cờ bay cả mép buộc cột = Bật Flag và đặt trục Y của deformer trùng cột cờ.
+! Mặt gãy góc = Tăng số đoạn chia của tấm phẳng.
+~ formula-object-deformer cloth-tag wind-object-forces | L5.2

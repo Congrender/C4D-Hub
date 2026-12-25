@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Play, Search, Settings2 } from "lucide-react";
-import explainedJson from "@/content/explained.json";
+import explainedJson from "@/content/gen/home.json";
 import typesJson from "@/content/catalog-types.json";
 import { ENGINES, SOURCES, STATS, engineSrcs, nf } from "@/lib/app";
 import type { Lang, LessonMeta, Module, Track } from "@/lib/types";
