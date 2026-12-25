@@ -200,7 +200,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OBOOLEANGENERATOR.html",
+    "title": "Boolean Generator"
+   },
+   {
+    "path": "c4d:html/TBOOLEANTAG.html",
+    "title": "Boolean Tag"
+   },
+   {
+    "path": "c4d:html/OBEVEL.html",
+    "title": "Bevel Deformer"
+   },
+   {
+    "path": "rs:html/Round+Corners.html",
+    "title": "Round Corners"
+   },
+   {
+    "path": "oc:RoundedEdges.html",
+    "title": "Rounded Edges"
+   }
+  ]
  },
  {
   "id": "DH2",
@@ -211,7 +232,20 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OBOOLEANGENERATOR.html",
+    "title": "Boolean Generator"
+   },
+   {
+    "path": "c4d:html/FDXFIMPORT.html",
+    "title": "DXF Import"
+   },
+   {
+    "path": "c4d:html/TOOLMEASURE.html",
+    "title": "Measure Tool"
+   }
+  ]
  },
  {
   "id": "L5.6",
@@ -398,7 +432,24 @@
   },
   "minutes": 20,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OESOUND.html",
+    "title": "Sound"
+   },
+   {
+    "path": "c4d:html/FSOUND.html",
+    "title": "Sound Field"
+   },
+   {
+    "path": "c4d:html/CTSOUND.html",
+    "title": "Sound"
+   },
+   {
+    "path": "c4d:html/6201.html",
+    "title": "Sound Formats"
+   }
+  ]
  },
  {
   "id": "L1.8",
@@ -493,7 +544,20 @@
   },
   "minutes": 20,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OSTAGE.html",
+    "title": "Stage Object"
+   },
+   {
+    "path": "c4d:html/TMORPHCAM.html",
+    "title": "Camera Morph"
+   },
+   {
+    "path": "c4d:html/10617.html",
+    "title": "F-Curves"
+   }
+  ]
  },
  {
   "id": "L5.12",
@@ -1316,7 +1380,20 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "rs:html/Physical+Light.html",
+    "title": "Physical Light"
+   },
+   {
+    "path": "oc:OctaneAreaTargetedAreaLight.html",
+    "title": "Octane Area & Targeted Area Light"
+   },
+   {
+    "path": "oc:LightLinkingExclusion.html",
+    "title": "Light Linking & Exclusion"
+   }
+  ]
  },
  {
   "id": "RD2",
@@ -1327,7 +1404,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "rs:html/Sun+and+Sky.html",
+    "title": "Sun & Sky"
+   },
+   {
+    "path": "rs:html/IES+Light.html",
+    "title": "IES Light"
+   },
+   {
+    "path": "rs:html/Portal+Light.html",
+    "title": "Portal Light"
+   },
+   {
+    "path": "oc:OctaneDaylightEnvironment.html",
+    "title": "Octane Daylight Environment"
+   },
+   {
+    "path": "oc:IESLight.html",
+    "title": "IES Light"
+   }
+  ]
  },
  {
   "id": "L2.2",
@@ -1542,7 +1640,40 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "rs:html/Material+Blender.html",
+    "title": "Material Blender"
+   },
+   {
+    "path": "rs:html/Curvature.html",
+    "title": "Curvature"
+   },
+   {
+    "path": "rs:html/Ambient+Occlusion.html",
+    "title": "Ambient Occlusion"
+   },
+   {
+    "path": "rs:html/Color+Layer.html",
+    "title": "Color Layer"
+   },
+   {
+    "path": "oc:CompositeMaterial.html",
+    "title": "Composite Material"
+   },
+   {
+    "path": "oc:Curvature.html",
+    "title": "Curvature"
+   },
+   {
+    "path": "oc:Dirt.html",
+    "title": "Dirt"
+   },
+   {
+    "path": "oc:DecalTexture.html",
+    "title": "Decal Texture"
+   }
+  ]
  },
  {
   "id": "RD4",
@@ -1553,7 +1684,24 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "rs:html/Material+OpenPBR.html",
+    "title": "OpenPBR Material"
+   },
+   {
+    "path": "rs:html/Utility+Jitter.html",
+    "title": "Jitter"
+   },
+   {
+    "path": "oc:UniversalMaterial.html",
+    "title": "Universal Material"
+   },
+   {
+    "path": "oc:Triplanar.html",
+    "title": "Triplanar"
+   }
+  ]
  },
  {
   "id": "L3.7",
@@ -1898,7 +2046,20 @@
   "tags": [
    "project"
   ],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OSTAGE.html",
+    "title": "Stage Object"
+   },
+   {
+    "path": "rs:html/Physical+Light.html",
+    "title": "Physical Light"
+   },
+   {
+    "path": "oc:OctaneAreaTargetedAreaLight.html",
+    "title": "Octane Area & Targeted Area Light"
+   }
+  ]
  },
  {
   "id": "DA2",
@@ -1911,7 +2072,20 @@
   "tags": [
    "project"
   ],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/TMORPHCAM.html",
+    "title": "Camera Morph"
+   },
+   {
+    "path": "rs:html/Sun+and+Sky.html",
+    "title": "Sun & Sky"
+   },
+   {
+    "path": "oc:OctaneDaylightEnvironment.html",
+    "title": "Octane Daylight Environment"
+   }
+  ]
  },
  {
   "id": "DA3",
@@ -1924,7 +2098,16 @@
   "tags": [
    "project"
   ],
-  "sources": []
+  "sources": [
+   {
+    "path": "rs:html/Material+Blender.html",
+    "title": "Material Blender"
+   },
+   {
+    "path": "oc:CompositeMaterial.html",
+    "title": "Composite Material"
+   }
+  ]
  },
  {
   "id": "DA4",

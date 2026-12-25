@@ -385,5 +385,134 @@
     "Thiếu motion blur và hạt nhiễu. Làm mờ nhẹ lớp 3D trước khi thêm hạt."
    ]
   ]
+ },
+ "DA1": {
+  "c": [
+   {
+    "t": "Một ý rõ ràng",
+    "d": "Người xem một lần nói lại được sản phẩm hơn ở điểm nào.",
+    "must": true
+   },
+   {
+    "t": "Đọc được trên điện thoại",
+    "d": "Tên sản phẩm rõ khi xem ở màn hình nhỏ, tắt tiếng.",
+    "must": true
+   },
+   {
+    "t": "Nhịp khớp nhạc",
+    "d": "Các cú cắt rơi vào nhịp, không cảnh nào ngắn dưới một giây mà cần đọc chữ.",
+    "must": true
+   },
+   {
+    "t": "Khung nào cũng đẹp",
+    "d": "Dừng ngẫu nhiên năm lần, ít nhất bốn khung dùng làm ảnh được.",
+    "must": false
+   },
+   {
+    "t": "Có bản dọc đặt khung riêng",
+    "d": "Không cắt mất nhãn hay nắp chai.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Phim như trình chiếu ảnh",
+    "Cảnh nào cũng có một chuyển động nhỏ: máy, vật hoặc vệt sáng."
+   ],
+   [
+    "Màu các cảnh lệch nhau",
+    "Đặt các cảnh cạnh nhau trên một hàng rồi cân theo cảnh đẹp nhất."
+   ],
+   [
+    "Cắt cảnh bị khựng",
+    "Cắt khi máy còn đang chuyển, đừng chờ dừng hẳn."
+   ]
+  ]
+ },
+ "DA2": {
+  "c": [
+   {
+    "t": "Máy đi như người",
+    "d": "Độ cao ổn định, không xoay nhanh, không xuyên tường hay đồ đạc.",
+    "must": true
+   },
+   {
+    "t": "Không nhấp nháy",
+    "d": "Phát lặp đoạn tối nhất, tường và trần đứng yên.",
+    "must": true
+   },
+   {
+    "t": "Đúng tỉ lệ",
+    "d": "Đồ đạc, cửa, bậc thềm hợp với chiều cao người.",
+    "must": true
+   },
+   {
+    "t": "Có người ở",
+    "d": "Ít nhất ba chi tiết cho thấy căn nhà được sử dụng.",
+    "must": false
+   },
+   {
+    "t": "Sáng dẫn mắt",
+    "d": "Ở mỗi cảnh, chỗ sáng nhất chính là chỗ muốn khoe.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Góc rộng làm đồ ở mép bị kéo dài",
+    "Tăng tiêu cự lên 24 đến 28 mm và lùi máy."
+   ],
+   [
+    "Ước tính sai, render không kịp",
+    "Render thử ba khung nặng nhất rồi nhân lên trước khi chốt chất lượng."
+   ],
+   [
+    "Cửa sổ cháy trắng suốt phim",
+    "Hạ phơi sáng, thêm đèn trong nhà, đặt ảnh nền ngoài cửa."
+   ]
+  ]
+ },
+ "DA3": {
+  "c": [
+   {
+    "t": "Nhận ra chất liệu ngay",
+    "d": "Người khác gọi đúng tên ba chất liệu mà không cần gợi ý.",
+    "must": true
+   },
+   {
+    "t": "Cùng góc, cùng cỡ",
+    "d": "Ba ảnh chồng lên nhau khớp khít.",
+    "must": true
+   },
+   {
+    "t": "Dấu cũ có lý do",
+    "d": "Mòn ở chỗ hay chạm, bẩn ở chỗ khó lau.",
+    "must": true
+   },
+   {
+    "t": "Chịu được phóng to",
+    "d": "Ảnh cận 200% vẫn có chi tiết nhỏ, không bệt.",
+    "must": false
+   },
+   {
+    "t": "Có trang giới thiệu",
+    "d": "Kèm ảnh cận và mask, sắp gọn trong một trang.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Ba bộ chỉ khác màu",
+    "Đổi cả roughness, bump và cách phản xạ."
+   ],
+   [
+    "Bộ Cũ trông bẩn đều",
+    "Chọn hai ba chỗ mòn nặng, phần còn lại để gần như mới."
+   ],
+   [
+    "Kim loại xám xịt",
+    "Cảnh chuẩn thiếu thứ để phản chiếu. Thêm hộp đèn hoặc HDRI có vùng sáng rõ."
+   ]
+  ]
  }
 }

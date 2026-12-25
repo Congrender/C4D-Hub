@@ -1,0 +1,96 @@
+---
+title: "Vật liệu kiến trúc: gỗ, vải, tường, sàn"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L3.3", "L1.10"]
+---
+
+## Mục tiêu
+
+Làm sàn gỗ, tường sơn, vải và đá cho nội thất, đúng cỡ và không lộ vết lặp.
+
+## Xem
+
+Sàn gỗ này đang sai cỡ. Nhìn đôi giày để chỉnh, rồi cho các thanh khác nhau.
+
+<ArchMatSandbox />
+
+## Hiểu
+
+**Sai cỡ texture là lỗi số một của ảnh nội thất.** Mắt biết một thanh gỗ rộng chừng một bàn tay. To hơn thì căn phòng thành nhà búp bê. Texture mua về thường ghi cỡ thật, ví dụ 200 × 200 cm. Nhập đúng số đó.
+
+| Vật liệu | Cỡ một đơn vị | Độ nhám | Chi tiết quyết định |
+| --- | --- | --- | --- |
+| Sàn gỗ | Thanh 10 đến 20 cm | 0,3 đến 0,5 | Mỗi thanh lệch vân, khe rất mảnh |
+| Tường sơn | Không thấy hoa văn | 0,6 đến 0,8 | Bump vân cọ lăn rất nhẹ |
+| Vải bọc | Sợi 1 đến 3 mm | 0,8 trở lên | Ánh xơ ở mép: **Sheen** |
+| Đá, gạch bóng | Viên 60 đến 120 cm | 0,05 đến 0,2 | Vân nối liền giữa các viên, ron 2 mm |
+| Rèm mỏng | Sợi mảnh | 0,8 | Cho sáng xuyên qua, dùng **thin walled** |
+
+**Ba chiêu chống lặp**
+
+1. **Lệch ngẫu nhiên theo từng tấm**: mỗi thanh gỗ đọc một chỗ khác nhau của ảnh.
+2. **Đổi nhẹ độ sáng** từng tấm, trong khoảng 5 đến 10%.
+3. **Chồng một noise rất lớn** lên Roughness, để vệt bóng trên sàn không đều.
+
+**Roughness quan trọng hơn màu.** Trong phòng có cửa sổ, sàn được đọc qua vệt sáng phản chiếu. Đổi roughness 0,1 thấy khác nhiều hơn đổi màu.
+
+## Làm thử
+
+**Sàn gỗ**
+
+1. Dựng từng thanh thật: **Cloner** với khối 14 × 120 × 1,5 cm, bo cạnh 0,1 cm. Thanh thật cho khe hở và phản chiếu đẹp hơn ảnh phẳng.
+2. Trải UV cho một thanh theo cỡ thật.
+
+<Engine name="redshift">
+
+3. Dùng **Color User Data** hoặc node Jitter để mỗi clone lệch màu và độ sáng một chút.
+4. Lệch vân: cộng số ngẫu nhiên của clone vào **Offset** của UV Projection.
+5. Vải: Standard Material, tăng **Sheen**, roughness cao. Bump bằng ảnh dệt.
+
+</Engine>
+
+<Engine name="octane">
+
+3. Dùng **Random Color** hoặc **Instance Color** qua Gradient để mỗi clone lệch màu và độ sáng.
+4. Lệch vân: dùng UV transform với giá trị ngẫu nhiên theo instance.
+5. Vải: Universal Material, bật **Sheen**, roughness cao. Bump bằng ảnh dệt.
+
+</Engine>
+
+**Tường, gạch**
+
+6. Tường sơn: màu không dùng trắng tuyệt đối, để khoảng 80%. Thêm bump noise rất nhỏ, mạnh chừng 0,02 đến 0,05 cm.
+7. Gạch bóng: xoay từng viên lệch nhau cực nhẹ, chừng 0,1 đến 0,2°, bằng **Random Effector**. Hình phản chiếu gãy nhẹ ở mỗi viên, trông thật ngay.
+8. Đặt một vật quen thuộc cạnh mỗi vật liệu, như giày, cốc, công tắc điện, rồi soi lại cỡ.
+
+<Callout type="tip" title="Ảnh texture có sẵn bóng và sáng">
+Ảnh chụp có vùng sáng tối sẽ đánh nhau với đèn của bạn. Chọn ảnh đã khử sáng, hoặc giảm tương phản trước khi dùng.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Căn phòng nhìn như nhà búp bê dù kích thước phòng đúng. Vì sao?
+<Option id="a">Texture đang quá to so với thật</Option>
+<Option id="b">Đèn quá yếu</Option>
+<Option id="c">Tiêu cự quá dài</Option>
+</Question>
+<Question kind="choice" answer="b">
+Gạch bóng lát sàn trông như một tấm gương liền. Mẹo nhanh?
+<Option id="a">Tăng roughness lên 1</Option>
+<Option id="b">Xoay nhẹ ngẫu nhiên từng viên</Option>
+<Option id="c">Giảm số viên</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vải bọc sofa trông như nhựa. Thiếu gì?
+<Option id="a">Displacement mạnh</Option>
+<Option id="b">Metalness</Option>
+<Option id="c">Sheen và roughness cao</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

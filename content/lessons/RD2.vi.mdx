@@ -1,0 +1,91 @@
+---
+title: "Ánh sáng ngày và đêm cho kiến trúc"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L3.2", "L2.3"]
+---
+
+## Mục tiêu
+
+Từ một căn phòng, làm được ba tấm: ban ngày, chạng vạng và đêm, mà không phải dựng lại đèn mỗi lần.
+
+## Xem
+
+Kéo giờ từ sáng tới tối. Mỗi thời điểm cần cân lại đèn, phơi sáng và màu.
+
+<DayNightSandbox />
+
+## Hiểu
+
+**Chênh lệch sáng giữa trong và ngoài là bài toán chính.** Giữa trưa, ngoài trời sáng gấp nhiều chục lần trong phòng. Phơi sáng cho phòng thì cửa sổ cháy, phơi cho cửa sổ thì phòng tối đen.
+
+| Thời điểm | Nguồn chính | Màu | Cảm giác |
+| --- | --- | --- | --- |
+| Sáng muộn | Trời, thêm vệt nắng | Trung tính, hơi mát | Thoáng, sạch |
+| Chiều | Nắng xiên | Vàng | Ấm, kể chuyện |
+| **Chạng vạng** | Trời xanh và đèn nhà ngang nhau | Xanh ngoài, vàng trong | Đắt giá, hay làm ảnh bìa |
+| Đêm | Đèn trong nhà | Vàng | Thân mật |
+
+**Vì sao chạng vạng được chuộng?** Trong khoảng 20 phút, trời và đèn sáng gần bằng nhau. Máy ghi được cả hai, và hai màu đối nhau tự tạo chiều sâu.
+
+**Đèn nhà nên theo số thật.** Bóng ấm khoảng 2700 đến 3000 K, văn phòng khoảng 4000 K. Dùng tệp **IES** của hãng đèn thì vệt sáng trên tường có hình đúng như đèn thật.
+
+**Cân bằng trắng quyết định chất cảm.** Đêm chỉ có đèn vàng: chỉnh trắng về khoảng 3500 đến 4000 K. Chỉnh hẳn về 2700 K thì mất hết hơi ấm.
+
+## Làm thử
+
+1. Mở căn phòng đã dựng, có bề dày tường và má cửa.
+
+<Engine name="redshift">
+
+2. Thêm **Sun & Sky**. Chỉnh độ cao mặt trời cho vệt nắng rơi đúng chỗ muốn khoe, ví dụ góc sàn cạnh ghế.
+3. Đặt **Portal Light** ở mỗi ô cửa để phòng bớt hạt.
+4. Đèn trần: **IES Light**. Đèn bàn: Area Light hình cầu nằm trong chụp đèn.
+5. Bầu trời đêm: Sun & Sky có phần **Night Sky** với trăng và sao. Trăng rất tối so với nắng, phải tăng phơi sáng nhiều.
+
+</Engine>
+
+<Engine name="octane">
+
+2. Thêm **Octane Daylight**. Chỉnh giờ hoặc xoay vật để vệt nắng rơi đúng chỗ.
+3. Kernel **Path Tracing** hoặc **PMC**. Đặt vật liệu **Portal** ở ô cửa nếu nhiều hạt.
+4. Đèn trần: Octane **IES Light**. Đèn bàn: vật có vật liệu phát sáng, bật **Surface Brightness** nếu muốn cỡ bóng không đổi độ sáng.
+5. Chạng vạng: thay Daylight bằng HDRI lúc hoàng hôn, độ sáng thấp.
+
+</Engine>
+
+6. Bật đèn từng nhóm một. Xem mỗi nhóm có việc riêng không, nhóm nào không thấy khác thì bỏ.
+7. Gán nhóm sáng cho từng loại: `troi`, `nang`, `tran`, `ban`. Xuất theo nhóm để cân lại lúc ghép.
+8. Tạo ba **Take**: `ngay`, `changvang`, `dem`. Mỗi take đổi mặt trời, đèn, phơi sáng và cân bằng trắng.
+9. Cửa sổ còn hơi cháy là bình thường, mắt chấp nhận. Chỉ hạ tới khi thấy được đường nét bên ngoài.
+
+<Callout type="tip" title="Ngoài cửa sổ phải có gì đó">
+Đặt một ảnh nền mờ nhẹ hoặc vài khối nhà và cây. Ô cửa trắng trơn làm phòng như nằm trong hư không.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Muốn thấy rõ cả đèn trong nhà lẫn bầu trời. Chọn thời điểm nào?
+<Option id="a">Giữa trưa</Option>
+<Option id="b">Chạng vạng</Option>
+<Option id="c">Nửa đêm</Option>
+</Question>
+<Question kind="choice" answer="a">
+Cảnh đêm ám cam nặng. Chỉnh gì?
+<Option id="a">Cân bằng trắng về khoảng 3500 đến 4000 K</Option>
+<Option id="b">Đổi mọi đèn sang trắng xanh</Option>
+<Option id="c">Tăng bầu trời</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao nên xuất sáng theo nhóm?
+<Option id="a">Để render nhanh gấp đôi</Option>
+<Option id="b">Vì bắt buộc với IES</Option>
+<Option id="c">Để đổi tỉ lệ các đèn khi ghép mà không render lại</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

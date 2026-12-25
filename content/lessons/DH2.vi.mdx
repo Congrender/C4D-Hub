@@ -1,0 +1,82 @@
+---
+title: "Dựng căn phòng từ mặt bằng"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.4", "L1.3"]
+---
+
+## Mục tiêu
+
+Từ một bản vẽ mặt bằng, dựng căn phòng đúng kích thước, có cửa đi, cửa sổ và tường dày thật.
+
+## Xem
+
+Căn phòng này nhìn qua tưởng ổn nhưng kê giường vào là không đi được. Chỉnh cho ở được.
+
+<RoomSandbox />
+
+## Hiểu
+
+**Dựng đúng cỡ thật giải quyết trước nhiều lỗi về sau.** Đèn, độ mờ máy quay, texture và mô phỏng đều tính theo kích thước. Phòng cao 20 cm thì nắng qua cửa sổ, độ nhòe và vân gỗ đều sai.
+
+| Chỗ | Số hay gặp |
+| --- | --- |
+| Trần nhà ở | 260 đến 330 cm |
+| Tường ngăn, tường ngoài | 10 đến 25 cm |
+| Cửa phòng | 80 đến 100 × 210 cm |
+| Bệ cửa sổ | 80 đến 100 cm |
+| Lối đi | Từ 60 cm, thoải mái từ 90 cm |
+| Mặt bàn, mặt ghế | 75 cm, 45 cm |
+
+**Tường phải có bề dày.** Mặt phẳng mỏng làm lọt sáng ở góc phòng, và ô cửa không có má tường. Chính phần má tường quanh cửa sổ hắt sáng tạo cảm giác thật.
+
+**Hai cách khoét cửa**
+
+- **Vẽ sẵn trên mặt đứng**: spline tường có lỗ, rồi Extrude. Lưới sạch, hợp với tường thẳng.
+- **Boolean**: dựng tường liền, trừ các hộp cửa. Dời cửa lúc nào cũng được, hợp khi thiết kế còn thay đổi.
+
+**Mỗi loại vật liệu một nhóm.** Tường, sàn, trần, phào, cửa. Đặt tên và gom nhóm ngay từ đầu, về sau đổi vật liệu chỉ một lần kéo thả.
+
+## Làm thử
+
+1. Vào **Project Settings**, đặt đơn vị là cm.
+2. Đưa ảnh mặt bằng vào góc nhìn trên: **Viewport Settings › Back**. Có tệp DXF thì dùng **Merge Project**, nét vẽ thành spline.
+3. Chỉnh cỡ ảnh: vẽ một spline dài bằng kích thước ghi trên bản vẽ, ví dụ 360 cm, rồi phóng ảnh cho khớp.
+4. Bật **Snap** vào điểm và lưới. Vẽ mép trong của tường bằng **Spline Pen**, đóng kín.
+5. Dùng **Create Outline** ra ngoài 11 cm. Có hai đường: trong và ngoài.
+6. Cho vào **Extrude**, cao 280 cm. Thành bốn bức tường có bề dày.
+7. Tạo hộp cửa đi 90 × 210 cm và hộp cửa sổ 120 × 120 cm, đáy cách sàn 90 cm. Trừ khỏi tường bằng **Boolean Generator**.
+8. Thêm sàn và trần, cả hai **đều có bề dày** và **ăn vào tường** vài cm để không hở sáng.
+9. Thêm phào chân tường: **Sweep** một tiết diện nhỏ theo mép trong. Chi tiết này nhỏ mà làm phòng thật hơn hẳn.
+10. Đặt một khối người cao 170 cm vào phòng. Đi một vòng bằng máy quay ở độ cao mắt 150 đến 160 cm.
+
+<Callout type="tip" title="Muốn chụp cả phòng mà lùi máy đụng tường">
+Tách bức tường sau lưng máy quay ra vật riêng rồi ẩn nó với máy quay, đừng xóa. Giữ nó để ánh sáng vẫn dội lại đúng.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Góc phòng có vệt sáng lọt vào. Nguyên nhân hay gặp?
+<Option id="a">Đèn quá mạnh</Option>
+<Option id="b">Tường quá mỏng hoặc sàn và tường không ăn vào nhau</Option>
+<Option id="c">Máy quay đặt thấp</Option>
+</Question>
+<Question kind="choice" answer="a">
+Thiết kế còn thay đổi vị trí cửa. Khoét cửa bằng gì?
+<Option id="a">Boolean, vì dời hộp cửa là xong</Option>
+<Option id="b">Cắt lưới bằng tay</Option>
+<Option id="c">Texture có alpha</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao đặt khối người vào phòng?
+<Option id="a">Để có bóng đổ</Option>
+<Option id="b">Để render chậm hơn</Option>
+<Option id="c">Để mắt kiểm tra tỉ lệ</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,82 @@
+---
+title: "Chuyển động theo âm thanh"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.7"]
+---
+
+## Mục tiêu
+
+Cho logo đập theo trống, cho hàng cột nhảy theo nhạc, và kiểm soát được phần nào của bài nhạc đang điều khiển hình.
+
+## Xem
+
+Đang nghe toàn bộ bài nhạc nên hình giật loạn. Thu hẹp dải tần, đặt ngưỡng, rồi thêm Decay.
+
+<SoundSandbox />
+
+## Hiểu
+
+**Bài nhạc là nhiều dải tần chồng lên nhau.** Trống trầm ở bên trái biểu đồ, giọng hát ở giữa, chập chõa ở bên phải. Muốn hình theo một nhạc cụ thì chỉ nghe đúng dải của nó.
+
+| Muốn theo | Dải tần gần đúng |
+| --- | --- |
+| Trống trầm, bass | 40 đến 120 Hz |
+| Trống lẫy, giọng hát | 200 Hz đến 3 kHz |
+| Chập chõa, tiếng rè | Từ 6 kHz trở lên |
+
+**Ba bước làm sạch**
+
+1. **Chọn khung hẹp** quanh nhạc cụ trên Frequency Graph.
+2. **Nâng đáy khung** để bỏ tiếng nền. Hình phải về hẳn trạng thái nghỉ giữa hai nhịp.
+3. **Thêm tắt dần**, để hình bật lên nhanh và hạ xuống êm. Bật nhanh, hạ chậm là cách mắt cảm nhận “đúng nhịp”.
+
+**Sound Effector hay Sound Field?** Sound Effector gắn thẳng vào Cloner, dựng nhanh. Sound Field nằm trong danh sách Field nên trộn được với vùng khác, và dùng cho cả deformer lẫn vật liệu.
+
+**Đừng cho mọi thứ nhảy.** Một phần nảy theo trống, một phần theo giọng, phần còn lại đứng yên. Tất cả cùng nhảy thì không còn gì nổi bật.
+
+## Làm thử
+
+1. Cắt lấy 10 giây nhạc, lưu dạng **WAV**. Đặt tên không dấu.
+2. Tạo **Cloner** kiểu Linear với 20 cột Cube, đặt trục khối ở đáy để cột mọc lên.
+3. Thêm **Sound Effector**, kéo tệp nhạc vào phần âm thanh. Bấm Phát và nhìn biểu đồ tần số.
+4. Thu khung chọn về phía trái, quanh cột nhảy theo trống. Kéo đáy khung lên khỏi mức nền.
+5. Bật **Scale** theo Y trong tab Parameter. Đặt khoảng 3.
+6. Thêm **Delay Effector** phía dưới, kiểu **Blend**, để cột hạ xuống êm.
+7. Muốn mỗi cột nghe một dải: cho các mẫu trải theo từng clone, thành biểu đồ âm nhạc quen thuộc.
+8. Thêm nhạc vào Timeline để nghe khi phát: tạo **Null**, thêm track **Sound**, chọn cùng tệp.
+
+<Callout type="warning" title="Xuất phim không có tiếng">
+Khi render chuỗi ảnh, tiếng không đi kèm. Ghép lại nhạc ở phần mềm dựng phim, canh cùng khung bắt đầu.
+</Callout>
+
+<Callout type="tip" title="Cần đúng từng nhịp cho quảng cáo">
+Đặt marker trên Timeline ở mỗi nhịp mạnh, rồi đặt key bằng tay. Sound Effector dùng cho phần chi tiết phụ.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Logo giật theo cả giọng hát, trong khi chỉ muốn theo trống. Làm gì?
+<Option id="a">Thu hẹp dải tần về vùng trầm</Option>
+<Option id="b">Tăng âm lượng tệp nhạc</Option>
+<Option id="c">Thêm một Sound Effector nữa</Option>
+</Question>
+<Question kind="choice" answer="b">
+Giữa hai nhịp trống, logo vẫn to hơn bình thường. Vì sao?
+<Option id="a">Decay quá ngắn</Option>
+<Option id="b">Tiếng nền vẫn vượt ngưỡng, cần nâng đáy khung</Option>
+<Option id="c">Cloner sai kiểu</Option>
+</Question>
+<Question kind="choice" answer="c">
+Hình nên lên và xuống thế nào để có cảm giác đúng nhịp?
+<Option id="a">Lên chậm, xuống nhanh</Option>
+<Option id="b">Lên xuống đều nhau</Option>
+<Option id="c">Lên nhanh, xuống chậm</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -58,7 +58,8 @@
     "L1.1",
     "L1.2",
     "L5.9",
-    "L5.10"
+    "L5.10",
+    "DH2"
    ],
    "tools": [
     "c4d-null",
@@ -253,7 +254,9 @@
     "L5.6",
     "L5.8",
     "NV1",
-    "SN4"
+    "SN4",
+    "DH1",
+    "DH2"
    ],
    "tools": [
     "c4d-polygon-pen",
@@ -725,7 +728,8 @@
     "L1.6",
     "L1.7",
     "L4.4",
-    "MG1"
+    "MG1",
+    "MG2"
    ],
    "tools": [
     "c4d-plain",
@@ -830,7 +834,8 @@
     "L5.12",
     "CD1",
     "NV6",
-    "NV7"
+    "NV7",
+    "MG2"
    ],
    "tools": [
     "c4d-target-expression",
@@ -1016,7 +1021,10 @@
     "L1.9",
     "L4.2",
     "L5.14",
-    "VX1"
+    "VX1",
+    "CD2",
+    "DA1",
+    "DA2"
    ],
    "tools": [
     "rs-redshift-camera",
@@ -1257,7 +1265,11 @@
     "L2.1",
     "L3.2",
     "L4.2",
-    "L4.3"
+    "L4.3",
+    "RD1",
+    "RD2",
+    "DA1",
+    "DA2"
    ],
    "tools": [
     "rs-dome-light",
@@ -1378,7 +1390,10 @@
     "L3.3",
     "L4.2",
     "L5.13",
-    "L5.14"
+    "L5.14",
+    "RD3",
+    "RD4",
+    "DA3"
    ],
    "tools": [
     "rs-openpbr-material",
@@ -1492,7 +1507,9 @@
    ],
    "lessons": [
     "L3.4",
-    "L1.10"
+    "L1.10",
+    "RD3",
+    "RD4"
    ],
    "tools": [
     "rs-texture-sampler",

@@ -1,0 +1,77 @@
+---
+title: "Máy quay cho phim sản phẩm"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.9"]
+---
+
+## Mục tiêu
+
+Dựng ba bốn cảnh quay ngắn cho một sản phẩm, máy chuyển êm, dừng đúng nhãn và nối được với nhau.
+
+## Xem
+
+Máy đang quét quanh chai quá nhanh và dừng khựng. Sửa quãng đường, thời gian và nhịp.
+
+<ShotSandbox />
+
+## Hiểu
+
+**Máy đi ít hơn bạn nghĩ.** Phim sản phẩm đẹp thường chỉ xoay 10 đến 30° trong ba giây. Vệt sáng trượt trên thân chai đã đủ thấy chuyển động.
+
+| Cảnh | Máy quay | Dài | Để làm gì |
+| --- | --- | --- | --- |
+| Mở | Cận chất liệu, trượt ngang | 2 giây | Gây tò mò |
+| Giới thiệu | Đẩy vào chậm, 70 đến 100 mm | 3 giây | Thấy trọn dáng |
+| Chi tiết | Cực gần, độ sâu trường ảnh mỏng | 2 giây | Nắp, nút, chất liệu |
+| Kết | Gần như đứng yên, có chỗ trống cho chữ | 3 giây | Logo và thông điệp |
+
+**Ba nguyên tắc nối cảnh**
+
+- Cảnh sau khác cảnh trước rõ ràng: đổi cỡ cảnh hoặc đổi góc từ 30° trở lên.
+- Giữ hướng chuyển động. Máy đang đi sang phải thì cảnh sau cũng nên đi sang phải.
+- Cắt khi máy **đang chuyển**, đừng cắt lúc đã dừng, trừ cảnh cuối.
+
+**Đôi khi nên để vật quay, máy đứng yên.** Đèn cố định thì vệt sáng chạy trên thân vật, giàu hiệu ứng hơn là cho máy bay vòng quanh.
+
+## Làm thử
+
+1. Mở cảnh sản phẩm có sẵn. Tạo bốn **Camera**, đặt tên `S01_can` tới `S04_ket`. Tiêu cự 70 đến 100 mm.
+2. Với mỗi máy, chỉ đặt **hai key**: vị trí đầu và cuối, cách nhau ngắn.
+3. Mở **F-Curve**, làm êm hai đầu. Với cảnh sẽ bị cắt giữa lúc đang chạy thì để thẳng.
+4. Muốn máy luôn nhìn vào nhãn: thêm **Target Tag** trỏ tới một Null đặt ở nhãn. Dời Null để chỉnh bố cục.
+5. Nối nhiều góc thành một đường bay: dùng **Camera Morph**, kéo các máy vào danh sách.
+6. Thêm **Stage Object**. Đặt key ở ô **Camera** để đổi máy theo thời gian. Phát là thấy cả phim.
+7. Kiểm tra từng cảnh: khung giữa của cảnh có đứng riêng thành một tấm ảnh đẹp không. Không thì sửa bố cục trước khi sửa chuyển động.
+8. Bật **Depth of Field**, đặt điểm nét vào nhãn. Vật nhỏ thì khẩu độ khép vừa phải, để không mờ mất nửa sản phẩm.
+
+<Callout type="tip" title="Xuất từng cảnh riêng">
+Dùng **Takes**, mỗi cảnh một take có máy và khoảng khung riêng. Sửa cảnh 3 thì chỉ render lại cảnh 3.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Máy xoay 180° quanh chai trong một giây. Vấn đề?
+<Option id="a">Không vấn đề gì</Option>
+<Option id="b">Quá nhanh, người xem không kịp nhìn sản phẩm</Option>
+<Option id="c">Cần thêm đèn</Option>
+</Question>
+<Question kind="choice" answer="a">
+Muốn vệt sáng chạy đẹp trên thân chai. Cách đơn giản?
+<Option id="a">Xoay chai, giữ yên máy và đèn</Option>
+<Option id="b">Tăng số cạnh của chai</Option>
+<Option id="c">Dùng ống góc rộng</Option>
+</Question>
+<Question kind="choice" answer="c">
+Công cụ nào đổi máy quay theo thời gian trong cùng một cảnh?
+<Option id="a">Camera Morph</Option>
+<Option id="b">Target Tag</Option>
+<Option id="c">Stage Object</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,81 @@
+---
+title: "Bề mặt cứng: Boolean, Bevel và cạnh sạch"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.4"]
+---
+
+## Mục tiêu
+
+Dựng một cái loa, điện thoại hoặc hộp máy có lỗ khoét, mà cạnh nào cũng bắt sáng đẹp và không có vết loang.
+
+## Xem
+
+Cái loa này cạnh đang sắc như dao. Tìm mức bo hợp lý, và chỗ đặt Bevel để miệng lỗ cũng được bo.
+
+<HardEdgeSandbox />
+
+## Hiểu
+
+**Cạnh được nhìn thấy nhờ vệt sáng trên nó.** Đồ thật không có cạnh sắc tuyệt đối, kể cả thép cắt máy. Không có vệt sáng mảnh ở cạnh, mắt nhận ra đồ họa ngay.
+
+| Vật | Bo khoảng |
+| --- | --- |
+| Điện thoại, vỏ nhôm phay | 0,3 đến 1 mm |
+| Loa, đồ điện nhựa | 1 đến 4 mm |
+| Bàn gỗ | 1 đến 3 mm |
+| Mép tường trát | 3 đến 5 mm |
+
+**Thứ tự quyết định cạnh nào được bo.** Bo khối gốc rồi mới khoét thì miệng lỗ vẫn sắc. Khoét trước, bo sau thì mọi cạnh đều được bo.
+
+**Ba cách bo**
+
+| Cách | Khi nào |
+| --- | --- |
+| **Bevel Deformer** | Còn muốn sửa hình. Giới hạn theo góc để chỉ bo cạnh gắt |
+| **Bevel Tool** | Lưới đã chốt, muốn kiểm soát từng cạnh |
+| **Round Corners** của Redshift, **Rounded Edges** của Octane | Chỉ bo khi render. Hợp với vật ở xa và lưới Boolean lộn xộn |
+
+**Vết loang trên mặt phẳng** thường do Phong. Phong 180° bắt mọi mặt mượt vào nhau. Hạ **Phong Angle** xuống khoảng 30 đến 40°. Sau Boolean có nhiều mặt dài và nhọn cũng gây loang, xem lại lưới ở chỗ khoét.
+
+## Làm thử
+
+1. Tạo **Cube** 21 × 32 × 25 cm. Đây là kích thước thật của một cái loa để bàn.
+2. Tạo hai **Cylinder** làm lỗ, quay mặt ra trước. Trụ phải dài hơn chỗ cần khoét một chút, đừng để hai mặt trùng nhau.
+3. Thêm **Boolean Generator**. Kéo Cube vào **đầu tiên**, rồi hai Cylinder. Đặt phép **Subtract**.
+4. Muốn một khối được cộng thêm thay vì trừ thì gắn **Boolean Tag** cho riêng khối đó, đổi sang **Union**.
+5. Cho Boolean Generator vào một **Null**. Thêm **Bevel Deformer** cùng cấp, dưới Boolean Generator.
+6. Bật giới hạn theo góc khoảng 40°. **Offset** 0,2 cm, **Subdivision** 3.
+7. Thêm khe hở nhỏ 0,1 cm giữa mặt trước và thân loa. Khe tối mảnh làm vật trông như lắp từ nhiều mảnh thật.
+8. Đặt một Area Light dài bên cạnh, xoay vật chậm. Vệt sáng phải chạy mượt dọc các cạnh.
+
+<Callout type="tip" title="Lưới sau Boolean quá rối">
+Cho qua **Remesh** nếu cần nặn tiếp hoặc trải UV. Nếu chỉ render tĩnh thì giữ nguyên và dùng bo cạnh lúc render.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Miệng lỗ khoét vẫn sắc dù đã có Bevel. Lý do?
+<Option id="a">Bevel nằm trước bước khoét</Option>
+<Option id="b">Offset quá lớn</Option>
+<Option id="c">Thiếu đèn</Option>
+</Question>
+<Question kind="choice" answer="b">
+Mặt phẳng bị loang sáng tối. Kiểm tra gì trước?
+<Option id="a">Độ phân giải render</Option>
+<Option id="b">Phong Angle</Option>
+<Option id="c">Màu vật liệu</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vỏ điện thoại nhôm nên bo bao nhiêu?
+<Option id="a">5 mm</Option>
+<Option id="b">0 mm, vì kim loại cắt rất sắc</Option>
+<Option id="c">Khoảng 0,3 đến 1 mm</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

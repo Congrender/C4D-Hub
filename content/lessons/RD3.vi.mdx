@@ -1,0 +1,92 @@
+---
+title: "Vật liệu nhiều lớp: bẩn, xước, đề can"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L3.3", "L3.4"]
+---
+
+## Mục tiêu
+
+Biến một vật liệu sạch thành đồ đã qua sử dụng: mòn ở cạnh, bẩn trong khe, có đề can cũ.
+
+## Xem
+
+Thùng sắt mới sơn. Thêm mòn, bẩn và đề can. Bật xem mask để hiểu lớp nào hiện ở đâu.
+
+<LayerMatSandbox />
+
+## Hiểu
+
+**Vật liệu nhiều lớp là vài vật liệu đơn giản cộng với các mask.** Mask trắng thì lớp trên hiện ra, đen thì giấu đi. Vẽ mask đúng là xong phần lớn công việc.
+
+**Mòn và bẩn có lý do của nó**
+
+| Dấu vết | Ở đâu | Lấy mask bằng |
+| --- | --- | --- |
+| Tróc sơn, lộ kim loại | Cạnh lồi, tay nắm, góc hay va | **Curvature** kiểu lồi |
+| Bụi, dầu, rêu | Khe lõm, quanh ốc | **AO** hoặc **Dirt**, Curvature kiểu lõm |
+| Bụi phủ | Mặt hướng lên trên | Hướng của mặt, Falloff theo trục Y |
+| Vân tay, vệt lau | Chỗ cầm, quanh màn hình | Ảnh vân tay, chỉ gắn vào **Roughness** |
+
+**Phá sự đều đặn bằng noise.** Curvature thuần cho viền đều tăm tắp. Nhân với một noise lớn và một noise nhỏ thì mới thành vết tróc.
+
+**Thứ tự lớp theo thời gian.** Kim loại, sơn, đề can, xước, bẩn, bụi. Cái nào đến sau nằm trên. Đề can dán lên sơn mới rồi cùng cũ đi, nên nó nằm **dưới** lớp xước và bẩn.
+
+**Mỗi lớp khác nhau nhiều hơn là màu.** Kim loại lộ ra thì bóng, bụi thì nhám hẳn, sơn dày hơn kim loại nên mép tróc có gờ nhỏ.
+
+## Làm thử
+
+<Engine name="redshift">
+
+1. Tạo ba **OpenPBR** hoặc Standard Material: `son`, `kimloai`, `ban`.
+2. Thêm **Material Blender**. Nối `son` vào Base, `kimloai` vào Layer 1, `ban` vào Layer 2.
+3. Tạo **Curvature** kiểu Convex. **Radius** theo cỡ vật, thùng 60 cm thì thử 0,3 đến 1 cm. Qua **Ramp** để siết lại, nhân với **Maxon Noise**, rồi nối vào Blend Color 1.
+4. Tạo **Ambient Occlusion**, đảo ngược, nhân noise, nối vào Blend Color 2.
+5. Đề can: dùng **Color Layer** chồng ảnh có alpha lên màu sơn, **trước khi** vào Material Blender.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Tạo ba vật liệu: `son`, `kimloai`, `ban`.
+2. Dùng **Composite Material** hoặc Mix Material để chồng lên nhau, mỗi lớp một mask.
+3. Mask cạnh: node **Curvature**. Mask khe: node **Dirt**. Siết bằng **Gradient**, nhân với **Octane Noise**.
+4. Đề can: dùng **Decal Texture**, đặt vị trí bằng projection mà không cần trải lại UV.
+5. Xem riêng từng mask bằng cách nối tạm nó vào Emission hoặc dùng chế độ xem node.
+
+</Engine>
+
+6. Luôn xem **mask đen trắng trước**, đẹp rồi mới nối vào vật liệu.
+7. Gắn thêm một noise rất lớn vào Roughness của sơn. Không mặt nào ngoài đời bóng đều hoàn toàn.
+8. Lùi máy ra xa. Nếu dấu cũ vẫn đập vào mắt thì đang quá tay, giảm một nửa.
+
+<Callout type="warning" title="Curvature và AO phụ thuộc lưới">
+Curvature cần cạnh có bo thật hoặc lưới đủ dày. Đổi cỡ vật thì phải chỉnh lại Radius. Với cảnh nhiều vật, nên bake các mask này ra ảnh để render nhanh hơn.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Cạnh nào cũng mòn đều như viền vẽ. Sửa thế nào?
+<Option id="a">Tăng Radius</Option>
+<Option id="b">Nhân Curvature với noise</Option>
+<Option id="c">Đổi màu kim loại</Option>
+</Question>
+<Question kind="choice" answer="a">
+Đề can nằm ở đâu trong thứ tự lớp của một cái thùng cũ?
+<Option id="a">Trên sơn, dưới xước và bẩn</Option>
+<Option id="b">Trên cùng</Option>
+<Option id="c">Dưới lớp sơn</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vân tay trên màn hình nên gắn vào kênh nào?
+<Option id="a">Màu</Option>
+<Option id="b">Displacement</Option>
+<Option id="c">Roughness</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

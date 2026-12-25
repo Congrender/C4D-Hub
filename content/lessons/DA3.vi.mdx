@@ -1,0 +1,79 @@
+---
+title: "Một vật, ba bộ chất liệu"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["RD3", "RD1", "L4.6"]
+---
+
+## Mục tiêu
+
+Lấy một mô hình có sẵn, làm ba phiên bản chất liệu khác hẳn nhau, giao ba ảnh cùng góc và một phim xoay 360°.
+
+## Hiểu
+
+Đây là bài kiểm tra tiêu chuẩn của nghề lookdev. Mô hình giữ nguyên, nên **mọi khác biệt đều do chất liệu và ánh sáng**.
+
+| Bộ | Gợi ý | Luyện điều gì |
+| --- | --- | --- |
+| **Mới** | Sơn bóng, kim loại phay | Phản xạ sạch, vệt sáng đẹp |
+| **Cũ** | Tróc, bẩn, đề can phai | Mask nhiều lớp |
+| **Bất ngờ** | Gốm, thủy tinh, len, sô cô la | Đọc và tái hiện chất liệu lạ |
+
+**Giữ một cảnh ánh sáng chuẩn cho cả ba.** Một HDRI trung tính, một đèn chính, một quả cầu xám và một quả cầu gương ở góc. Vật liệu đẹp trong cảnh chuẩn thì sẽ đẹp ở cảnh khác. Sau đó mới làm ánh sáng riêng để trình bày.
+
+## Làm thử
+
+**Chặng A. Chuẩn bị**
+
+1. Chọn một vật có mặt phẳng, mặt cong, khe và chi tiết nhỏ: máy ảnh, ấm nước, mũ bảo hiểm.
+2. Kiểm tra UV, bo cạnh, tách vùng chất liệu bằng Selection Tag.
+3. Tìm **ít nhất năm ảnh thật** cho mỗi bộ. Ghi cạnh ảnh: chỗ nào nhám, chỗ nào bóng, mòn ở đâu.
+
+**Chặng B. Cảnh chuẩn**
+
+4. Dựng cảnh ánh sáng trung tính với hai quả cầu kiểm tra. Đặt view transform cố định cho cả ba bộ.
+5. Dựng bàn xoay: Null chứa vật quay 360° trong 120 khung, key Linear.
+
+**Chặng C. Ba bộ**
+
+6. Làm bộ Mới trước. Xem riêng từng kênh: màu, roughness, bump.
+7. Sao chép vật liệu bộ Mới, thêm mask để thành bộ Cũ. Câu chuyện phải nhất quán: đồ này đã qua tay ai, để ở đâu?
+8. Bộ Bất ngờ làm từ đầu. Đặt ảnh thật cạnh ảnh render mà so.
+9. Mỗi bộ là một **Take**, chỉ đổi vật liệu.
+
+**Chặng D. Trình bày**
+
+10. Làm ánh sáng riêng cho từng bộ, dùng kiến thức ở bài RD1.
+11. Render ba ảnh lớn cùng góc và một phim xoay, chuyển chất liệu sau mỗi vòng.
+12. Xếp thành một trang: ba ảnh, một hàng ảnh cận, một hàng mask. Nhà tuyển dụng thích xem phần sau hơn cả ảnh đẹp.
+
+<Callout type="note" title="Bản rút gọn trong một buổi">
+Hai bộ, bỏ phim xoay, giữ hàng ảnh cận và mask.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Vì sao cả ba bộ phải dùng chung một cảnh sáng chuẩn?
+<Option id="a">Để render nhanh hơn</Option>
+<Option id="b">Để khác biệt chỉ đến từ chất liệu</Option>
+<Option id="c">Vì phần mềm yêu cầu</Option>
+</Question>
+<Question kind="choice" answer="a">
+Quả cầu gương trong cảnh để làm gì?
+<Option id="a">Thấy rõ đèn và môi trường đang ở đâu</Option>
+<Option id="b">Làm đẹp khung hình</Option>
+<Option id="c">Tăng ánh sáng dội</Option>
+</Question>
+<Question kind="choice" answer="c">
+Trang giới thiệu nên có gì ngoài ảnh đẹp?
+<Option id="a">Thông số máy tính</Option>
+<Option id="b">Danh sách phần mềm</Option>
+<Option id="c">Ảnh cận và các mask, để thấy cách làm</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

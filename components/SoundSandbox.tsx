@@ -1,0 +1,23 @@
+"use client";
+import { useMemo, useState } from "react";
+import { Range, Seg } from "./sandbox-ui";
+import { Mini, Pad, PlayBar, useClock, useWon } from "./mini";
+/** Sound Effector: chọn dải tần, ngưỡng và độ tắt dần, xem logo nghe theo nhạc cụ nào. */
+const W = 480, H = 340, END = 240, NB = 24, BEAT = 15;
+const bands = (f: number) => Array.from({ length: NB }, (_, b) => { const hit = (every: number, off: number, len: number) => { const t = (((f - off) % every) + every) % every; return f < off ? 0 : Math.exp(-t / len); }, g = (c: number, w: number) => Math.exp(-(((b - c) / w) ** 2)); return Math.min(1, hit(BEAT * 2, 0, 4) * g(2, 1.9) + hit(BEAT * 2, BEAT, 3.4) * g(11, 2.4) * 0.9 + hit(BEAT / 2, 4, 1.8) * g(20, 2.2) * 0.75 + 0.1 + 0.04 * Math.sin(b * 3 + f * 0.7)); });
+export default function SoundSandbox() {
+  const [lo, setLo] = useState(0), [hi, setHi] = useState(23), [thr, setThr] = useState(0), [dec, setDec] = useState(0), [tgt, setTgt] = useState("logo"), c = useClock(END, () => {});
+  const a = Math.min(lo, hi), z = Math.max(lo, hi), curve = useMemo(() => { const o: number[] = []; let v = 0; for (let f = 0; f <= END; f++) { const B = bands(f).slice(a, z + 1), m = Math.max(...B) * 0.6 + (B.reduce((s, q) => s + q, 0) / B.length) * 0.4, t = Math.max(0, (m - thr / 100) / (1 - thr / 100)); v = Math.max(t, dec ? v * Math.exp(-1 / dec) : 0); o.push(v); } return o; }, [a, z, thr, dec]);
+  const clean = Math.min(...curve.slice(30)) < 0.08, kick = a <= 2 && z >= 1 && z <= 6 && clean, hat = a >= 16 && clean, [won, clear] = useWon([kick && tgt === "logo" && c.f > 60, hat && tgt === "bars" && c.f > 60, kick && dec >= 5 && dec <= 14 && tgt === "logo" && c.f > 60]), v = curve[c.f];
+  const draw = (g: CanvasRenderingContext2D) => {
+    const B = bands(c.f); g.fillStyle = "rgba(255,200,97,.16)"; g.fillRect(20 + a * 18.3, 214, (z - a + 1) * 18.3, 78); B.forEach((q, i) => { g.fillStyle = i >= a && i <= z ? "#ffc861" : "#4a5570"; g.fillRect(22 + i * 18.3, 290 - q * 72, 14, q * 72); }); g.strokeStyle = "#ff8f87"; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(20 + a * 18.3, 290 - thr * 0.72); g.lineTo(20 + (z + 1) * 18.3, 290 - thr * 0.72); g.stroke(); g.setLineDash([]); g.fillStyle = "#9aa5bb"; g.font = "13px system-ui, sans-serif"; g.fillText("Trống trầm", 28, 310); g.fillText("Trống lẫy", 196, 310); g.fillText("Chập chõa", 372, 310);
+    g.strokeStyle = "#5fd394"; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 70; i++) { const q = curve[Math.max(0, c.f - 70 + i)]; g.lineTo(330 + i * 1.9, 60 - q * 36); } g.stroke(); g.fillStyle = "#5fd394"; g.fillText("Giá trị ra", 330, 80);
+    if (tgt === "logo") { const s = 46 + v * 34; g.save(); g.translate(180, 112); g.rotate(Math.PI / 4); g.fillStyle = "#6ea0ff"; g.beginPath(); g.roundRect(-s / 1.4, -s / 1.4, s * 1.43, s * 1.43, 12); g.fill(); g.fillStyle = "#0e1117"; g.beginPath(); g.roundRect(-s / 3, -s / 3, s / 1.5, s / 1.5, 6); g.fill(); g.restore(); }
+    else for (let i = 0; i < 13; i++) { const q = curve[Math.max(0, c.f - Math.abs(i - 6) * 2)], h = 14 + q * 130; g.fillStyle = `hsl(${214 + i * 6} 80% 66%)`; g.beginPath(); g.roundRect(34 + i * 22, 180 - h, 15, h, 4); g.fill(); }
+  };
+  return <Mini view={<><Pad w={W} h={H} label="Phổ âm thanh và hình chuyển động theo nhạc" draw={draw} deps={[c.f, curve, thr, tgt]} /><PlayBar c={c} /></>}
+    side={<><Seg label="Âm thanh điều khiển" opts={[["logo", "Logo phập phồng"], ["bars", "Hàng cột"]]} value={tgt} onChange={setTgt} /><Range id="sd-l" label="Dải tần, từ" value={lo} min={0} max={23} onChange={setLo} /><Range id="sd-h" label="Dải tần, tới" value={hi} min={0} max={23} onChange={setHi} /><Range id="sd-t" label="Ngưỡng" hint="bỏ tiếng nền" value={thr} min={0} max={80} step={5} unit="%" onChange={setThr} /><Range id="sd-d" label="Decay" hint="tắt dần" value={dec} min={0} max={30} unit=" khung" onChange={setDec} /></>}
+    status={c.f === 0 ? "Bấm Phát. Không có tiếng, các cột vàng cho thấy phần nhạc đang được nghe." : z - a > 12 ? "Đang nghe gần hết các dải nên nhạc cụ nào cũng làm hình giật." : !clean ? "Hình không về hẳn trạng thái nghỉ. Nâng ngưỡng để bỏ tiếng nền, hoặc giảm Decay." : dec > 18 ? "Tắt quá chậm, các nhịp dính vào nhau." : a <= 2 && z <= 6 ? (dec >= 5 ? "Đập theo trống trầm, và hạ xuống mềm." : "Đập đúng trống trầm, nhưng tắt hơi gắt. Thêm Decay.") : a >= 16 ? "Đang nghe chập chõa: nhanh và nhỏ." : "Đang nghe dải giữa."}
+    tasks={[{ t: "Logo chỉ đập theo trống trầm", done: won[0] }, { t: "Hàng cột nhảy theo chập chõa", done: won[1] }, { t: "Logo đập xong hạ xuống êm", done: won[2] }]}
+    onReset={() => { setLo(0); setHi(23); setThr(0); setDec(0); setTgt("logo"); c.rewind(); clear(); }} foot="Đoạn nhạc giả gồm ba nhạc cụ, mỗi nhạc cụ một dải tần." />;
+}

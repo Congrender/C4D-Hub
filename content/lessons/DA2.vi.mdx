@@ -1,0 +1,82 @@
+---
+title: "Phim đi xuyên căn phòng"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["DH2", "RD2", "RD4", "L4.3"]
+---
+
+## Mục tiêu
+
+Giao một phim 20 đến 30 giây dẫn người xem qua một căn hộ nhỏ, máy đi êm như người thật, ánh sáng đẹp ở mọi điểm dừng.
+
+## Hiểu
+
+**Phim nội thất khó hơn ảnh nội thất ở chỗ không giấu được.** Ảnh chỉ cần đẹp một góc. Phim thì mọi góc máy lướt qua đều phải xong.
+
+**Vì vậy, đường máy chốt trước, đồ đạc theo sau.** Chỗ nào máy không thấy thì không làm.
+
+| Lựa chọn | Nên |
+| --- | --- |
+| Độ cao máy | 120 đến 150 cm, giữ nguyên suốt phim |
+| Tiêu cự | 20 đến 28 mm. Rộng hơn thì méo góc |
+| Tốc độ | Dưới 50 cm mỗi giây, chậm hơn người đi bộ |
+| Xoay | Chậm, và xoay trong lúc đang tiến |
+| Độ dài mỗi cảnh | 4 đến 6 giây, nhiều cảnh ngắn dễ hơn một cảnh dài |
+
+**Nhấp nháy là kẻ thù riêng của phim nội thất.** GI tính khác nhau mỗi khung thì tường sẽ lung linh. Dùng cách tính GI thuần, đủ mẫu, và khử nhiễu có xét các khung lân cận.
+
+## Làm thử
+
+**Chặng A. Không gian**
+
+1. Dựng căn hộ từ mặt bằng, có bề dày tường, phào, cửa. Kê đồ bằng khối hộp đúng cỡ.
+2. Vẽ đường máy trên mặt bằng: tối đa bốn cảnh. Mỗi cảnh có một điểm nhìn chính.
+3. Dựng máy và đường đi. Xuất bản khối, xem lại trên màn hình lớn. **Chốt.**
+
+**Chặng B. Đồ đạc và chất liệu**
+
+4. Thay khối bằng đồ thật, chỉ những gì máy thấy. Đồ từ Asset Browser hoặc thư viện, giữ dạng instance.
+5. Làm vật liệu sàn và tường trước, vì chúng chiếm hầu hết khung hình.
+6. Thêm dấu hiệu có người ở: sách lệch, chăn vắt, cốc trên bàn. Ba đến năm chỗ là đủ.
+
+**Chặng C. Ánh sáng**
+
+7. Chọn **một** thời điểm trong ngày. Đi qua từng cảnh, chỉnh để điểm nhìn chính sáng nhất.
+8. Cảnh tối hơn hẳn thì đổi phơi sáng theo thời gian, chuyển từ từ như mắt người.
+
+**Chặng D. Render**
+
+9. Render một đoạn 20 khung ở chỗ tối nhất và phát lặp. Còn lung linh thì tăng mẫu GI hoặc đổi cách tính.
+10. Ước tính tổng thời gian: thời gian một khung nhân số khung. 25 giây ở 25 hình là 625 khung.
+11. Render EXR, khử nhiễu, ghép. Thêm tiếng phòng nhẹ và nhạc.
+
+<Callout type="note" title="Bản rút gọn trong hai buổi">
+Một phòng, ba cảnh ngắn, đồ đạc lấy sẵn. Render 720p rồi phóng lên bằng công cụ dựng phim.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Việc gì phải chốt trước khi mua hay dựng đồ đạc chi tiết?
+<Option id="a">Màu tường</Option>
+<Option id="b">Đường máy quay</Option>
+<Option id="c">Nhạc nền</Option>
+</Question>
+<Question kind="choice" answer="a">
+Tường lung linh khi phát phim. Nguyên nhân thường gặp?
+<Option id="a">GI tính khác nhau giữa các khung và thiếu mẫu</Option>
+<Option id="b">Tường quá dày</Option>
+<Option id="c">Máy quay đi quá chậm</Option>
+</Question>
+<Question kind="choice" answer="c">
+Mỗi khung mất 4 phút, phim 625 khung. Một máy render bao lâu?
+<Option id="a">Khoảng 4 giờ</Option>
+<Option id="b">Khoảng 12 giờ</Option>
+<Option id="c">Khoảng 42 giờ</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

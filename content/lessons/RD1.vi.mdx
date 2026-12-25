@@ -1,0 +1,92 @@
+---
+title: "Ánh sáng studio cho sản phẩm"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L3.2", "L2.1"]
+---
+
+## Mục tiêu
+
+Biết chất liệu nào cần kiểu sáng nào, và tự đặt đèn cho kim loại, thủy tinh và vật mờ.
+
+## Xem
+
+Một cái chai trụ tròn, ba chất liệu. Mỗi chất liệu cần một cách đặt đèn khác hẳn nhau.
+
+<ProductLightSandbox />
+
+## Hiểu
+
+**Hỏi trước khi đặt đèn: mắt đọc vật này nhờ cái gì?**
+
+| Chất liệu | Mắt đọc nhờ | Cách đặt |
+| --- | --- | --- |
+| **Mờ**: giấy, gốm nhám, vải | Chuyển sáng tối trên khối | Đèn lệch bên, có phía tối |
+| **Bóng**: kim loại, sơn, nhựa bóng | Hình phản chiếu của hộp đèn | Hộp đèn to, mép mờ dần, chừa vùng tối |
+| **Trong**: thủy tinh, nước | Viền tối hoặc viền sáng | Sáng từ phía sau, tấm đen hai bên |
+
+**Chiếu vật bóng là thiết kế hình phản chiếu.** Bạn không rọi đèn vào kim loại, bạn đặt một hình chữ nhật sáng cho kim loại soi vào. Vì vậy hình dạng và độ mềm của mép đèn quan trọng hơn công suất.
+
+**Bóng tối cũng là dụng cụ.** Tấm đen tạo viền cho thủy tinh và độ tương phản cho kim loại. Trong 3D, dựng một mặt phẳng đen thật, đặt sát ngoài khung hình.
+
+**Tỉ lệ đèn cho biết tính cách**
+
+- Đèn chính gấp 2 lần đèn phụ: tươi, sạch, hợp mỹ phẩm.
+- Gấp 4 đến 8 lần: sâu, sang, hợp nước hoa, đồng hồ.
+- Chỉ có viền sáng trên nền đen: bí ẩn, hợp cảnh mở đầu.
+
+## Làm thử
+
+1. Dựng phông cong liền. Đặt vật cao đúng cỡ thật. Tắt mọi đèn.
+2. **Chỉ bật một đèn.** Đặt Area Light dài, cao hơn vật, lệch 45°. Xoay tới khi vệt sáng chạy dọc thân.
+
+<Engine name="redshift">
+
+3. Làm mép đèn mờ dần: gắn texture **Ramp** vào màu của Area Light, sáng ở giữa, tối ở mép.
+4. Muốn đèn chỉ tác động lên một vật: dùng danh sách loại trừ trong tab **Project** của đèn.
+5. Không muốn đèn viền hiện trong hình phản chiếu ở đáy vật: tắt phần phản xạ của đèn đó.
+
+</Engine>
+
+<Engine name="octane">
+
+3. Làm mép đèn mờ dần: gắn **Gradient** vào ô **Texture** hoặc **Distribution** của Area Light.
+4. Muốn đèn chỉ tác động lên một vật: dùng **Light Linking** với Light Pass ID.
+5. Bật **Sampling Rate** cao hơn cho đèn nhỏ mà quan trọng.
+
+</Engine>
+
+6. Thêm đèn viền phía sau, hẹp và dài. Thêm tấm phản sáng trắng ở phía tối nếu tối quá.
+7. Vật thủy tinh: đặt một mặt sáng lớn phía sau, hai tấm đen hai bên, tắt đèn trước.
+8. Lưu mỗi kiểu thành một **Take**: `sach`, `sang`, `bian`. Render nhỏ ba tấm cạnh nhau để chọn.
+
+<Callout type="tip" title="Học nhanh từ ảnh thật">
+Lấy một ảnh sản phẩm bạn thích, phóng to vệt sáng trên vật. Hình của vệt cho biết hộp đèn hình gì, đặt ở đâu. Thử dựng lại đúng như vậy.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Lon nhôm trông như nhựa xám. Thiếu gì?
+<Option id="a">Hộp đèn rõ hình và vùng tối để phản chiếu</Option>
+<Option id="b">Texture nhôm độ phân giải cao</Option>
+<Option id="c">Thêm đèn từ phía máy quay</Option>
+</Question>
+<Question kind="choice" answer="b">
+Ly thủy tinh lẫn vào nền trắng. Cách sửa của nhiếp ảnh gia?
+<Option id="a">Tăng IOR</Option>
+<Option id="b">Đặt tấm đen hai bên để có viền tối</Option>
+<Option id="c">Chiếu thẳng từ trước</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vật gốm nhám trông phẳng lì. Nên làm gì?
+<Option id="a">Tăng cả hai đèn hai bên bằng nhau</Option>
+<Option id="b">Đặt đèn sát máy quay</Option>
+<Option id="c">Đưa đèn chính sang bên và giảm đèn phụ</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
