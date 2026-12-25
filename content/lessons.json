@@ -460,7 +460,16 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/10617.html",
+    "title": "F-Curves"
+   },
+   {
+    "path": "c4d:html/OCASQUASH.html",
+    "title": "Squash and Stretch"
+   }
+  ]
  },
  {
   "id": "CD2",
@@ -510,7 +519,20 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/TOOLKNIFEPATH.html",
+    "title": "Path/Loop Cut"
+   },
+   {
+    "path": "c4d:html/TOOLLOOPSELECTION.html",
+    "title": "Loop Selection"
+   },
+   {
+    "path": "c4d:html/OCASKIN.html",
+    "title": "Skin"
+   }
+  ]
  },
  {
   "id": "NV2",
@@ -521,7 +543,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/45428.html",
+    "title": "Bind"
+   },
+   {
+    "path": "c4d:html/TOOLCAWEIGHT.html",
+    "title": "Weight"
+   },
+   {
+    "path": "c4d:html/OWEIGHTMGR.html",
+    "title": "Weight Manager"
+   },
+   {
+    "path": "c4d:html/OCASKIN.html",
+    "title": "Skin"
+   },
+   {
+    "path": "c4d:html/ODELTAMUSHDEFORMER.html",
+    "title": "Delta Mush"
+   }
+  ]
  },
  {
   "id": "NV3",
@@ -532,7 +575,20 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OCHARACTERBASE.html",
+    "title": "Character"
+   },
+   {
+    "path": "c4d:html/OCHARACTERBASE-ID_OBJECTPROPERTIES.html",
+    "title": "Object Properties"
+   },
+   {
+    "path": "c4d:html/49474.html",
+    "title": "Build Character"
+   }
+  ]
  },
  {
   "id": "NV4",
@@ -543,7 +599,32 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/5826.html",
+    "title": "User Data"
+   },
+   {
+    "path": "c4d:html/5593.html",
+    "title": "HUD"
+   },
+   {
+    "path": "c4d:html/TPROTECTION.html",
+    "title": "Protection Tag"
+   },
+   {
+    "path": "c4d:html/43760.html",
+    "title": "Freeze Transformation"
+   },
+   {
+    "path": "c4d:html/TCAVS.html",
+    "title": "Visual Selector"
+   },
+   {
+    "path": "c4d:html/5832.html",
+    "title": "Set Driven Keys"
+   }
+  ]
  },
  {
   "id": "NV5",
@@ -554,7 +635,20 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/TCAPOSEMORPH.html",
+    "title": "Pose Morph"
+   },
+   {
+    "path": "c4d:html/TCAPOSEMORPH-ID_TAGPROPERTIES.html",
+    "title": "Tag Properties"
+   },
+   {
+    "path": "c4d:html/TCAPOSEMORPH-ID_CA_POSE_PSD_TAB_GROUP.html",
+    "title": "PSD Settings"
+   }
+  ]
  },
  {
   "id": "NV6",
@@ -565,7 +659,24 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/TCAWCYCLE.html",
+    "title": "CMotion"
+   },
+   {
+    "path": "c4d:html/TCAWCYCLE-ID_OBJECTPROPERTIES.html",
+    "title": "Object Properties"
+   },
+   {
+    "path": "c4d:html/TCAWCYCLE-ID_CA_WCYCLE_TAG_GROUP_POSE.html",
+    "title": "Pose"
+   },
+   {
+    "path": "c4d:html/TCAWCYCLE-ID_CA_WCYCLE_TAG_GROUP_ROUTE.html",
+    "title": "Route"
+   }
+  ]
  },
  {
   "id": "NV7",
@@ -576,7 +687,28 @@
   },
   "minutes": 25,
   "tags": [],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/78468.html",
+    "title": "Motion Retargeting"
+   },
+   {
+    "path": "c4d:html/TCHARACTERDEF.html",
+    "title": "Character Definition Tag"
+   },
+   {
+    "path": "c4d:html/TCHARACTERSOLVER.html",
+    "title": "Character Solver Tag"
+   },
+   {
+    "path": "c4d:html/33015.html",
+    "title": "Motion System"
+   },
+   {
+    "path": "c4d:html/36839.html",
+    "title": "Add Motion Clip"
+   }
+  ]
  },
  {
   "id": "L5.13",
@@ -1623,7 +1755,24 @@
   "tags": [
    "project"
   ],
-  "sources": []
+  "sources": [
+   {
+    "path": "c4d:html/OCHARACTERBASE.html",
+    "title": "Character"
+   },
+   {
+    "path": "c4d:html/TCAWCYCLE.html",
+    "title": "CMotion"
+   },
+   {
+    "path": "c4d:html/TCAPOSEMORPH.html",
+    "title": "Pose Morph"
+   },
+   {
+    "path": "c4d:html/33015.html",
+    "title": "Motion System"
+   }
+  ]
  },
  {
   "id": "DA5",

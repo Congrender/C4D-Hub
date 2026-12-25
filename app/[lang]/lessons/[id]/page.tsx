@@ -31,6 +31,14 @@ import XpressoSandbox from "@/components/XpressoSandbox";
 import IKSandbox from "@/components/IKSandbox";
 import HairSandbox from "@/components/HairSandbox";
 import ToonSandbox from "@/components/ToonSandbox";
+import TopoSandbox from "@/components/TopoSandbox";
+import WeightSandbox from "@/components/WeightSandbox";
+import RigFitSandbox from "@/components/RigFitSandbox";
+import ControlSandbox from "@/components/ControlSandbox";
+import MorphSandbox from "@/components/MorphSandbox";
+import BounceSandbox from "@/components/BounceSandbox";
+import WalkSandbox from "@/components/WalkSandbox";
+import ClipSandbox from "@/components/ClipSandbox";
 import AovSandbox from "@/components/AovSandbox";
 import VramSandbox from "@/components/VramSandbox";
 import LoopSandbox from "@/components/LoopSandbox";
@@ -76,7 +84,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
     components: {
       h2: ({ children }: { children?: ReactNode }) => { const s = slug(String(children)), sec = sectionOf(s); return <h2 id={s} className="lesson-h2">{sec && <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${TONE[sec.tone]}`}><Icon name={sec.icon} size={20} /></span>}<span className="min-w-0">{children}</span></h2>; },
       table: ({ children }: { children?: ReactNode }) => <div className="overflow-x-auto"><table>{children}</table></div>,
-      OpenPbr, Callout, Engine, Kbd, XpressoSandbox, IKSandbox, HairSandbox, ToonSandbox, VolBuildSandbox, ScatterSandbox, SculptSandbox, TakeSandbox, ExportSandbox, RigidSandbox, ClothSandbox, FractureSandbox, GrowSandbox, LiquidSandbox, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
+      OpenPbr, Callout, Engine, Kbd, ClipSandbox, WalkSandbox, BounceSandbox, MorphSandbox, ControlSandbox, RigFitSandbox, WeightSandbox, TopoSandbox, XpressoSandbox, IKSandbox, HairSandbox, ToonSandbox, VolBuildSandbox, ScatterSandbox, SculptSandbox, TakeSandbox, ExportSandbox, RigidSandbox, ClothSandbox, FractureSandbox, GrowSandbox, LiquidSandbox, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
     },
   });
   return (

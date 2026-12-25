@@ -1,0 +1,77 @@
+---
+title: "Mocap: chuyển động tác sang nhân vật khác"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["NV3"]
+---
+
+## Mục tiêu
+
+Lấy một động tác có sẵn, chuyển sang nhân vật của bạn, rồi nối hai động tác thành một đoạn liền mạch.
+
+## Xem
+
+Clip đi bộ nối thẳng vào clip vẫy tay nên bị giật. Tìm đoạn chồng và chỗ cắt hợp lý.
+
+<ClipSandbox />
+
+## Hiểu
+
+**Hai nhân vật khó giống hệt nhau.** Tên xương khác, chiều cao khác, hướng trục khác. Chép thẳng góc xoay sang thường ra một mớ rối. Cinema 4D giải bằng hai tag:
+
+| Tag | Gắn ở đâu | Nhiệm vụ |
+| --- | --- | --- |
+| **Character Definition** | Khớp gốc của **cả hai** nhân vật | Khai đâu là hông, vai, khuỷu, và nhớ dáng nghỉ |
+| **Character Solver** | Nhân vật **nhận** | Đọc hai bản khai và chuyển động tác sang |
+
+**Điều kiện để ra đúng:** cả hai ở **dáng tay dang**, mặt **nhìn cùng một hướng**, nên là âm Z, ngay lúc khai báo.
+
+**Nối động tác bằng Motion System.** Mỗi đoạn được gói thành **Motion Source**. Trên Timeline nó hiện thành **Motion Clip**, giống clip trong phần mềm dựng phim: cắt, lặp, kéo dài, chồng lên nhau để trộn. Sửa clip không làm hỏng bản gốc.
+
+**Ba lỗi hay gặp của mocap**
+
+- **Chân trượt.** Chân nhân vật dài ngắn khác người diễn. Chỉnh lại IK ở bàn chân, hoặc đổi tốc độ đi.
+- **Rung.** Dữ liệu có nhiễu. Làm mượt ở F-Curve, tránh làm mượt chỗ chân chạm đất.
+- **Tay xuyên người.** Nhân vật mập hơn người diễn. Thêm một lớp key chỉnh vai và khuỷu bên trên.
+
+## Làm thử
+
+1. Lấy động tác: Asset Browser có mục chuyển động, hoặc tải FBX từ Mixamo. Mở bằng **Merge Project**.
+2. Đưa **cả hai** nhân vật về dáng tay dang, quay mặt cùng hướng.
+3. Bấm chuột phải khớp hông của từng nhân vật, thêm **Character Definition**. Đặt tên tag là “Nguồn” và “Nhận”.
+4. Ở mỗi tag bấm **Open Manager**, rồi **Extract Skeleton**. Máy đoán bộ phận theo tên xương. Nhìn lại danh sách, thiếu chỗ nào thì kéo khớp vào.
+5. Thêm **Character Solver** cho nhân vật nhận. Kéo tag “Nguồn” vào **Source Character**, tag “Nhận” vào **Target Character**. Bấm Phát.
+6. Phần **Result** cho biết có bao nhiêu bộ phận khớp. Con số thấp nghĩa là khai thiếu.
+7. Chọn cây khớp đã có động tác, vào **Animate › Add Motion Clip**. Bật **Bake Expressions** để ghi lại kết quả.
+8. Làm tương tự với động tác thứ hai. Mở Timeline ở **Motion Mode**, xếp hai clip gối nhau khoảng 10 đến 20 khung.
+
+<Callout type="tip" title="Chọn chỗ cắt trước, chỉnh độ trộn sau">
+Tìm khung mà dáng cuối của clip một và dáng đầu của clip hai gần giống nhau, tốt nhất là lúc cả hai chân chạm đất. Chỗ cắt đúng thì chỉ cần trộn ngắn.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Character Solver gắn vào nhân vật nào?
+<Option id="a">Nhân vật có sẵn động tác</Option>
+<Option id="b">Nhân vật sẽ nhận động tác</Option>
+<Option id="c">Cả hai</Option>
+</Question>
+<Question kind="choice" answer="a">
+Kết quả bị xoắn ngay từ khung đầu. Nên kiểm tra gì?
+<Option id="a">Hai nhân vật có cùng dáng nghỉ và cùng hướng lúc khai báo không</Option>
+<Option id="b">Số khung hình mỗi giây của file render</Option>
+<Option id="c">Vật liệu của nhân vật</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn thử lặp clip đi bộ ba lần mà không sợ hỏng dữ liệu gốc?
+<Option id="a">Chép key ba lần</Option>
+<Option id="b">Tăng độ dài dự án</Option>
+<Option id="c">Lặp Motion Clip, vì Motion Source vẫn giữ nguyên</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

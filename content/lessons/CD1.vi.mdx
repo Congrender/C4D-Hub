@@ -1,0 +1,74 @@
+---
+title: "Nguyên tắc chuyển động: nhịp, trớn và độ nảy"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.8"]
+---
+
+## Mục tiêu
+
+Làm quả bóng nảy có sức nặng thật. Hiểu nhịp và khoảng cách, hai thứ quyết định mọi chuyển động khác.
+
+## Xem
+
+Mỗi chấm là vị trí của bóng cách nhau hai khung. Chỉnh cho bóng nặng, rồi thêm bẹp và giãn.
+
+<BounceSandbox />
+
+## Hiểu
+
+**Nhịp là bao nhiêu khung. Khoảng cách là mỗi khung đi bao xa.** Cùng 24 khung cho một lần nảy, chấm cách đều thì bóng trôi, chấm thưa ở dưới dày ở đỉnh thì bóng nặng.
+
+| Nguyên tắc | Làm gì | Trong đồ họa chuyển động |
+| --- | --- | --- |
+| **Nhanh dần, chậm dần** | Vật nặng khởi động chậm và dừng chậm | Logo bay vào rồi hãm lại |
+| **Lấy đà** | Lùi lại một chút trước khi lao đi | Chữ co lại 5% rồi mới bung ra |
+| **Quá đà** | Vượt đích rồi mới về | Bảng giá nảy nhẹ khi hiện |
+| **Theo sau** | Phần phụ dừng muộn hơn phần chính | Đuôi, dây, áo choàng |
+| **Bẹp và giãn** | Đổi dáng, giữ nguyên thể tích | Bóng, giọt nước, má |
+| **Đường cong** | Đa số vật đi theo cung tròn | Tay, đầu, máy quay |
+
+**Đọc trong F-Curve.** Đường vị trí Y của quả bóng là chuỗi vòm cong. **Đỉnh vòm bo tròn**, vì ở đó bóng đi chậm. **Chỗ chạm đất nhọn**, vì bóng đổi hướng tức thì. Để máy tự bo cả hai thì bóng như đáp xuống nệm.
+
+**Mỗi chất liệu một nhịp.** Bóng bàn giữ lại khoảng 80% độ cao, bóng rổ khoảng 60%, bóng bowling gần như không nảy. Đây là mức gần đúng để bắt đầu.
+
+## Làm thử
+
+1. Tạo **Sphere** bán kính 20 cm, đặt trong một null tên `Bong`. Null lo vị trí, quả cầu lo bẹp và giãn.
+2. Ở khung 0 đặt **P.Y** của null là 200. Khung 12 đặt 20. Khung 22 đặt 130. Khung 32 đặt 20. Khung 40 đặt 90. Khung 48 đặt 20.
+3. Mở **F-Curve**. Ở các key chạm đất, bẻ gãy tay nắm để đường thành góc nhọn. Ở các key đỉnh, để tay nắm nằm ngang.
+4. Phát thử. Bóng dính trên đỉnh lâu quá thì thu ngắn tay nắm ở đỉnh.
+5. Đặt key **P.X** từ 0 tới 400 cho cả đoạn, đường này để thẳng.
+6. Thêm bẹp: ở khung chạm đất, đặt tỉ lệ của quả cầu là 1.15, 0.75, 1.15. Một khung trước và sau là 0.95, 1.1, 0.95. Lúc ở đỉnh là 1, 1, 1.
+7. Xem ở tốc độ thật nhiều lần. Rồi thử đổi riêng nhịp để bóng thành bóng bowling.
+
+<Callout type="tip" title="Tắt nét, xem dáng">
+Phát với chế độ hiển thị đơn giản, một màu. Chuyển động tốt thì chỉ nhìn bóng đen cũng biết vật nặng hay nhẹ.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Bóng nảy trông như trôi. Kiểm tra gì trước?
+<Option id="a">Khoảng cách giữa các khung ở đỉnh và ở chỗ chạm đất</Option>
+<Option id="b">Số mặt của quả cầu</Option>
+<Option id="c">Độ sáng của đèn</Option>
+</Question>
+<Question kind="choice" answer="b">
+Ở F-Curve, chỗ bóng chạm đất nên có dạng gì?
+<Option id="a">Bo tròn</Option>
+<Option id="b">Góc nhọn</Option>
+<Option id="c">Nằm ngang vài khung</Option>
+</Question>
+<Question kind="choice" answer="c">
+Bẹp quả bóng xuống còn 75% chiều cao thì bề ngang nên thế nào?
+<Option id="a">Giữ nguyên</Option>
+<Option id="b">Cũng nhỏ lại</Option>
+<Option id="c">Phình ra một chút để giữ thể tích</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

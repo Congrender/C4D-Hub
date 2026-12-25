@@ -1,0 +1,86 @@
+---
+title: "Bộ điều khiển: tay nắm, giới hạn và thanh trượt"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["NV3", "L5.11"]
+---
+
+## Mục tiêu
+
+Làm một bảng điều khiển gọn cho rig, để người khác diễn được mà không phải mở cây khớp.
+
+## Xem
+
+Thử nắm bàn tay theo hai cách: kéo từng ngón, và kéo một thanh chung.
+
+<ControlSandbox />
+
+## Hiểu
+
+**Người diễn chỉ nên chạm vào bộ điều khiển.** Khớp, IK, XPresso là phần máy móc bên trong. Bên ngoài chỉ có vài hình tay nắm và vài thanh trượt.
+
+| Loại | Dùng cho | Cách làm |
+| --- | --- | --- |
+| **Tay nắm** | Vị trí và hướng: bàn tay, bàn chân, hông | Null hoặc spline hình tròn, nối với rig bằng Constraint |
+| **Thanh trượt** | Một động tác có đầu có cuối: nắm tay, chớp mắt | **User Data**, nối bằng XPresso hoặc Set Driven |
+| **Bảng hình** | Chọn nhanh bộ phận trên hình vẽ | Tag **Visual Selector** |
+
+**Giới hạn ở hai nơi**
+
+- Ở thanh trượt: đặt **Min** và **Max** khi tạo User Data, ví dụ 0 đến 100%.
+- Ở vật: tag **Protection** khóa hoặc giới hạn vị trí, góc xoay, tỉ lệ theo từng trục.
+
+**Về 0 là về dáng gốc.** Tay nắm đẹp có vị trí và góc xoay bằng 0 ở dáng ban đầu. Muốn vậy, đặt tay nắm trong một null cha đã nằm sẵn đúng chỗ, hoặc dùng **Freeze Transformation** ở tab Coordinates.
+
+**Màu giúp khỏi nhầm.** Quy ước hay gặp: bên trái một màu, bên phải một màu, giữa người màu thứ ba.
+
+## Làm thử
+
+**Thanh nắm tay**
+
+1. Tạo một null tên `DieuKhien_TayTrai`. Ở Attribute Manager, chọn **User Data › Add User Data**.
+2. Đặt tên “Nắm tay”, đơn vị **Percent**, giao diện thanh trượt, Min 0, Max 100. Thêm “Xòe ngón” tương tự.
+3. Thêm tag **XPresso** cho null. Kéo null vào, mở cổng ra “Nắm tay”.
+4. Thêm nút **Range Mapper**. Đầu vào là phần trăm, đầu ra là góc gập. Nối tới góc xoay của từng khớp ngón.
+5. Mỗi đốt gập khác nhau một chút sẽ thật hơn, ví dụ 70°, 90°, 50°.
+
+**Tay nắm cổ tay**
+
+6. Tạo spline **Circle**, đặt đúng vị trí cổ tay, cho vào một null cha. Đổi màu ở tab Basic.
+7. Cho **Goal** của IK theo vòng tròn này bằng **Constraint** kiểu Parent.
+8. Khóa phần không dùng, ví dụ tỉ lệ, bằng tag **Protection**.
+
+**Đưa ra màn hình**
+
+9. Bấm chuột phải vào tên thanh trượt, chọn **Add to HUD**. Thanh hiện ngay trên khung nhìn.
+
+<Callout type="tip" title="Thử bằng cách đưa cho người khác">
+Nhờ một người chưa mở file thử tạo dáng vẫy tay. Họ phải hỏi bạn ở đâu thì chỗ đó cần đặt lại tên hoặc giấu đi.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+“Nắm tay” nên làm bằng gì?
+<Option id="a">Năm vòng tròn quanh năm ngón</Option>
+<Option id="b">Một thanh User Data từ 0 đến 100%</Option>
+<Option id="c">Một Constraint kiểu Aim</Option>
+</Question>
+<Question kind="choice" answer="a">
+Vì sao nên để tay nắm có giá trị 0 ở dáng gốc?
+<Option id="a">Đưa về dáng ban đầu chỉ cần nhập 0</Option>
+<Option id="b">Render nhanh hơn</Option>
+<Option id="c">XPresso không nhận số khác 0</Option>
+</Question>
+<Question kind="choice" answer="c">
+Muốn khuỷu không xoay quá 150° thì dùng gì?
+<Option id="a">Delta Mush</Option>
+<Option id="b">Visual Selector</Option>
+<Option id="c">Giới hạn góc xoay bằng Protection, hoặc Max của thanh trượt</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

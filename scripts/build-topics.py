@@ -53,6 +53,11 @@ topic("hoat-hinh", "chuyen-dong", "Film", "Hoạt hình và Timeline", "Đặt k
  [("Chuyển động có chủ ý", "Keyframe và F-Curve", c("10594")), ("Chạy dọc theo một đường", "Align to Spline", "c4d-align-to-spline-expression"), ("Luôn quay về phía một vật", "Target Tag", "c4d-target-expression"), ("Rung nhẹ, rung máy", "Vibrate", "c4d-vibrate-expression"), ("Buộc vật này theo vật kia", "Constraint", "c4d-constraint"), ("Biến dần từ hình này sang hình khác", "Pose Morph", "c4d-pose-morph")],
  ["Vật trôi quá điểm dừng? Xem F-Curve có vồng qua giá trị đích không.", "Loop mượt: khung đầu và khung sau cuối giống nhau, và xuất thiếu đúng một khung đó.", "Chuyển động nhanh nhờ bật Motion Blur, đừng thêm key."],
  "L1.8 L4.1 L4.4", "c4d-target-expression c4d-align-to-spline-expression c4d-vibrate-expression c4d-constraint c4d-pose-morph", "chuyen-dong-loi nhap-nhay", "keyframe f-curve motion-blur", [c("10594"), c("10616")])
+topic("nhan-vat", "chuyen-dong", "PersonStanding", "Nhân vật và rigging", "Từ lưới, xương, da tới bước đi và biểu cảm",
+ ["Rig có ba lớp. **Xương** nói chỗ nào gập. **Weight** nói da theo xương nào. **Bộ điều khiển** là phần duy nhất người diễn chạm vào.", "Làm theo đúng thứ tự: chốt lưới, đặt xương, gắn da, làm bộ điều khiển, rồi mới diễn. Sửa lưới ở bước cuối thường phải làm lại gần hết."],
+ [("Người hoặc thú bốn chân", "Character Object", c("OCHARACTERBASE")), ("Robot, đèn bàn, tay máy", "Joint và IK", "c4d-ik"), ("Gắn lưới vào xương", "Bind", c("45428")), ("Da bị kéo nhầm chỗ", "Weight Tool", "c4d-weight"), ("Biểu cảm, vá khớp xấu", "Pose Morph", "c4d-pose-morph"), ("Đi bộ, chạy lặp lại", "CMotion", c("TCAWCYCLE")), ("Dùng động tác có sẵn cho nhân vật khác", "Motion Retargeting", c("78468")), ("Nối nhiều động tác", "Motion System", c("33015")), ("Nếp nhăn nhỏ còn sót", "Delta Mush", "c4d-delta-mush")],
+ ["Tô Weight khi nhân vật đang ở dáng gập, vì lỗi chỉ hiện lúc đó.", "Đừng thêm bớt điểm sau khi đã làm Pose Morph.", "Dời khớp sau khi đã Bind thì phải lưu lại dáng gốc bằng Set Bind Pose."],
+ "L5.12", "c4d-ik c4d-weight c4d-pose-morph c4d-delta-mush c4d-constraint", "", "", [c("OCHARACTERBASE"), c("TCAPOSEMORPH"), c("TCAWCYCLE")])
 topic("may-anh", "chuyen-dong", "Aperture", "Máy ảnh", "Khung hình, độ mờ và đường đi của máy",
  ["Tiêu cự quyết định cảm giác không gian: số nhỏ thì rộng và phóng đại phối cảnh, số lớn thì nén phẳng. Khẩu độ quyết định hậu cảnh mờ bao nhiêu.", "Chuyển máy đẹp thường chỉ cần hai vị trí tốt và một đường cong êm giữa chúng."],
  [("Quay bằng Redshift", "Redshift Camera", "rs-redshift-camera", R), ("Chỉnh độ mờ hậu cảnh trong Octane", "Thinlens", "oc-thinlens", O), ("Phơi sáng, tông màu, khử nhiễu", "Camera Imager", "oc-camera-imager", O), ("Bay mượt qua vài góc máy đặt sẵn", "Camera Morph", "c4d-camera-morph"), ("Luôn nhìn vào một vật", "Target Tag", "c4d-target-expression"), ("Máy chạy theo đường ray", "Align to Spline", "c4d-align-to-spline-expression"), ("Máy cầm tay", "Vibrate, tắt Regular Pulse", "c4d-vibrate-expression")],
@@ -139,7 +144,7 @@ MORE_RENDER = {
  "mau": "rs-color-management-ocio-aces rs-photographic-exposure oc-post-processing",
  "aov": "rs-custom-aovs oc-shadow-catcher-material", "toi-uu": "rs-redshift-live rs-sprite-node"}
 # Bài của chặng 5, mỗi bài gắn vào chủ đề gần nhất.
-LESSONS5 = {"mo-phong": "L5.1 L5.2 L5.3 L5.5", "mograph": "L5.3 L5.4 L5.7", "spline": "L5.4", "polygon": "L5.6 L5.8", "canh": "L5.9 L5.10", "hoat-hinh": "L5.11 L5.12", "vat-lieu": "L5.13 L5.14", "may-anh": "L5.14"}
+LESSONS5 = {"mo-phong": "L5.1 L5.2 L5.3 L5.5", "mograph": "L5.3 L5.4 L5.7", "spline": "L5.4", "polygon": "L5.6 L5.8 NV1", "canh": "L5.9 L5.10", "hoat-hinh": "L5.11 L5.12 CD1 NV6 NV7", "vat-lieu": "L5.13 L5.14", "may-anh": "L5.14", "nhan-vat": "NV2 NV3 NV4 NV5 NV6 NV7 DA4"}
 for k, v in LESSONS5.items(): next(t for t in T if t["id"] == k)["lessons"] += v.split()
 for k, v in [*MORE.items(), *MORE_RENDER.items()]: t = next(t for t in T if t["id"] == k); t["tools"] += [x for x in v.split() if x not in t["tools"]]
 for t in T:

@@ -1,0 +1,78 @@
+---
+title: "Character Object: dựng rig từ mẫu"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["NV2"]
+---
+
+## Mục tiêu
+
+Có một bộ rig đủ tay chân cho nhân vật của bạn trong một buổi, không phải nối từng khớp.
+
+## Xem
+
+Bộ xương mẫu chưa vừa người. Kéo các núm về đúng khớp, rồi Bind và thử gập tay.
+
+<RigFitSandbox />
+
+## Hiểu
+
+**Character Object là rig ráp sẵn.** Bạn chọn mẫu, thêm từng phần cơ thể, chỉnh cho vừa rồi gắn vào lưới. Bộ điều khiển, IK và quan hệ giữa các xương đã có bên trong.
+
+**Bốn tab là bốn bước, đi từ trái sang phải**
+
+| Tab | Việc |
+| --- | --- |
+| **Build** | Chọn mẫu, thêm hông, lưng, tay, chân, đầu |
+| **Adjust** | Kéo các núm tròn về đúng khớp của nhân vật |
+| **Binding** | Thả lưới vào danh sách. Máy thêm Skin và Weight |
+| **Animate** | Ẩn núm chỉnh, hiện bộ điều khiển để diễn |
+
+**Đặt núm ở tâm khớp, không phải trên da.** Nhìn từ trước, núm khuỷu nằm giữa bề ngang cánh tay. Nhìn từ bên, nó cũng nằm giữa bề dày. Luôn chỉnh ở **ít nhất hai góc nhìn**.
+
+**Khi nào không cần nó?** Robot, đèn bàn, tay máy: vài khớp và IK là đủ. Người, thú bốn chân: dùng mẫu sẽ nhanh hơn hẳn.
+
+## Làm thử
+
+1. Đưa một nhân vật dáng tay dang vào cảnh, mặt nhìn về **âm Z**. Xem lại chiều cao cho hợp lý, ví dụ 180 cm.
+2. Chọn lưới trước, rồi tạo **Character › Character**. Lưới sẽ tự có trong danh sách Bind.
+3. Ở tab **Build**, chọn mẫu hai chân nâng cao, **Advanced Biped**. Bấm phần gốc, rồi phần lưng.
+4. Đang chọn lưng, giữ **Shift và Ctrl** rồi bấm phần tay. Cả hai tay được thêm, và lưng vẫn đang được chọn. Làm tương tự với chân ở phần hông.
+5. Sang tab **Adjust**. Bật **Symmetry**. Kéo núm hông, gối, cổ chân, rồi vai, khuỷu, cổ tay, ngón. Đổi sang góc nhìn bên cạnh và chỉnh lại.
+6. Sang tab **Binding**. Kiểm tra lưới đã có trong danh sách.
+7. Sang tab **Animate**. Kéo bàn tay, hạ hông, xoay đầu. Chỗ nào bị kéo nhầm thì tô lại Weight như bài trước.
+
+<Callout type="tip" title="Tay bên kia không chạy theo khi chỉnh">
+Giữ **Shift** khi bấm vào tab Adjust để máy dựng lại bản đồ đối xứng.
+</Callout>
+
+<Callout type="note" title="Tên mẫu và tên phần">
+Tên các phần là tiếng Anh, lấy từ tệp mẫu. Danh sách mẫu có thể khác nhau theo bản cài.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Thứ tự đúng khi dùng Character Object?
+<Option id="a">Build, Adjust, Binding, Animate</Option>
+<Option id="b">Binding, Build, Adjust, Animate</Option>
+<Option id="c">Build, Binding, Adjust, Animate</Option>
+</Question>
+<Question kind="choice" answer="b">
+Muốn thêm cả hai tay và vẫn đang chọn lưng thì làm sao?
+<Option id="a">Bấm phần tay hai lần</Option>
+<Option id="b">Giữ Shift và Ctrl rồi bấm phần tay</Option>
+<Option id="c">Thêm một tay rồi dùng Mirror Tool</Option>
+</Question>
+<Question kind="choice" answer="c">
+Cánh tay gập lệch khỏi khuỷu của lưới. Nên quay lại đâu?
+<Option id="a">Animate, để kéo lại bàn tay</Option>
+<Option id="b">Build, để thêm khớp</Option>
+<Option id="c">Adjust, để đưa núm về đúng khớp</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

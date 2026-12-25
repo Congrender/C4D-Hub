@@ -2,7 +2,7 @@
 import { CircleCheck, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 /** Thanh trượt và nhóm nút dùng chung cho mọi sandbox. */
-export function Range({ id, label, hint, value, min, max, step = 1, unit = "", onChange }: { id: string; label: string; hint: string; value: number; min: number; max: number; step?: number; unit?: string; onChange: (n: number) => void }) {
+export function Range({ id, label, hint = "", value, min, max, step = 1, unit = "", onChange }: { id: string; label: string; hint?: string; value: number; min: number; max: number; step?: number; unit?: string; onChange: (n: number) => void }) {
   return (
     <div>
       <label htmlFor={id} className="flex items-baseline justify-between gap-2 text-sm"><span><b className="font-semibold">{label}</b> <span className="text-muted">{hint}</span></span><span className="whitespace-nowrap font-mono text-[13px]">{value}{unit}</span></label>

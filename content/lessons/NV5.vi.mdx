@@ -1,0 +1,79 @@
+---
+title: "Pose Morph: biểu cảm và sửa dáng"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["NV2"]
+---
+
+## Mục tiêu
+
+Tạo bộ biểu cảm có thanh trượt cho khuôn mặt, và dùng cùng công cụ để vá chỗ khớp gập xấu.
+
+## Xem
+
+Trộn vài pose để ra biểu cảm. Rồi mở cảnh **Mí mắt** để thấy vì sao có pose cần đi đường cong.
+
+<MorphSandbox />
+
+## Hiểu
+
+**Một pose là phần khác biệt so với dáng gốc.** Tag **Pose Morph** chỉ lưu những điểm đã dời và dời bao nhiêu. Vì vậy các pose cộng được với nhau, và bạn không cần giữ bản sao của khuôn mặt.
+
+**Tag có hai chế độ.** **Edit** để nặn từng pose. **Animate** để kéo thanh và đặt key. Đang ở Edit mà nặn thì mọi thay đổi vào pose đang chọn.
+
+| Kiểu | Điểm đi thế nào | Hợp với |
+| --- | --- | --- |
+| **Relative** | Cộng dồn lên dáng hiện tại | Hầu hết biểu cảm |
+| **Absolute** | Đi thẳng tới dáng đích | Thay hẳn hình, như khẩu hình riêng |
+| **Rotational** | Đi theo đường cong | Mí mắt, hàm |
+
+**Chia nhỏ thì diễn được nhiều.** Thay vì một pose “vui”, làm riêng: mép trái lên, mép phải lên, má nâng, mắt nheo. Bốn thanh đó ra được cả cười thật lẫn cười gượng.
+
+**Bộ tối thiểu cho mặt hoạt hình**
+
+- Mắt: nhắm trái, nhắm phải, nheo.
+- Mày: nhướn, cau, mỗi bên một thanh.
+- Miệng: mở hàm, cười, buồn, tròn môi, mím.
+
+**Pose sửa dáng.** Vai nhấc cao hay bị tóp dù đã tô Weight kỹ. Làm một pose vá đúng dáng đó, rồi cho nó tự bật theo góc của khớp. Cinema 4D gọi kiểu này là **PSD**.
+
+## Làm thử
+
+1. Chọn lưới khuôn mặt. Thêm **Rigging Tags › Pose Morph**. Ở tab **Basic**, bật **Points**.
+2. Tab **Tag** đang ở **Edit**, có sẵn **Base Pose** và **Pose.0**. Đổi tên Pose.0 thành “Cười trái”.
+3. Bật **Soft Selection** hoặc cọ Sculpt, kéo mép trái lên và ra ngoài.
+4. Làm bên phải: chép và dán pose trong danh sách, bấm chuột phải chọn **Flip X**.
+5. Thêm pose “Nhắm mắt trái”. Bật kiểu xoay cho pose này để mí đi vòng quanh nhãn cầu.
+6. Chuyển sang **Animate**. Kéo thử từng thanh, rồi **kéo cùng lúc** hai ba thanh. Chỗ nào vỡ khi cộng thì sửa lại.
+7. Bấm chuột phải lên tên thanh để đưa ra HUD.
+
+<Callout type="warning" title="Đừng thêm bớt điểm sau khi đã làm pose">
+Pose nhớ theo số thứ tự của điểm. Cắt thêm một vòng cạnh là mọi pose lệch. Chốt lưới trước, làm pose sau.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Nhắm nửa mắt thì mí xuyên qua nhãn cầu. Sửa thế nào?
+<Option id="a">Tăng độ dày của mí</Option>
+<Option id="b">Dùng pose kiểu xoay để điểm đi đường cong</Option>
+<Option id="c">Chuyển sang Absolute</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao nên tách “cười trái” và “cười phải”?
+<Option id="a">Vì Pose Morph chỉ làm được một bên</Option>
+<Option id="b">Vì render nhẹ hơn</Option>
+<Option id="c">Vì ghép lại được nhiều biểu cảm hơn, và mặt bớt cân cứng</Option>
+</Question>
+<Question kind="choice" answer="a">
+Đang ở Edit, bạn kéo một điểm. Thay đổi đi vào đâu?
+<Option id="a">Pose đang chọn trong danh sách</Option>
+<Option id="b">Dáng gốc</Option>
+<Option id="c">Một key ở khung hiện tại</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

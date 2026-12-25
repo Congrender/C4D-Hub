@@ -256,5 +256,48 @@
     "Hai bên hiểu không gian màu khác nhau. Kiểm tra lại ACEScg và sRGB."
    ]
   ]
+ },
+ "DA4": {
+  "c": [
+   {
+    "t": "Đọc được từ xa",
+    "d": "Thu nhỏ phim còn bằng con tem, vẫn hiểu nhân vật đi tới, dừng và chào.",
+    "must": true
+   },
+   {
+    "t": "Chân bám sàn",
+    "d": "Xem từng khung lúc chân chạm đất, bàn chân không trượt.",
+    "must": true
+   },
+   {
+    "t": "Da không vỡ",
+    "d": "Vai, hông, gối và khuỷu không bị tóp hay xuyên vào nhau ở mọi khung.",
+    "must": true
+   },
+   {
+    "t": "Các phần lệch nhịp",
+    "d": "Mắt, đầu, vai, tay không bắt đầu cùng một khung.",
+    "must": false
+   },
+   {
+    "t": "Người khác dùng được rig",
+    "d": "Một người chưa mở file tạo được dáng mới trong năm phút.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Nhân vật cứng như robot",
+    "Mọi thứ khởi động cùng lúc. Lệch đầu, vai, tay mỗi phần 2 đến 4 khung."
+   ],
+   [
+    "Đi như lướt trên băng",
+    "Sải chân và tốc độ tiến không khớp. Sửa Stride, đừng thêm key vị trí."
+   ],
+   [
+    "Vẫy tay như cái quạt",
+    "Chỉ xoay một khớp. Cho khuỷu, cẳng tay và cổ tay cùng tham gia, cổ tay đi sau."
+   ]
+  ]
  }
 }

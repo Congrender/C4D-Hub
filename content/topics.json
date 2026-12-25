@@ -251,7 +251,8 @@
     "L1.4",
     "L4.2",
     "L5.6",
-    "L5.8"
+    "L5.8",
+    "NV1"
    ],
    "tools": [
     "c4d-polygon-pen",
@@ -740,7 +741,10 @@
     "L4.1",
     "L4.4",
     "L5.11",
-    "L5.12"
+    "L5.12",
+    "CD1",
+    "NV6",
+    "NV7"
    ],
    "tools": [
     "c4d-target-expression",
@@ -768,6 +772,102 @@
     [
      "c4d:html/10616.html",
      "Keys"
+    ]
+   ]
+  },
+  {
+   "id": "nhan-vat",
+   "group": "chuyen-dong",
+   "icon": "PersonStanding",
+   "name": "Nhân vật và rigging",
+   "sub": "Từ lưới, xương, da tới bước đi và biểu cảm",
+   "idea": [
+    "Rig có ba lớp. **Xương** nói chỗ nào gập. **Weight** nói da theo xương nào. **Bộ điều khiển** là phần duy nhất người diễn chạm vào.",
+    "Làm theo đúng thứ tự: chốt lưới, đặt xương, gắn da, làm bộ điều khiển, rồi mới diễn. Sửa lưới ở bước cuối thường phải làm lại gần hết."
+   ],
+   "pick": [
+    {
+     "when": "Người hoặc thú bốn chân",
+     "use": "Character Object",
+     "to": "doc:c4d:html/OCHARACTERBASE.html"
+    },
+    {
+     "when": "Robot, đèn bàn, tay máy",
+     "use": "Joint và IK",
+     "to": "c4d-ik"
+    },
+    {
+     "when": "Gắn lưới vào xương",
+     "use": "Bind",
+     "to": "doc:c4d:html/45428.html"
+    },
+    {
+     "when": "Da bị kéo nhầm chỗ",
+     "use": "Weight Tool",
+     "to": "c4d-weight"
+    },
+    {
+     "when": "Biểu cảm, vá khớp xấu",
+     "use": "Pose Morph",
+     "to": "c4d-pose-morph"
+    },
+    {
+     "when": "Đi bộ, chạy lặp lại",
+     "use": "CMotion",
+     "to": "doc:c4d:html/TCAWCYCLE.html"
+    },
+    {
+     "when": "Dùng động tác có sẵn cho nhân vật khác",
+     "use": "Motion Retargeting",
+     "to": "doc:c4d:html/78468.html"
+    },
+    {
+     "when": "Nối nhiều động tác",
+     "use": "Motion System",
+     "to": "doc:c4d:html/33015.html"
+    },
+    {
+     "when": "Nếp nhăn nhỏ còn sót",
+     "use": "Delta Mush",
+     "to": "c4d-delta-mush"
+    }
+   ],
+   "keep": [
+    "Tô Weight khi nhân vật đang ở dáng gập, vì lỗi chỉ hiện lúc đó.",
+    "Đừng thêm bớt điểm sau khi đã làm Pose Morph.",
+    "Dời khớp sau khi đã Bind thì phải lưu lại dáng gốc bằng Set Bind Pose."
+   ],
+   "lessons": [
+    "L5.12",
+    "NV2",
+    "NV3",
+    "NV4",
+    "NV5",
+    "NV6",
+    "NV7",
+    "DA4"
+   ],
+   "tools": [
+    "c4d-ik",
+    "c4d-weight",
+    "c4d-pose-morph",
+    "c4d-delta-mush",
+    "c4d-constraint"
+   ],
+   "fix": [],
+   "terms": [],
+   "docs": [
+    [
+     "c4d:html/OCHARACTERBASE.html",
+     "Character"
+    ],
+    [
+     "c4d:html/TCAPOSEMORPH.html",
+     "Pose Morph"
+    ],
+    [
+     "c4d:html/TCAWCYCLE.html",
+     "CMotion"
     ]
    ]
   },

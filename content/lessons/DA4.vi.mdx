@@ -1,0 +1,85 @@
+---
+title: "Nhân vật bước đi và chào"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["NV4", "NV5", "NV6", "NV7", "L4.1"]
+---
+
+## Mục tiêu
+
+Giao một đoạn phim 8 đến 10 giây: nhân vật đi vào khung hình, dừng lại, nhìn vào máy quay, mỉm cười và vẫy tay.
+
+## Hiểu
+
+Dự án này gom cả lộ trình Nhân vật. Bạn không học công cụ mới, chỉ học cách **xếp chúng theo thứ tự**.
+
+| Đoạn | Khung, ở 24 hình mỗi giây | Công cụ |
+| --- | --- | --- |
+| Đi vào | 0 đến 96 | CMotion hoặc mocap |
+| Dừng, dồn trọng lượng | 96 đến 120 | Chỉnh tay ở hông và chân |
+| Quay đầu, cười | 115 đến 150 | Bộ điều khiển đầu, Pose Morph |
+| Vẫy tay | 140 đến 210 | Bộ điều khiển tay |
+| Thở, đứng yên | 210 đến 240 | Key rất nhẹ ở ngực và hông |
+
+**Các đoạn phải gối lên nhau.** Mắt đi trước, đầu theo sau, rồi tới vai và tay. Mọi thứ bắt đầu cùng một khung thì nhân vật như robot.
+
+**Làm thô trước, đẹp sau.** Duyệt nhịp bằng khối đơn giản. Đừng chỉnh ngón tay khi còn chưa chốt lúc nào dừng.
+
+## Làm thử
+
+**Chặng A. Nhân vật và rig**
+
+1. Chọn một nhân vật đơn giản, tay chân rõ. Người que tròn cũng được, miễn có mắt và miệng.
+2. Kiểm tra vòng cạnh ở khớp. Dựng rig bằng Character Object. Tô lại Weight ở vai, hông, gối.
+3. Làm ít nhất bốn pose mặt: cười, nhướn mày, nhắm trái, nhắm phải.
+4. Làm bộ điều khiển gọn: thanh nắm tay, thanh cười, tay nắm mắt nhìn.
+5. Lưu thành file riêng `nhanvat_rig_v01.c4d`.
+
+**Chặng B. Diễn thô**
+
+6. Quay video chính bạn diễn đoạn này bằng điện thoại. Đếm khung của từng mốc.
+7. Đặt máy quay cố định. Tạo bước đi, cho dừng đúng chỗ đã chọn trong khung hình.
+8. Đặt các dáng chính cho phần vẫy tay, để key kiểu **Step**. Xem lại nhịp và nhờ một người khác xem.
+
+**Chặng C. Tinh chỉnh**
+
+9. Đổi key sang đường cong. Sửa từng khu: hông, lưng, đầu, tay, cuối cùng là ngón.
+10. Lệch các phần 2 đến 4 khung để có theo sau. Thêm một cái chớp mắt lúc quay đầu.
+11. Dừng ở từng khung, tìm chỗ chân trượt và chỗ da vỡ. Vá bằng IK, Weight hoặc pose sửa dáng.
+
+**Chặng D. Hình ảnh**
+
+12. Dựng nền đơn giản và ánh sáng ba điểm. Mặt phải sáng rõ nhất.
+13. Bật SSS nhẹ cho da nếu là nhân vật có da.
+14. Render chuỗi ảnh, ghép thành phim. Thêm tiếng bước chân nếu có.
+
+<Callout type="note" title="Bản rút gọn trong một buổi">
+Dùng nhân vật có sẵn rig từ Asset Browser hoặc Mixamo. Bỏ chặng A, chỉ làm B, C, D.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Đang làm thô mà chưa chốt nhịp thì **không** nên làm gì?
+<Option id="a">Chỉnh từng đốt ngón tay</Option>
+<Option id="b">Quay video mẫu</Option>
+<Option id="c">Để key kiểu Step</Option>
+</Question>
+<Question kind="choice" answer="c">
+Nhân vật quay sang chào. Bộ phận nào nên động trước?
+<Option id="a">Bàn tay</Option>
+<Option id="b">Hông</Option>
+<Option id="c">Mắt</Option>
+</Question>
+<Question kind="choice" answer="b">
+Nhân vật dừng lại trông như đông cứng. Thêm gì là đủ?
+<Option id="a">Rung máy quay mạnh</Option>
+<Option id="b">Hông lún xuống rồi hồi lại, sau đó thở nhẹ</Option>
+<Option id="c">Đổi màu nền</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

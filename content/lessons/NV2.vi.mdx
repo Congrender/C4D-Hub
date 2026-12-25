@@ -1,0 +1,78 @@
+---
+title: "Bind và Weight: gắn da vào xương"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["NV1", "L5.12"]
+---
+
+## Mục tiêu
+
+Gắn lưới vào xương, tìm ra chỗ bị kéo nhầm và tô lại cho đúng.
+
+## Xem
+
+Máy đã tự tính ảnh hưởng của cẳng tay. Bắp tay đang bị kéo theo, khuỷu thì gãy cứng. Dùng cọ sửa lại.
+
+<WeightSandbox />
+
+## Hiểu
+
+**Weight là một con số cho mỗi điểm, mỗi xương.** 100% là theo hẳn xương đó. Chia 50/50 là đi theo trung bình của hai xương. Tổng của mỗi điểm nên luôn là **100%**.
+
+**Lệnh Bind làm ba việc cùng lúc.** Nó thêm **Skin** làm con của lưới, thêm tag **Weight** có đủ các khớp, và tự tính Weight lần đầu. Kết quả tự tính đủ để thử dáng, hiếm khi đủ để giao.
+
+| Lỗi | Dấu hiệu | Cọ cần dùng |
+| --- | --- | --- |
+| Kéo nhầm | Nhấc tay, sườn chạy theo | **Subtract** ở vùng bị kéo |
+| Bỏ rơi điểm | Vài điểm đứng lại một chỗ | **Add** cho xương gần nhất |
+| Gãy cứng | Khớp có nếp sắc | **Smooth**, giữ **Shift** ở bất cứ cọ nào |
+| Teo khớp | Gập nhiều thì chỗ khớp tóp lại | Đổi **Type** của Skin, thêm vòng cạnh |
+
+**Auto Normalize nên bật.** Bạn bớt ở xương này, máy cộng phần đó cho xương khác. Nhưng nếu điểm chỉ có một xương ảnh hưởng thì không có ai nhận, tổng sẽ hụt.
+
+**Weight Tool và Weight Manager.** Tô bằng cọ thì dùng Weight Tool. Cần số chính xác, chọn điểm rồi nhập, thì dùng Weight Manager. Nhấn đúp vào tag Weight để mở Weight Tool, thêm **Shift** để mở Weight Manager.
+
+## Làm thử
+
+1. Dùng cánh tay ở bài trước, đã có ba vòng cạnh ở khuỷu. Vẽ ba khớp bằng **Joint Tool**: vai, khuỷu, cổ tay.
+2. Chọn lưới và cả ba khớp. Chọn **Character › Bind**. Giữ **Ctrl** khi bấm nếu muốn bỏ những thứ không phải khớp ra khỏi danh sách.
+3. Xoay khớp khuỷu 90°. **Để nguyên dáng gập này** trong lúc tô, vì lỗi chỉ hiện khi gập.
+4. Nhấn đúp tag **Weight**. Bấm chuột phải lên điểm bị sai để chọn nhanh xương đang ảnh hưởng nó.
+5. Tắt **Visible Only** nếu muốn tô xuyên sang mặt sau. Bật lại khi chỉ sửa một mặt.
+6. Dùng **Subtract** dọn vùng kéo nhầm, rồi **Smooth** quanh khớp.
+7. Làm xong một bên, dùng **Character › Mirror Tool** chép sang bên kia.
+
+<Callout type="tip" title="Còn vài nếp nhăn nhỏ">
+Thêm deformer **Delta Mush** đứng sau Skin. Nó làm mịn chỗ biến dạng mà vẫn giữ chi tiết của lưới. Dùng nó để đánh bóng, đừng dùng thay cho việc tô Weight.
+</Callout>
+
+<Callout type="warning" title="Cần dời khớp sau khi đã Bind">
+Dời xong thì chọn tag Weight và bấm **Set Bind Pose**. Nếu không, lưới sẽ méo theo đoạn vừa dời.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Nhấc tay lên thì sườn chạy theo. Vì sao?
+<Option id="a">Lưới thiếu vòng cạnh ở khuỷu</Option>
+<Option id="b">Các điểm ở sườn đang nhận Weight của xương tay</Option>
+<Option id="c">Skin đặt sai thứ tự</Option>
+</Question>
+<Question kind="choice" answer="a">
+Nên giữ nhân vật ở dáng nào khi tô Weight?
+<Option id="a">Dáng gập, để thấy lỗi</Option>
+<Option id="b">Dáng gốc, để lưới phẳng</Option>
+<Option id="c">Dáng nào cũng thấy như nhau</Option>
+</Question>
+<Question kind="choice" answer="c">
+Auto Normalize làm gì?
+<Option id="a">Làm mịn ranh giới giữa hai xương</Option>
+<Option id="b">Xóa các xương không dùng</Option>
+<Option id="c">Giữ tổng ảnh hưởng của mỗi điểm ở 100%</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

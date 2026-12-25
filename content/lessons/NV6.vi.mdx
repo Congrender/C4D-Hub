@@ -1,0 +1,86 @@
+---
+title: "Bước đi với CMotion"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["NV3", "CD1"]
+---
+
+## Mục tiêu
+
+Cho nhân vật đi bộ vòng tròn không cần đặt key từng bước, và đọc được bốn dáng chính của một bước đi.
+
+## Xem
+
+Mỗi dáng đi chỉ là vài con số. Thử dựng dáng nặng nề và dáng rón rén.
+
+<WalkSandbox />
+
+## Hiểu
+
+**Một chu kỳ đi là hai bước, mỗi bước bốn dáng**
+
+| Dáng | Chuyện gì xảy ra |
+| --- | --- |
+| **Contact** | Gót chân trước vừa chạm đất, hai chân xa nhau nhất |
+| **Down** | Dồn trọng lượng, hông xuống thấp nhất |
+| **Passing** | Chân sau đi ngang qua chân trụ |
+| **Up** | Đẩy người lên, hông cao nhất |
+
+**CMotion làm phần lặp lại.** Bạn chọn vật, thêm **hành động** cho nó, chỉnh vài con số. Máy lặp thành bước đi. Hông có hành động nhún và lắc. Chân có Position, Lift, Pitch. Tay có xoay ngược pha với chân.
+
+| Thông số | Ý nghĩa |
+| --- | --- |
+| **Walk** | **Static** đi tại chỗ để chỉnh, **Line** đi thẳng, **Path** đi theo spline |
+| **Stride** | Độ dài sải chân |
+| **Time** | Độ dài một chu kỳ, càng nhỏ càng nhanh |
+| **Phase** | Lệch pha, để chân phải và chân trái luân phiên |
+| **Mode** | **Interpolated** khi đi đều, **Adaptive** khi tốc độ hoặc sải chân thay đổi giữa chừng |
+
+**Tính cách nằm ở hông và lưng nhiều hơn ở chân.** Mệt thì hông nhún sâu, đầu gục, tay ít vung. Tự tin thì ngực đưa ra, tay vung rộng.
+
+## Làm thử
+
+**Với Character Object**
+
+1. Mở nhân vật đã rig ở bài NV3, sang tab **Animate**. Bấm **Add Walk**. Một vật CMotion được tạo, đã có sẵn hành động.
+2. Để **Walk** là **Static**. Chỉnh **Stride** và **Time** trước. Người lớn đi bình thường mất khoảng một giây cho hai bước.
+3. Chọn từng vật trong danh sách **Objects** và chỉnh hành động của nó: Lift của chân, độ nhún của hông, góc vung của tay.
+4. Lệch pha đầu và tay vài phần trăm sau hông. Người đi sẽ mềm hơn.
+
+**Đi theo đường**
+
+5. Vẽ một spline vòng tròn. Đổi **Walk** sang **Path**, kéo spline vào.
+6. Có mặt đất gồ ghề thì sang tab **Route**, kéo mặt đất vào **Surface**.
+7. Ở tab **Pose**, bật **Bank** để người nghiêng khi vào cua.
+8. Bậc thềm hay vũng nước cần bước riêng: tab **Steps** tạo null cho từng bước, bạn dời từng cái.
+
+<Callout type="warning" title="Chân trượt trên sàn">
+Chân trụ phải lùi đúng bằng quãng người tiến tới. Đổi Stride thì tốc độ đi đổi theo. Đừng đặt thêm key vị trí lên cả nhân vật khi đang dùng Line hoặc Path.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Hông thấp nhất ở dáng nào?
+<Option id="a">Contact</Option>
+<Option id="b">Down</Option>
+<Option id="c">Up</Option>
+</Question>
+<Question kind="choice" answer="a">
+Đang chỉnh dáng, muốn nhân vật ở yên trong khung nhìn. Chọn kiểu nào?
+<Option id="a">Static</Option>
+<Option id="b">Line</Option>
+<Option id="c">Path</Option>
+</Question>
+<Question kind="choice" answer="c">
+Nhân vật đi chậm dần rồi dừng. Nên dùng Mode nào?
+<Option id="a">Interpolated</Option>
+<Option id="b">Mode nào cũng như nhau</Option>
+<Option id="c">Adaptive</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

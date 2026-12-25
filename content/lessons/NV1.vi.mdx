@@ -1,0 +1,83 @@
+---
+title: "Lưới cho nhân vật: vòng cạnh ở chỗ gập"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.5"]
+---
+
+## Mục tiêu
+
+Đọc được một lưới nhân vật tốt hay xấu, và tự thêm vòng cạnh để khuỷu, gối, vai gập mà không gãy.
+
+## Xem
+
+Cánh tay này gập ở khuỷu. Thêm vòng cạnh và chỉnh khoảng cách để khuỷu tròn lại.
+
+<TopoSandbox />
+
+## Hiểu
+
+**Lưới chỉ gập được ở chỗ có cạnh.** Hai đầu một mặt dài mà xoay khác nhau thì mặt đó thành một đường xiên. Khuỷu chỉ có một vòng cạnh sẽ nhọn như gập giấy.
+
+**Ba vòng là mức tối thiểu cho khớp gập một chiều.** Một vòng nằm đúng khớp, hai vòng kèm hai bên. Vòng giữa giữ thể tích, hai vòng kèm giữ cho bắp tay và cẳng tay không bị kéo theo.
+
+| Chỗ | Cần gì |
+| --- | --- |
+| Khuỷu, gối, ngón tay | Từ 3 vòng quanh khớp. Mặt ngoài thưa hơn mặt trong cũng được |
+| Vai, hông | Vòng cạnh chạy quanh gốc chi, nối thẳng vào ngực hoặc mông |
+| Miệng, mắt | Vòng tròn đồng tâm quanh lỗ, để mở ra khép vào đều |
+| Lưng, đùi, bắp tay | Thưa. Chỗ này gần như không gập |
+
+**Ba điều nên giữ**
+
+- Dùng mặt bốn cạnh ở vùng chuyển động. Tam giác để ở chỗ ít thấy, như nách hay dưới cằm.
+- Điểm có năm cạnh trở lên gọi là cực. Đặt cực **xa** khớp.
+- Dựng nhân vật ở dáng tay dang, khuỷu và gối **hơi** gập sẵn. Xương sẽ biết gập về đâu.
+
+**Dày đều không phải là tốt.** Lưới dày làm tô Weight lâu hơn nhiều, vì điểm nào cũng cần một con số.
+
+## Làm thử
+
+**Tập trên một cánh tay**
+
+1. Tạo **Cylinder** dài 200 cm, đặt hướng nằm ngang. Đặt **Height Segments** là 6, **Rotation Segments** là 12. Nhấn **C**.
+2. Thêm deformer **Bend** làm con, kéo cho gập 90°. Nhìn chỗ giữa.
+3. Tắt Bend. Dùng **Loop/Path Cut** cắt thêm hai vòng sát vòng giữa.
+4. Bật Bend lại và so sánh.
+
+**Kiểm tra một nhân vật có sẵn**
+
+5. Mở một nhân vật trong **Asset Browser**. Bật chế độ hiển thị có đường lưới.
+6. Lần theo vòng cạnh ở khuỷu, gối, miệng. Đếm số vòng mỗi chỗ.
+7. Chuyển sang chế độ cạnh, dùng **Loop Selection** bấm vào một cạnh ở khuỷu. Vòng chọn chạy trọn quanh tay là tốt. Chạy lạc đi chỗ khác nghĩa là có cực nằm gần đó.
+
+<Callout type="tip" title="Mô hình quét hoặc mua về quá dày">
+Dùng ZRemesher hoặc Remesh để có lưới gọn trước khi gắn xương. Với nhân vật cận mặt, vẽ lại lưới bằng tay vẫn cho kết quả tốt nhất.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Khuỷu chỉ có một vòng cạnh, gập lại bị nhọn. Nên làm gì?
+<Option id="a">Chia mịn toàn bộ nhân vật</Option>
+<Option id="b">Thêm vòng cạnh ở hai bên khớp</Option>
+<Option id="c">Tăng số xương ở cẳng tay</Option>
+</Question>
+<Question kind="choice" answer="c">
+Vì sao không nên để lưới dày đều khắp người?
+<Option id="a">Cinema 4D không gắn xương được vào lưới dày</Option>
+<Option id="b">Render ra sai màu</Option>
+<Option id="c">Tốn công tô Weight mà vùng không gập chẳng đẹp hơn</Option>
+</Question>
+<Question kind="choice" answer="a">
+Điểm có năm cạnh nên đặt ở đâu?
+<Option id="a">Xa chỗ gập</Option>
+<Option id="b">Đúng tâm khớp</Option>
+<Option id="c">Đâu cũng như nhau</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
