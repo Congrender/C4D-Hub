@@ -2657,7 +2657,8 @@
    "c4d-remesh"
   ],
   "lessons": [
-   "L1.4"
+   "L1.4",
+   "L5.6"
   ]
  },
  {
@@ -2689,7 +2690,8 @@
    "c4d-remesh"
   ],
   "lessons": [
-   "L1.4"
+   "L1.4",
+   "L5.6"
   ]
  },
  {
@@ -2730,7 +2732,8 @@
    "c4d-subdivision-surface"
   ],
   "lessons": [
-   "L1.4"
+   "L1.4",
+   "L5.6"
   ]
  },
  {
@@ -2809,7 +2812,9 @@
    "c4d-tracer",
    "c4d-spline-wrap"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.4"
+  ]
  },
  {
   "id": "c4d-tracer",
@@ -2852,7 +2857,9 @@
    "c4d-particle-groups",
    "c4d-moinstance"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.4"
+  ]
  },
  {
   "id": "c4d-bevel-deformer",
@@ -3187,7 +3194,8 @@
    "c4d-instance-object"
   ],
   "lessons": [
-   "L1.6"
+   "L1.6",
+   "L5.7"
   ]
  },
  {
@@ -3231,7 +3239,8 @@
    "c4d-plain"
   ],
   "lessons": [
-   "L1.6"
+   "L1.6",
+   "L5.3"
   ]
  },
  {
@@ -3261,7 +3270,9 @@
    "c4d-tracer",
    "c4d-step"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.4"
+  ]
  },
  {
   "id": "c4d-push-apart",
@@ -3606,7 +3617,8 @@
    "c4d-align-to-spline-expression"
   ],
   "lessons": [
-   "L1.8"
+   "L1.8",
+   "L5.12"
   ]
  },
  {
@@ -3693,7 +3705,8 @@
    "c4d-cloner-object"
   ],
   "lessons": [
-   "L4.5"
+   "L4.5",
+   "L5.1"
   ]
  },
  {
@@ -3725,7 +3738,8 @@
    "c4d-rope"
   ],
   "lessons": [
-   "L4.5"
+   "L4.5",
+   "L5.1"
   ]
  },
  {
@@ -3777,7 +3791,9 @@
    "c4d-rope",
    "c4d-rigid-body"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.2"
+  ]
  },
  {
   "id": "c4d-rope",
@@ -3815,7 +3831,9 @@
    "c4d-sweep-object",
    "c4d-collider-tag"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.2"
+  ]
  },
  {
   "id": "c4d-liquid-fill-emitter",
@@ -3849,7 +3867,9 @@
    "c4d-volume-mesher",
    "c4d-collider-tag"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.5"
+  ]
  },
  {
   "id": "c4d-uv-unwrap-and-relax",
@@ -4108,7 +4128,9 @@
    "rs-material-blender"
   ],
   "pair": "oc-toon-material",
-  "lessons": []
+  "lessons": [
+   "L5.14"
+  ]
  },
  {
   "id": "rs-displacement",
@@ -4357,7 +4379,9 @@
    "oc-glossy-material"
   ],
   "pair": "rs-toon-material",
-  "lessons": []
+  "lessons": [
+   "L5.14"
+  ]
  },
  {
   "id": "oc-texture-displacement",
@@ -4732,7 +4756,9 @@
    "c4d-displacer-object",
    "c4d-plane-object"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.7"
+  ]
  },
  {
   "id": "c4d-platonic-object",
@@ -5577,7 +5603,9 @@
    "c4d-brush",
    "c4d-optimize"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.8"
+  ]
  },
  {
   "id": "c4d-brush",
@@ -5616,7 +5644,9 @@
    "c4d-iron",
    "c4d-smoothing-deformer"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.8"
+  ]
  },
  {
   "id": "c4d-magnet",
@@ -5651,7 +5681,9 @@
    "c4d-displacer-object",
    "c4d-ffd-object"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.8"
+  ]
  },
  {
   "id": "c4d-disconnect",
@@ -7183,7 +7215,8 @@
    "c4d-vibrate-expression"
   ],
   "lessons": [
-   "L1.8"
+   "L1.8",
+   "L5.11"
   ]
  },
  {
@@ -7312,7 +7345,9 @@
    "c4d-constraint",
    "c4d-pose-morph"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.12"
+  ]
  },
  {
   "id": "c4d-weight",
@@ -7350,7 +7385,9 @@
    "c4d-delta-mush",
    "c4d-vertex-map-tag"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.12"
+  ]
  },
  {
   "id": "c4d-mograph-selection",
@@ -7434,7 +7471,8 @@
    "c4d-particle-emitter"
   ],
   "lessons": [
-   "L4.5"
+   "L4.5",
+   "L5.2"
   ]
  },
  {
@@ -7602,7 +7640,8 @@
    "c4d-pyro-output"
   ],
   "lessons": [
-   "L4.5"
+   "L4.5",
+   "L5.1"
   ]
  },
  {
@@ -7646,7 +7685,8 @@
    "c4d-simulation-scene"
   ],
   "lessons": [
-   "L4.5"
+   "L4.5",
+   "L5.1"
   ]
  },
  {
@@ -7773,7 +7813,8 @@
    "c4d-vertex-map-tag"
   ],
   "lessons": [
-   "L4.5"
+   "L4.5",
+   "L5.2"
   ]
  },
  {
@@ -7817,7 +7858,9 @@
    "c4d-belt-tag",
    "c4d-sweep-object"
   ],
-  "lessons": []
+  "lessons": [
+   "L5.2"
+  ]
  },
  {
   "id": "c4d-pyro-emitter-tag",
@@ -7905,7 +7948,8 @@
    "c4d-collider-tag"
   ],
   "lessons": [
-   "L4.5"
+   "L4.5",
+   "L5.5"
   ]
  },
  {
@@ -8228,7 +8272,9 @@
    "c4d-redshift-object-tag"
   ],
   "pair": "oc-hair-material",
-  "lessons": []
+  "lessons": [
+   "L5.13"
+  ]
  },
  {
   "id": "rs-car-paint",
@@ -8977,7 +9023,9 @@
    "oc-universal-material"
   ],
   "pair": "rs-principled-hair",
-  "lessons": []
+  "lessons": [
+   "L5.13"
+  ]
  },
  {
   "id": "oc-octane-noise",
@@ -9491,7 +9539,8 @@
   ],
   "pair": "rs-redshift-camera",
   "lessons": [
-   "L4.1"
+   "L4.1",
+   "L5.14"
   ]
  },
  {

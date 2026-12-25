@@ -1,0 +1,85 @@
+---
+title: "XPresso: nối thông số này điều khiển thông số kia"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.8"]
+---
+
+## Mục tiêu
+
+Làm bánh xe tự xoay đúng theo quãng đường xe chạy, không cần đặt key cho bánh. Từ đó hiểu cách mọi XPresso hoạt động.
+
+## Xem
+
+Nối dây rồi bấm **Phát**. Chỉnh Input Upper và Output Upper tới khi bánh lăn khít đường. Chấm vàng in xuống mặt đường ở mỗi vòng.
+
+<XpressoSandbox />
+
+## Hiểu
+
+**XPresso là dây điện.** Lấy một con số từ vật này, có thể biến đổi nó, rồi cắm vào vật kia. Sửa đầu vào thì đầu ra tự theo.
+
+- **Cổng đỏ, bên phải:** đưa số ra.
+- **Cổng xanh, bên trái:** nhận số vào.
+
+Dây luôn đi từ đỏ sang xanh. Thông số đã có dây cắm vào thì không chỉnh tay được nữa, vì mỗi khung hình XPresso lại ghi đè.
+
+**Range Mapper là bộ đổi tỉ lệ**, node dùng nhiều nhất. Nó trả lời: khi đầu vào đi từ đây tới đây, đầu ra đi từ đâu tới đâu?
+
+| Bài toán | Input | Output |
+| --- | --- | --- |
+| Bánh bán kính 30 cm lăn một vòng | 0 → 188 cm | Một vòng |
+| Đèn sáng dần khi thang máy lên | 0 → 300 cm | 0% → 100% |
+| Kim giây ở phim 30 khung mỗi giây | 0 → 1800 khung | Một vòng |
+
+**Clamp** chặn ở hai đầu. Bật cho đèn, để không vượt 100%. Tắt cho bánh xe, để lăn mãi.
+
+<Callout type="tip" title="Chưa chắc đã cần XPresso">
+Vật này bám theo vật kia thì dùng tag **Constraint**, nhanh và dễ hơn. Quan hệ đơn giản giữa hai thông số thì bấm phải vào tên thông số, chọn **XPresso Tags › Set Driver**, rồi **Set Driven** ở thông số kia.
+</Callout>
+
+## Làm thử
+
+1. Dựng thân xe là **Cube** và một **Cylinder** bán kính 30 cm làm bánh. Bánh là con của thân. Xoay trục bánh sao cho kéo một góc duy nhất là bánh lăn.
+2. Tạo một **Null** tên “Điều khiển”. Bấm phải lên nó, chọn **Programming Tags › XPresso**. Cửa sổ XPresso mở ra.
+3. Kéo thân xe và bánh từ Object Manager vào cửa sổ. Mỗi vật thành một node.
+4. Ở node thân xe, bấm ô đỏ góc phải, chọn **Coordinates › Position › Position . X**.
+5. Ở node bánh, bấm ô xanh góc trái, chọn **Coordinates › Rotation** và góc mà bánh dùng để lăn.
+6. Bấm phải vào nền, tạo node **Range Mapper** trong nhóm **Calculate**. Nối thân xe → Range Mapper → bánh.
+7. Đặt Input Range là **User Defined** từ 0 tới 188.5, Output Range là **Radians**. Tắt cả hai ô **Clamp**. Bên trong XPresso, góc xoay tính bằng radian: một vòng là 6.283, không phải 360.
+8. Kéo thân xe. Bánh lăn theo. Quay ngược chiều thì bật **Reverse**, hoặc đổi dấu Output Upper.
+
+**Cho người khác dùng dễ hơn**
+
+9. Chọn Null, vào **User Data › Add User Data**, thêm một thanh trượt tên “Tốc độ”. Nó cũng là một cổng để nối trong XPresso.
+
+<Callout type="warning" title="Bánh giật chậm hơn xe một khung">
+Cinema 4D tính XPresso trước hoặc sau hoạt hình tùy **Priority** của tag. Tăng số Priority để nó chạy sau khi xe đã tới chỗ mới.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="c">
+Bánh bán kính 50 cm. Xe chạy bao xa thì bánh xoay đúng một vòng?
+<Option id="a">50 cm</Option>
+<Option id="b">157 cm</Option>
+<Option id="c">314 cm</Option>
+</Question>
+<Question kind="choice" answer="a">
+Cửa mở tới 90° rồi đứng yên, dù thông số điều khiển vẫn tăng. Vì sao?
+<Option id="a">Clamp đang bật</Option>
+<Option id="b">Dây bị nối ngược</Option>
+<Option id="c">Thiếu keyframe</Option>
+</Question>
+<Question kind="choice" answer="b">
+Chỉ cần một vật luôn nhìn về vật khác. Cách gọn nhất?
+<Option id="a">Viết XPresso với ba node</Option>
+<Option id="b">Dùng Constraint kiểu Aim, hoặc Target Tag</Option>
+<Option id="c">Đặt key từng khung</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

@@ -1,0 +1,113 @@
+---
+title: "Render kiểu hoạt hình và motion blur"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L3.3", "L1.8"]
+---
+
+## Mục tiêu
+
+Render một vật với mảng màu phẳng và nét viền như phim hoạt hình, và thêm vệt nhòe chuyển động đúng mức cho phim.
+
+## Xem
+
+Ở **Tô mảng**, đổi số mảng, thêm Contour, xoay hướng đèn. Sau đó sang **Nhòe chuyển động** và chỉnh góc màn trập.
+
+<ToonSandbox />
+
+## Hiểu
+
+### Tô mảng
+
+**Vẫn là ánh sáng, chỉ đổi cách tô.** Máy tính độ sáng như thường, rồi tra độ sáng đó vào một dải màu, gọi là **Ramp**. Ramp mượt thì bóng mượt. Ramp dạng bậc thang thì ra từng mảng.
+
+Vì vậy **đổi đèn là đổi mảng**. Chốt đèn trước, rồi mới chỉnh Ramp. Đèn nhỏ hoặc đèn ở vô cực cho mảng rõ. Đèn vùng lớn làm mảng nhòe đi.
+
+Hai tới ba mảng là đủ. Nhiều hơn thì nhìn như lỗi nén ảnh.
+
+### Nhòe chuyển động
+
+**Màn trập mở càng lâu, vệt càng dài.** Thước đo quen thuộc của phim là góc màn trập. **180°** nghĩa là mở trong nửa khung hình, và là mức mắt người thấy tự nhiên.
+
+| Góc | Cảm giác |
+| --- | --- |
+| 0° | Sắc, giật, như phim tĩnh vật |
+| 90° | Gắt, căng, hợp cảnh hành động |
+| 180° | Chuẩn phim |
+| 360° | Mơ, trôi |
+
+**Transformation Steps** là số điểm máy dùng để vẽ đường đi trong một khung. Bay thẳng thì 2 là đủ. Quay tròn thì cần nhiều hơn, nếu không vệt thành đoạn thẳng.
+
+## Làm thử
+
+**Chặng A. Vật liệu hoạt hình**
+
+<Engine name="redshift">
+
+1. Trong Material Manager, vào **Create** và chọn mẫu Toon trong nhóm vật liệu của Redshift. Mẫu này có sẵn Ramp và Contour.
+2. Mở Node Editor. Chọn Ramp nối vào **Tonemap**, đổi nội suy sang kiểu bậc thang, để hai hoặc ba chốt màu.
+3. Dùng **Infinite Light** hoặc **Point Light** để mảng rõ. Vật đen thui thì tăng đèn trước khi sửa Ramp.
+4. Node **Contour** phải nối thẳng vào cổng **Contour** của Output. Chỉnh **Thickness** cho nét viền.
+5. Nét chỉ vẽ được bên trong hình của vật, không tràn ra ngoài. Muốn viền dày hơn thì tính cả phần ăn vào trong.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Tạo **Toon Material**. Loại này không ăn đèn thường: thêm **Toon Directional Light**, hoặc đổi **Lighting Mode** sang **Camera lights**.
+2. Bấm **Add Diffuse Toon Ramp**. Trong **Toon Ramp**, đặt Interpolation là **Constant** để ra mảng rõ.
+3. Đặt Diffuse là trắng, để màu lấy đúng từ dải.
+4. Chỉnh **Outline color** và **Outline thickness** ở tab Toon.
+
+</Engine>
+
+**Chặng B. Motion blur**
+
+<Engine name="redshift">
+
+1. Trong Render Settings › Redshift, mở **Motion Blur** và bật **Enabled**.
+2. Đặt **Shutter Type** là **Movie**, **Angle** 180°.
+3. Vật quay hoặc bay cong: tăng **Transformation Steps** lên 5 tới 10.
+4. Vật bị biến dạng, như nhân vật hay vải: bật thêm **Deformation Blur**.
+5. Clone và mô phỏng phải được cache trước, nếu không sẽ không nhòe.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Ở **Octane Camera Tag**, tab Motion Blur, bật lên và đặt góc 180°.
+2. Gắn **Octane Object Tag** cho **mọi** vật, kể cả vật đứng yên. Thiếu tag thì vật đó dễ bị kéo vệt lạ.
+3. Trong tag, chọn **Transform** cho vật chỉ dời và xoay, **Transform/Vertex** cho vật bị biến dạng.
+
+</Engine>
+
+<Callout type="tip" title="Hoạt hình thường không nhòe">
+Phong cách vẽ tay hay giữ nét sắc và cho chuyển động nhảy hai khung một. Thử tắt motion blur và xuất 12 khung mỗi giây trước khi kết luận là giật.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="b">
+Nhân vật Toon trông mượt, không thấy ranh giới mảng màu. Sửa gì?
+<Option id="a">Tăng độ dày viền</Option>
+<Option id="b">Đổi Ramp sang nội suy bậc thang</Option>
+<Option id="c">Tăng số Sample</Option>
+</Question>
+<Question kind="choice" answer="a">
+Cánh quạt quay nhanh, vệt nhòe thành hình đa giác. Tăng gì?
+<Option id="a">Transformation Steps</Option>
+<Option id="b">Shutter Angle</Option>
+<Option id="c">Contour Thickness</Option>
+</Question>
+<Question kind="choice" answer="b">
+Phim 24 khung mỗi giây, màn trập 180°. Mỗi khung mở bao lâu?
+<Option id="a">1/24 giây</Option>
+<Option id="b">1/48 giây</Option>
+<Option id="c">1/180 giây</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

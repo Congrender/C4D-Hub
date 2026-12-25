@@ -1162,5 +1162,129 @@
     "title": "Export"
    }
   ]
+ },
+ {
+  "id": "L5.11",
+  "module": "M5",
+  "title": {
+   "vi": "XPresso: nối thông số này điều khiển thông số kia",
+   "en": "XPresso: nối thông số này điều khiển thông số kia"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/5828.html",
+    "title": "XPresso"
+   },
+   {
+    "path": "c4d:html/5829.html",
+    "title": "XPresso Editor"
+   },
+   {
+    "path": "c4d:html/5830.html",
+    "title": "XPresso Nodes"
+   }
+  ]
+ },
+ {
+  "id": "L5.12",
+  "module": "M5",
+  "title": {
+   "vi": "Constraint, khớp xương và IK",
+   "en": "Constraint, khớp xương và IK"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/TCACONSTRAINT.html",
+    "title": "Constraint"
+   },
+   {
+    "path": "c4d:html/TOOLCAJOINT.html",
+    "title": "Joint Tool"
+   },
+   {
+    "path": "c4d:html/TCAIK.html",
+    "title": "IK"
+   },
+   {
+    "path": "c4d:html/OCASKIN.html",
+    "title": "Skin"
+   }
+  ]
+ },
+ {
+  "id": "L5.13",
+  "module": "M5",
+  "title": {
+   "vi": "Tóc, lông và cỏ sợi",
+   "en": "Tóc, lông và cỏ sợi"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/6226.html",
+    "title": "Hair"
+   },
+   {
+    "path": "c4d:html/OHAIR.html",
+    "title": "Hair Object"
+   },
+   {
+    "path": "rs:html/Cinema+4D+Hair.html",
+    "title": "Cinema 4D Hair"
+   },
+   {
+    "path": "rs:html/Principled+Hair.html",
+    "title": "Principled Hair"
+   },
+   {
+    "path": "oc:UsingHair.html",
+    "title": "Using Hair"
+   },
+   {
+    "path": "oc:HairMaterial.html",
+    "title": "Hair Material"
+   }
+  ]
+ },
+ {
+  "id": "L5.14",
+  "module": "M5",
+  "title": {
+   "vi": "Render kiểu hoạt hình và motion blur",
+   "en": "Render kiểu hoạt hình và motion blur"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Material+Toon.html",
+    "title": "Toon Material"
+   },
+   {
+    "path": "rs:html/Utility+Contour.html",
+    "title": "Contour"
+   },
+   {
+    "path": "rs:html/Motion+Blur+-+Advanced.html",
+    "title": "Motion Blur"
+   },
+   {
+    "path": "oc:ToonMaterial.html",
+    "title": "Toon Material"
+   },
+   {
+    "path": "oc:ToonLight.html",
+    "title": "Toon Light"
+   },
+   {
+    "path": "oc:MotionBlur.html",
+    "title": "Motion Blur"
+   }
+  ]
  }
 ]

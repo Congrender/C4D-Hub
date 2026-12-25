@@ -738,7 +738,9 @@
    "lessons": [
     "L1.8",
     "L4.1",
-    "L4.4"
+    "L4.4",
+    "L5.11",
+    "L5.12"
    ],
    "tools": [
     "c4d-target-expression",
@@ -826,7 +828,8 @@
    ],
    "lessons": [
     "L1.9",
-    "L4.2"
+    "L4.2",
+    "L5.14"
    ],
    "tools": [
     "rs-redshift-camera",
@@ -1184,7 +1187,9 @@
    "lessons": [
     "L2.2",
     "L3.3",
-    "L4.2"
+    "L4.2",
+    "L5.13",
+    "L5.14"
    ],
    "tools": [
     "rs-openpbr-material",

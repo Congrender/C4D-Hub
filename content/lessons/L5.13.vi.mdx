@@ -1,0 +1,99 @@
+---
+title: "Tóc, lông và cỏ sợi"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.4", "L3.3"]
+---
+
+## Mục tiêu
+
+Trồng lông lên một vật, chỉnh cho ra lông thú hoặc tóc, rồi render đúng trong Redshift hoặc Octane.
+
+## Xem
+
+Đổi mục **Hiện** sang Guide để thấy bộ khung thưa bên dưới. Sau đó thử làm lông thú, tóc ướt và tóc xoăn.
+
+<HairSandbox />
+
+## Hiểu
+
+**Guide không phải là tóc.** Guide là vài chục sợi dẫn đường. Tóc thật mọc theo, nội suy giữa các Guide gần nhất. Bạn chải Guide, máy lo hàng nghìn sợi còn lại.
+
+| Muốn đổi | Chỉnh ở |
+| --- | --- |
+| Hướng mọc, độ dài chung | **Guide**, chải bằng các công cụ trong menu Hair |
+| Số sợi, chỗ mọc | **Hair Object**, tab **Hairs** |
+| Rối, bết, xoăn, dày mỏng | **Hair Material** |
+| Màu và độ bóng | Vật liệu tóc của renderer |
+
+**Hai vật liệu cùng lúc.** Hair Material của Cinema 4D giữ **hình dáng** sợi. Vật liệu tóc của Redshift hoặc Octane lo **ánh sáng**. Gắn cả hai lên Hair Object, đừng xóa cái đầu.
+
+**Ba kênh tạo nên chất tóc**
+
+- **Clump** gom sợi thành lọn. Tóc ướt thì cao, tóc mới gội thì thấp.
+- **Frizz** làm rối ngọn. Chỉ cần một ít.
+- **Curl** và **Kink** làm xoăn và gấp khúc.
+
+## Làm thử
+
+**Lông thú bông**
+
+1. Chọn vật, vào menu **Hair › Add Hair**. Chỉ cần mọc ở một vùng thì chọn các mặt đó trước.
+2. Ở Hair Object, tab **Guides**, đặt **Length** khoảng 3 cm.
+3. Tab **Hairs**, đặt **Count** vài nghìn khi thử, tăng dần khi render.
+4. Mở **Hair Material** vừa tự tạo. Bật **Frizz**, **Clump**, **Length** với một ít **Variation**.
+5. Ở kênh **Thickness**, để ngọn nhỏ hơn gốc. Sợi to đều nhìn như bàn chải nhựa.
+6. Chải bằng **Hair › Brush**. Cắt ngắn bằng **Cut**.
+
+**Render**
+
+<Engine name="redshift">
+
+1. Kiểm tra **Hair Render** có trong danh sách hiệu ứng của Render Settings. Mục này phải có thì Redshift mới nhận được tóc. Các ô bên trong nó không có tác dụng với Redshift.
+2. Gán thêm **Principled Hair**. Chỉnh **Melanin** cho màu đậm nhạt, **Melanin Redness** cho màu hung.
+3. Chỉ dùng Hair Material thôi thì hạ độ mạnh của kênh **Highlight** xuống 1 đến 2%, nếu không tóc sáng lóa.
+4. Tóc vàng, tóc bạch kim trông xỉn: tăng **Trace Depth** trong vật liệu.
+5. Sợi mảnh bị răng cưa, nhấp nháy: bật **Hair Min Pixel Width** trong tab Optimization.
+
+</Engine>
+
+<Engine name="octane">
+
+1. Gắn **Octane Object Tag** cho Hair Object. Tag này bật phần render tóc và đặt độ dày sợi.
+2. Gán thêm **Octane Hair Material**. Chọn **Melanin** cho tóc tự nhiên, **Albedo** cho tóc nhuộm hoặc sợi vải.
+3. Muốn gốc đậm ngọn nhạt, dùng node **W Coordinate** nối qua Gradient.
+4. Cần motion blur cho tóc thì đặt Object Motion Blur là **Transform/Vertex**.
+5. Đừng đặt Hair Object làm con của vật đang chuyển động, nếu không tóc bị dời hai lần.
+
+</Engine>
+
+<Callout type="tip" title="Cỏ, thảm, bàn chải cũng là tóc">
+Bãi cỏ sát máy quay: tóc ngắn, dày, Clump vừa. Cánh đồng rộng thì dùng Scatter với bụi cỏ dựng sẵn, nhẹ hơn nhiều.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Cảnh có 40 Guide và Count là 20.000. Bạn cần chải bao nhiêu sợi?
+<Option id="a">40 Guide</Option>
+<Option id="b">20.000 sợi</Option>
+<Option id="c">Cả hai</Option>
+</Question>
+<Question kind="choice" answer="b">
+Muốn tóc trông như vừa dầm mưa, tăng kênh nào?
+<Option id="a">Frizz</Option>
+<Option id="b">Clump</Option>
+<Option id="c">Curl</Option>
+</Question>
+<Question kind="choice" answer="c">
+Redshift render ra cái đầu trọc, dù khung nhìn vẫn có tóc. Kiểm tra gì trước?
+<Option id="a">Số lượng đèn</Option>
+<Option id="b">Trace Depth</Option>
+<Option id="c">Hair Render có bật trong Render Settings không</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.

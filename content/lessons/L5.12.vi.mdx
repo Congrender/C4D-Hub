@@ -1,0 +1,95 @@
+---
+title: "Constraint, khớp xương và IK"
+verified: docs
+checked: "2026-12-25"
+prerequisites: ["L1.8", "L1.2"]
+---
+
+## Mục tiêu
+
+Dựng một cánh tay máy hoặc tay nhân vật đơn giản, kéo bàn tay là cả cánh tay theo, và cầm được một vật.
+
+## Xem
+
+Thử chạm vào cốc bằng **FK**, chỉnh từng góc. Rồi đổi sang **IK** và kéo ô vuông xanh.
+
+<IKSandbox />
+
+## Hiểu
+
+**FK và IK chỉ khác nhau ở chiều điều khiển.**
+
+| | FK | IK |
+| --- | --- | --- |
+| Bạn điều khiển | Từng khớp, từ vai ra | Bàn tay, máy tự tính vai và khuỷu |
+| Hợp với | Tay vung, đuôi, vẫy tay | Chân chạm đất, tay chống bàn, robot |
+| Điểm yếu | Khó giữ bàn tay đứng yên một chỗ | Đường đi của tay dễ thẳng đuột |
+
+**Ba thứ làm nên nhân vật**
+
+1. **Joint** là bộ xương.
+2. **Skin** là deformer làm lưới đổi dáng theo xương.
+3. **Weight** nói mỗi điểm trên da nghe theo xương nào, bao nhiêu phần trăm.
+
+Robot ghép từ khối cứng thì không cần Skin và Weight. Đặt từng khối làm con của từng khớp là xong.
+
+**Constraint là quan hệ cha con bật tắt được.** Cái cốc nằm trên bàn, rồi theo tay, rồi nằm lại trên bàn. Quan hệ cha con trong Object Manager không đổi giữa phim được. Constraint kiểu **Parent** có **độ mạnh đặt key được**, nên làm được.
+
+| Constraint | Dùng khi |
+| --- | --- |
+| **Parent** | Cầm, đặt, chuyền đồ |
+| **Aim** | Mắt, đèn, tháp pháo nhìn theo |
+| **Clamp** | Bám trên bề mặt hoặc trượt theo ray |
+| **Spring** | Ăng-ten, vật treo theo sau có độ nảy |
+
+## Làm thử
+
+**Cánh tay robot**
+
+1. Vào góc nhìn bên cạnh. Chọn **Character › Joint Tool**, đặt **IK Solver** là 2D.
+2. Giữ **Ctrl** và bấm ba điểm: vai, khuỷu, cổ tay. **Đừng để ba điểm thẳng hàng.** Khuỷu hơi gập sẵn thì máy mới biết gập về đâu.
+3. Công cụ này tự tạo IK và một vật **Goal**. Kéo Goal bằng Move Tool, cả tay chạy theo.
+4. Đặt khối bắp tay làm con của khớp vai, khối cẳng tay làm con của khớp khuỷu.
+5. Khuỷu quay lung tung khi Goal đi vòng ra sau thì mở tag **IK**, thêm **Pole Vector**. Đặt vật đó phía sau khuỷu.
+
+**Cầm cái cốc**
+
+6. Chọn cốc, thêm **Rigging Tags › Constraint**, bật **Parent**, kéo khớp cổ tay vào ô **Target**.
+7. Bật **Maintain Original** trước, để cốc không nhảy về tâm cổ tay.
+8. Đặt key cho **Weight** của target: 0% lúc cốc còn trên bàn, 100% ở khung tay chạm cốc.
+
+**Nhân vật có da**
+
+9. Vẽ bộ xương nằm trong lưới. Chọn cả các khớp và lưới, dùng lệnh **Bind** trong menu Character. Cinema 4D thêm Skin và Weight.
+10. Xoay thử từng khớp. Chỗ nào bị kéo nhầm thì tô lại bằng **Weight Tool**.
+
+<Callout type="note" title="Nhân vật hoàn chỉnh là một nghề riêng">
+Bài này đủ cho robot, đèn bàn, cần cẩu và nhân vật đơn giản. Người thật thường dùng rig có sẵn từ Asset Browser hoặc Mixamo, đưa vào bằng FBX như ở bài trước.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+<Question kind="choice" answer="a">
+Nhân vật bước đi, bàn chân cần đứng yên khi chạm đất. Dùng gì?
+<Option id="a">IK</Option>
+<Option id="b">FK</Option>
+<Option id="c">Aim Constraint</Option>
+</Question>
+<Question kind="choice" answer="b">
+Dựng xong tay với IK nhưng khuỷu gập ngược ra sau. Lần sau tránh bằng cách nào?
+<Option id="a">Dựng khớp thật thẳng hàng</Option>
+<Option id="b">Bẻ sẵn khuỷu một chút theo đúng hướng khi dựng</Option>
+<Option id="c">Tăng số khớp</Option>
+</Question>
+<Question kind="choice" answer="c">
+Cốc phải theo tay từ khung 40. Cách đúng?
+<Option id="a">Kéo cốc vào làm con của tay ở khung 40</Option>
+<Option id="b">Đặt key vị trí cốc từng khung</Option>
+<Option id="c">Constraint kiểu Parent, đặt key độ mạnh từ 0% lên 100%</Option>
+</Question>
+</Quiz>
+
+## Tra sâu
+
+Trang gốc giải thích đủ mọi tham số. Trang mở ở tab mới, bằng tiếng Anh.
