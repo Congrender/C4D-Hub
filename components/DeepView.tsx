@@ -14,7 +14,7 @@ function DelayCurve({ k }: { k: number }) {
   return <svg viewBox="0 0 160 120" className="block w-full bg-sunken" aria-hidden><path d="M8 82H31.6V30H152" fill="none" stroke="var(--ink-muted)" strokeWidth="1.5" strokeDasharray="4 4" opacity=".7" /><polyline points={pts} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 /** Hai ảnh cùng góc máy, chỉ khác bề mặt hoặc ánh sáng: chồng lên nhau để kéo so. Ảnh khác hình dáng thì đặt cạnh nhau. */
-const SLIDE = new Set("metal coatdark dcam blade denoise mblur tcs twrap ssev imhl imwp spthin spdisp spfake bumpvs bmflip tledge tptex rcvs tdbit finv".split(" "));
+const SLIDE = new Set("metal coatdark dcam blade denoise mblur tcs twrap ssev imhl imwp spthin spdisp spfake bumpvs bmflip tledge tptex rcvs tdbit finv mnbump omrust pych chvs chhex chrot ppcut ppca ocinv".split(" "));
 function Fig({ x }: { x: Item }) {
   const n = x.c!.length;
   if (n === 2 && SLIDE.has(x.f!)) return <Compare src={[`${BASE}/fig/${x.f}-0.webp`, `${BASE}/fig/${x.f}-1.webp`]} alt={x.n} labels={[x.c![0], x.c![1]]} />;

@@ -33,16 +33,16 @@ static V env(V d) {
   else { r = v(.05, .05, .055); float x = atan2f(e.x, e.z), y = asinf(e.y); (void)x; (void)y; if (e.y < 0) r = v(.07, .07, .07); }
   return mul(r, envi);
 }
-static int hbox(const B *b, V o, V id, float tm) {
+static inline float hbox(const B *b, V o, V id, float tm) { /* trả khoảng cách vào hộp, 1e30 nếu trượt */
   float x1 = (b->lo.x - o.x) * id.x, x2 = (b->hi.x - o.x) * id.x, y1 = (b->lo.y - o.y) * id.y, y2 = (b->hi.y - o.y) * id.y, z1 = (b->lo.z - o.z) * id.z, z2 = (b->hi.z - o.z) * id.z;
-  float a = fmaxf(fmaxf(fminf(x1, x2), fminf(y1, y2)), fminf(z1, z2)), c = fminf(fminf(fmaxf(x1, x2), fmaxf(y1, y2)), fmaxf(z1, z2)); return c >= fmaxf(a, 0) && a < tm;
+  float a = fmaxf(fmaxf(fminf(x1, x2), fminf(y1, y2)), fminf(z1, z2)), c = fminf(fminf(fmaxf(x1, x2), fmaxf(y1, y2)), fmaxf(z1, z2)); a = fmaxf(a, 0); return c >= a && a < tm ? a : 1e30f;
 }
 typedef struct { float t; V n, g; int m; } Hit;
 static int hit(V o, V d, float tm, Hit *h) {
   h->t = tm; h->m = -1;
   for (int i = 0; i < ns; i++) { V q = sub(o, sph[i].c); float b = dot(q, d), c = dot(q, q) - sph[i].r * sph[i].r, k = b * b - c; if (k < 0) continue; k = sqrtf(k); float t = -b - k; if (t < 1e-3f) t = -b + k; if (t < 1e-3f || t >= h->t) continue; h->t = t; h->m = sph[i].m; h->n = h->g = mul(add(q, mul(d, t)), 1 / sph[i].r); }
-  if (nt) { V id = v(1 / (fabsf(d.x) < 1e-9f ? 1e-9f : d.x), 1 / (fabsf(d.y) < 1e-9f ? 1e-9f : d.y), 1 / (fabsf(d.z) < 1e-9f ? 1e-9f : d.z)); int st[64], sp = 0; st[sp++] = 0;
-    while (sp) { const B *b = &bvh[st[--sp]]; if (!hbox(b, o, id, h->t)) continue; if (!b->n) { st[sp++] = b->l; st[sp++] = b->l + 1; continue; }
+  if (nt) { V id = v(1 / (fabsf(d.x) < 1e-9f ? 1e-9f : d.x), 1 / (fabsf(d.y) < 1e-9f ? 1e-9f : d.y), 1 / (fabsf(d.z) < 1e-9f ? 1e-9f : d.z)); int st[96], sp = 0; float sd[96]; st[0] = 0; sd[0] = hbox(&bvh[0], o, id, h->t); if (sd[0] < 1e29f) sp = 1;
+    while (sp) { sp--; if (sd[sp] >= h->t) continue; const B *b = &bvh[st[sp]]; if (!b->n) { float d0 = hbox(&bvh[b->l], o, id, h->t), d1 = hbox(&bvh[b->l + 1], o, id, h->t); int n0 = b->l, n1 = b->l + 1; if (d1 > d0) { float t = d0; d0 = d1; d1 = t; n0++; n1--; } if (d0 < 1e29f) { st[sp] = n0; sd[sp++] = d0; } if (d1 < 1e29f) { st[sp] = n1; sd[sp++] = d1; } continue; }
       for (int i = b->l; i < b->l + b->n; i++) { const T *t = &tri[i]; V p = cross(d, t->e2); float det = dot(t->e1, p); if (fabsf(det) < 1e-12f) continue; float iv = 1 / det; V s = sub(o, t->a); float u = dot(s, p) * iv; if (u < 0 || u > 1) continue; V q = cross(s, t->e1); float w = dot(d, q) * iv; if (w < 0 || u + w > 1) continue; float k = dot(t->e2, q) * iv; if (k < 1e-3f || k >= h->t) continue; h->t = k; h->m = t->m; h->n = norm(add(add(mul(t->na, 1 - u - w), mul(t->nb, u)), mul(t->nc, w))); h->g = norm(cross(t->e1, t->e2)); if (dot(h->g, h->n) < 0) h->g = mul(h->g, -1); } } }
   return h->m >= 0;
 }
@@ -60,12 +60,23 @@ static float ss(float a, float b, float x) { x = fminf(fmaxf((x - a) / (b - a), 
 static float mask(const M *m, V p) { if (m->tex == 5) return m->ts; return ss(m->tr - .05f, m->tr + .05f, fb(add(mul(p, m->ts), v(m->tw, m->tw * 2, 0)))); }
 /* tex 6: chiếu ba phía; tw 0 màu trơn, 1 gạch, 2 gạch theo UV của cầu */
 static V tri3(const M *m, V p, V n) { p.y -= 1; if (m->tw > 1.5f) { V q = norm(p); return brick(atan2f(q.x, q.z) / (2 * PI) * 2.2f * m->ts, asinf(q.y) / PI * 1.2f * m->ts, 1, 0, 1); } float a = fabsf(n.x), b = fabsf(n.y), c = fabsf(n.z), mx = fmaxf(a, fmaxf(b, c)), t = mx - fmaxf(m->tr, .012f) * mx; a = fmaxf(a - t, 0); b = fmaxf(b - t, 0); c = fmaxf(c - t, 0); float s = a + b + c; a /= s; b /= s; c /= s; V A = v(.16, .36, .75), B = v(.85, .55, .16), C = v(.15, .5, .42); if (m->tw > .5f) { A = brick(p.z / 2.6f, p.y / 2.6f, m->ts, 0, 1); B = brick(p.x / 2.6f, p.z / 2.6f, m->ts, 0, 1); C = brick(p.x / 2.6f, p.y / 2.6f, m->ts, 0, 1); } return add(add(mul(A, a), mul(B, b)), mul(C, c)); }
-static V shadow(V o, V d, float tm) { V k = v(1, 1, 1); for (int i = 0; i < 12; i++) { Hit h; if (!hit(o, d, tm, &h)) return k; M *m = &mats[h.m]; if (m->trans < .5f || !fake) return v(0, 0, 0); k = mul(had(k, v(sqrtf(m->tcol.x), sqrtf(m->tcol.y), sqrtf(m->tcol.z))), .93f); o = add(o, mul(d, h.t + 1e-3f)); tm -= h.t + 1e-3f; if (tm <= 0) return k; } return k; }
+static int occ(V o, V d, float tm) { /* có vật đục chắn không */
+  for (int i = 0; i < ns; i++) { if (mats[sph[i].m].trans >= .5f && fake) continue; V q = sub(o, sph[i].c); float b = dot(q, d), c = dot(q, q) - sph[i].r * sph[i].r, k = b * b - c; if (k < 0) continue; k = sqrtf(k); float t = -b - k; if (t < 1e-3f) t = -b + k; if (t >= 1e-3f && t < tm) return 1; }
+  if (!nt) return 0; V id = v(1 / (fabsf(d.x) < 1e-9f ? 1e-9f : d.x), 1 / (fabsf(d.y) < 1e-9f ? 1e-9f : d.y), 1 / (fabsf(d.z) < 1e-9f ? 1e-9f : d.z)); int st[96], sp = 0; st[sp++] = 0;
+  while (sp) { const B *b = &bvh[st[--sp]]; if (hbox(b, o, id, tm) > 1e29f) continue; if (!b->n) { st[sp++] = b->l; st[sp++] = b->l + 1; continue; }
+    for (int i = b->l; i < b->l + b->n; i++) { const T *t = &tri[i]; if (mats[t->m].trans >= .5f && fake) continue; V p = cross(d, t->e2); float det = dot(t->e1, p); if (fabsf(det) < 1e-12f) continue; float iv = 1 / det; V s = sub(o, t->a); float u = dot(s, p) * iv; if (u < 0 || u > 1) continue; V q = cross(s, t->e1); float w = dot(d, q) * iv; if (w < 0 || u + w > 1) continue; float k = dot(t->e2, q) * iv; if (k >= 1e-3f && k < tm) return 1; } }
+  return 0; }
+static int glassy = 0;
+static V shadow(V o, V d, float tm) { if (occ(o, d, tm)) return v(0, 0, 0); if (!glassy || !fake) return v(1, 1, 1); V k = v(1, 1, 1); for (int i = 0; i < 12; i++) { Hit h; if (!hit(o, d, tm, &h)) return k; M *m = &mats[h.m]; if (m->trans < .5f || !fake) return v(0, 0, 0); k = mul(had(k, v(sqrtf(m->tcol.x), sqrtf(m->tcol.y), sqrtf(m->tcol.z))), .93f); o = add(o, mul(d, h.t + 1e-3f)); tm -= h.t + 1e-3f; if (tm <= 0) return k; } return k; }
 static void frame(V n, V *t, V *b) { V a = fabsf(n.y) < .95f ? v(0, 1, 0) : v(1, 0, 0); *t = norm(cross(a, n)); *b = cross(n, *t); }
 static V cosd(V n, R *r) { float a = 2 * PI * rnd(r), u = rnd(r), s = sqrtf(u); V t, b; frame(n, &t, &b); return norm(add(add(mul(t, s * cosf(a)), mul(b, s * sinf(a))), mul(n, sqrtf(1 - u)))); }
 static V ggx(V n, V wo, float ax, float ay, R *r) { V t, b; frame(n, &t, &b); V o = v(dot(wo, t), dot(wo, b), dot(wo, n)); V vh = norm(v(ax * o.x, ay * o.y, o.z)); float l = vh.x * vh.x + vh.y * vh.y; V t1 = l > 0 ? mul(v(-vh.y, vh.x, 0), 1 / sqrtf(l)) : v(1, 0, 0), t2 = cross(vh, t1); float rr = sqrtf(rnd(r)), p = 2 * PI * rnd(r), a = rr * cosf(p), c = rr * sinf(p), s = .5f * (1 + vh.z); c = (1 - s) * sqrtf(fmaxf(1 - a * a, 0)) + s * c; V h = add(add(mul(t1, a), mul(t2, c)), mul(vh, sqrtf(fmaxf(0, 1 - a * a - c * c)))); h = norm(v(ax * h.x, ay * h.y, fmaxf(1e-6f, h.z))); return add(add(mul(t, h.x), mul(b, h.y)), mul(n, h.z)); }
 static float g1(float c, float a) { float t2 = (1 - c * c) / (c * c + 1e-9f); return 2 / (1 + sqrtf(1 + a * a * t2)); }
 static float fres(float c, float eta) { float s2 = (1 - c * c) / (eta * eta); if (s2 >= 1) return 1; float k = sqrtf(1 - s2), a = (c - eta * k) / (c + eta * k), b = (eta * c - k) / (eta * c + k); return .5f * (a * a + b * b); }
+/* tex 8: ảnh nạp bằng lệnh bmp. ts: cách phủ (0 cầu tâm 0,1,0; 1 tấm đứng; 2 mặt sàn); tr: 0 màu, 1 độ ráp, 2 mặt nạ của lớp trên */
+static float *bm; static int bw, bh;
+static V bmp(const M *m, V p) { float u, w; if (m->ts < .5f) { V q = norm(v(p.x, p.y - 1, p.z)); u = atan2f(q.x, q.z) / (2 * PI) + .5f; w = acosf(fminf(fmaxf(q.y, -1), 1)) / PI; } else if (m->ts < 1.5f) { u = p.x / 2.6f + .5f; w = 1 - p.y / 2.6f; } else { u = p.x / 8 + .5f; w = p.z / 8 + .5f; }
+  float x = fminf(fmaxf(u, 0), .99999f) * bw - .5f, y = fminf(fmaxf(w, 0), .99999f) * bh - .5f; int i = (int)floorf(x), j = (int)floorf(y); float fx = x - i, fy = y - j; V r = v(0, 0, 0); for (int k = 0; k < 4; k++) { int a = i + (k & 1), b = j + (k >> 1); a = m->ts < .5f ? (a + bw) % bw : a < 0 ? 0 : a >= bw ? bw - 1 : a; b = b < 0 ? 0 : b >= bh ? bh - 1 : b; float *c = bm + (b * bw + a) * 3; r = add(r, mul(v(c[0], c[1], c[2]), ((k & 1) ? fx : 1 - fx) * ((k >> 1) ? fy : 1 - fy))); } return r; }
 /* tex 7: bẩn theo khe (bán kính, độ mạnh, kiểu: 0 khe, 1 cạnh, 2 khe có noise) */
 static V dirt(const M *m, V p, V n, R *r) { float o = 0, R_ = m->ts; if (m->tw > 1.5f) R_ *= .2f + 1.9f * ss(.35f, .65f, fb(mul(p, 3.2f))); for (int i = 0; i < 8; i++) { Hit h; V d = cosd(m->tw == 1 ? mul(n, -1) : n, r); V q = add(p, mul(d, 3e-3f)); if (hit(q, d, R_, &h)) o += 1 - h.t / R_ * .6f; } o = fminf(o / 8 * m->tr, 1); return add(mul(m->base, 1 - o), mul(m->tw == 1 ? v(.82, .74, .6) : v(.035, .025, .018), o)); }
 static V nee(V p, V n, R *r) { V s = v(0, 0, 0);
@@ -87,7 +98,7 @@ static V trace(V o, V d, R *r) {
     if (hl) { if (cnt && (nd == 0 || (!fake && nd == 1))) { V e = had(th, prim ? v(fminf(hl->e.x, 3), fminf(hl->e.y, 3), fminf(hl->e.z, 3)) : hl->e); out = add(out, e); } break; }
     if (!ok) { V e = prim && !bgv ? bgc : env(d); if (bgv == 2 && !prim) e = v(0, 0, 0); if (cnt && nd == 0 && sunc.x > 0 && dot(d, sund) > cosf(sunca * PI / 180) && (bgv || !prim)) e = add(e, mul(sunc, 1 / (PI * powf(tanf(sunca * PI / 180), 2)))); out = add(out, had(th, e)); break; }
     M *m = &mats[h.m]; V p = add(o, mul(d, h.t)), n = h.n; int back = dot(h.g, d) > 0; if (back) { n = mul(n, -1); h.g = mul(h.g, -1); } if (dot(n, d) > -1e-3f) n = norm(add(n, mul(d, -(dot(n, d) + 2e-3f)))); V wo = mul(d, -1); float nv = fmaxf(dot(n, wo), 1e-4f); if (dot(m->emis, m->emis) > 0) { out = add(out, had(th, m->emis)); break; } prim = 0;
-    while (m->tex == 4 || m->tex == 5) { if (rnd(r) < mask(m, p)) break; m++; } M mt; if (m->tex && m->tex != 3 && m->tex != 4 && m->tex != 5) { mt = *m; mt.base = m->tex == 6 ? tri3(m, p, n) : m->tex == 7 ? dirt(m, p, n, r) : texc(m, p, &mt.rough); m = &mt; }
+    while (m->tex == 4 || m->tex == 5 || (m->tex == 8 && m->tr > 1.5f)) { if (rnd(r) < (m->tex == 8 ? bmp(m, p).x : mask(m, p))) break; m++; } M mt; if (m->tex == 8 && m->tr < 1.5f) { V c = bmp(m, p); mt = *m; if (m->tr > .5f) mt.rough = c.x; else mt.base = c; m = &mt; } else if (m->tex && m->tex != 3 && m->tex != 4 && m->tex != 5 && m->tex != 8) { mt = *m; mt.base = m->tex == 6 ? tri3(m, p, n) : m->tex == 7 ? dirt(m, p, n, r) : texc(m, p, &mt.rough); m = &mt; }
     V alb = m->base, q = add(p, mul(h.g, 2e-3f)); float a = fmaxf(m->rough * m->rough, 1e-3f), ax = a * (1 + m->aniso), ay = fmaxf(a * (1 - m->aniso), 1e-3f); int dif = 0;
     if (in || (back && m->trans > .5f && m->thin < .5f)) { V hh = ggx(n, wo, a, a, r); float io = m->ior + (m->disp > 0 ? m->disp * (ch3 - 1) : 0); float c = dot(hh, wo), F = fres(c, 1 / io); V nd2; if (rnd(r) < F) nd2 = sub(mul(hh, 2 * c), wo); else { float e = io, k = sqrtf(fmaxf(0, 1 - e * e * (1 - c * c))); nd2 = sub(mul(hh, e * c - k), mul(wo, e)); in = 0; q = sub(p, mul(h.g, 2e-3f)); } d = norm(nd2); o = q; cnt = 1; if (++nsp > maxs) break; continue; }
     if (m->fuzz > 0 && rnd(r) < m->fuzz * (.12f + .88f * powf(1 - nv, 2.2f))) { alb = v(.85, .85, .88); dif = 1; }
@@ -102,9 +113,22 @@ static V trace(V o, V d, R *r) {
   }
   return out;
 }
-static int ax_; static int cmp(const void *a, const void *b) { const T *p = a, *q = b; V u = add(p->a, mul(add(p->e1, p->e2), .333f)), w = add(q->a, mul(add(q->e1, q->e2), .333f)); float x = ax_ == 0 ? u.x - w.x : ax_ == 1 ? u.y - w.y : u.z - w.z; return x < 0 ? -1 : x > 0; }
 static void build(int id, int l, int n) { B *b = &bvh[id]; b->lo = v(1e9, 1e9, 1e9); b->hi = v(-1e9, -1e9, -1e9); for (int i = l; i < l + n; i++) for (int k = 0; k < 3; k++) { V p = k == 0 ? tri[i].a : add(tri[i].a, k == 1 ? tri[i].e1 : tri[i].e2); b->lo = v(fminf(b->lo.x, p.x), fminf(b->lo.y, p.y), fminf(b->lo.z, p.z)); b->hi = v(fmaxf(b->hi.x, p.x), fmaxf(b->hi.y, p.y), fmaxf(b->hi.z, p.z)); }
-  if (n <= 4) { b->l = l; b->n = n; return; } V s = sub(b->hi, b->lo); ax_ = s.x > s.y ? (s.x > s.z ? 0 : 2) : (s.y > s.z ? 1 : 2); qsort(tri + l, n, sizeof(T), cmp); int c = nb; nb += 2; b->l = c; b->n = 0; build(c, l, n / 2); build(c + 1, l + n / 2, n - n / 2); }
+  if (n <= 4) { b->l = l; b->n = n; return; } V cl = v(1e9, 1e9, 1e9), ch = v(-1e9, -1e9, -1e9); /* chia theo diện tích hộp (SAH, 24 ngăn) */
+#define CEN(t, AX) (AX == 0 ? (t)->a.x + ((t)->e1.x + (t)->e2.x) * .333f : AX == 1 ? (t)->a.y + ((t)->e1.y + (t)->e2.y) * .333f : (t)->a.z + ((t)->e1.z + (t)->e2.z) * .333f)
+  for (int i = l; i < l + n; i++) { V c = v(CEN(&tri[i], 0), CEN(&tri[i], 1), CEN(&tri[i], 2)); cl = v(fminf(cl.x, c.x), fminf(cl.y, c.y), fminf(cl.z, c.z)); ch = v(fmaxf(ch.x, c.x), fmaxf(ch.y, c.y), fmaxf(ch.z, c.z)); }
+  enum { NB = 24 }; float best = 1e30f; int ba = -1, bk = 0; float lo3[3] = {cl.x, cl.y, cl.z}, hi3[3] = {ch.x, ch.y, ch.z};
+  for (int a = 0; a < 3; a++) { if (hi3[a] - lo3[a] < 1e-6f) continue; float sc = NB * .9999f / (hi3[a] - lo3[a]); int ct_[NB] = {0}; V lo[NB], hi[NB]; for (int k = 0; k < NB; k++) { lo[k] = v(1e9, 1e9, 1e9); hi[k] = v(-1e9, -1e9, -1e9); }
+    for (int i = l; i < l + n; i++) { int q = (CEN(&tri[i], a) - lo3[a]) * sc; q = q < 0 ? 0 : q >= NB ? NB - 1 : q; ct_[q]++; for (int k = 0; k < 3; k++) { V p = k == 0 ? tri[i].a : add(tri[i].a, k == 1 ? tri[i].e1 : tri[i].e2); lo[q] = v(fminf(lo[q].x, p.x), fminf(lo[q].y, p.y), fminf(lo[q].z, p.z)); hi[q] = v(fmaxf(hi[q].x, p.x), fmaxf(hi[q].y, p.y), fmaxf(hi[q].z, p.z)); } }
+    float ar[NB]; V L_ = v(1e9, 1e9, 1e9), H_ = v(-1e9, -1e9, -1e9); int c = 0;
+#define GROW(q) L_ = v(fminf(L_.x, lo[q].x), fminf(L_.y, lo[q].y), fminf(L_.z, lo[q].z)), H_ = v(fmaxf(H_.x, hi[q].x), fmaxf(H_.y, hi[q].y), fmaxf(H_.z, hi[q].z)), c += ct_[q]
+#define AREA (c ? ((H_.x - L_.x) * (H_.y - L_.y) + (H_.y - L_.y) * (H_.z - L_.z) + (H_.z - L_.z) * (H_.x - L_.x)) * c : 0)
+    for (int k = NB - 1; k > 0; k--) { GROW(k); ar[k] = AREA; } L_ = v(1e9, 1e9, 1e9); H_ = v(-1e9, -1e9, -1e9); c = 0;
+    for (int k = 0; k < NB - 1; k++) { GROW(k); if (!c || c == n) continue; float z = AREA + ar[k + 1]; if (z < best) { best = z; ba = a; bk = k; } } }
+  int m = l;
+  if (ba >= 0) { float sc = NB * .9999f / (hi3[ba] - lo3[ba]); for (int i = l; i < l + n; i++) { int q = (CEN(&tri[i], ba) - lo3[ba]) * sc; q = q < 0 ? 0 : q >= NB ? NB - 1 : q; if (q <= bk) { T t = tri[i]; tri[i] = tri[m]; tri[m++] = t; } } }
+  if (m == l || m == l + n) m = l + n / 2;
+  int c = nb; nb += 2; b->l = c; b->n = 0; build(c, l, m - l); build(c + 1, m, l + n - m); }
 static V rv(void) { V a; if (scanf("%f %f %f", &a.x, &a.y, &a.z) != 3) exit(2); return a; } static float rf(void) { float a; if (scanf("%f", &a) != 1) exit(3); return a; }
 static float tm1(float x) { x = fmaxf(x, 0); if (tone == 1) x = fminf(x * .8f, 1); else if (tone == 2) x = 1 - expf(-x * .95f); else x = x * (2.51f * x + .03f) / (x * (2.43f * x + .59f) + .14f); x = fminf(x, 1); return x < .0031308f ? 12.92f * x : 1.055f * powf(x, 1 / 2.4f) - .055f; }
 int main(void) {
@@ -114,7 +138,9 @@ int main(void) {
     else if (!strcmp(k, "light")) { L *l = &lig[nl++]; l->c = rv(); l->u = rv(); l->w = rv(); l->e = rv(); l->spread = rf(); l->vis = rf(); V c = cross(l->u, l->w); l->area = sqrtf(dot(c, c)); l->n = norm(c); }
     else if (!strcmp(k, "mat")) { M *m = &mats[nm++]; m->tex = 0; m->disp = 0; m->base = rv(); m->metal = rf(); m->rough = rf(); m->ior = rf(); m->spec = rf(); m->coat = rf(); m->coatr = rf(); m->dark = rf(); m->trans = rf(); m->tcol = rv(); m->depth = rf(); m->thin = rf(); m->sss = rf(); m->rad = rv(); m->fuzz = rf(); m->aniso = rf(); m->emis = rv(); }
     else if (!strcmp(k, "mx")) { M *m = &mats[nm - 1]; m->tex = rf(); m->ts = rf(); m->tr = rf(); m->tw = rf(); m->disp = rf(); } else if (!strcmp(k, "sky")) { skyh = rv(); skyz = rv(); skyg = rv(); } else if (!strcmp(k, "tone")) tone = rf(); else if (!strcmp(k, "fog")) { fogs = rf(); foge = rf(); fogg = rf(); fogh = rf(); foga = rf(); } else if (!strcmp(k, "edge")) edge = rf(); else if (!strcmp(k, "pers")) pers = rf(); else if (!strcmp(k, "fake")) fake = rf();
+    else if (!strcmp(k, "bmp")) { char f[256]; if (scanf("%d %d %255s", &bw, &bh, f) != 3) return 1; bm = malloc(sizeof(float) * bw * bh * 3); FILE *q = fopen(f, "rb"); if (!q || fread(bm, sizeof(float), bw * bh * 3, q) != (size_t)(bw * bh * 3)) return 1; fclose(q); }
     else if (!strcmp(k, "sph")) { S *s = &sph[ns++]; s->c = rv(); s->r = rf(); s->m = rf(); } else if (!strcmp(k, "tri")) { T *t = &tri[nt++]; t->a = rv(); t->e1 = sub(rv(), t->a); t->e2 = sub(rv(), t->a); t->na = rv(); t->nb = rv(); t->nc = rv(); t->m = rf(); } else { fprintf(stderr, "? %s\n", k); return 1; } }
+  for (int i = 0; i < nm; i++) if (mats[i].trans >= .5f) glassy = 1;
   if (nt) { bvh = malloc(sizeof(B) * (nt * 2 + 4)); nb = 1; build(0, 0, nt); }
   V f = norm(sub(ct, ce)), rt = norm(cross(f, v(0, 1, 0))), up = cross(rt, f); float sh = 0; if (pers) { sh = f.y / sqrtf(f.x * f.x + f.z * f.z); f = norm(v(f.x, 0, f.z)); up = v(0, 1, 0); } float th = tanf(fov * PI / 360); unsigned char *im = malloc(W * H * 3);
 #pragma omp parallel for schedule(dynamic, 4)

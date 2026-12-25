@@ -8883,7 +8883,13 @@
      {
       "n": "Strength",
       "d": "Độ uốn. Số âm uốn ngược lại.",
-      "v": "Kéo tay nắm trước, gõ số sau."
+      "v": "Kéo tay nắm trước, gõ số sau.",
+      "f": "bdstr",
+      "c": [
+       "0",
+       "Vừa",
+       "Mạnh"
+      ]
      },
      {
       "n": "Angle",
@@ -8893,17 +8899,35 @@
      {
       "n": "Keep Length",
       "d": "Giữ chiều dài vật. Tắt đi thì vật bị kéo dài khi uốn.",
-      "v": "Bật cho giấy, ống, dây."
+      "v": "Bật cho giấy, ống, dây.",
+      "f": "bdkeep",
+      "c": [
+       "Bật",
+       "Tắt: vật dài ra"
+      ]
      },
      {
       "n": "Mode",
       "d": "Limited uốn trong hộp, phần ngoài đi theo. Within Box để yên phần ngoài. Unlimited uốn cả vật.",
-      "v": "Limited."
+      "v": "Limited.",
+      "f": "bdmode",
+      "c": [
+       "Limited",
+       "Within Box",
+       "Unlimited"
+      ]
      },
      {
       "n": "Origin",
       "d": "Chỗ bắt đầu uốn. Bottom từ đáy, Top từ đỉnh, Center C-Shape cong đều hai bên, Center S-Shape cong thành chữ S.",
-      "v": "Center C-Shape cho vòm, Bottom cho trang giấy."
+      "v": "Center C-Shape cho vòm, Bottom cho trang giấy.",
+      "f": "bdorg",
+      "c": [
+       "Bottom",
+       "Center C-Shape",
+       "Center S-Shape",
+       "Top"
+      ]
      }
     ]
    }
@@ -8960,22 +8984,45 @@
      {
       "n": "Angle",
       "d": "Góc xoay. 360° là khép kín.",
-      "v": "360. Nhỏ hơn khi cần hình cắt."
+      "v": "360. Nhỏ hơn khi cần hình cắt.",
+      "f": "ltang",
+      "c": [
+       "Gần 0°: chỉ thấy biên dạng",
+       "200°",
+       "360°"
+      ]
      },
      {
       "n": "Subdivision",
       "d": "Số đoạn quanh vòng. Ít thì thấy cạnh gãy ở viền.",
-      "v": "32 khi dựng, 64 đến 96 cho cận cảnh."
+      "v": "32 khi dựng, 64 đến 96 cho cận cảnh.",
+      "f": "ltsub",
+      "c": [
+       "6",
+       "16",
+       "90"
+      ]
      },
      {
       "n": "Movement",
       "d": "Vừa xoay vừa dời dọc trục, ra hình ren, lò xo.",
-      "v": "Khác 0 thì tăng Angle, ví dụ 1800° cho năm vòng."
+      "v": "Khác 0 thì tăng Angle, ví dụ 1800° cho năm vòng.",
+      "f": "ltmov",
+      "c": [
+       "0, một vòng",
+       "Khác 0, một vòng",
+       "Khác 0, năm vòng"
+      ]
      },
      {
       "n": "Scaling",
       "d": "Cỡ của biên dạng ở cuối vòng xoay. Dùng làm vỏ ốc.",
-      "v": "100%"
+      "v": "100%",
+      "f": "ltscl",
+      "c": [
+       "100%",
+       "Nhỏ dần"
+      ]
      },
      {
       "n": "Reverse Normals",
@@ -9043,7 +9090,14 @@
      {
       "n": "Operation",
       "d": "Union gộp lại. Subtract khoét đi. Intersect giữ phần chung. Without khoét mà để hở, không có mặt trong.",
-      "v": "Subtract cho lỗ và rãnh."
+      "v": "Subtract cho lỗ và rãnh.",
+      "f": "bgop",
+      "c": [
+       "Union",
+       "Subtract",
+       "Intersect",
+       "Without"
+      ]
      },
      {
       "n": "Boolean Tag",
@@ -9125,7 +9179,13 @@
      {
       "n": "Mesh Density",
       "d": "So với lưới gốc. 100% là gần bằng số mặt cũ.",
-      "v": "10 đến 30% cho bản quét 3D."
+      "v": "10 đến 30% cho bản quét 3D.",
+      "f": "rmden",
+      "c": [
+       "Lưới gốc toàn tam giác",
+       "Dày",
+       "Thưa"
+      ]
      },
      {
       "n": "Polygon Count",
@@ -9139,7 +9199,12 @@
      {
       "n": "Density Map, Density Scale",
       "d": "Vertex Map cho biết chỗ nào cần lưới dày hơn hoặc thưa hơn.",
-      "v": "200% ở mắt, miệng, tai."
+      "v": "200% ở mắt, miệng, tai.",
+      "f": "rmmap",
+      "c": [
+       "Không có map",
+       "Dày hơn ở một vùng"
+      ]
      },
      {
       "n": "Keep Outline",
@@ -9194,12 +9259,24 @@
      {
       "n": "Thickness",
       "d": "Khoảng cách giữa hai lớp mặt.",
-      "v": "Theo số đo thật: ly 2 mm, gỗ dán 18 mm."
+      "v": "Theo số đo thật: ly 2 mm, gỗ dán 18 mm.",
+      "f": "tkth",
+      "c": [
+       "Mỏng",
+       "Vừa",
+       "Dày"
+      ]
      },
      {
       "n": "Position",
       "d": "−100% dày vào trong, 100% dày ra ngoài, 0% chia đều hai bên.",
-      "v": "−100% để giữ nguyên kích thước ngoài."
+      "v": "−100% để giữ nguyên kích thước ngoài.",
+      "f": "tkpos",
+      "c": [
+       "−100%",
+       "0%",
+       "100%"
+      ]
      },
      {
       "n": "Subdivision",
@@ -9214,7 +9291,12 @@
      {
       "n": "Thickness Map",
       "d": "Vertex Map chỉnh độ dày từng chỗ.",
-      "v": "Mép mỏng, giữa dày cho cánh hoa."
+      "v": "Mép mỏng, giữa dày cho cánh hoa.",
+      "f": "tkmap",
+      "c": [
+       "Dày đều",
+       "Mép mỏng, giữa dày"
+      ]
      },
      {
       "n": "Polygon Selection",
@@ -9272,17 +9354,34 @@
      {
       "n": "Mode",
       "d": "Along Normals chiếu theo hướng mặt của vật dán. Target Axis chiếu về tâm vật đích. Source Axis chiếu qua tâm vật dán.",
-      "v": "Along Normals cho nhãn đặt sát mặt. Target Axis cho vật bọc quanh khối tròn."
+      "v": "Along Normals cho nhãn đặt sát mặt. Target Axis cho vật bọc quanh khối tròn.",
+      "f": "skmode",
+      "c": [
+       "Along Normals",
+       "Target Axis"
+      ]
      },
      {
       "n": "Strength",
       "d": "0% giữ nguyên dáng cũ, 100% áp sát hẳn.",
-      "v": "Đặt key để vật từ từ ôm vào."
+      "v": "Đặt key để vật từ từ ôm vào.",
+      "f": "skstr",
+      "c": [
+       "0%",
+       "50%",
+       "100%"
+      ]
      },
      {
       "n": "Maximum Distance",
       "d": "Điểm nào xa hơn mức này thì không bị hút.",
-      "v": "Đặt key tăng dần: chỗ gần dính trước, chỗ xa dính sau."
+      "v": "Đặt key tăng dần: chỗ gần dính trước, chỗ xa dính sau.",
+      "f": "skmd",
+      "c": [
+       "Ngắn",
+       "Vừa",
+       "Đủ xa"
+      ]
      }
     ]
    }
@@ -9337,7 +9436,13 @@
      {
       "n": "Distance, Strength",
       "d": "Độ rộng và độ cao của gờ quanh vết.",
-      "v": "Nhỏ trước, tăng dần."
+      "v": "Nhỏ trước, tăng dần.",
+      "f": "cdrim",
+      "c": [
+       "Không có gờ",
+       "Gờ nhô lên",
+       "Kéo lõm theo"
+      ]
      },
      {
       "n": "Curve",
@@ -9346,7 +9451,13 @@
      {
       "n": "Restore Shape",
       "d": "0% giữ nguyên vết lún. 100% bật lại ngay.",
-      "v": "0% cho tuyết, 5 đến 20% cho rêu, nệm."
+      "v": "0% cho tuyết, 5 đến 20% cho rêu, nệm.",
+      "f": "cdrest",
+      "c": [
+       "0%",
+       "Vài phần trăm",
+       "100%"
+      ]
      }
     ]
    }
@@ -9408,7 +9519,12 @@
      {
       "n": "Use Angle, Angle Threshold",
       "d": "Chỉ bo cạnh gập nhiều hơn góc này.",
-      "v": "40° cho hầu hết vật máy móc."
+      "v": "40° cho hầu hết vật máy móc.",
+      "f": "bvang",
+      "c": [
+       "Tắt: bo mọi cạnh",
+       "Bật: chỉ cạnh gập"
+      ]
      }
     ]
    },
@@ -9418,7 +9534,12 @@
      {
       "n": "Bevel Mode",
       "d": "Chamfer tạo cạnh bo. Solid chỉ thêm đường cạnh song song để giữ cạnh cho Subdivision Surface.",
-      "v": "Solid khi vật nằm trong Subdivision Surface."
+      "v": "Solid khi vật nằm trong Subdivision Surface.",
+      "f": "bvsol",
+      "c": [
+       "Không có vòng cạnh",
+       "Có Solid"
+      ]
      },
      {
       "n": "Offset Mode",
@@ -9428,17 +9549,35 @@
      {
       "n": "Offset",
       "d": "Cỡ bo.",
-      "v": "1 đến 2% bề rộng vật."
+      "v": "1 đến 2% bề rộng vật.",
+      "f": "bvoff",
+      "c": [
+       "0",
+       "Nhỏ",
+       "Lớn"
+      ]
      },
      {
       "n": "Subdivision",
       "d": "Số đoạn trên cung bo.",
-      "v": "1 đến 3."
+      "v": "1 đến 3.",
+      "f": "bvsub",
+      "c": [
+       "Ít đoạn",
+       "Vừa",
+       "Nhiều đoạn"
+      ]
      },
      {
       "n": "Tension",
       "d": "100% là cung tròn. Thấp hơn thì phẳng dần, có thể lõm vào.",
-      "v": "100%"
+      "v": "100%",
+      "f": "bvten",
+      "c": [
+       "Lõm",
+       "Phẳng",
+       "Tròn"
+      ]
      }
     ]
    },
@@ -9488,7 +9627,13 @@
      {
       "n": "Stiffness",
       "d": "Trở về dáng cũ nhanh hay chậm. Thấp thì nhão, cao thì căng.",
-      "v": "20 đến 40% cho mỡ, 60% trở lên cho cao su."
+      "v": "20 đến 40% cho mỡ, 60% trở lên cho cao su.",
+      "f": "jgst",
+      "c": [
+       "Thấp",
+       "Vừa",
+       "Cao"
+      ]
      },
      {
       "n": "Drag",
@@ -9513,7 +9658,12 @@
      {
       "n": "Restrict",
       "d": "Kéo Vertex Map vào để chỉ vùng đó rung.",
-      "v": "Bụng, má, tai thú."
+      "v": "Bụng, má, tai thú.",
+      "f": "jgmap",
+      "c": [
+       "Cả khối trượt",
+       "Đáy đứng yên"
+      ]
      },
      {
       "n": "On Stopped",
@@ -9573,7 +9723,13 @@
      {
       "n": "Overshoot",
       "d": "Vượt 0 hoặc 100% thì sao. Loop chạy vòng. Extend đi thẳng ra ngoài. Clamp dừng ở đầu đường.",
-      "v": "Loop cho đường khép kín."
+      "v": "Loop cho đường khép kín.",
+      "f": "alover",
+      "c": [
+       "Loop",
+       "Extend",
+       "Clamp"
+      ]
      },
      {
       "n": "Segment",
@@ -9588,12 +9744,22 @@
      {
       "n": "Tangential, Axis",
       "d": "Vật quay theo hướng đi. Axis chọn trục nào làm mũi.",
-      "v": "Bật, trục Z cho xe và máy bay."
+      "v": "Bật, trục Z cho xe và máy bay.",
+      "f": "alt",
+      "c": [
+       "Tắt",
+       "Bật"
+      ]
      },
      {
       "n": "Rail Path",
       "d": "Đường thứ hai để giữ vật không lật và nghiêng khi cua.",
-      "v": "Chép đường chính, dời lên trên một chút."
+      "v": "Chép đường chính, dời lên trên một chút.",
+      "f": "alrail",
+      "c": [
+       "Không có: lật ở đỉnh vòng",
+       "Có đường ray (đỏ)"
+      ]
      }
     ]
    }
@@ -9628,7 +9794,12 @@
      {
       "n": "Regular Pulse",
       "d": "Bật thì lắc đều như con lắc. Tắt thì rung ngẫu nhiên.",
-      "v": "Tắt cho máy quay cầm tay."
+      "v": "Tắt cho máy quay cầm tay.",
+      "f": "vbreg",
+      "c": [
+       "Bật",
+       "Tắt"
+      ]
      },
      {
       "n": "Relative",
@@ -9648,12 +9819,24 @@
      {
       "n": "Amplitude",
       "d": "Đi xa nhất bao nhiêu mỗi phía.",
-      "v": "Máy quay: 0,3 đến 1° xoay, vài cm dời."
+      "v": "Máy quay: 0,3 đến 1° xoay, vài cm dời.",
+      "f": "vbamp",
+      "c": [
+       "Nhỏ",
+       "Vừa",
+       "Lớn"
+      ]
      },
      {
       "n": "Frequency",
       "d": "Nhanh chậm.",
-      "v": "0,5 đến 1 cho người cầm máy, 5 trở lên cho xe xóc."
+      "v": "0,5 đến 1 cho người cầm máy, 5 trở lên cho xe xóc.",
+      "f": "vbfreq",
+      "c": [
+       "Chậm",
+       "Vừa",
+       "Nhanh"
+      ]
      }
     ]
    }
@@ -9702,12 +9885,25 @@
      {
       "n": "Mode",
       "d": "Push Apart đẩy ra. Hide giấu bớt bản chồng. Scale Apart thu nhỏ bản chồng. Along X, Y, Z chỉ đẩy theo một trục.",
-      "v": "Hide cho rừng cây nhiều bản, Push Apart khi cần giữ đủ số lượng."
+      "v": "Hide cho rừng cây nhiều bản, Push Apart khi cần giữ đủ số lượng.",
+      "f": "pamode",
+      "c": [
+       "Chưa có",
+       "Push Apart",
+       "Hide",
+       "Scale Apart"
+      ]
      },
      {
       "n": "Radius",
       "d": "Quả cầu tưởng tượng quanh mỗi clone. Hai quả chạm nhau thì tách. Nhân theo cỡ của clone.",
-      "v": "Bằng nửa bề ngang vật."
+      "v": "Bằng nửa bề ngang vật.",
+      "f": "parad",
+      "c": [
+       "Quá nhỏ",
+       "Bằng bán kính",
+       "Lớn hơn"
+      ]
      },
      {
       "n": "Iterations",
@@ -9767,7 +9963,13 @@
      {
       "n": "Mode",
       "d": "Cách trộn giá trị mới với giá trị đã nhớ. Grow là lan ra. Max giữ số lớn nhất, nên chỗ đã chạm không mất đi. Average làm mềm.",
-      "v": "Grow cho lan, Max cho vệt để lại."
+      "v": "Grow cho lan, Max cho vệt để lại.",
+      "f": "frtime",
+      "c": [
+       "Khung đầu",
+       "Giữa chừng",
+       "Về sau"
+      ]
      },
      {
       "n": "Auto-Update",
@@ -9782,7 +9984,12 @@
      {
       "n": "Radius",
       "d": "Mỗi khung lan xa bao nhiêu. Nhỏ hơn khoảng cách hai điểm thì đứng yên.",
-      "v": "Lớn hơn cỡ ô lưới một chút."
+      "v": "Lớn hơn cỡ ô lưới một chút.",
+      "f": "frnoise",
+      "c": [
+       "Số cố định",
+       "Thêm Random Field"
+      ]
      },
      {
       "n": "Effect Strength",
@@ -9826,12 +10033,24 @@
      {
       "n": "Strength",
       "d": "Lực đẩy.",
-      "v": "Bắt đầu thấp, tăng tới khi hạt vừa lượn."
+      "v": "Bắt đầu thấp, tăng tới khi hạt vừa lượn.",
+      "f": "tbstr",
+      "c": [
+       "0",
+       "Vừa",
+       "Mạnh"
+      ]
      },
      {
       "n": "Scale",
       "d": "Cỡ của xoáy. Lớn thì cả đám cùng lượn, nhỏ thì tản mát. 0% là ngẫu nhiên từng hạt.",
-      "v": "100 đến 300% cho khói, bụi."
+      "v": "100 đến 300% cho khói, bụi.",
+      "f": "tbscale",
+      "c": [
+       "0%",
+       "Nhỏ",
+       "Lớn"
+      ]
      },
      {
       "n": "Frequency",
@@ -9885,27 +10104,55 @@
      {
       "n": "Hinge",
       "d": "Bản lề, chỉ xoay một hướng.",
-      "v": "Cửa, nắp hộp, bánh xe."
+      "v": "Cửa, nắp hộp, bánh xe.",
+      "f": "cthinge",
+      "c": [
+       "0°",
+       "50°",
+       "110°"
+      ]
      },
      {
       "n": "Ball and Socket, Ragdoll",
       "d": "Xoay mọi hướng. Ragdoll có thêm giới hạn hình nón.",
-      "v": "Ragdoll cho khớp vai, hông."
+      "v": "Ragdoll cho khớp vai, hông.",
+      "f": "ctball",
+      "c": [
+       "Thả thẳng",
+       "Nghiêng phải",
+       "Nghiêng trái"
+      ]
      },
      {
       "n": "Slider, Twist Slider",
       "d": "Trượt theo trục Z của Connector. Twist Slider vừa trượt vừa xoay.",
-      "v": "Ngăn kéo, pít tông."
+      "v": "Ngăn kéo, pít tông.",
+      "f": "ctslide",
+      "c": [
+       "Đầu thanh",
+       "Giữa",
+       "Trượt kèm xoay"
+      ]
      },
      {
       "n": "Wheel Suspension",
       "d": "Bánh xe có lò xo và lái được.",
-      "v": "Xe chạy đường xóc."
+      "v": "Xe chạy đường xóc.",
+      "f": "ctwheel",
+      "c": [
+       "Đường phẳng",
+       "Leo gờ, lò xo nén"
+      ]
      },
      {
       "n": "Fixed",
       "d": "Dính chặt, có thể đặt ngưỡng để gãy.",
-      "v": "Tường vỡ, ghế gãy chân."
+      "v": "Tường vỡ, ghế gãy chân.",
+      "f": "ctfix",
+      "c": [
+       "Còn dính",
+       "Vượt ngưỡng, gãy"
+      ]
      }
     ]
    },
@@ -9994,7 +10241,12 @@
      {
       "n": "Temperature",
       "d": "Lửa, vụ nổ.",
-      "v": "Cần khi có lửa."
+      "v": "Cần khi có lửa.",
+      "f": "pych",
+      "c": [
+       "Chỉ Density",
+       "Thêm Temperature"
+      ]
      },
      {
       "n": "Velocity",
@@ -10062,12 +10314,23 @@
      {
       "n": "Offset Variation",
       "d": "Mỗi mặt đùn khác nhau. Không dùng được khi Preserve Groups đang bật.",
-      "v": "60% cho thành phố khối hộp."
+      "v": "60% cho thành phố khối hộp.",
+      "f": "etvar",
+      "c": [
+       "0%",
+       "60%",
+       "100%"
+      ]
      },
      {
       "n": "Preserve Groups, Angle Max",
       "d": "Giữ các mặt liền nhau thành một khối. Mặt gập quá Angle Max thì tách ra.",
-      "v": "Bật. Khối cong thì tăng Angle Max."
+      "v": "Bật. Khối cong thì tăng Angle Max.",
+      "f": "etgrp",
+      "c": [
+       "Bật",
+       "Tắt"
+      ]
      },
      {
       "n": "Create Caps",
@@ -10132,7 +10395,13 @@
      {
       "n": "Reduction Strength",
       "d": "Phần trăm giảm. 0% chỉ đổi thành tam giác.",
-      "v": "Bản quét 3D: thử 90%, xem dáng, rồi lùi lại."
+      "v": "Bản quét 3D: thử 90%, xem dáng, rồi lùi lại.",
+      "f": "prstr",
+      "c": [
+       "0%",
+       "85%",
+       "97%"
+      ]
      },
      {
       "n": "Triangle Count, Vertex Count",
@@ -10202,7 +10471,15 @@
      {
       "n": "Mapping",
       "d": "Horizontal ngang, Vertical dọc, Diagonal chéo, Radial quét góc, Circular từ tâm ra.",
-      "v": "Vertical cho nền trời."
+      "v": "Vertical cho nền trời.",
+      "f": "rpmap",
+      "c": [
+       "Horizontal",
+       "Vertical",
+       "Diagonal",
+       "Radial",
+       "Circular"
+      ]
      }
     ]
    },
@@ -10212,7 +10489,13 @@
      {
       "n": "Interpolation Type",
       "d": "Chuyển mềm, chuyển thẳng hay nhảy bậc.",
-      "v": "Nhảy bậc cho toon."
+      "v": "Nhảy bậc cho toon.",
+      "f": "rpint",
+      "c": [
+       "Mềm",
+       "Thẳng",
+       "Nhảy bậc"
+      ]
      },
      {
       "n": "Old Range, New Range",
@@ -10222,7 +10505,13 @@
      {
       "n": "Noise Amount, Noise Frequency",
       "d": "Làm dải lượn sóng.",
-      "v": "Rất nhỏ, đủ phá đường thẳng."
+      "v": "Rất nhỏ, đủ phá đường thẳng.",
+      "f": "rpnoise",
+      "c": [
+       "0",
+       "Nhẹ",
+       "Mạnh"
+      ]
      },
      {
       "n": "Invert",
@@ -10267,7 +10556,14 @@
      {
       "n": "Type",
       "d": "Kiểu nhiễu. FBM và Turbulence cho bụi bẩn. Voronoi cho vết nứt, da. Luka, Naki cho đá, gỗ mục.",
-      "v": "FBM khi chưa rõ."
+      "v": "FBM khi chưa rõ.",
+      "f": "mntype",
+      "c": [
+       "Kiểu mây (FBM)",
+       "Turbulence",
+       "Dạng ô",
+       "Vết nứt Voronoi"
+      ]
      },
      {
       "n": "Seed",
@@ -10276,7 +10572,13 @@
      {
       "n": "Octaves",
       "d": "Số lớp chi tiết. Nhiều thì mịn hơn, nặng hơn.",
-      "v": "3 đến 5."
+      "v": "3 đến 5.",
+      "f": "mnoct",
+      "c": [
+       "1",
+       "3",
+       "7"
+      ]
      },
      {
       "n": "Lacunarity, Gain",
@@ -10291,7 +10593,12 @@
      {
       "n": "Color 1, Color 2",
       "d": "Hai màu ở hai đầu. Nối texture vào cũng được.",
-      "v": "Đen và trắng khi dùng làm mask."
+      "v": "Đen và trắng khi dùng làm mask.",
+      "f": "mncol",
+      "c": [
+       "Đen, trắng",
+       "Hai màu bất kỳ"
+      ]
      }
     ]
    },
@@ -10301,7 +10608,12 @@
      {
       "n": "Tần số cao",
       "d": "Noise quá mịn trong bump làm mặt bóng trông như mặt nhám.",
-      "v": "Giảm độ cao hoặc tăng cỡ noise."
+      "v": "Giảm độ cao hoặc tăng cỡ noise.",
+      "f": "mnbump",
+      "c": [
+       "Không bump",
+       "Bump rất mịn: trông nhám"
+      ]
      }
     ]
    }
@@ -10350,7 +10662,13 @@
      {
       "n": "Max Distance",
       "d": "Tia dò đi xa nhất bao nhiêu. Để 0 là không giới hạn, trong phòng kín sẽ đen hết.",
-      "v": "Bằng độ rộng khe cần bẩn, ví dụ 2 đến 5 cm."
+      "v": "Bằng độ rộng khe cần bẩn, ví dụ 2 đến 5 cm.",
+      "f": "aodist",
+      "c": [
+       "Ngắn",
+       "Vừa",
+       "Xa"
+      ]
      },
      {
       "n": "Spread",
@@ -10360,7 +10678,13 @@
      {
       "n": "Falloff",
       "d": "Chuyển giữa sáng và tối. Trên 1 thì nghiêng về tối.",
-      "v": "1"
+      "v": "1",
+      "f": "aofall",
+      "c": [
+       "Dưới 1",
+       "Khoảng 1",
+       "Trên 1"
+      ]
      }
     ]
    },
@@ -10419,12 +10743,23 @@
     "items": [
      {
       "n": "Mode",
-      "d": "Convex hoặc Concave."
+      "d": "Convex hoặc Concave.",
+      "f": "cvmode",
+      "c": [
+       "Convex: sáng ở cạnh",
+       "Concave: tối ở khe"
+      ]
      },
      {
       "n": "Radius",
       "d": "Dò rộng bao nhiêu. Nhỏ thì nét sắc, lớn thì mềm.",
-      "v": "1 đến 2% cỡ vật."
+      "v": "1 đến 2% cỡ vật.",
+      "f": "cvrad",
+      "c": [
+       "Nhỏ",
+       "Vừa",
+       "Quá lớn"
+      ]
      },
      {
       "n": "Num Samples",
@@ -10503,7 +10838,13 @@
      {
       "n": "F-Stop",
       "d": "Số lớn thì tối hơn.",
-      "v": "Lùi một nấc là sáng gấp đôi, ví dụ 8 xuống 5,6."
+      "v": "Lùi một nấc là sáng gấp đôi, ví dụ 8 xuống 5,6.",
+      "f": "pxf",
+      "c": [
+       "f/11",
+       "f/6,3",
+       "f/4"
+      ]
      }
     ]
    },
@@ -10513,12 +10854,23 @@
      {
       "n": "Whitepoint",
       "d": "Màu này được coi là trắng, nên sẽ bị khử khỏi ảnh.",
-      "v": "Chọn màu hơi vàng để khử ám vàng của đèn."
+      "v": "Chọn màu hơi vàng để khử ám vàng của đèn.",
+      "f": "imwp",
+      "c": [
+       "Chưa chỉnh",
+       "Đã khử vàng"
+      ]
      },
      {
       "n": "Vignetting",
       "d": "Tối dần ở góc ảnh.",
-      "v": "Nhẹ, hoặc để làm ở hậu kỳ."
+      "v": "Nhẹ, hoặc để làm ở hậu kỳ.",
+      "f": "imvig",
+      "c": [
+       "0",
+       "Vừa",
+       "Quá tay"
+      ]
      }
     ]
    }
@@ -10549,27 +10901,57 @@
      {
       "n": "Gamma",
       "d": "1 là không đổi. Dưới 1 tối hơn, trên 1 sáng hơn ở vùng giữa.",
-      "v": "0,8 đến 1,2"
+      "v": "0,8 đến 1,2",
+      "f": "ccgam",
+      "c": [
+       "0,5",
+       "1",
+       "1,8"
+      ]
      },
      {
       "n": "Contrast",
       "d": "0,5 là không đổi. Nhiều người nhầm số này với 1.",
-      "v": "0,45 đến 0,6"
+      "v": "0,45 đến 0,6",
+      "f": "cccon",
+      "c": [
+       "Dưới 0,5",
+       "0,5",
+       "Trên 0,5"
+      ]
      },
      {
       "n": "Hue Shift",
       "d": "Xoay vòng màu.",
-      "v": "Đổi màu nhanh cho nhiều bản."
+      "v": "Đổi màu nhanh cho nhiều bản.",
+      "f": "cchue",
+      "c": [
+       "0",
+       "0,25",
+       "0,6"
+      ]
      },
      {
       "n": "Saturation Scale",
       "d": "0 là đen trắng, 1 là không đổi.",
-      "v": "0,7 đến 0,9 cho ảnh quá rực."
+      "v": "0,7 đến 0,9 cho ảnh quá rực.",
+      "f": "ccsat",
+      "c": [
+       "0",
+       "0,5",
+       "1"
+      ]
      },
      {
       "n": "Level Scale",
       "d": "Nhân độ sáng, giữ nguyên màu.",
-      "v": "Hạ khi vật trắng quá 0,8."
+      "v": "Hạ khi vật trắng quá 0,8.",
+      "f": "cclev",
+      "c": [
+       "0,45",
+       "1",
+       "1,35"
+      ]
      }
     ]
    }
@@ -10623,17 +11005,34 @@
      {
       "n": "Specular",
       "d": "Màu phản chiếu của kim loại ở Artistic.",
-      "v": "Vàng: cam nhạt sáng. Đồng: cam đỏ."
+      "v": "Vàng: cam nhạt sáng. Đồng: cam đỏ.",
+      "f": "omspec",
+      "c": [
+       "Vàng",
+       "Đồng",
+       "Bạc"
+      ]
      },
      {
       "n": "Specular Map",
       "d": "1 là kim loại hoàn toàn. Dưới 1 thì màu Diffuse lộ ra.",
-      "v": "Dùng ảnh mask cho gỉ sét, sơn tróc."
+      "v": "Dùng ảnh mask cho gỉ sét, sơn tróc.",
+      "f": "ommap",
+      "c": [
+       "1",
+       "0,5",
+       "0"
+      ]
      },
      {
       "n": "Diffuse",
       "d": "Chỉ thấy khi Specular Map dưới 1.",
-      "v": "Màu gỉ, màu sơn."
+      "v": "Màu gỉ, màu sơn.",
+      "f": "omrust",
+      "c": [
+       "Specular Map là 1",
+       "Specular Map là ảnh gỉ"
+      ]
      }
     ]
    },
@@ -10643,7 +11042,13 @@
      {
       "n": "Roughness",
       "d": "Nhám.",
-      "v": "0,1 đến 0,3 cho kim loại thường, 0 rất hiếm."
+      "v": "0,1 đến 0,3 cho kim loại thường, 0 rất hiếm.",
+      "f": "omrgh",
+      "c": [
+       "0,03",
+       "0,28",
+       "0,6"
+      ]
      },
      {
       "n": "BRDF",
@@ -10702,17 +11107,36 @@
      {
       "n": "Type",
       "d": "Perlin mềm như mây. Turbulence gắt hơn. Circular có vòng tròn. Chips giống mảnh vụn.",
-      "v": "Perlin."
+      "v": "Perlin.",
+      "f": "ontype",
+      "c": [
+       "Perlin",
+       "Turbulence",
+       "Circular",
+       "Chips"
+      ]
      },
      {
       "n": "Octaves",
       "d": "Số lớp chi tiết.",
-      "v": "4 đến 6."
+      "v": "4 đến 6.",
+      "f": "onoct",
+      "c": [
+       "1",
+       "3",
+       "8"
+      ]
      },
      {
       "n": "Omega",
       "d": "Chi tiết nhỏ nổi rõ tới đâu.",
-      "v": "0,5"
+      "v": "0,5",
+      "f": "onome",
+      "c": [
+       "0,2",
+       "0,5",
+       "0,85"
+      ]
      }
     ]
    },
@@ -10722,7 +11146,13 @@
      {
       "n": "Contrast",
       "d": "Kéo đen trắng ra xa.",
-      "v": "Tăng khi làm mask."
+      "v": "Tăng khi làm mask.",
+      "f": "oncon",
+      "c": [
+       "Thấp",
+       "Vừa",
+       "Cao"
+      ]
      },
      {
       "n": "Gamma",
@@ -10786,7 +11216,13 @@
      {
       "n": "Normal vs. Eye Ray",
       "d": "Theo góc nhìn: mặt đối diện máy và mặt nghiêng khác nhau.",
-      "v": "Vải nhung, viền sáng."
+      "v": "Vải nhung, viền sáng.",
+      "f": "ofmode",
+      "c": [
+       "Eye Ray",
+       "Vector 90deg",
+       "Vector 180deg"
+      ]
      },
      {
       "n": "Normal vs. Vector 90deg, 180deg",
@@ -10811,7 +11247,13 @@
      {
       "n": "Falloff Skew Factor",
       "d": "Cao thì phần giữa rộng ra, mép mỏng lại.",
-      "v": "Tăng dần tới khi viền gọn."
+      "v": "Tăng dần tới khi viền gọn.",
+      "f": "ofskew",
+      "c": [
+       "Thấp",
+       "Vừa",
+       "Cao"
+      ]
      }
     ]
    }
@@ -10858,9 +11300,34 @@
     "t": "Ô lát",
     "items": [
      {
+      "n": "Trước và sau",
+      "d": "Cùng một ảnh. Lát thường thì các đốm xếp thành hàng. Qua node này thì hàng lối biến mất.",
+      "f": "chvs",
+      "c": [
+       "Lát thường: thấy lặp",
+       "Qua Chaos Texture"
+      ]
+     },
+     {
+      "n": "Show Hexagonal Tiling",
+      "d": "Tô màu từng ô để bạn thấy lưới đang to hay nhỏ.",
+      "v": "Tắt trước khi render.",
+      "f": "chhex",
+      "c": [
+       "Bật: thấy từng ô",
+       "Tắt"
+      ]
+     },
+     {
       "n": "Grid Scale",
       "d": "Cỡ ô lục giác. Mỗi ô lấy một mảnh khác nhau của ảnh.",
-      "v": "Ô đủ lớn để giữ chi tiết của ảnh."
+      "v": "Ô đủ lớn để giữ chi tiết của ảnh.",
+      "f": "chgrid",
+      "c": [
+       "Ô nhỏ",
+       "Ô vừa",
+       "Ô lớn"
+      ]
      },
      {
       "n": "Coverage",
@@ -10880,7 +11347,12 @@
      {
       "n": "Enable Random Transformation",
       "d": "Xoay ngẫu nhiên từng ô.",
-      "v": "Tắt với ảnh có hướng: gạch, vân gỗ, vải dệt."
+      "v": "Tắt với ảnh có hướng: gạch, vân gỗ, vải dệt.",
+      "f": "chrot",
+      "c": [
+       "Bật: vân gỗ bị xoay",
+       "Tắt: vân giữ hướng"
+      ]
      },
      {
       "n": "Random Rotation Range, Steps",
@@ -10890,7 +11362,13 @@
      {
       "n": "Blending Exponent",
       "d": "Mép ô mềm hay gắt.",
-      "v": "Tăng khi chỗ nối bị mờ nhòe."
+      "v": "Tăng khi chỗ nối bị mờ nhòe.",
+      "f": "chexp",
+      "c": [
+       "Thấp: nhòe",
+       "Vừa",
+       "Cao: gắt"
+      ]
      },
      {
       "n": "Histogram Invariant Blending",
@@ -10930,12 +11408,23 @@
      {
       "n": "Cutoff",
       "d": "Chỉ điểm sáng hơn mức này mới tạo hiệu ứng.",
-      "v": "Tăng khi cả ảnh bị mờ sương."
+      "v": "Tăng khi cả ảnh bị mờ sương.",
+      "f": "ppcut",
+      "c": [
+       "0: cả ảnh tỏa",
+       "Cao: chỉ đèn tỏa"
+      ]
      },
      {
       "n": "Bloom Power",
       "d": "Quầng sáng mềm.",
-      "v": "Nhỏ. Vừa thấy là đủ."
+      "v": "Nhỏ. Vừa thấy là đủ.",
+      "f": "ppbloom",
+      "c": [
+       "0",
+       "Nhỏ",
+       "Lớn"
+      ]
      },
      {
       "n": "Glare Power",
@@ -10945,7 +11434,13 @@
      {
       "n": "Glare Ray Count, Rotation Angle, Blur",
       "d": "Số tia, góc xoay, độ mềm của tia.",
-      "v": "Góc 90 cho vệt ngang kiểu phim."
+      "v": "Góc 90 cho vệt ngang kiểu phim.",
+      "f": "ppglare",
+      "c": [
+       "Một vệt ngang",
+       "Hai vệt chéo",
+       "Bốn vệt"
+      ]
      },
      {
       "n": "Scale with Film",
@@ -10960,7 +11455,12 @@
      {
       "n": "Chromatic Aberration Intensity",
       "d": "Lệch màu ở rìa ảnh.",
-      "v": "Rất nhỏ."
+      "v": "Rất nhỏ.",
+      "f": "ppca",
+      "c": [
+       "0",
+       "Có"
+      ]
      },
      {
       "n": "Light Beams, Fog",
@@ -11000,7 +11500,12 @@
      {
       "n": "Color Space",
       "d": "sRGB cho ảnh màu. Non-Color Data cho độ ráp, normal, mask. ACEScg cho ảnh làm sẵn trong ACES.",
-      "v": "Không để mặc định cho ảnh dữ liệu."
+      "v": "Không để mặc định cho ảnh dữ liệu.",
+      "f": "tcs",
+      "c": [
+       "Độ ráp để Non-Color Data",
+       "Cùng ảnh, để nhầm sRGB"
+      ]
      },
      {
       "n": "Legacy Gamma",
@@ -11014,7 +11519,12 @@
      {
       "n": "Invert",
       "d": "Đảo ảnh.",
-      "v": "Đổi ảnh gloss thành roughness."
+      "v": "Đổi ảnh gloss thành roughness.",
+      "f": "ocinv",
+      "c": [
+       "Ảnh gốc",
+       "Đã đảo"
+      ]
      }
     ]
    },
@@ -11024,7 +11534,12 @@
      {
       "n": "Border Mode",
       "d": "Ngoài mép ảnh thì lặp, để đen, trắng hay kéo mép.",
-      "v": "Đen cho nhãn dán một lần."
+      "v": "Đen cho nhãn dán một lần.",
+      "f": "twrap",
+      "c": [
+       "Lặp",
+       "Đen"
+      ]
      },
      {
       "n": "Import Type",

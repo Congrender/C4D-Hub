@@ -1147,7 +1147,7 @@ deep("oc-texture-displacement", "Nối ảnh vào node Displacement, đặt Mid 
  ("Vải dệt cận cảnh", [("Height", "0.5 mm"), ("Filter", "Gaussian 1")], ""),
  ("Địa hình", [("Ảnh", "32 bit"), ("Level of Detail", "4096"), ("Direction", "Vertex Normal")], "")])
 
-# Đợt 25/12: 30 mục thêm, viết gọn, chưa có hình riêng
+# Đợt 25/12: 30 mục thêm, viết gọn. Hình gắn ở bảng phía dưới
 deep("c4d-bend-object", "Đặt Bend làm con của vật, chọn Alignment theo chiều dài vật, bấm Fit to Parent, rồi kéo tay nắm cam trên khung nhìn.",
 [g("Đặt hộp uốn cho đúng",
  p("Alignment, Fit to Parent", "Alignment chọn trục mà hộp uốn nằm dọc theo. Fit to Parent cho hộp ôm vừa vật cha.", "Vật nằm nghiêng thì chọn Auto: xoay hộp gần đúng hướng rồi bấm Fit to Parent."),
@@ -1473,6 +1473,8 @@ deep("oc-falloff", "Giữ Mode mặc định khi muốn mép vật khác màu v�
 
 deep("oc-chaos-texture", "Nối ảnh vào Texture, chỉnh Grid Scale, bật Show Hexagonal Tiling để thấy các ô, rồi tắt đi khi render.",
 [g("Ô lát",
+ p("Trước và sau", "Cùng một ảnh. Lát thường thì các đốm xếp thành hàng. Qua node này thì hàng lối biến mất.", ""),
+ p("Show Hexagonal Tiling", "Tô màu từng ô để bạn thấy lưới đang to hay nhỏ.", "Tắt trước khi render."),
  p("Grid Scale", "Cỡ ô lục giác. Mỗi ô lấy một mảnh khác nhau của ảnh.", "Ô đủ lớn để giữ chi tiết của ảnh."),
  p("Coverage", "Lấy mảnh từ vùng rộng hay hẹp của ảnh.", "Giảm khi ảnh gốc không lát liền và lộ đường nối."),
  p("Enable Grid Deformation", "Làm méo mép ô cho khó nhận ra.", "Bật khi vẫn thấy hình lục giác.")),
@@ -1505,6 +1507,99 @@ deep("oc-image-texture", "Mỗi lần nạp ảnh, đặt hai ô: Color Space v�
  p("Border Mode", "Ngoài mép ảnh thì lặp, để đen, trắng hay kéo mép.", "Đen cho nhãn dán một lần."),
  p("Import Type", "Nén ảnh để nhẹ VRAM. Nén mạnh thì giảm chất lượng.", "Automatic. Nén khi hết VRAM."))],
 [("Bộ ảnh PBR", [("Màu", "sRGB, Normal"), ("Roughness", "Non-Color Data, Float"), ("Normal map", "Non-Color Data, Normal"), ("Tất cả", "Nối chung một node Transform")], "Dùng Image Texture, đừng dùng Bitmap của Cinema 4D cho vật liệu Octane.")])
+
+# Hình cho 30 mục thêm: (mục, thông số, tên hình, chú thích)
+for id_, n_, f_, c_ in (l.split(" | ") for l in """
+c4d-bend-object | Strength | bdstr | 0; Vừa; Mạnh
+c4d-bend-object | Keep Length | bdkeep | Bật; Tắt: vật dài ra
+c4d-bend-object | Mode | bdmode | Limited; Within Box; Unlimited
+c4d-bend-object | Origin | bdorg | Bottom; Center C-Shape; Center S-Shape; Top
+c4d-lathe-object | Angle | ltang | Gần 0°: chỉ thấy biên dạng; 200°; 360°
+c4d-lathe-object | Subdivision | ltsub | 6; 16; 90
+c4d-lathe-object | Movement | ltmov | 0, một vòng; Khác 0, một vòng; Khác 0, năm vòng
+c4d-lathe-object | Scaling | ltscl | 100%; Nhỏ dần
+c4d-boolean-generator | Operation | bgop | Union; Subtract; Intersect; Without
+c4d-remesh | Mesh Density | rmden | Lưới gốc toàn tam giác; Dày; Thưa
+c4d-remesh | Density Map, Density Scale | rmmap | Không có map; Dày hơn ở một vùng
+c4d-thicken | Thickness | tkth | Mỏng; Vừa; Dày
+c4d-thicken | Position | tkpos | −100%; 0%; 100%
+c4d-thicken | Thickness Map | tkmap | Dày đều; Mép mỏng, giữa dày
+c4d-shrinkwrap-deformer | Mode | skmode | Along Normals; Target Axis
+c4d-shrinkwrap-deformer | Strength | skstr | 0%; 50%; 100%
+c4d-shrinkwrap-deformer | Maximum Distance | skmd | Ngắn; Vừa; Đủ xa
+c4d-collision-deformer | Distance, Strength | cdrim | Không có gờ; Gờ nhô lên; Kéo lõm theo
+c4d-collision-deformer | Restore Shape | cdrest | 0%; Vài phần trăm; 100%
+c4d-bevel-deformer | Use Angle, Angle Threshold | bvang | Tắt: bo mọi cạnh; Bật: chỉ cạnh gập
+c4d-bevel-deformer | Bevel Mode | bvsol | Không có vòng cạnh; Có Solid
+c4d-bevel-deformer | Offset | bvoff | 0; Nhỏ; Lớn
+c4d-bevel-deformer | Subdivision | bvsub | Ít đoạn; Vừa; Nhiều đoạn
+c4d-bevel-deformer | Tension | bvten | Lõm; Phẳng; Tròn
+c4d-jiggle | Stiffness | jgst | Thấp; Vừa; Cao
+c4d-jiggle | Restrict | jgmap | Cả khối trượt; Đáy đứng yên
+c4d-align-to-spline-expression | Overshoot | alover | Loop; Extend; Clamp
+c4d-align-to-spline-expression | Tangential, Axis | alt | Tắt; Bật
+c4d-align-to-spline-expression | Rail Path | alrail | Không có: lật ở đỉnh vòng; Có đường ray (đỏ)
+c4d-vibrate-expression | Regular Pulse | vbreg | Bật; Tắt
+c4d-vibrate-expression | Amplitude | vbamp | Nhỏ; Vừa; Lớn
+c4d-vibrate-expression | Frequency | vbfreq | Chậm; Vừa; Nhanh
+c4d-push-apart | Mode | pamode | Chưa có; Push Apart; Hide; Scale Apart
+c4d-push-apart | Radius | parad | Quá nhỏ; Bằng bán kính; Lớn hơn
+c4d-freeze | Mode | frtime | Khung đầu; Giữa chừng; Về sau
+c4d-freeze | Radius | frnoise | Số cố định; Thêm Random Field
+c4d-turbulence-object | Strength | tbstr | 0; Vừa; Mạnh
+c4d-turbulence-object | Scale | tbscale | 0%; Nhỏ; Lớn
+c4d-connector | Hinge | cthinge | 0°; 50°; 110°
+c4d-connector | Ball and Socket, Ragdoll | ctball | Thả thẳng; Nghiêng phải; Nghiêng trái
+c4d-connector | Slider, Twist Slider | ctslide | Đầu thanh; Giữa; Trượt kèm xoay
+c4d-connector | Wheel Suspension | ctwheel | Đường phẳng; Leo gờ, lò xo nén
+c4d-connector | Fixed | ctfix | Còn dính; Vượt ngưỡng, gãy
+c4d-pyro-output | Temperature | pych | Chỉ Density; Thêm Temperature
+c4d-extrude | Offset Variation | etvar | 0%; 60%; 100%
+c4d-extrude | Preserve Groups, Angle Max | etgrp | Bật; Tắt
+c4d-polygon-reduction-generator | Reduction Strength | prstr | 0%; 85%; 97%
+rs-ramp | Mapping | rpmap | Horizontal; Vertical; Diagonal; Radial; Circular
+rs-ramp | Interpolation Type | rpint | Mềm; Thẳng; Nhảy bậc
+rs-ramp | Noise Amount, Noise Frequency | rpnoise | 0; Nhẹ; Mạnh
+rs-maxon-noise | Type | mntype | Kiểu mây (FBM); Turbulence; Dạng ô; Vết nứt Voronoi
+rs-maxon-noise | Octaves | mnoct | 1; 3; 7
+rs-maxon-noise | Color 1, Color 2 | mncol | Đen, trắng; Hai màu bất kỳ
+rs-maxon-noise | Tần số cao | mnbump | Không bump; Bump rất mịn: trông nhám
+rs-ambient-occlusion | Max Distance | aodist | Ngắn; Vừa; Xa
+rs-ambient-occlusion | Falloff | aofall | Dưới 1; Khoảng 1; Trên 1
+rs-curvature | Mode | cvmode | Convex: sáng ở cạnh; Concave: tối ở khe
+rs-curvature | Radius | cvrad | Nhỏ; Vừa; Quá lớn
+rs-photographic-exposure | F-Stop | pxf | f/11; f/6,3; f/4
+rs-photographic-exposure | Whitepoint | imwp | Chưa chỉnh; Đã khử vàng
+rs-photographic-exposure | Vignetting | imvig | 0; Vừa; Quá tay
+rs-color-correct | Gamma | ccgam | 0,5; 1; 1,8
+rs-color-correct | Contrast | cccon | Dưới 0,5; 0,5; Trên 0,5
+rs-color-correct | Hue Shift | cchue | 0; 0,25; 0,6
+rs-color-correct | Saturation Scale | ccsat | 0; 0,5; 1
+rs-color-correct | Level Scale | cclev | 0,45; 1; 1,35
+oc-metallic-material | Specular | omspec | Vàng; Đồng; Bạc
+oc-metallic-material | Specular Map | ommap | 1; 0,5; 0
+oc-metallic-material | Diffuse | omrust | Specular Map là 1; Specular Map là ảnh gỉ
+oc-metallic-material | Roughness | omrgh | 0,03; 0,28; 0,6
+oc-octane-noise | Type | ontype | Perlin; Turbulence; Circular; Chips
+oc-octane-noise | Octaves | onoct | 1; 3; 8
+oc-octane-noise | Omega | onome | 0,2; 0,5; 0,85
+oc-octane-noise | Contrast | oncon | Thấp; Vừa; Cao
+oc-falloff | Normal vs. Eye Ray | ofmode | Eye Ray; Vector 90deg; Vector 180deg
+oc-falloff | Falloff Skew Factor | ofskew | Thấp; Vừa; Cao
+oc-chaos-texture | Trước và sau | chvs | Lát thường: thấy lặp; Qua Chaos Texture
+oc-chaos-texture | Show Hexagonal Tiling | chhex | Bật: thấy từng ô; Tắt
+oc-chaos-texture | Grid Scale | chgrid | Ô nhỏ; Ô vừa; Ô lớn
+oc-chaos-texture | Enable Random Transformation | chrot | Bật: vân gỗ bị xoay; Tắt: vân giữ hướng
+oc-chaos-texture | Blending Exponent | chexp | Thấp: nhòe; Vừa; Cao: gắt
+oc-post-processing | Cutoff | ppcut | 0: cả ảnh tỏa; Cao: chỉ đèn tỏa
+oc-post-processing | Bloom Power | ppbloom | 0; Nhỏ; Lớn
+oc-post-processing | Glare Ray Count, Rotation Angle, Blur | ppglare | Một vệt ngang; Hai vệt chéo; Bốn vệt
+oc-post-processing | Chromatic Aberration Intensity | ppca | 0; Có
+oc-image-texture | Color Space | tcs | Độ ráp để Non-Color Data; Cùng ảnh, để nhầm sRGB
+oc-image-texture | Invert | ocinv | Ảnh gốc; Đã đảo
+oc-image-texture | Border Mode | twrap | Lặp; Đen
+""".strip().split("\n")):
+    x_ = [i for gr in D[id_]["groups"] for i in gr["items"] if i["n"] == n_]; assert len(x_) == 1 and "f" not in x_[0], (id_, n_); x_[0].update(f=f_, c=c_.split("; "))
 
 need = {i["f"]: len(i["c"]) for d in D.values() for gr in d["groups"] for i in gr["items"] if i.get("f") and not i["f"].startswith("svg:")}
 miss = [f"{n}-{k}" for n, c in need.items() for k in range(c) if not (FIG / f"{n}-{k}.webp").exists()]
