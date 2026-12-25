@@ -1,6 +1,7 @@
 [
  {
   "id": "motion",
+  "icon": "Film",
   "title": {
    "vi": "Motion design",
    "en": "Motion design"
@@ -9,16 +10,61 @@
    "vi": "Logo, chữ chuyển động, clip mạng xã hội",
    "en": "Logo, chữ chuyển động, clip mạng xã hội"
   },
-  "modules": [
-   "M1",
-   "M2",
-   "M3",
-   "M4",
-   "M5"
+  "goal": "Làm được clip 10 đến 30 giây có nhịp, có vòng lặp, đọc rõ trên điện thoại.",
+  "stages": [
+   {
+    "t": "Nền tảng",
+    "l": [
+     "L1.1",
+     "L1.2",
+     "L1.3",
+     "L1.4",
+     "L1.8",
+     "L1.9",
+     "L2.1",
+     "L2.2"
+    ]
+   },
+   {
+    "t": "Nhân bản và nhịp",
+    "l": [
+     "L1.5",
+     "L1.6",
+     "L1.7",
+     "CD1",
+     "L5.4"
+    ]
+   },
+   {
+    "t": "Chuyên sâu và render",
+    "l": [
+     "MG1",
+     "MG2",
+     "L5.1",
+     "L3.1",
+     "L3.2",
+     "L3.3",
+     "L5.14"
+    ]
+   },
+   {
+    "t": "Dự án",
+    "l": [
+     "L4.1",
+     "L4.4"
+    ]
+   }
+  ],
+  "extra": [
+   "L5.2",
+   "L5.3",
+   "L5.11",
+   "L3.7"
   ]
  },
  {
   "id": "product",
+  "icon": "Aperture",
   "title": {
    "vi": "Sản phẩm",
    "en": "Sản phẩm"
@@ -27,16 +73,62 @@
    "vi": "Ảnh và phim sản phẩm",
    "en": "Ảnh và phim sản phẩm"
   },
-  "modules": [
-   "M1",
-   "M2",
-   "M3",
-   "M4",
-   "M5"
+  "goal": "Làm được bộ ảnh studio và phim ngắn cho mỹ phẩm, đồ uống, thiết bị.",
+  "stages": [
+   {
+    "t": "Nền tảng",
+    "l": [
+     "L1.1",
+     "L1.2",
+     "L1.3",
+     "L1.4",
+     "L1.8",
+     "L1.9",
+     "L2.1",
+     "L2.2"
+    ]
+   },
+   {
+    "t": "Dựng và vật liệu",
+    "l": [
+     "DH1",
+     "L1.10",
+     "L2.4",
+     "L3.1",
+     "L3.2",
+     "L3.3"
+    ]
+   },
+   {
+    "t": "Studio và phim",
+    "l": [
+     "L3.4",
+     "L3.5",
+     "RD1",
+     "CD2",
+     "L3.7"
+    ]
+   },
+   {
+    "t": "Dự án",
+    "l": [
+     "L4.2",
+     "L4.6",
+     "DA1"
+    ]
+   }
+  ],
+  "extra": [
+   "L2.3",
+   "L1.6",
+   "L5.5",
+   "L5.6",
+   "RD3"
   ]
  },
  {
   "id": "interior",
+  "icon": "LayoutPanelLeft",
   "title": {
    "vi": "Nội thất, kiến trúc",
    "en": "Nội thất, kiến trúc"
@@ -45,16 +137,62 @@
    "vi": "Không gian, ánh sáng tự nhiên",
    "en": "Không gian, ánh sáng tự nhiên"
   },
-  "modules": [
-   "M1",
-   "M2",
-   "M3",
-   "M4",
-   "M5"
+  "goal": "Làm được ảnh phối cảnh và phim đi xuyên một căn hộ.",
+  "stages": [
+   {
+    "t": "Nền tảng",
+    "l": [
+     "L1.1",
+     "L1.2",
+     "L1.3",
+     "L1.4",
+     "L1.8",
+     "L1.9",
+     "L2.1",
+     "L2.2"
+    ]
+   },
+   {
+    "t": "Dựng không gian",
+    "l": [
+     "DH2",
+     "L5.10",
+     "L1.10",
+     "L2.4",
+     "L3.1",
+     "L3.2"
+    ]
+   },
+   {
+    "t": "Chất liệu và ánh sáng",
+    "l": [
+     "L3.3",
+     "RD4",
+     "RD2",
+     "L5.7",
+     "L3.8"
+    ]
+   },
+   {
+    "t": "Dự án",
+    "l": [
+     "L4.3",
+     "DA2"
+    ]
+   }
+  ],
+  "extra": [
+   "L2.3",
+   "L3.4",
+   "L3.5",
+   "L5.2",
+   "L5.9",
+   "L5.13"
   ]
  },
  {
   "id": "lookdev",
+  "icon": "Palette",
   "title": {
    "vi": "Lookdev và ánh sáng",
    "en": "Lookdev và ánh sáng"
@@ -63,11 +201,247 @@
    "vi": "Đã dựng được, muốn render đẹp",
    "en": "Đã dựng được, muốn render đẹp"
   },
-  "modules": [
-   "M2",
-   "M3",
-   "M4",
-   "M5"
+  "goal": "Làm được bộ vật liệu và ánh sáng cho vật có sẵn, giao kèm các lớp hậu kỳ.",
+  "stages": [
+   {
+    "t": "Nguyên lý",
+    "l": [
+     "L2.1",
+     "L2.2",
+     "L2.3",
+     "L2.4"
+    ]
+   },
+   {
+    "t": "Vật liệu và đèn",
+    "l": [
+     "L1.10",
+     "L3.1",
+     "L3.2",
+     "L3.3",
+     "L3.4",
+     "L3.5"
+    ]
+   },
+   {
+    "t": "Chuyên sâu",
+    "l": [
+     "L3.6",
+     "RD1",
+     "RD3",
+     "L5.13",
+     "L5.14",
+     "L3.7",
+     "L3.8"
+    ]
+   },
+   {
+    "t": "Dự án",
+    "l": [
+     "L4.6",
+     "DA3"
+    ]
+   }
+  ],
+  "extra": [
+   "L1.6",
+   "L5.8",
+   "L5.9"
+  ]
+ },
+ {
+  "id": "character",
+  "icon": "PersonStanding",
+  "title": {
+   "vi": "Nhân vật và rigging",
+   "en": "Nhân vật và rigging"
+  },
+  "desc": {
+   "vi": "Mascot, nhân vật hoạt hình, động tác",
+   "en": "Mascot, nhân vật hoạt hình, động tác"
+  },
+  "goal": "Làm được mascot đơn giản có biểu cảm, biết đi và chào.",
+  "stages": [
+   {
+    "t": "Nền tảng",
+    "l": [
+     "L1.1",
+     "L1.2",
+     "L1.3",
+     "L1.4",
+     "L1.8",
+     "L1.9",
+     "L2.1",
+     "L2.2"
+    ]
+   },
+   {
+    "t": "Xương và da",
+    "l": [
+     "L1.5",
+     "NV1",
+     "L5.12",
+     "NV2",
+     "NV3"
+    ]
+   },
+   {
+    "t": "Điều khiển và diễn",
+    "l": [
+     "L5.11",
+     "NV4",
+     "NV5",
+     "CD1",
+     "NV6",
+     "NV7"
+    ]
+   },
+   {
+    "t": "Hoàn thiện",
+    "l": [
+     "L3.1",
+     "L3.3",
+     "L5.13"
+    ]
+   },
+   {
+    "t": "Dự án",
+    "l": [
+     "DA4"
+    ]
+   }
+  ],
+  "extra": [
+   "L5.2",
+   "L5.8",
+   "L5.10",
+   "L5.14"
+  ]
+ },
+ {
+  "id": "procedural",
+  "icon": "Network",
+  "title": {
+   "vi": "Procedural và Scene Nodes",
+   "en": "Procedural và Scene Nodes"
+  },
+  "desc": {
+   "vi": "Capsule, node, XPresso, Python",
+   "en": "Capsule, node, XPresso, Python"
+  },
+  "goal": "Làm được bộ công cụ nhỏ có thông số riêng, dùng lại cho cả nhóm.",
+  "stages": [
+   {
+    "t": "Nền tảng",
+    "l": [
+     "L1.1",
+     "L1.2",
+     "L1.3",
+     "L1.4",
+     "L1.8",
+     "L1.9",
+     "L2.1",
+     "L2.2"
+    ]
+   },
+   {
+    "t": "Tư duy theo luật",
+    "l": [
+     "L1.6",
+     "L1.7",
+     "MG1",
+     "L5.7",
+     "L5.6",
+     "L5.11"
+    ]
+   },
+   {
+    "t": "Node và mã",
+    "l": [
+     "SN1",
+     "SN2",
+     "SN3",
+     "SN4",
+     "SN5",
+     "PY1",
+     "L5.9"
+    ]
+   },
+   {
+    "t": "Dự án",
+    "l": [
+     "DA5"
+    ]
+   }
+  ],
+  "extra": [
+   "L5.4",
+   "MP1",
+   "L5.3"
+  ]
+ },
+ {
+  "id": "vfx",
+  "icon": "Atom",
+  "title": {
+   "vi": "Mô phỏng và VFX",
+   "en": "Mô phỏng và VFX"
+  },
+  "desc": {
+   "vi": "Đổ vỡ, khói lửa, nước, ghép cảnh quay",
+   "en": "Đổ vỡ, khói lửa, nước, ghép cảnh quay"
+  },
+  "goal": "Làm được cảnh vỡ, khói, nước cỡ nhỏ và ghép vào cảnh quay đơn giản.",
+  "stages": [
+   {
+    "t": "Nền tảng",
+    "l": [
+     "L1.1",
+     "L1.2",
+     "L1.3",
+     "L1.4",
+     "L1.8",
+     "L1.9",
+     "L2.1",
+     "L2.2"
+    ]
+   },
+   {
+    "t": "Mô phỏng",
+    "l": [
+     "L1.6",
+     "L5.1",
+     "L5.3",
+     "L5.2",
+     "MP1",
+     "L5.5"
+    ]
+   },
+   {
+    "t": "Render và ghép",
+    "l": [
+     "L3.1",
+     "L3.2",
+     "L3.6",
+     "L3.8",
+     "L3.7",
+     "VX1",
+     "VX2"
+    ]
+   },
+   {
+    "t": "Dự án",
+    "l": [
+     "L4.5",
+     "L4.6",
+     "DA6"
+    ]
+   }
+  ],
+  "extra": [
+   "L5.10",
+   "L5.11",
+   "L5.4"
   ]
  }
 ]

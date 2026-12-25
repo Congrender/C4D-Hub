@@ -27,6 +27,12 @@ interface State {
   refFirst: boolean;
   completed: string[];
   quiz: Record<string, number>; // lessonId -> best correct count
+  /** lộ trình đã từng học hết: giữ dấu hoàn thành khi sau này có thêm bài */
+  finished: string[];
+  markFinished: (track: string) => void;
+  /** bảng tự chấm dự án: mã bài -> các mục đã đạt */
+  rubric: Record<string, number[]>;
+  toggleRubric: (id: string, i: number) => void;
   lang: Lang | null;
   /** Renderer shown across the app. App-specific field added to the Hub store. */
   engine: Engine;
@@ -66,6 +72,10 @@ export const useStore = create<State>()(
       refFirst: false,
       completed: [],
       quiz: {},
+      finished: [],
+      markFinished: (id) => set((s) => (s.finished.includes(id) ? s : { finished: [...s.finished, id] })),
+      rubric: {},
+      toggleRubric: (id, i) => set((s) => { const c = s.rubric[id] ?? []; return { rubric: { ...s.rubric, [id]: c.includes(i) ? c.filter((x) => x !== i) : [...c, i] } }; }),
       lang: null,
       engine: "redshift",
       setEngine: (engine) => set({ engine }),
@@ -89,7 +99,7 @@ export const useStore = create<State>()(
       toggleNav: () => set((s) => ({ navCollapsed: !s.navCollapsed })),
       updateProfile: (patch) => set((s) => ({ profile: { ...(s.profile ?? DEFAULT_PROFILE), ...patch }, skippedOnboarding: false, refFirst: false })),
       importProgress: ({ completed, quiz }) => set((s) => ({ completed: Array.isArray(completed) ? completed.filter((x) => typeof x === "string") : s.completed, quiz: quiz && typeof quiz === "object" ? quiz : s.quiz })),
-      clearProgress: () => set({ completed: [], quiz: {}, recent: [], srs: {} }),
+      clearProgress: () => set({ completed: [], quiz: {}, finished: [], rubric: {}, recent: [], srs: {} }),
       visit: (v) => set((s) => ({ recent: [v, ...s.recent.filter((r) => !(r.kind === v.kind && r.id === v.id))].slice(0, 12) })),
     }),
     { name: "c4dhub-progress", version: 1 }

@@ -3,7 +3,7 @@ import { Check, Clock, FileText } from "lucide-react";
 import type { Lang, LessonMeta } from "@/lib/types";
 import { t } from "@/lib/i18n";
 
-export default function LessonCard({ lesson, lang, done, highlight, dim }: { lesson: LessonMeta; lang: Lang; done?: boolean; highlight?: boolean; dim?: boolean }) {
+export default function LessonCard({ lesson, lang, done, highlight, dim, no }: { no?: number; lesson: LessonMeta; lang: Lang; done?: boolean; highlight?: boolean; dim?: boolean }) {
   // Bài chưa viết hiện trong lộ trình nhưng chưa mở được.
   const Tag = (lesson.hasContent ? Link : "div") as typeof Link;
   return (
@@ -22,7 +22,7 @@ export default function LessonCard({ lesson, lang, done, highlight, dim }: { les
         {done ? <Check size={14} aria-hidden /> : null}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[12px] font-semibold leading-[18px] text-muted">{lesson.id}</span>
+        <span className="block text-[12px] font-semibold leading-[18px] text-muted">{no ? `Bài ${no}` : lesson.id}</span>
         <span className="block font-medium leading-6">{lesson.title[lang]}</span>
         <span className="mt-1 flex flex-wrap items-center gap-2 text-[12px] leading-[18px] text-muted">
           <span className="inline-flex items-center gap-1">

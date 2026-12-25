@@ -1,62 +1,145 @@
 [
  {
-  "id": "M1",
+  "id": "lam-quen",
   "level": "intro",
+  "icon": "LayoutPanelLeft",
   "title": {
-   "vi": "Nền tảng Cinema 4D",
-   "en": "Cinema 4D foundations"
+   "vi": "Làm quen và quản lý file",
+   "en": "Làm quen và quản lý file"
   },
   "blurb": {
-   "vi": "Từ giao diện tới MoGraph: đủ để tự dựng và làm chuyển động một cảnh đơn giản.",
-   "en": "From the interface to MoGraph."
+   "vi": "Giao diện, cây đối tượng, spline, và cách giữ dự án gọn gàng.",
+   "en": "Giao diện, cây đối tượng, spline, và cách giữ dự án gọn gàng."
   }
  },
  {
-  "id": "M2",
+  "id": "dung-hinh",
   "level": "basic",
+  "icon": "Box",
   "title": {
-   "vi": "Nguyên lý render",
-   "en": "Rendering principles"
+   "vi": "Dựng hình",
+   "en": "Dựng hình"
   },
   "blurb": {
-   "vi": "Ánh sáng, vật liệu, nhiễu và màu. Đúng với mọi renderer, học một lần.",
-   "en": "Light, materials, noise and colour, for any renderer."
+   "vi": "Từ polygon, deformer tới volume và điêu khắc.",
+   "en": "Từ polygon, deformer tới volume và điêu khắc."
   }
  },
  {
-  "id": "M3",
+  "id": "mograph",
+  "level": "basic",
+  "icon": "Boxes",
+  "title": {
+   "vi": "MoGraph",
+   "en": "MoGraph"
+  },
+  "blurb": {
+   "vi": "Nhân bản, Effector, Field và rải vật.",
+   "en": "Nhân bản, Effector, Field và rải vật."
+  }
+ },
+ {
+  "id": "hoat-hinh",
+  "level": "basic",
+  "icon": "Film",
+  "title": {
+   "vi": "Hoạt hình và máy quay",
+   "en": "Hoạt hình và máy quay"
+  },
+  "blurb": {
+   "vi": "Keyframe, nhịp chuyển động, khung hình.",
+   "en": "Keyframe, nhịp chuyển động, khung hình."
+  }
+ },
+ {
+  "id": "nhan-vat",
   "level": "intermediate",
+  "icon": "PersonStanding",
   "title": {
-   "vi": "Renderer bạn chọn",
-   "en": "Your renderer"
+   "vi": "Nhân vật và rigging",
+   "en": "Nhân vật và rigging"
   },
   "blurb": {
-   "vi": "Mỗi bài có bản Redshift và bản Octane. Nút Renderer trên thanh trên quyết định bản nào hiện ra.",
-   "en": "Each lesson has a Redshift and an Octane version."
+   "vi": "Xương, da, bộ điều khiển, biểu cảm, dáng đi và tóc.",
+   "en": "Xương, da, bộ điều khiển, biểu cảm, dáng đi và tóc."
   }
  },
  {
-  "id": "M4",
+  "id": "procedural",
+  "level": "intermediate",
+  "icon": "Network",
+  "title": {
+   "vi": "Procedural và Scene Nodes",
+   "en": "Procedural và Scene Nodes"
+  },
+  "blurb": {
+   "vi": "XPresso, Capsule, node và Python: dựng một lần, đổi thông số mãi mãi.",
+   "en": "XPresso, Capsule, node và Python: dựng một lần, đổi thông số mãi mãi."
+  }
+ },
+ {
+  "id": "mo-phong",
+  "level": "intermediate",
+  "icon": "Atom",
+  "title": {
+   "vi": "Mô phỏng",
+   "en": "Mô phỏng"
+  },
+  "blurb": {
+   "vi": "Rơi, vỡ, vải, nước, khói và hạt.",
+   "en": "Rơi, vỡ, vải, nước, khói và hạt."
+  }
+ },
+ {
+  "id": "anh-sang",
+  "level": "basic",
+  "icon": "Lightbulb",
+  "title": {
+   "vi": "Ánh sáng và nguyên lý render",
+   "en": "Ánh sáng và nguyên lý render"
+  },
+  "blurb": {
+   "vi": "Phơi sáng, đèn, nhiễu, màu và tốc độ.",
+   "en": "Phơi sáng, đèn, nhiễu, màu và tốc độ."
+  }
+ },
+ {
+  "id": "vat-lieu",
+  "level": "basic",
+  "icon": "Palette",
+  "title": {
+   "vi": "Vật liệu và texture",
+   "en": "Vật liệu và texture"
+  },
+  "blurb": {
+   "vi": "PBR, UV, node texture, kính và kiểu hoạt hình.",
+   "en": "PBR, UV, node texture, kính và kiểu hoạt hình."
+  }
+ },
+ {
+  "id": "hau-ky",
+  "level": "intermediate",
+  "icon": "Layers",
+  "title": {
+   "vi": "Hậu kỳ và ghép phim",
+   "en": "Hậu kỳ và ghép phim"
+  },
+  "blurb": {
+   "vi": "Tách lớp, bám máy quay thật, ghép vào cảnh quay.",
+   "en": "Tách lớp, bám máy quay thật, ghép vào cảnh quay."
+  }
+ },
+ {
+  "id": "du-an",
   "level": "advanced",
+  "icon": "Trophy",
   "title": {
    "vi": "Dự án",
-   "en": "Projects"
+   "en": "Dự án"
   },
   "blurb": {
-   "vi": "Sáu dự án trọn vẹn, từ cảnh trống tới ảnh hoặc clip hoàn chỉnh.",
-   "en": "Six complete projects."
-  }
- },
- {
-  "id": "M5",
-  "level": "intermediate",
-  "title": {
-   "vi": "Chuyên đề mở rộng",
-   "en": "Extra topics"
-  },
-  "blurb": {
-   "vi": "Mỗi bài một mảng riêng. Chọn bài đúng việc bạn đang cần, không phải học lần lượt.",
-   "en": "Pick what you need."
+   "vi": "Làm trọn từ cảnh trống tới ảnh hoặc clip hoàn chỉnh, có bảng tự chấm.",
+   "en": "Làm trọn từ cảnh trống tới ảnh hoặc clip hoàn chỉnh, có bảng tự chấm."
   }
  }
 ]

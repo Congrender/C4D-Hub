@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { PanelLeftClose, PanelLeftOpen, Settings } from "lucide-react";
 import type { Lang, Track } from "@/lib/types";
 import { HUB_MAIN, HUB_PROJECT, HUB_SUPPORT, type HubItem } from "@/lib/hub";
@@ -14,7 +15,7 @@ import Logo from "./Logo";
 import { APP } from "@/lib/app";
 
 /** Hub sidebar: six fixed sections + Support. `collapsed` shows icons only (desktop). */
-export type SidebarLesson = { id: string; module: string };
+export type SidebarLesson = { id: string };
 const WHO = { none: ["Sprout", "ov_who_none"], some: ["Repeat", "ov_who_some"], other3d: ["Shapes", "ov_who_other"] } as const;
 
 export default function Sidebar({ lang, lessons, tracks, collapsed, onNav }: { lang: Lang; lessons: SidebarLesson[]; tracks: Track[]; collapsed: boolean; onNav?: () => void }) {
@@ -27,6 +28,8 @@ export default function Sidebar({ lang, lessons, tracks, collapsed, onNav }: { l
   const mine = trackLessons(lessons, track);
   const done = hydrated ? mine.filter((l) => completed.includes(l.id)).length : 0;
   const pct = mine.length ? Math.round((done / mine.length) * 100) : 0;
+  const markFinished = useStore((s) => s.markFinished);
+  useEffect(() => { if (track && mine.length && done === mine.length) markFinished(track.id); }, [track, mine.length, done, markFinished]);
   const who = hydrated && profile ? WHO[profile.experience] : null;
   const onSettings = /^\/(vi|en)\/settings/.test(pathname);
 

@@ -7,7 +7,7 @@ import { ENGINES, SOURCES, STATS, engineSrcs, nf } from "@/lib/app";
 import type { Lang, LessonMeta, Module, Track } from "@/lib/types";
 import { t, type DictKey } from "@/lib/i18n";
 import { useHydrated, useStore } from "@/lib/store";
-import { trackLessons } from "@/lib/path";
+import { nextLesson, trackLessons } from "@/lib/path";
 import Onboarding from "./Onboarding";
 import ProgressBar from "./ProgressBar";
 import Icon from "./Icon";
@@ -23,9 +23,9 @@ export default function Dashboard({ lang, lessons, modules, tracks }: { lang: La
   if (!hydrated) return <div className="h-96" aria-busy="true" />;
   if (!profile && !skippedOnboarding) return <Onboarding lang={lang} tracks={tracks} />;
   const track = tracks.find((x) => x.id === profile?.track);
-  const mine = trackLessons(lessons, track);
-  const open = lessons.filter((l) => l.hasContent && !completed.includes(l.id));
-  const next = open.find((l) => mine.includes(l)) ?? open[0];
+  const mine = trackLessons(lessons, track).filter((l) => l.hasContent);
+  const next = nextLesson(mine, completed, profile);
+  const groups = track ? track.stages.map((s) => ({ id: s.t, title: s.t, href: `/${lang}/path/${track.id}/`, ls: s.l })) : modules.map((m) => ({ id: m.id, title: m.title[lang], href: `/${lang}/path/#${m.id}`, ls: lessons.filter((l) => l.module === m.id).map((l) => l.id) }));
   const done = mine.filter((l) => completed.includes(l.id)).length;
   const srcs = engineSrcs(engine);
   const eng = ENGINES.find((e) => e.id === engine)!;
@@ -40,20 +40,20 @@ export default function Dashboard({ lang, lessons, modules, tracks }: { lang: La
           {next ? (
             <Link href={`/${lang}/lessons/${next.id}/`} className="group mt-5 flex items-center gap-4 rounded-lg border border-line bg-surface p-4 hover:border-accent">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-accent text-on-accent"><Play size={20} aria-hidden className="ml-0.5" fill="currentColor" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-[13px] leading-5 text-muted">{done ? "Học tiếp" : "Bắt đầu từ đây"}, bài {next.id.slice(1)}, {next.minutes} phút</span><span className="block font-semibold leading-6 group-hover:text-accent-ink">{next.title[lang]}</span></span>
+              <span className="min-w-0 flex-1"><span className="block text-[13px] leading-5 text-muted">{done ? "Học tiếp" : "Bắt đầu từ đây"}, {track ? `bài ${mine.indexOf(next) + 1}/${mine.length}` : `bài ${next.id}`}, {next.minutes} phút</span><span className="block font-semibold leading-6 group-hover:text-accent-ink">{next.title[lang]}</span></span>
               <ArrowRight size={20} aria-hidden className="shrink-0 text-muted" />
             </Link>
           ) : <p className="mt-5 rounded-lg bg-success-soft p-4">Bài mới sẽ hiện ở đây khi soạn xong.</p>}
           <div className="mt-4">
-            {profile ? <Link href={`/${lang}/settings/`} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-line px-3 text-[13px] text-muted hover:border-line-strong hover:text-ink"><Settings2 size={14} aria-hidden />Đổi lộ trình</Link>
+            {profile ? <Link href={`/${lang}/path/`} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-line px-3 text-[13px] text-muted hover:border-line-strong hover:text-ink"><Settings2 size={14} aria-hidden />Đổi lộ trình</Link>
               : <button type="button" onClick={resetProfile} className="min-h-10 rounded-md border border-line px-3 text-[13px] text-muted hover:border-line-strong hover:text-ink">Trả lời 3 câu hỏi để xếp lộ trình</button>}
           </div>
         </div>
         <div className={`${card} p-5 sm:p-6`}>
           <div className="flex items-center gap-5"><Ring value={done} max={mine.length} label="Tiến độ" /><div className="min-w-0"><p className="text-sm text-muted">Lộ trình {track?.title[lang] ?? "đầy đủ"}</p><p className="text-2xl font-bold">{done}/{mine.length} bài</p></div></div>
           <ul className="mt-5 space-y-3">
-            {modules.filter((m) => !track || track.modules.includes(m.id)).map((m, i) => { const ls = lessons.filter((l) => l.module === m.id), d = ls.filter((l) => completed.includes(l.id)).length; return (
-              <li key={m.id}><Link href={`/${lang}/path/#${m.id}`} className="group block"><span className="mb-1 flex justify-between gap-3 text-[13px]"><span className="truncate group-hover:text-accent-ink">Chặng {m.id.slice(1)}: {m.title[lang]}</span><span className="font-mono text-muted">{d}/{ls.length}</span></span><ProgressBar value={d} max={ls.length} label={m.title[lang]} /></Link></li>); })}
+            {groups.map((g) => { const ls = g.ls.filter((id) => lessons.find((l) => l.id === id)?.hasContent), d = ls.filter((id) => completed.includes(id)).length; return (
+              <li key={g.id}><Link href={g.href} className="group block"><span className="mb-1 flex justify-between gap-3 text-[13px]"><span className="truncate group-hover:text-accent-ink">{g.title}</span><span className="font-mono text-muted">{d}/{ls.length}</span></span><ProgressBar value={d} max={ls.length} label={g.title} /></Link></li>); })}
           </ul>
         </div>
       </section>

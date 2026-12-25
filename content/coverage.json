@@ -13,7 +13,7 @@
  ],
  "testFirst": [
   ["L1.10", "UV Editor vừa được thay toàn bộ từ bản 2026.3"],
-  ["L2.1", "Mọi dự án của chặng 4 đều dùng"],
+  ["L2.1", "Mọi dự án đều dùng"],
   ["L3.4", "Nhiều thao tác kéo thả node nhất"],
   ["L3.1", "Tên nút của Render View và Live Viewer dễ lệch"],
   ["L3.6", "Nhiều bước, tên kênh phải khớp tuyệt đối"],

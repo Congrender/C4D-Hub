@@ -53,7 +53,10 @@ import Engine from "@/components/mdx/Engine";
 import { Option, Question, Quiz } from "@/components/mdx/Quiz";
 import SubdivSandbox from "@/components/SubdivSandbox";
 import TreeSandbox from "@/components/TreeSandbox";
-import { getLessons, modules, readLesson } from "@/lib/content";
+import LessonNav, { TrackSpot } from "@/components/LessonNav";
+import Rubric from "@/components/Rubric";
+import rubrics from "@/content/rubrics.json";
+import { getLessons, modules, readLesson, tracks } from "@/lib/content";
 import { SOURCES, fold, splitKey } from "@/lib/app";
 import { sectionOf } from "@/lib/lesson-sections";
 import type { Lang } from "@/lib/types";
@@ -65,9 +68,9 @@ const TONE = { accent: "bg-accent-soft text-accent-ink", info: "bg-info-soft tex
 export async function generateMetadata({ params }: PageProps<"/[lang]/lessons/[id]">): Promise<Metadata> { const { id } = await params; return { title: getLessons("vi").find((l) => l.id === id)!.title.vi }; }
 export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/[id]">) {
   const { lang: l, id } = await params; const lang = l as Lang;
-  const all = getLessons(lang); const i = all.findIndex((x) => x.id === id); const lesson = all[i]; const next = all[i + 1];
+  const all = getLessons(lang); const lesson = all.find((x) => x.id === id)!;
   const mod = modules.find((m) => m.id === lesson.module)!; const { fm, body } = readLesson(id, lang)!;
-  const toc = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => ({ id: slug(m[1]), label: m[1].trim() }));
+  const toc = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => ({ id: slug(m[1]), label: m[1].trim() })); if (id in rubrics) toc.push({ id: "tu-cham", label: "Tự chấm" });
   const { content } = await compileMDX({
     source: body, options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
     components: {
@@ -79,15 +82,15 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
   return (
     <article className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
       <div className="min-w-0">
-        <nav aria-label="Đường dẫn" className="text-sm text-muted"><Link className="hover:text-ink" href={`/${lang}/path/#${mod.id}`}>Chặng {mod.id.slice(1)}: {mod.title[lang]}</Link></nav>
+        <nav aria-label="Đường dẫn" className="text-sm text-muted"><Link className="hover:text-ink" href={`/${lang}/path/#${mod.id}`}>{mod.title[lang]}</Link><TrackSpot id={id} tracks={tracks} ready={all.filter((x) => x.hasContent).map((x) => x.id)} /></nav>
         <h1 className="mt-2 max-w-[24ch] text-[30px] font-extrabold leading-[1.15] tracking-tight sm:text-[36px]">{fm.title}</h1>
         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted"><span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden />{lesson.minutes} phút</span><span>{lesson.sources.every((x) => splitKey(x.path).src === "c4d") ? `Cinema 4D ${SOURCES.c4d.version}` : `Redshift ${SOURCES.rs.version}, Octane ${SOURCES.oc.version}`}</span><Verified status={fm.verified} checked={fm.checked} /></p>
         <div className="prose-tt mt-4">{content}</div>
+        {id in rubrics && <Rubric id={id} data={rubrics[id as keyof typeof rubrics]} />}
         <ul className="mt-2 grid gap-2 sm:grid-cols-2">
           {lesson.sources.map((s) => { const { src, path } = splitKey(s.path); return <li key={s.path} className="rounded-md border border-line bg-raised p-3"><SrcTag src={src} /><DocLink src={src} path={path} className="block font-medium hover:text-accent-ink">{s.title}</DocLink></li>; })}
         </ul>
-        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6"><LessonActions id={id} lang={lang} />
-          {next && (next.hasContent ? <Link href={`/${lang}/lessons/${next.id}/`} className="ml-auto inline-flex h-10 items-center gap-1 rounded-md border border-line px-3 text-sm hover:bg-hover">{next.title[lang]}<ArrowRight size={16} aria-hidden /></Link> : <span className="ml-auto text-sm text-muted">Bài sau: {next.title[lang]} (đang soạn)</span>)}</div>
+        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6"><LessonActions id={id} lang={lang} /><LessonNav id={id} lang={lang} tracks={tracks} lessons={all.filter((x) => x.hasContent).map((x) => ({ id: x.id, title: x.title[lang] }))} /></div>
       </div>
       <aside className="hidden lg:sticky lg:top-20 lg:block lg:self-start"><nav aria-label="Trong bài này"><p className="mb-2 text-sm font-semibold">Trong bài này</p><ul className="border-l border-line text-sm">{toc.map((x) => <li key={x.id}><a href={`#${x.id}`} className="-ml-px flex min-h-9 items-center gap-2 border-l-2 border-transparent pl-3 text-muted hover:border-accent hover:text-ink">{sectionOf(x.id) && <Icon name={sectionOf(x.id)!.icon} size={14} />}{x.label}</a></li>)}</ul></nav></aside>
     </article>

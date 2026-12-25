@@ -27,7 +27,7 @@ export function coverage() {
   const has = (f: string) => fs.existsSync(path.join(process.cwd(), "components", `${f}.tsx`)), nav = [...HUB_MAIN, ...HUB_SUPPORT], count = (ok: (l: (typeof lessons)[number]) => boolean) => { const x = lessons.filter(ok); return [x.filter((l) => l.hasContent).length, x.length]; };
   const total = books.reduce((s, b) => s + b.links, 0), missing = conf.sandboxes.filter((s) => !has(s[1])).map((s) => s[0]);
   const extra = fs.readdirSync(path.join(process.cwd(), "components")).filter((f) => /Sandbox\.tsx$/.test(f)).length - (conf.sandboxes.length - missing.length);
-  const [theory, theoryAll] = count((l) => l.module !== "M4"), [proj, projAll] = count((l) => l.module === "M4"), deep = Object.keys(deepJson).length;
+  const [theory, theoryAll] = count((l) => l.module !== "du-an"), [proj, projAll] = count((l) => l.module === "du-an"), deep = Object.keys(deepJson).length;
   const bars: Bar[] = [
     { id: "toc", label: "Mục lục tài liệu gốc, có link", done: total, total },
     { id: "lessons", label: "Bài học", done: ready.length, total: lessons.length, note: `Lý thuyết ${theory}/${theoryAll}, dự án ${proj}/${projAll}` },

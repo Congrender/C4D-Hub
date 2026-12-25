@@ -1,7 +1,7 @@
 """Sinh content/topics.json cho trang Kiến thức. Chạy: python3 scripts/build-topics.py
 Mỗi chủ đề là bản đồ của một mảng: ý chính, chọn công cụ nào khi nào, điều cần nhớ, rồi dẫn sang bài học, danh mục, gỡ rối.
 Trong "pick", tham số thứ tư (tùy chọn) là "redshift" hoặc "octane": chỉ hiện khi người học chọn renderer đó."""
-import json
+import json, os
 def load(f): return json.load(open(f"content/{f}.json"))
 L = [l["id"] for l in load("lessons")]; EXP = [e["id"] for e in load("explained")]; SYM = [s["id"] for s in load("diagnose")]; TERM = [t["id"] for t in load("glossary")["terms"]]
 MAN = {k: {x[2]: x[0] for x in json.load(open(f"public/data/manual-{k}.json"))} for k in ("c4d", "rs", "oc")}
@@ -150,7 +150,7 @@ for t in T:
     for d in t["docs"] + [p["to"][4:] for p in t["pick"] if p["to"][:4] == "doc:"]: k, p = d.split(":", 1); assert p in MAN[k], (t["id"], d)
     for p in t["pick"]: assert p["to"][:4] == "doc:" or p["to"] in L or p["to"] in EXP, p["to"]
     t["docs"] = [[d, MAN[d.split(":", 1)[0]][d.split(":", 1)[1]]] for d in t["docs"]]
-for name, all_, key in (("bài học", L, "lessons"), ("mục giải thích", EXP, "tools"), ("triệu chứng", SYM, "fix")):
+for name, all_, key in (("bài học", [x for x in L if os.path.exists(f"content/lessons/{x}.vi.mdx")], "lessons"), ("mục giải thích", EXP, "tools"), ("triệu chứng", SYM, "fix")):
     miss = set(all_) - {x for t in T for x in t[key]}; assert not miss, (name, miss)
 json.dump(dict(groups=[dict(id=a, name=b, icon=i) for a, b, i in GROUPS], topics=T), open("content/topics.json", "w"), ensure_ascii=False, indent=1)
 print(len(T), "chủ đề,", sum(len(t["pick"]) for t in T), "gợi ý chọn công cụ; thuật ngữ chưa dùng:", sorted(set(TERM) - {x for t in T for x in t["terms"]}))

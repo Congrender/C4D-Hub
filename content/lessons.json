@@ -1,7 +1,7 @@
 [
  {
   "id": "L1.1",
-  "module": "M1",
+  "module": "lam-quen",
   "title": {
    "vi": "Giao diện và điều hướng khung nhìn",
    "en": "Giao diện và điều hướng khung nhìn"
@@ -29,7 +29,7 @@
  },
  {
   "id": "L1.2",
-  "module": "M1",
+  "module": "lam-quen",
   "title": {
    "vi": "Object Manager: cây đối tượng và thứ tự cha con",
    "en": "Object Manager: cây đối tượng và thứ tự cha con"
@@ -53,7 +53,7 @@
  },
  {
   "id": "L1.3",
-  "module": "M1",
+  "module": "lam-quen",
   "title": {
    "vi": "Spline và generator: từ đường cong thành khối",
    "en": "Spline và generator: từ đường cong thành khối"
@@ -84,8 +84,60 @@
   ]
  },
  {
+  "id": "L5.9",
+  "module": "lam-quen",
+  "title": {
+   "vi": "Asset Browser, Take và giữ file gọn gàng",
+   "en": "Asset Browser, Take và giữ file gọn gàng"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/54507.html",
+    "title": "The Take Manager"
+   },
+   {
+    "path": "c4d:html/79839.html",
+    "title": "The Asset Browser"
+   },
+   {
+    "path": "c4d:html/68600.html",
+    "title": "The Project Asset Inspector"
+   }
+  ]
+ },
+ {
+  "id": "L5.10",
+  "module": "lam-quen",
+  "title": {
+   "vi": "Nhập và xuất: FBX, Alembic, USD",
+   "en": "Nhập và xuất: FBX, Alembic, USD"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/5310.html",
+    "title": "FBX Import / Export"
+   },
+   {
+    "path": "c4d:html/50804.html",
+    "title": "Alembic"
+   },
+   {
+    "path": "c4d:html/78533.html",
+    "title": "USD"
+   },
+   {
+    "path": "c4d:html/5596.html",
+    "title": "Export"
+   }
+  ]
+ },
+ {
   "id": "L1.4",
-  "module": "M1",
+  "module": "dung-hinh",
   "title": {
    "vi": "Dựng hình polygon: Polygon Pen, Bevel, Subdivision Surface",
    "en": "Dựng hình polygon: Polygon Pen, Bevel, Subdivision Surface"
@@ -117,7 +169,7 @@
  },
  {
   "id": "L1.5",
-  "module": "M1",
+  "module": "dung-hinh",
   "title": {
    "vi": "Deformer: uốn, xoắn mà không phá lưới",
    "en": "Deformer: uốn, xoắn mà không phá lưới"
@@ -140,8 +192,82 @@
   ]
  },
  {
+  "id": "DH1",
+  "module": "dung-hinh",
+  "title": {
+   "vi": "Bề mặt cứng: Boolean, Bevel và cạnh sạch",
+   "en": "Bề mặt cứng: Boolean, Bevel và cạnh sạch"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "DH2",
+  "module": "dung-hinh",
+  "title": {
+   "vi": "Dựng căn phòng từ mặt bằng",
+   "en": "Dựng căn phòng từ mặt bằng"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "L5.6",
+  "module": "dung-hinh",
+  "title": {
+   "vi": "Volume Builder và Remesh: dựng hình như trộn đất sét",
+   "en": "Volume Builder và Remesh: dựng hình như trộn đất sét"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OVOLUMEBUILDER.html",
+    "title": "Volume Builder"
+   },
+   {
+    "path": "c4d:html/OVOLUMETOMESH.html",
+    "title": "Volume Mesher"
+   },
+   {
+    "path": "c4d:html/OREMESH.html",
+    "title": "Remesh"
+   }
+  ]
+ },
+ {
+  "id": "L5.8",
+  "module": "dung-hinh",
+  "title": {
+   "vi": "Điêu khắc: nặn thêm chi tiết bằng cọ",
+   "en": "Điêu khắc: nặn thêm chi tiết bằng cọ"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/49923.html",
+    "title": "Sculpting"
+   },
+   {
+    "path": "c4d:html/49928.html",
+    "title": "Sculpt Menu"
+   },
+   {
+    "path": "c4d:html/49925.html",
+    "title": "Sculpting Layer Manager"
+   },
+   {
+    "path": "c4d:html/49938.html",
+    "title": "Baking Sculpt Objects"
+   }
+  ]
+ },
+ {
   "id": "L1.6",
-  "module": "M1",
+  "module": "mograph",
   "title": {
    "vi": "Cloner, Effector và Field: một vật thành cả trăm",
    "en": "Cloner, Effector và Field: một vật thành cả trăm"
@@ -169,7 +295,7 @@
  },
  {
   "id": "L1.7",
-  "module": "M1",
+  "module": "mograph",
   "title": {
    "vi": "MoGraph nâng thêm: kết hợp Effector, thứ tự và trọng số",
    "en": "MoGraph nâng thêm: kết hợp Effector, thứ tự và trọng số"
@@ -200,8 +326,70 @@
   ]
  },
  {
+  "id": "MG1",
+  "module": "mograph",
+  "title": {
+   "vi": "Field nâng cao: lớp, trộn và vertex map",
+   "en": "Field nâng cao: lớp, trộn và vertex map"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "L5.4",
+  "module": "mograph",
+  "title": {
+   "vi": "Đường mọc và vệt sáng: MoSpline, Tracer",
+   "en": "Đường mọc và vệt sáng: MoSpline, Tracer"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OMOSPLINE.html",
+    "title": "MoSpline"
+   },
+   {
+    "path": "c4d:html/OMOGRAPH_TRACER.html",
+    "title": "Tracer"
+   }
+  ]
+ },
+ {
+  "id": "L5.7",
+  "module": "mograph",
+  "title": {
+   "vi": "Rải cây, cỏ, đá với Scatter",
+   "en": "Rải cây, cỏ, đá với Scatter"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OMOGRAPH_FXSCATTER.html",
+    "title": "Scatter Object"
+   },
+   {
+    "path": "c4d:html/TFXSCATTEROVERRIDE.html",
+    "title": "Scatter Tag"
+   }
+  ]
+ },
+ {
+  "id": "MG2",
+  "module": "mograph",
+  "title": {
+   "vi": "Chuyển động theo âm thanh",
+   "en": "Chuyển động theo âm thanh"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": []
+ },
+ {
   "id": "L1.8",
-  "module": "M1",
+  "module": "hoat-hinh",
   "title": {
    "vi": "Keyframe và Timeline",
    "en": "Keyframe và Timeline"
@@ -233,7 +421,7 @@
  },
  {
   "id": "L1.9",
-  "module": "M1",
+  "module": "hoat-hinh",
   "title": {
    "vi": "Camera: khung hình và chuyển động máy",
    "en": "Camera: khung hình và chuyển động máy"
@@ -264,40 +452,412 @@
   ]
  },
  {
-  "id": "L1.10",
-  "module": "M1",
+  "id": "CD1",
+  "module": "hoat-hinh",
   "title": {
-   "vi": "UV: trải bề mặt để dán texture",
-   "en": "UV: trải bề mặt để dán texture"
+   "vi": "Nguyên tắc chuyển động: nhịp, trớn và độ nảy",
+   "en": "Nguyên tắc chuyển động: nhịp, trớn và độ nảy"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "CD2",
+  "module": "hoat-hinh",
+  "title": {
+   "vi": "Máy quay cho phim sản phẩm",
+   "en": "Máy quay cho phim sản phẩm"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "L5.12",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Constraint, khớp xương và IK",
+   "en": "Constraint, khớp xương và IK"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/TCACONSTRAINT.html",
+    "title": "Constraint"
+   },
+   {
+    "path": "c4d:html/TOOLCAJOINT.html",
+    "title": "Joint Tool"
+   },
+   {
+    "path": "c4d:html/TCAIK.html",
+    "title": "IK"
+   },
+   {
+    "path": "c4d:html/OCASKIN.html",
+    "title": "Skin"
+   }
+  ]
+ },
+ {
+  "id": "NV1",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Lưới cho nhân vật: vòng cạnh ở chỗ gập",
+   "en": "Lưới cho nhân vật: vòng cạnh ở chỗ gập"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "NV2",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Bind và Weight: gắn da vào xương",
+   "en": "Bind và Weight: gắn da vào xương"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "NV3",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Character Object: dựng rig từ mẫu",
+   "en": "Character Object: dựng rig từ mẫu"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "NV4",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Bộ điều khiển: tay nắm, giới hạn và thanh trượt",
+   "en": "Bộ điều khiển: tay nắm, giới hạn và thanh trượt"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "NV5",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Pose Morph: biểu cảm và sửa dáng",
+   "en": "Pose Morph: biểu cảm và sửa dáng"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "NV6",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Bước đi với CMotion",
+   "en": "Bước đi với CMotion"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "NV7",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Mocap: chuyển động tác sang nhân vật khác",
+   "en": "Mocap: chuyển động tác sang nhân vật khác"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "L5.13",
+  "module": "nhan-vat",
+  "title": {
+   "vi": "Tóc, lông và cỏ sợi",
+   "en": "Tóc, lông và cỏ sợi"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/6226.html",
+    "title": "Hair"
+   },
+   {
+    "path": "c4d:html/OHAIR.html",
+    "title": "Hair Object"
+   },
+   {
+    "path": "rs:html/Cinema+4D+Hair.html",
+    "title": "Cinema 4D Hair"
+   },
+   {
+    "path": "rs:html/Principled+Hair.html",
+    "title": "Principled Hair"
+   },
+   {
+    "path": "oc:UsingHair.html",
+    "title": "Using Hair"
+   },
+   {
+    "path": "oc:HairMaterial.html",
+    "title": "Hair Material"
+   }
+  ]
+ },
+ {
+  "id": "L5.11",
+  "module": "procedural",
+  "title": {
+   "vi": "XPresso: nối thông số này điều khiển thông số kia",
+   "en": "XPresso: nối thông số này điều khiển thông số kia"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/5828.html",
+    "title": "XPresso"
+   },
+   {
+    "path": "c4d:html/5829.html",
+    "title": "XPresso Editor"
+   },
+   {
+    "path": "c4d:html/5830.html",
+    "title": "XPresso Nodes"
+   }
+  ]
+ },
+ {
+  "id": "SN1",
+  "module": "procedural",
+  "title": {
+   "vi": "Dùng Capsule, chưa cần nối node",
+   "en": "Dùng Capsule, chưa cần nối node"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "SN2",
+  "module": "procedural",
+  "title": {
+   "vi": "Node Editor: tự làm hình đầu tiên",
+   "en": "Node Editor: tự làm hình đầu tiên"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "SN3",
+  "module": "procedural",
+  "title": {
+   "vi": "Distribution và lặp: rải vật bằng node",
+   "en": "Distribution và lặp: rải vật bằng node"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "SN4",
+  "module": "procedural",
+  "title": {
+   "vi": "Chọn mặt và sửa lưới bằng node",
+   "en": "Chọn mặt và sửa lưới bằng node"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "SN5",
+  "module": "procedural",
+  "title": {
+   "vi": "Đóng gói Capsule cho người khác dùng",
+   "en": "Đóng gói Capsule cho người khác dùng"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "PY1",
+  "module": "procedural",
+  "title": {
+   "vi": "Python cơ bản: tự động một việc lặp",
+   "en": "Python cơ bản: tự động một việc lặp"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "L5.1",
+  "module": "mo-phong",
+  "title": {
+   "vi": "Rigid Body: vật rơi, va và xếp chồng",
+   "en": "Rigid Body: vật rơi, va và xếp chồng"
   },
   "minutes": 20,
   "tags": [],
   "sources": [
    {
-    "path": "c4d:html/UV_Editor_Overview.html",
-    "title": "The UV Editor and Its Tools"
+    "path": "c4d:html/TRIGIDBODY.html",
+    "title": "Rigid Body"
    },
    {
-    "path": "c4d:html/TOOLSEAMSELECTION.html",
-    "title": "Seam Selection"
+    "path": "c4d:html/TRIGIDBODY-RIGIDBODY_PBD_COLLISION_GROUP.html",
+    "title": "Rigid Body: Collider"
    },
    {
-    "path": "c4d:html/TOOLUVUNWRAP.html",
-    "title": "UV Unwrap and Relax"
+    "path": "c4d:html/COLLIDERTAG.html",
+    "title": "Collider Tag"
    },
    {
-    "path": "c4d:html/TOOLAUTOUNWRAP.html",
-    "title": "Automatic UV"
-   },
-   {
-    "path": "c4d:html/TOOLUVPACKING.html",
-    "title": "UV Packing"
+    "path": "c4d:html/OPBDSCENE.html",
+    "title": "Simulation Scene"
    }
   ]
  },
  {
+  "id": "L5.2",
+  "module": "mo-phong",
+  "title": {
+   "vi": "Vải và dây: Cloth, Rope",
+   "en": "Vải và dây: Cloth, Rope"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/CLOTHTAG.html",
+    "title": "Cloth Tag"
+   },
+   {
+    "path": "c4d:html/11367.html",
+    "title": "Cloth Tips"
+   },
+   {
+    "path": "c4d:html/THAIRSPLINEDYNAMICS.html",
+    "title": "Rope"
+   },
+   {
+    "path": "c4d:html/THAIRCONSTRAINT.html",
+    "title": "Rope Belt Tag"
+   }
+  ]
+ },
+ {
+  "id": "L5.3",
+  "module": "mo-phong",
+  "title": {
+   "vi": "Vỡ vụn với Voronoi Fracture",
+   "en": "Vỡ vụn với Voronoi Fracture"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/OMOGRAPH_FRACTUREVORONOI.html",
+    "title": "Voronoi Fracture"
+   },
+   {
+    "path": "c4d:html/TRIGIDBODY.html",
+    "title": "Rigid Body"
+   }
+  ]
+ },
+ {
+  "id": "L5.5",
+  "module": "mo-phong",
+  "title": {
+   "vi": "Chất lỏng: rót, đổ và tạo mặt nước",
+   "en": "Chất lỏng: rót, đổ và tạo mặt nước"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/Liquid_Particles_Introduction.html",
+    "title": "Introduction to Liquid Simulation"
+   },
+   {
+    "path": "c4d:html/OFPLIQUIDFILLEMITTER.html",
+    "title": "Liquid Fill Emitter"
+   },
+   {
+    "path": "c4d:html/OFPLIQUIDHOSEEMITTER.html",
+    "title": "Liquid Flow Emitter"
+   },
+   {
+    "path": "c4d:html/OLIQUIDMESH.html",
+    "title": "Liquid Mesh"
+   }
+  ]
+ },
+ {
+  "id": "L3.6",
+  "module": "mo-phong",
+  "title": {
+   "vi": "Khói, lửa và volume",
+   "en": "Khói, lửa và volume"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Material+Standard+Volume.html",
+    "title": "Standard Volume"
+   },
+   {
+    "path": "rs:html/Volume+Object.html",
+    "title": "Volume Object"
+   },
+   {
+    "path": "rs:html/Volumetric+Scattering+And+Fog.html",
+    "title": "Volumetric Scattering And Fog"
+   },
+   {
+    "path": "oc:StandardVolumeMedium.html",
+    "title": "Standard Volume Medium"
+   },
+   {
+    "path": "oc:VolumeObjects.html",
+    "title": "Volume Objects"
+   },
+   {
+    "path": "c4d:html/OPYRO.html",
+    "title": "Pyro Output"
+   }
+  ]
+ },
+ {
+  "id": "MP1",
+  "module": "mo-phong",
+  "title": {
+   "vi": "Hạt nâng cao: nhóm, điều kiện và Modifier",
+   "en": "Hạt nâng cao: nhóm, điều kiện và Modifier"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
   "id": "L2.1",
-  "module": "M2",
+  "module": "anh-sang",
   "title": {
    "vi": "Ánh sáng và phơi sáng",
    "en": "Ánh sáng và phơi sáng"
@@ -328,36 +888,8 @@
   ]
  },
  {
-  "id": "L2.2",
-  "module": "M2",
-  "title": {
-   "vi": "Vật liệu PBR: roughness, metalness, IOR",
-   "en": "Vật liệu PBR: roughness, metalness, IOR"
-  },
-  "minutes": 20,
-  "tags": [],
-  "sources": [
-   {
-    "path": "rs:html/Standard_Material.html",
-    "title": "Standard Material"
-   },
-   {
-    "path": "oc:UniversalMaterial.html",
-    "title": "Universal Material"
-   },
-   {
-    "path": "oc:GlossyMaterial.html",
-    "title": "Glossy Material"
-   },
-   {
-    "path": "oc:BRDFModels.html",
-    "title": "BRDF Models"
-   }
-  ]
- },
- {
   "id": "L2.3",
-  "module": "M2",
+  "module": "anh-sang",
   "title": {
    "vi": "Sampling và nhiễu: vì sao ảnh bị hạt",
    "en": "Sampling và nhiễu: vì sao ảnh bị hạt"
@@ -385,7 +917,7 @@
  },
  {
   "id": "L2.4",
-  "module": "M2",
+  "module": "anh-sang",
   "title": {
    "vi": "Quản lý màu và ACES",
    "en": "Quản lý màu và ACES"
@@ -413,7 +945,7 @@
  },
  {
   "id": "L3.1",
-  "module": "M3",
+  "module": "anh-sang",
   "title": {
    "vi": "Cửa sổ xem trước: Render View và Live Viewer",
    "en": "Cửa sổ xem trước: Render View và Live Viewer"
@@ -441,7 +973,7 @@
  },
  {
   "id": "L3.2",
-  "module": "M3",
+  "module": "anh-sang",
   "title": {
    "vi": "Đèn và HDRI",
    "en": "Đèn và HDRI"
@@ -468,8 +1000,122 @@
   ]
  },
  {
+  "id": "L3.8",
+  "module": "anh-sang",
+  "title": {
+   "vi": "Tối ưu: nhanh hơn, ít VRAM hơn",
+   "en": "Tối ưu: nhanh hơn, ít VRAM hơn"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Sampling+-+Advanced.html",
+    "title": "Sampling - Production"
+   },
+   {
+    "path": "rs:html/Dealing+with+Out-Of-VRAM+situations.html",
+    "title": "Dealing with Out-Of-VRAM situations"
+   },
+   {
+    "path": "oc:OctaneSceneOptimization.html",
+    "title": "Octane Scene Optimization"
+   },
+   {
+    "path": "oc:MaterialsandVRAM.html",
+    "title": "Materials and VRAM"
+   },
+   {
+    "path": "oc:PathTracing.html",
+    "title": "Path Tracing"
+   }
+  ]
+ },
+ {
+  "id": "RD1",
+  "module": "anh-sang",
+  "title": {
+   "vi": "Ánh sáng studio cho sản phẩm",
+   "en": "Ánh sáng studio cho sản phẩm"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "RD2",
+  "module": "anh-sang",
+  "title": {
+   "vi": "Ánh sáng ngày và đêm cho kiến trúc",
+   "en": "Ánh sáng ngày và đêm cho kiến trúc"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "L2.2",
+  "module": "vat-lieu",
+  "title": {
+   "vi": "Vật liệu PBR: roughness, metalness, IOR",
+   "en": "Vật liệu PBR: roughness, metalness, IOR"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "rs:html/Standard_Material.html",
+    "title": "Standard Material"
+   },
+   {
+    "path": "oc:UniversalMaterial.html",
+    "title": "Universal Material"
+   },
+   {
+    "path": "oc:GlossyMaterial.html",
+    "title": "Glossy Material"
+   },
+   {
+    "path": "oc:BRDFModels.html",
+    "title": "BRDF Models"
+   }
+  ]
+ },
+ {
+  "id": "L1.10",
+  "module": "vat-lieu",
+  "title": {
+   "vi": "UV: trải bề mặt để dán texture",
+   "en": "UV: trải bề mặt để dán texture"
+  },
+  "minutes": 20,
+  "tags": [],
+  "sources": [
+   {
+    "path": "c4d:html/UV_Editor_Overview.html",
+    "title": "The UV Editor and Its Tools"
+   },
+   {
+    "path": "c4d:html/TOOLSEAMSELECTION.html",
+    "title": "Seam Selection"
+   },
+   {
+    "path": "c4d:html/TOOLUVUNWRAP.html",
+    "title": "UV Unwrap and Relax"
+   },
+   {
+    "path": "c4d:html/TOOLAUTOUNWRAP.html",
+    "title": "Automatic UV"
+   },
+   {
+    "path": "c4d:html/TOOLUVPACKING.html",
+    "title": "UV Packing"
+   }
+  ]
+ },
+ {
   "id": "L3.3",
-  "module": "M3",
+  "module": "vat-lieu",
   "title": {
    "vi": "Vật liệu chính: Standard Material và Universal Material",
    "en": "Vật liệu chính: Standard Material và Universal Material"
@@ -505,7 +1151,7 @@
  },
  {
   "id": "L3.4",
-  "module": "M3",
+  "module": "vat-lieu",
   "title": {
    "vi": "Texture và Node Editor",
    "en": "Texture và Node Editor"
@@ -545,7 +1191,7 @@
  },
  {
   "id": "L3.5",
-  "module": "M3",
+  "module": "vat-lieu",
   "title": {
    "vi": "Kính, chất lỏng và tán xạ dưới bề mặt",
    "en": "Kính, chất lỏng và tán xạ dưới bề mặt"
@@ -576,44 +1222,66 @@
   ]
  },
  {
-  "id": "L3.6",
-  "module": "M3",
+  "id": "L5.14",
+  "module": "vat-lieu",
   "title": {
-   "vi": "Khói, lửa và volume",
-   "en": "Khói, lửa và volume"
+   "vi": "Render kiểu hoạt hình và motion blur",
+   "en": "Render kiểu hoạt hình và motion blur"
   },
-  "minutes": 20,
+  "minutes": 25,
   "tags": [],
   "sources": [
    {
-    "path": "rs:html/Material+Standard+Volume.html",
-    "title": "Standard Volume"
+    "path": "rs:html/Material+Toon.html",
+    "title": "Toon Material"
    },
    {
-    "path": "rs:html/Volume+Object.html",
-    "title": "Volume Object"
+    "path": "rs:html/Utility+Contour.html",
+    "title": "Contour"
    },
    {
-    "path": "rs:html/Volumetric+Scattering+And+Fog.html",
-    "title": "Volumetric Scattering And Fog"
+    "path": "rs:html/Motion+Blur+-+Advanced.html",
+    "title": "Motion Blur"
    },
    {
-    "path": "oc:StandardVolumeMedium.html",
-    "title": "Standard Volume Medium"
+    "path": "oc:ToonMaterial.html",
+    "title": "Toon Material"
    },
    {
-    "path": "oc:VolumeObjects.html",
-    "title": "Volume Objects"
+    "path": "oc:ToonLight.html",
+    "title": "Toon Light"
    },
    {
-    "path": "c4d:html/OPYRO.html",
-    "title": "Pyro Output"
+    "path": "oc:MotionBlur.html",
+    "title": "Motion Blur"
    }
   ]
  },
  {
+  "id": "RD3",
+  "module": "vat-lieu",
+  "title": {
+   "vi": "Vật liệu nhiều lớp: bẩn, xước, đề can",
+   "en": "Vật liệu nhiều lớp: bẩn, xước, đề can"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
+  "id": "RD4",
+  "module": "vat-lieu",
+  "title": {
+   "vi": "Vật liệu kiến trúc: gỗ, vải, tường, sàn",
+   "en": "Vật liệu kiến trúc: gỗ, vải, tường, sàn"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
+ },
+ {
   "id": "L3.7",
-  "module": "M3",
+  "module": "hau-ky",
   "title": {
    "vi": "AOV: tách lớp để hậu kỳ",
    "en": "AOV: tách lớp để hậu kỳ"
@@ -648,40 +1316,30 @@
   ]
  },
  {
-  "id": "L3.8",
-  "module": "M3",
+  "id": "VX1",
+  "module": "hau-ky",
   "title": {
-   "vi": "Tối ưu: nhanh hơn, ít VRAM hơn",
-   "en": "Tối ưu: nhanh hơn, ít VRAM hơn"
+   "vi": "Motion Tracker: dựng lại máy quay thật",
+   "en": "Motion Tracker: dựng lại máy quay thật"
   },
-  "minutes": 20,
+  "minutes": 25,
   "tags": [],
-  "sources": [
-   {
-    "path": "rs:html/Sampling+-+Advanced.html",
-    "title": "Sampling - Production"
-   },
-   {
-    "path": "rs:html/Dealing+with+Out-Of-VRAM+situations.html",
-    "title": "Dealing with Out-Of-VRAM situations"
-   },
-   {
-    "path": "oc:OctaneSceneOptimization.html",
-    "title": "Octane Scene Optimization"
-   },
-   {
-    "path": "oc:MaterialsandVRAM.html",
-    "title": "Materials and VRAM"
-   },
-   {
-    "path": "oc:PathTracing.html",
-    "title": "Path Tracing"
-   }
-  ]
+  "sources": []
+ },
+ {
+  "id": "VX2",
+  "module": "hau-ky",
+  "title": {
+   "vi": "Ghép 3D vào cảnh quay",
+   "en": "Ghép 3D vào cảnh quay"
+  },
+  "minutes": 25,
+  "tags": [],
+  "sources": []
  },
  {
   "id": "L4.1",
-  "module": "M4",
+  "module": "du-an",
   "title": {
    "vi": "Logo loop 5 giây",
    "en": "Logo loop 5 giây"
@@ -719,7 +1377,7 @@
  },
  {
   "id": "L4.2",
-  "module": "M4",
+  "module": "du-an",
   "title": {
    "vi": "Ảnh sản phẩm trên nền studio",
    "en": "Ảnh sản phẩm trên nền studio"
@@ -761,7 +1419,7 @@
  },
  {
   "id": "L4.3",
-  "module": "M4",
+  "module": "du-an",
   "title": {
    "vi": "Nội thất với ánh sáng qua cửa sổ",
    "en": "Nội thất với ánh sáng qua cửa sổ"
@@ -803,7 +1461,7 @@
  },
  {
   "id": "L4.4",
-  "module": "M4",
+  "module": "du-an",
   "title": {
    "vi": "Chữ chuyển động",
    "en": "Chữ chuyển động"
@@ -837,7 +1495,7 @@
  },
  {
   "id": "L4.5",
-  "module": "M4",
+  "module": "du-an",
   "title": {
    "vi": "Hạt và Pyro",
    "en": "Hạt và Pyro"
@@ -879,7 +1537,7 @@
  },
  {
   "id": "L4.6",
-  "module": "M4",
+  "module": "du-an",
   "title": {
    "vi": "Xuất AOV và ghép hậu kỳ",
    "en": "Xuất AOV và ghép hậu kỳ"
@@ -916,375 +1574,81 @@
   ]
  },
  {
-  "id": "L5.1",
-  "module": "M5",
+  "id": "DA1",
+  "module": "du-an",
   "title": {
-   "vi": "Rigid Body: vật rơi, va và xếp chồng",
-   "en": "Rigid Body: vật rơi, va và xếp chồng"
+   "vi": "Phim giới thiệu sản phẩm 15 giây",
+   "en": "Phim giới thiệu sản phẩm 15 giây"
   },
-  "minutes": 20,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/TRIGIDBODY.html",
-    "title": "Rigid Body"
-   },
-   {
-    "path": "c4d:html/TRIGIDBODY-RIGIDBODY_PBD_COLLISION_GROUP.html",
-    "title": "Rigid Body: Collider"
-   },
-   {
-    "path": "c4d:html/COLLIDERTAG.html",
-    "title": "Collider Tag"
-   },
-   {
-    "path": "c4d:html/OPBDSCENE.html",
-    "title": "Simulation Scene"
-   }
-  ]
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": []
  },
  {
-  "id": "L5.2",
-  "module": "M5",
+  "id": "DA2",
+  "module": "du-an",
   "title": {
-   "vi": "Vải và dây: Cloth, Rope",
-   "en": "Vải và dây: Cloth, Rope"
+   "vi": "Phim đi xuyên căn phòng",
+   "en": "Phim đi xuyên căn phòng"
   },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/CLOTHTAG.html",
-    "title": "Cloth Tag"
-   },
-   {
-    "path": "c4d:html/11367.html",
-    "title": "Cloth Tips"
-   },
-   {
-    "path": "c4d:html/THAIRSPLINEDYNAMICS.html",
-    "title": "Rope"
-   },
-   {
-    "path": "c4d:html/THAIRCONSTRAINT.html",
-    "title": "Rope Belt Tag"
-   }
-  ]
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": []
  },
  {
-  "id": "L5.3",
-  "module": "M5",
+  "id": "DA3",
+  "module": "du-an",
   "title": {
-   "vi": "Vỡ vụn với Voronoi Fracture",
-   "en": "Vỡ vụn với Voronoi Fracture"
+   "vi": "Một vật, ba bộ chất liệu",
+   "en": "Một vật, ba bộ chất liệu"
   },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/OMOGRAPH_FRACTUREVORONOI.html",
-    "title": "Voronoi Fracture"
-   },
-   {
-    "path": "c4d:html/TRIGIDBODY.html",
-    "title": "Rigid Body"
-   }
-  ]
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": []
  },
  {
-  "id": "L5.4",
-  "module": "M5",
+  "id": "DA4",
+  "module": "du-an",
   "title": {
-   "vi": "Đường mọc và vệt sáng: MoSpline, Tracer",
-   "en": "Đường mọc và vệt sáng: MoSpline, Tracer"
+   "vi": "Nhân vật bước đi và chào",
+   "en": "Nhân vật bước đi và chào"
   },
-  "minutes": 20,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/OMOSPLINE.html",
-    "title": "MoSpline"
-   },
-   {
-    "path": "c4d:html/OMOGRAPH_TRACER.html",
-    "title": "Tracer"
-   }
-  ]
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": []
  },
  {
-  "id": "L5.5",
-  "module": "M5",
+  "id": "DA5",
+  "module": "du-an",
   "title": {
-   "vi": "Chất lỏng: rót, đổ và tạo mặt nước",
-   "en": "Chất lỏng: rót, đổ và tạo mặt nước"
+   "vi": "Bộ Capsule dựng kệ và cầu thang",
+   "en": "Bộ Capsule dựng kệ và cầu thang"
   },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/Liquid_Particles_Introduction.html",
-    "title": "Introduction to Liquid Simulation"
-   },
-   {
-    "path": "c4d:html/OFPLIQUIDFILLEMITTER.html",
-    "title": "Liquid Fill Emitter"
-   },
-   {
-    "path": "c4d:html/OFPLIQUIDHOSEEMITTER.html",
-    "title": "Liquid Flow Emitter"
-   },
-   {
-    "path": "c4d:html/OLIQUIDMESH.html",
-    "title": "Liquid Mesh"
-   }
-  ]
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": []
  },
  {
-  "id": "L5.6",
-  "module": "M5",
+  "id": "DA6",
+  "module": "du-an",
   "title": {
-   "vi": "Volume Builder và Remesh: dựng hình như trộn đất sét",
-   "en": "Volume Builder và Remesh: dựng hình như trộn đất sét"
+   "vi": "Vật vỡ trong cảnh quay thật",
+   "en": "Vật vỡ trong cảnh quay thật"
   },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/OVOLUMEBUILDER.html",
-    "title": "Volume Builder"
-   },
-   {
-    "path": "c4d:html/OVOLUMETOMESH.html",
-    "title": "Volume Mesher"
-   },
-   {
-    "path": "c4d:html/OREMESH.html",
-    "title": "Remesh"
-   }
-  ]
- },
- {
-  "id": "L5.7",
-  "module": "M5",
-  "title": {
-   "vi": "Rải cây, cỏ, đá với Scatter",
-   "en": "Rải cây, cỏ, đá với Scatter"
-  },
-  "minutes": 20,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/OMOGRAPH_FXSCATTER.html",
-    "title": "Scatter Object"
-   },
-   {
-    "path": "c4d:html/TFXSCATTEROVERRIDE.html",
-    "title": "Scatter Tag"
-   }
-  ]
- },
- {
-  "id": "L5.8",
-  "module": "M5",
-  "title": {
-   "vi": "Điêu khắc: nặn thêm chi tiết bằng cọ",
-   "en": "Điêu khắc: nặn thêm chi tiết bằng cọ"
-  },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/49923.html",
-    "title": "Sculpting"
-   },
-   {
-    "path": "c4d:html/49928.html",
-    "title": "Sculpt Menu"
-   },
-   {
-    "path": "c4d:html/49925.html",
-    "title": "Sculpting Layer Manager"
-   },
-   {
-    "path": "c4d:html/49938.html",
-    "title": "Baking Sculpt Objects"
-   }
-  ]
- },
- {
-  "id": "L5.9",
-  "module": "M5",
-  "title": {
-   "vi": "Asset Browser, Take và giữ file gọn gàng",
-   "en": "Asset Browser, Take và giữ file gọn gàng"
-  },
-  "minutes": 20,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/54507.html",
-    "title": "The Take Manager"
-   },
-   {
-    "path": "c4d:html/79839.html",
-    "title": "The Asset Browser"
-   },
-   {
-    "path": "c4d:html/68600.html",
-    "title": "The Project Asset Inspector"
-   }
-  ]
- },
- {
-  "id": "L5.10",
-  "module": "M5",
-  "title": {
-   "vi": "Nhập và xuất: FBX, Alembic, USD",
-   "en": "Nhập và xuất: FBX, Alembic, USD"
-  },
-  "minutes": 20,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/5310.html",
-    "title": "FBX Import / Export"
-   },
-   {
-    "path": "c4d:html/50804.html",
-    "title": "Alembic"
-   },
-   {
-    "path": "c4d:html/78533.html",
-    "title": "USD"
-   },
-   {
-    "path": "c4d:html/5596.html",
-    "title": "Export"
-   }
-  ]
- },
- {
-  "id": "L5.11",
-  "module": "M5",
-  "title": {
-   "vi": "XPresso: nối thông số này điều khiển thông số kia",
-   "en": "XPresso: nối thông số này điều khiển thông số kia"
-  },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/5828.html",
-    "title": "XPresso"
-   },
-   {
-    "path": "c4d:html/5829.html",
-    "title": "XPresso Editor"
-   },
-   {
-    "path": "c4d:html/5830.html",
-    "title": "XPresso Nodes"
-   }
-  ]
- },
- {
-  "id": "L5.12",
-  "module": "M5",
-  "title": {
-   "vi": "Constraint, khớp xương và IK",
-   "en": "Constraint, khớp xương và IK"
-  },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/TCACONSTRAINT.html",
-    "title": "Constraint"
-   },
-   {
-    "path": "c4d:html/TOOLCAJOINT.html",
-    "title": "Joint Tool"
-   },
-   {
-    "path": "c4d:html/TCAIK.html",
-    "title": "IK"
-   },
-   {
-    "path": "c4d:html/OCASKIN.html",
-    "title": "Skin"
-   }
-  ]
- },
- {
-  "id": "L5.13",
-  "module": "M5",
-  "title": {
-   "vi": "Tóc, lông và cỏ sợi",
-   "en": "Tóc, lông và cỏ sợi"
-  },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "c4d:html/6226.html",
-    "title": "Hair"
-   },
-   {
-    "path": "c4d:html/OHAIR.html",
-    "title": "Hair Object"
-   },
-   {
-    "path": "rs:html/Cinema+4D+Hair.html",
-    "title": "Cinema 4D Hair"
-   },
-   {
-    "path": "rs:html/Principled+Hair.html",
-    "title": "Principled Hair"
-   },
-   {
-    "path": "oc:UsingHair.html",
-    "title": "Using Hair"
-   },
-   {
-    "path": "oc:HairMaterial.html",
-    "title": "Hair Material"
-   }
-  ]
- },
- {
-  "id": "L5.14",
-  "module": "M5",
-  "title": {
-   "vi": "Render kiểu hoạt hình và motion blur",
-   "en": "Render kiểu hoạt hình và motion blur"
-  },
-  "minutes": 25,
-  "tags": [],
-  "sources": [
-   {
-    "path": "rs:html/Material+Toon.html",
-    "title": "Toon Material"
-   },
-   {
-    "path": "rs:html/Utility+Contour.html",
-    "title": "Contour"
-   },
-   {
-    "path": "rs:html/Motion+Blur+-+Advanced.html",
-    "title": "Motion Blur"
-   },
-   {
-    "path": "oc:ToonMaterial.html",
-    "title": "Toon Material"
-   },
-   {
-    "path": "oc:ToonLight.html",
-    "title": "Toon Light"
-   },
-   {
-    "path": "oc:MotionBlur.html",
-    "title": "Motion Blur"
-   }
-  ]
+  "minutes": 60,
+  "tags": [
+   "project"
+  ],
+  "sources": []
  }
 ]

@@ -8,6 +8,7 @@ export type Level = "intro" | "basic" | "intermediate" | "advanced";
 export interface Module {
   id: string;
   level: Level;
+  icon: string;
   title: L10n;
   blurb: L10n;
 }
@@ -26,8 +27,14 @@ export interface LessonMeta {
 export interface Track {
   id: string;
   title: L10n;
+  icon: string;
   desc: L10n;
-  modules: string[];
+  /** học xong làm được gì */
+  goal: string;
+  /** giai đoạn, mỗi giai đoạn là danh sách mã bài theo thứ tự học */
+  stages: { t: string; l: string[] }[];
+  /** nên xem thêm, không tính vào phần trăm */
+  extra: string[];
 }
 
 export interface Trouble {

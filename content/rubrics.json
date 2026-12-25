@@ -1,0 +1,260 @@
+{
+ "L4.1": {
+  "c": [
+   {
+    "t": "Không thấy chỗ nối",
+    "d": "Đặt clip nối đuôi ba lần trong phần mềm dựng. Không khựng, không nhảy hình.",
+    "must": true
+   },
+   {
+    "t": "Logo đúng bản gốc",
+    "d": "Dừng ở khung 0: đọc rõ, đúng tỉ lệ và màu thương hiệu.",
+    "must": true
+   },
+   {
+    "t": "Rõ khi thu nhỏ",
+    "d": "Thu clip bằng ngón tay cái, vẫn nhận ra logo.",
+    "must": true
+   },
+   {
+    "t": "Có điểm nhấn",
+    "d": "Mắt biết nhìn vào đâu ở mỗi giây, không phải mọi thứ cùng động.",
+    "must": false
+   },
+   {
+    "t": "Cạnh bắt sáng",
+    "d": "Cạnh bo có vệt sáng chạy qua khi vật chuyển động.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Khựng nhẹ mỗi 5 giây",
+    "Hai khóa xoay còn là Spline. Đổi sang Linear."
+   ],
+   [
+    "Nhảy một khung ở chỗ nối",
+    "Đang render cả khung 150. Dừng ở 149."
+   ],
+   [
+    "Chuyển động lộn xộn",
+    "Bỏ bớt một Effector. Một ý chính là đủ."
+   ]
+  ]
+ },
+ "L4.2": {
+  "c": [
+   {
+    "t": "Sản phẩm nổi bật nhất",
+    "d": "Nheo mắt nhìn: sản phẩm là thứ sáng và rõ nhất.",
+    "must": true
+   },
+   {
+    "t": "Tách khỏi nền",
+    "d": "Cả hai cạnh chai đều có ranh giới rõ.",
+    "must": true
+   },
+   {
+    "t": "Nhãn đọc được",
+    "d": "Không bị vệt sáng che chữ.",
+    "must": true
+   },
+   {
+    "t": "Vệt sáng đẹp",
+    "d": "Thẳng, dài, mép mềm, không bị vật khác cắt ngang.",
+    "must": false
+   },
+   {
+    "t": "Không có hạt và đốm sáng",
+    "d": "Phóng 100% ở vùng tối và vùng kính.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Chai chìm vào nền",
+    "Thêm đèn viền phía sau, hẹp và cao."
+   ],
+   [
+    "Vệt sáng gắt như bóng tuýp",
+    "Gắn ảnh chuyển sắc vào đèn, hoặc phóng to đèn."
+   ],
+   [
+    "Trông như nhựa",
+    "Roughness quá đều. Thêm một ít biến thiên và kiểm tra chỉ số khúc xạ."
+   ]
+  ]
+ },
+ "L4.3": {
+  "c": [
+   {
+    "t": "Biết ánh sáng tới từ đâu",
+    "d": "Người chưa xem cảnh chỉ đúng hướng cửa sổ.",
+    "must": true
+   },
+   {
+    "t": "Tường thẳng đứng",
+    "d": "Các cạnh dọc song song với mép ảnh.",
+    "must": true
+   },
+   {
+    "t": "Không lọt sáng",
+    "d": "Khe tường, chân tường không có vệt sáng lạ.",
+    "must": true
+   },
+   {
+    "t": "Vùng tối còn chi tiết",
+    "d": "Góc tối nhất vẫn thấy hình, không loang lổ do denoiser.",
+    "must": false
+   },
+   {
+    "t": "Đúng tỉ lệ thật",
+    "d": "Ghế, cửa, công tắc đúng cỡ ngoài đời.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Phòng tối om",
+    "Portal quay ngược, hoặc phơi sáng còn để cho ngoài trời."
+   ],
+   [
+    "Tường nghiêng ngả",
+    "Để camera nhìn ngang, dùng Shift để đẩy khung hình."
+   ],
+   [
+    "Ảnh sạch nhưng bệt",
+    "Denoiser đang làm thay việc của mẫu. Tăng mẫu rồi giảm denoise."
+   ]
+  ]
+ },
+ "L4.4": {
+  "c": [
+   {
+    "t": "Đọc kịp",
+    "d": "Người chưa biết nội dung xem một lần và đọc lại đúng câu.",
+    "must": true
+   },
+   {
+    "t": "Rõ trên điện thoại",
+    "d": "Tắt tiếng, xem trên điện thoại vẫn đọc được.",
+    "must": true
+   },
+   {
+    "t": "Dấu tiếng Việt đủ",
+    "d": "Dấu không rời chữ khi chữ đang chạy.",
+    "must": true
+   },
+   {
+    "t": "Khoảng cách chữ đều",
+    "d": "Nhìn lúc đứng yên, không có chỗ hở bất thường.",
+    "must": false
+   },
+   {
+    "t": "Có nhịp",
+    "d": "Chữ gối lên nhau, có chỗ nhanh chỗ chậm.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Chưa đọc xong clip đã hết",
+    "Giữ chữ đứng yên lâu hơn, rút ngắn phần chạy vào."
+   ],
+   [
+    "Trông như máy đánh chữ",
+    "Các ký tự chưa gối nhau. Giảm độ trễ giữa chúng."
+   ],
+   [
+    "Chữ vỡ dấu",
+    "Phông không đủ tiếng Việt, hoặc đang tách theo từng nét. Tách theo ký tự."
+   ]
+  ]
+ },
+ "L4.5": {
+  "c": [
+   {
+    "t": "Kết quả luôn giống nhau",
+    "d": "Kéo timeline tới lui, cùng một khung cho cùng một hình.",
+    "must": true
+   },
+   {
+    "t": "Tia lửa thuộc về ngọn lửa",
+    "d": "Cuộn cùng hướng, không bay thành luồng riêng.",
+    "must": true
+   },
+   {
+    "t": "Lõi lửa còn hình",
+    "d": "Sáng nhưng không cháy thành mảng trắng.",
+    "must": true
+   },
+   {
+    "t": "Lửa chiếu sáng xung quanh",
+    "d": "Che phần lửa đi, củi và đất vẫn có ánh cam.",
+    "must": false
+   },
+   {
+    "t": "Đúng cỡ",
+    "d": "Nhìn ra đống lửa trại, không phải cây nến hay đám cháy nhà.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Mỗi lần phát ra một kiểu",
+    "Chưa cache, hoặc cache cũ. Xóa rồi cache lại."
+   ],
+   [
+    "Lửa như bông gòn",
+    "Voxel quá to, hoặc vật liệu chưa dùng kênh nhiệt độ."
+   ],
+   [
+    "Khói cứng, có bậc",
+    "Giảm bước lấy mẫu của volume."
+   ]
+  ]
+ },
+ "L4.6": {
+  "c": [
+   {
+    "t": "Ghép khớp Beauty",
+    "d": "Tắt mọi chỉnh sửa, ảnh trở về đúng bản gốc.",
+    "must": true
+   },
+   {
+    "t": "Mép sạch",
+    "d": "Phóng 200% quanh vùng Cryptomatte, không có viền lạ.",
+    "must": true
+   },
+   {
+    "t": "Đúng màu ở nơi xem",
+    "d": "Giống nhau trên màn hình làm việc và điện thoại.",
+    "must": true
+   },
+   {
+    "t": "Sửa được không cần render lại",
+    "d": "Đổi màu một vật và độ mạnh một đèn chỉ trong hậu kỳ.",
+    "must": false
+   },
+   {
+    "t": "Tên lớp rõ ràng",
+    "d": "Người khác mở file biết lớp nào là gì.",
+    "must": false
+   }
+  ],
+  "m": [
+   [
+    "Tổng các lớp sáng hơn ảnh gốc",
+    "Cộng trùng lớp, hay gặp nhất là GI hoặc Emission."
+   ],
+   [
+    "Viền trắng quanh vật",
+    "Tách nền từ ảnh đã làm mịn màu. Dùng Cryptomatte trên dữ liệu thô."
+   ],
+   [
+    "Màu nhạt khi đưa vào phần mềm khác",
+    "Hai bên hiểu không gian màu khác nhau. Kiểm tra lại ACEScg và sRGB."
+   ]
+  ]
+ }
+}

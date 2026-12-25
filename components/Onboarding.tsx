@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Lang, Track } from "@/lib/types";
 import { t, type DictKey } from "@/lib/i18n";
 import { useStore, type Experience } from "@/lib/store";
+import TrackQuiz from "./TrackQuiz";
 import { ENGINES, type Engine } from "@/lib/app";
 
 function Choice({ selected, onClick, title, desc }: { selected: boolean; onClick: () => void; title: string; desc?: string }) {
@@ -27,6 +28,7 @@ export default function Onboarding({ lang, tracks }: { lang: Lang; tracks: Track
   const [experience, setExp] = useState<Experience | null>(null);
   const [track, setTrack] = useState<string | null>(null);
   const [engine, setEng] = useState<Engine | null>(null);
+  const [help, setHelp] = useState(false);
   const setEngine = useStore((s) => s.setEngine);
 
   const steps: { q: DictKey; ok: boolean; body: React.ReactNode }[] = [
@@ -40,7 +42,7 @@ export default function Onboarding({ lang, tracks }: { lang: Lang; tracks: Track
     {
       q: "ob_q_goal",
       ok: !!track,
-      body: tracks.map((tr) => <Choice key={tr.id} selected={track === tr.id} onClick={() => setTrack(tr.id)} title={tr.title[lang]} desc={tr.desc[lang]} />),
+      body: <>{tracks.map((tr) => <Choice key={tr.id} selected={track === tr.id} onClick={() => setTrack(tr.id)} title={tr.title[lang]} desc={tr.desc[lang]} />)}<button type="button" onClick={() => setHelp(!help)} aria-expanded={help} className="rounded-lg border border-dashed border-line-strong p-4 text-left hover:border-accent"><span className="block font-semibold">Chưa biết chọn gì?</span><span className="mt-1 block text-sm leading-[22px] text-muted">Trả lời 3 câu, app gợi ý cho bạn</span></button></>,
     },
     {
       q: "ob_q_engine",
@@ -64,6 +66,7 @@ export default function Onboarding({ lang, tracks }: { lang: Lang; tracks: Track
         <legend className="text-[22px] font-bold leading-[30px]">{t(lang, cur.q)}</legend>
         <div role="radiogroup" className="mt-4 grid gap-3 sm:grid-cols-2">{cur.body}</div>
       </fieldset>
+      {step === 1 && help && <div className="mt-4"><TrackQuiz tracks={tracks} onPick={(id) => { setTrack(id); setHelp(false); setStep(2); }} /></div>}
       <div className="mt-8 flex flex-wrap items-center gap-3">
         {step > 0 && (
           <button type="button" onClick={() => setStep(step - 1)} className="h-10 rounded-md border border-line px-4 font-medium hover:bg-hover">

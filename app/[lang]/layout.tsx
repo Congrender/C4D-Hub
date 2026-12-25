@@ -10,7 +10,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">Tới nội dung chính</a>
-      <Header lang={lang} docs={searchDocs(lang).filter((d) => all.find((l) => l.id === d.id)?.hasContent)} lessons={all.map((l) => ({ id: l.id, module: l.module }))} tracks={tracks} footer={<Footer />}>{children}</Header>
+      <Header lang={lang} docs={searchDocs(lang).filter((d) => all.find((l) => l.id === d.id)?.hasContent)} lessons={all.filter((l) => l.hasContent).map((l) => ({ id: l.id }))} tracks={tracks} footer={<Footer />}>{children}</Header>
     </>
   );
 }

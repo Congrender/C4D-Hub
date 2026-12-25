@@ -20,7 +20,7 @@ const B = ({ s }: { s: string }) => <>{s.split("**").map((x, i) => (i % 2 ? <b k
 const linkC = "font-semibold text-link underline";
 function Use({ p, lang }: { p: Pick; lang: string }) {
   if (p.to.startsWith("doc:")) { const { src, path } = splitKey(p.to.slice(4)); return <a href={docUrl(src, path)} target="_blank" rel="noopener" className={linkC}>{p.use}<ExternalLink size={13} aria-hidden className="ml-1 inline align-[-1px]" /><span className="sr-only"> (trang gốc, tab mới)</span></a>; }
-  return <Link href={/^L\d/.test(p.to) ? `/${lang}/lessons/${p.to}/` : `/${lang}/catalog/${p.to}/`} className={linkC}>{p.use}</Link>;
+  return <Link href={/^[A-Z]/.test(p.to) ? `/${lang}/lessons/${p.to}/` : `/${lang}/catalog/${p.to}/`} className={linkC}>{p.use}</Link>;
 }
 export function TopicsIndex({ lang }: { lang: string }) {
   const h = useHydrated(), completed = useStore((s) => s.completed), done = h ? completed : [];

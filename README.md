@@ -32,6 +32,16 @@ Cần Node 20.9 trở lên. Đăng lên GitHub Pages: bật Settings › Pages �
 - `content/news.json`: trang Mới trong 2027, sinh từ `scripts/build-news.py`.
 - `python3 -I scripts/build-index.py`: sinh lại danh mục và mục lục từ `scripts/raw/`.
 
+## Bài học, module, lộ trình
+
+Ba lớp tách rời, sửa lớp này không ảnh hưởng lớp kia.
+
+- **Bài** (`content/lessons.json`, `content/lessons/<mã>.vi.mdx`): mã cố định, không đổi, không dùng lại. Chưa có tệp mdx thì bài hiện “Đang soạn” và không tính vào tiến độ.
+- **Module** (`content/modules.json`): nhóm theo kỹ năng, gọi bằng tên. Bài thuộc module nào khai ở trường `module`.
+- **Lộ trình** (`content/tracks.json`): `stages` là bài chính theo thứ tự học, `extra` là bài nên xem thêm. Số “Bài 5/22” tự tính.
+
+Thêm một bài: khai một dòng trong `lessons.json`, viết tệp mdx, đưa mã vào ít nhất một lộ trình, xếp vào chủ đề trong `scripts/build-topics.py` rồi chạy tệp đó. Dự án thì thêm bảng tự chấm trong `content/rubrics.json`. `npm test` báo lỗi khi thiếu bước nào, và cảnh báo khi hai lộ trình trùng nhau quá 65%.
+
 ## Kiểm tra trước khi đăng
 
 `npm run build && npm test`. `scripts/check.mjs` soát dữ liệu, ảnh, mọi liên kết và mục trong `out/`. Workflow chạy cùng lệnh này: có lỗi thì không đăng, trang đang chạy giữ nguyên.

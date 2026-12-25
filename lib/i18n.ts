@@ -63,7 +63,7 @@ const dict = {
   db_track: { vi: "Lộ trình", en: "Track" },
   // modes
   path_title: { vi: "Lộ trình học", en: "Learning path" },
-  path_sub: { vi: "Học Cinema 4D trước, rồi nguyên lý render chung, sau đó mới rẽ sang Redshift hoặc Octane. Chặng cuối là các chuyên đề, chọn bài nào cần thì học.", en: "13 modules from first steps to production. The MVP covers M0–M3." },
+  path_sub: { vi: "Chọn một lộ trình theo việc bạn muốn làm. Mỗi lộ trình có danh sách bài và dự án riêng. Đổi lúc nào cũng được, bài đã học vẫn được tính.", en: "13 modules from first steps to production. The MVP covers M0–M3." },
   path_filter_track: { vi: "Chỉ hiện lộ trình của tôi", en: "Only my track" },
 } as const;
 
