@@ -22282,5 +22282,1465 @@
   "lessons": [
    "L4.6"
   ]
+ },
+ {
+  "id": "c4d-floor-object",
+  "name": "Floor Object",
+  "what": "Mặt sàn trải dài vô tận, nằm ngang tại gốc cảnh.",
+  "when": [
+   "Cần nền ngang nhanh cho cảnh ngoài trời, mặt biển xa."
+  ],
+  "params": [
+   [
+    "Vị trí Y",
+    "Độ cao của sàn."
+   ],
+   [
+    "Material",
+    "Gán vật liệu như vật thường, ảnh lặp theo Tile."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Redshift, Octane render thấy sàn cụt",
+    "Dùng Plane lớn hoặc dựng phông cong thay thế."
+   ]
+  ],
+  "related": [
+   "c4d-plane-object",
+   "c4d-sky-object"
+  ],
+  "lessons": [
+   "L4.2"
+  ]
+ },
+ {
+  "id": "c4d-sky-object",
+  "name": "Sky Object",
+  "what": "Quả cầu lớn vô hạn bao quanh cảnh, để dán ảnh trời hoặc HDRI.",
+  "when": [
+   "Cảnh đời cũ dùng Sky. Dự án mới dùng Dome Light hoặc HDRI Environment."
+  ],
+  "params": [
+   [
+    "Material",
+    "Ảnh trời đặt vào kênh phát sáng."
+   ],
+   [
+    "Xoay vật",
+    "Đổi hướng ánh sáng của ảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Redshift không nhận ảnh trời",
+    "Dùng Redshift Dome Light."
+   ]
+  ],
+  "related": [
+   "rs-dome-light",
+   "oc-hdr-texture-environment",
+   "c4d-physical-sky"
+  ],
+  "lessons": [
+   "L3.2"
+  ]
+ },
+ {
+  "id": "c4d-background-object",
+  "name": "Background Object",
+  "what": "Ảnh luôn phủ kín phía sau, không đổi khi xoay máy quay.",
+  "when": [
+   "Đặt ảnh chụp, video làm nền để ghép 3D."
+  ],
+  "params": [
+   [
+    "Material",
+    "Ảnh hoặc video."
+   ],
+   [
+    "Compositing Tag",
+    "Dùng Compositing Background để sàn nhận bóng mà hòa với nền."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh bị kéo giãn",
+    "Tỉ lệ ảnh khác tỉ lệ render. Chỉnh lại Length ở Material Tag."
+   ]
+  ],
+  "related": [
+   "c4d-camera-calibrator",
+   "c4d-foreground-object",
+   "c4d-stage-object"
+  ],
+  "lessons": [
+   "VX2"
+  ]
+ },
+ {
+  "id": "c4d-stage-object",
+  "name": "Stage Object",
+  "what": "Chọn máy quay, trời, nền nào được dùng ở từng thời điểm.",
+  "when": [
+   "Một phim nhiều góc máy, cắt cảnh ngay trong một file."
+  ],
+  "params": [
+   [
+    "Camera",
+    "Kéo máy quay vào và đặt keyframe để đổi."
+   ],
+   [
+    "Sky / Background / Environment",
+    "Đổi theo cách tương tự."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn không theo Stage",
+    "Bật dùng máy quay render trong khung nhìn."
+   ],
+   [
+    "Cần render từng cảnh riêng",
+    "Dùng Take."
+   ]
+  ],
+  "related": [
+   "c4d-take-manager",
+   "c4d-camera-morph"
+  ],
+  "lessons": [
+   "CD2",
+   "DA2"
+  ]
+ },
+ {
+  "id": "c4d-redshift-environment",
+  "name": "Redshift Environment",
+  "what": "Thêm không khí cho cả cảnh Redshift: sương theo độ cao, tia sáng.",
+  "when": [
+   "Nắng xiên qua cửa sổ, rừng sương."
+  ],
+  "params": [
+   [
+    "Scattering",
+    "Lượng sương bắt sáng từ đèn."
+   ],
+   [
+    "Attenuation",
+    "Vật ở xa mờ dần."
+   ],
+   [
+    "Fog Height / Ground",
+    "Sương thấp gần đất."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bật rồi mà không thấy tia",
+    "Mỗi đèn có Volume Contribution riêng, phải lớn hơn 0."
+   ],
+   [
+    "Ảnh nhiễu",
+    "Tăng Volume Samples của đèn."
+   ]
+  ],
+  "related": [
+   "rs-volumetric-scattering-and-fog",
+   "rs-redshift-light"
+  ],
+  "lessons": [
+   "L3.6",
+   "L4.3"
+  ]
+ },
+ {
+  "id": "c4d-physical-sky",
+  "name": "Physical Sky",
+  "what": "Bầu trời theo ngày giờ và địa điểm, thuộc renderer cũ của Cinema 4D.",
+  "when": [
+   "Đọc cảnh kiến trúc đời trước, hoặc xem bóng nắng nhanh."
+  ],
+  "params": [
+   [
+    "Time and Location",
+    "Ngày, giờ, thành phố."
+   ],
+   [
+    "Sky / Sun / Clouds",
+    "Bật từng phần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dự án mới",
+    "Dùng Redshift Sun & Sky hoặc Octane Daylight."
+   ]
+  ],
+  "related": [
+   "rs-sun-sky",
+   "oc-octane-daylight-environment",
+   "c4d-sun-expression"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "c4d-xref",
+  "name": "XRef",
+  "what": "Nối cả một file .c4d vào cảnh, file gốc sửa thì cảnh cập nhật.",
+  "when": [
+   "Nhiều người cùng làm, một mẫu dùng ở nhiều cảnh."
+  ],
+  "params": [
+   [
+    "Reference",
+    "Đường dẫn tới file."
+   ],
+   [
+    "Show Objects",
+    "Hiện cây vật bên trong."
+   ],
+   [
+    "Proxy",
+    "File nhẹ thay thế lúc làm việc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mở ở máy khác bị mất",
+    "Chép kèm file gốc, dùng đường dẫn tương đối."
+   ]
+  ],
+  "related": [
+   "c4d-reference-manager",
+   "c4d-instance-object",
+   "rs-redshift-proxy"
+  ],
+  "lessons": [
+   "L5.9"
+  ]
+ },
+ {
+  "id": "c4d-bake-as-alembic",
+  "name": "Bake as Alembic",
+  "what": "Ghi chuyển động của vật thành file Alembic và phát lại từ đó.",
+  "when": [
+   "Mô phỏng, MoGraph nặng cần chạy mượt, hoặc gửi máy khác."
+  ],
+  "params": [
+   [
+    "Bake as Alembic",
+    "Giữ vật gốc."
+   ],
+   [
+    "Bake as Alembic and Delete",
+    "Xóa vật gốc sau khi ghi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn sửa lại chuyển động",
+    "Giữ bản gốc trong một layer ẩn. Alembic không sửa ngược được."
+   ]
+  ],
+  "related": [
+   "c4d-mograph-cache",
+   "c4d-point-cache",
+   "c4d-alembic-morph-tag"
+  ],
+  "lessons": [
+   "L5.10",
+   "RD5"
+  ]
+ },
+ {
+  "id": "c4d-redshift-bakeset",
+  "name": "Redshift BakeSet",
+  "what": "Render ánh sáng, AO hoặc AOV ra ảnh theo UV.",
+  "when": [
+   "Xuất sang game, web, hoặc giữ ánh sáng cố định cho phim nhanh."
+  ],
+  "params": [
+   [
+    "Width / Height",
+    "Cỡ ảnh."
+   ],
+   [
+    "UV Source",
+    "Bộ UV dùng để nướng, không được chồng."
+   ],
+   [
+    "Objects",
+    "Danh sách vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Có viền đen ở mép UV",
+    "Tăng phần viền thêm quanh mảnh."
+   ]
+  ],
+  "related": [
+   "c4d-uv-packing",
+   "oc-baking-camera",
+   "rs-intro-to-aovs"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "c4d-render-settings",
+  "name": "Render Settings",
+  "what": "Nơi chọn renderer, cỡ ảnh, khoảng frame, chỗ lưu file.",
+  "when": [
+   "Trước mỗi lần render thật."
+  ],
+  "params": [
+   [
+    "Renderer",
+    "Redshift, Octane hoặc loại khác."
+   ],
+   [
+    "Output",
+    "Cỡ ảnh, tốc độ khung hình, đoạn cần render."
+   ],
+   [
+    "Save",
+    "Chỗ lưu và định dạng."
+   ],
+   [
+    "Multi-Pass",
+    "Lưu các lớp riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ ra một ảnh thay vì cả phim",
+    "Frame Range đang là Current Frame. Đổi sang All Frames."
+   ]
+  ],
+  "related": [
+   "c4d-render-to-picture-viewer",
+   "c4d-render-queue",
+   "rs-basic-render-settings"
+  ],
+  "lessons": [
+   "L4.6",
+   "RD5"
+  ]
+ },
+ {
+  "id": "c4d-render-to-picture-viewer",
+  "name": "Render To Picture Viewer",
+  "what": "Render cảnh ra cửa sổ Picture Viewer và lưu file.",
+  "when": [
+   "Render ảnh cuối, phim cuối."
+  ],
+  "params": [
+   [
+    "Shift + R",
+    "Phím tắt."
+   ],
+   [
+    "Save",
+    "Phải bật trong Render Settings thì mới lưu tự động."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render cả đêm mà không có file",
+    "Kiểm tra đường dẫn ở Save trước khi bấm."
+   ]
+  ],
+  "related": [
+   "c4d-render-settings",
+   "c4d-picture-viewer",
+   "c4d-render-queue"
+  ],
+  "lessons": [
+   "RD5"
+  ]
+ },
+ {
+  "id": "c4d-render-queue",
+  "name": "Render Queue",
+  "what": "Xếp nhiều file để render lần lượt mà không phải ngồi canh.",
+  "when": [
+   "Render qua đêm nhiều cảnh, nhiều Take."
+  ],
+  "params": [
+   [
+    "Open",
+    "Thêm file, hoặc kéo thả vào."
+   ],
+   [
+    "Take / Camera / Render Setting",
+    "Đổi cho từng việc mà không mở file."
+   ],
+   [
+    "Start Rendering",
+    "Chạy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Một việc lỗi làm dừng hết",
+    "Xem log, và render thử vài frame của từng việc trước."
+   ]
+  ],
+  "related": [
+   "c4d-add-to-render-queue",
+   "c4d-take-manager",
+   "c4d-render-settings"
+  ],
+  "lessons": [
+   "RD5"
+  ]
+ },
+ {
+  "id": "c4d-picture-viewer",
+  "name": "Picture Viewer",
+  "what": "Xem ảnh vừa render, so hai bản, xem từng lớp, lưu lại.",
+  "when": [
+   "So trước và sau khi chỉnh ánh sáng."
+  ],
+  "params": [
+   [
+    "History",
+    "Các ảnh đã render trong phiên này."
+   ],
+   [
+    "Layer",
+    "Xem từng lớp Multi-Pass."
+   ],
+   [
+    "Compare",
+    "Đặt ảnh A và B để kéo so."
+   ],
+   [
+    "Save As",
+    "Lưu lại khi quên đặt đường dẫn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Màu khác khi mở bằng phần mềm khác",
+    "File EXR là dữ liệu chưa qua chuyển màu hiển thị."
+   ]
+  ],
+  "related": [
+   "c4d-render-to-picture-viewer",
+   "rs-render-view"
+  ],
+  "lessons": [
+   "L4.6"
+  ]
+ },
+ {
+  "id": "c4d-redshift-aov-manager",
+  "name": "Redshift AOV Manager",
+  "what": "Nơi bật, đặt tên và chọn cách lưu từng AOV.",
+  "when": [
+   "Tách lớp để hậu kỳ."
+  ],
+  "params": [
+   [
+    "Danh sách trái",
+    "Kéo AOV cần dùng sang phải."
+   ],
+   [
+    "Direct Output / Multi-Pass",
+    "Redshift tự lưu, hoặc lưu chung với ảnh."
+   ],
+   [
+    "Name",
+    "Tên lớp trong file."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thêm AOV mà không thấy file",
+    "Chưa bật Multi-Pass trong Render Settings, hoặc chưa đặt đường dẫn."
+   ]
+  ],
+  "related": [
+   "rs-integrated-aovs",
+   "rs-cryptomatte",
+   "c4d-render-settings"
+  ],
+  "lessons": [
+   "L3.7",
+   "L4.6"
+  ]
+ },
+ {
+  "id": "c4d-object-manager",
+  "name": "Object Manager",
+  "what": "Cây chứa mọi vật trong cảnh, thứ tự cha con và tag.",
+  "when": [
+   "Dùng suốt quá trình làm việc."
+  ],
+  "params": [
+   [
+    "Hai chấm tròn",
+    "Hiện ẩn trong khung nhìn và khi render."
+   ],
+   [
+    "Dấu tích",
+    "Bật tắt generator, deformer."
+   ],
+   [
+    "Cột phải",
+    "Tag của vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật có trong cây mà không thấy",
+    "Kiểm tra hai chấm tròn, layer và chế độ Solo."
+   ]
+  ],
+  "related": [
+   "c4d-attribute-manager",
+   "c4d-layer-manager"
+  ],
+  "lessons": [
+   "L1.2"
+  ]
+ },
+ {
+  "id": "c4d-attribute-manager",
+  "name": "Attribute Manager",
+  "what": "Hiện mọi thông số của thứ đang chọn: vật, tag, công cụ, vật liệu.",
+  "when": [
+   "Chỉnh bất kỳ con số nào."
+  ],
+  "params": [
+   [
+    "Hình thoi cạnh thông số",
+    "Bấm để đặt keyframe."
+   ],
+   [
+    "Mode",
+    "Mở Project Settings, thiết lập khung nhìn, thiết lập dựng hình."
+   ],
+   [
+    "Chuột phải lên mũi tên",
+    "Trả thông số về mặc định."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thông số biến mất khi chọn vật khác",
+    "Bấm hình ổ khóa để giữ cửa sổ, hoặc mở cửa sổ thứ hai."
+   ]
+  ],
+  "related": [
+   "c4d-object-manager",
+   "c4d-user-data",
+   "c4d-viewport-settings"
+  ],
+  "lessons": [
+   "L1.1"
+  ]
+ },
+ {
+  "id": "c4d-user-data",
+  "name": "User Data",
+  "what": "Tạo thanh trượt, ô chọn, ô màu của riêng bạn trên một vật.",
+  "when": [
+   "Gom điều khiển của rig hoặc cảnh vào một chỗ."
+  ],
+  "params": [
+   [
+    "Interface",
+    "Kiểu ô: thanh trượt, ô tích, danh sách, màu."
+   ],
+   [
+    "Unit / Min / Max",
+    "Đơn vị và giới hạn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo thanh trượt không có gì xảy ra",
+    "Phải nối vào thông số thật bằng XPresso hoặc Driver Tag."
+   ]
+  ],
+  "related": [
+   "c4d-user-data-tag",
+   "c4d-xpresso-tag",
+   "c4d-driver-tag"
+  ],
+  "lessons": [
+   "L5.11",
+   "NV4"
+  ]
+ },
+ {
+  "id": "c4d-coordinate-manager",
+  "name": "Coordinate Manager",
+  "what": "Nhập chính xác vị trí, kích thước, góc của vật hoặc phần đang chọn.",
+  "when": [
+   "Dựng theo bản vẽ, căn vật bằng số."
+  ],
+  "params": [
+   [
+    "Position / Size / Rotation",
+    "Ba nhóm số."
+   ],
+   [
+    "Object / World",
+    "Tính theo vật cha hay theo cả cảnh."
+   ],
+   [
+    "Phép tính",
+    "Gõ được 100+25 hoặc x*2."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi Size của khối có thông số bị méo trục",
+    "Chỉnh ở Object Properties của khối."
+   ]
+  ],
+  "related": [
+   "c4d-move",
+   "c4d-scale",
+   "c4d-measure-tool"
+  ],
+  "lessons": [
+   "L1.1",
+   "DH2"
+  ]
+ },
+ {
+  "id": "c4d-material-manager",
+  "name": "Material Manager",
+  "what": "Kho vật liệu của cảnh: tạo, sắp xếp, gán.",
+  "when": [
+   "Tạo vật liệu mới, dọn vật liệu thừa."
+  ],
+  "params": [
+   [
+    "Bấm đúp chỗ trống",
+    "Tạo vật liệu."
+   ],
+   [
+    "Kéo thả",
+    "Gán lên vật hoặc vùng mặt đang chọn."
+   ],
+   [
+    "Remove Unused Materials",
+    "Xóa vật liệu không dùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo vào vật đang có vật liệu",
+    "Vật liệu mới đè lên vì tag nằm bên phải."
+   ]
+  ],
+  "related": [
+   "c4d-material-tag",
+   "c4d-node-space"
+  ],
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "c4d-layer-manager",
+  "name": "Layer Manager",
+  "what": "Gom vật, vật liệu, tag vào layer để ẩn, khóa, tắt cùng lúc.",
+  "when": [
+   "Cảnh đông vật, file CAD hàng nghìn mảnh."
+  ],
+  "params": [
+   [
+    "S / V / R",
+    "Chỉ hiện layer này, hiện trong khung nhìn, hiện khi render."
+   ],
+   [
+    "M",
+    "Ẩn khỏi Object Manager cho gọn."
+   ],
+   [
+    "L",
+    "Khóa không cho chọn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật biến mất khỏi danh sách",
+    "Layer đang tắt cột M."
+   ]
+  ],
+  "related": [
+   "c4d-object-manager",
+   "c4d-viewport-solo-mode"
+  ],
+  "lessons": [
+   "L5.9"
+  ]
+ },
+ {
+  "id": "c4d-take-manager",
+  "name": "Take Manager",
+  "what": "Giữ nhiều phiên bản trong một file: màu khác, góc máy khác, thiết lập khác.",
+  "when": [
+   "Một sản phẩm ba màu, năm góc máy."
+  ],
+  "params": [
+   [
+    "New Take",
+    "Thêm phiên bản."
+   ],
+   [
+    "Auto Take",
+    "Tự ghi thay đổi vào Take đang mở."
+   ],
+   [
+    "Camera / Render Setting",
+    "Mỗi Take có máy quay và thiết lập riêng."
+   ],
+   [
+    "Render All Takes",
+    "Render hết một lượt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa ở Take này mà các Take khác đổi theo",
+    "Bạn sửa ở Main. Bật Auto Take hoặc Override trước khi sửa."
+   ]
+  ],
+  "related": [
+   "c4d-render-queue",
+   "c4d-override-operator",
+   "c4d-stage-object"
+  ],
+  "lessons": [
+   "L5.9",
+   "DA3"
+  ]
+ },
+ {
+  "id": "c4d-asset-browser",
+  "name": "Asset Browser",
+  "what": "Kho mô hình, vật liệu, HDRI của Maxon và của bạn.",
+  "when": [
+   "Tìm nhanh đồ trang trí, cây, vật liệu, HDRI."
+  ],
+  "params": [
+   [
+    "Tìm kiếm",
+    "Gõ tên tiếng Anh, lọc theo loại."
+   ],
+   [
+    "Kéo thả",
+    "Đưa thẳng vào cảnh."
+   ],
+   [
+    "New Database",
+    "Tạo thư viện riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bấm mà chờ mãi",
+    "Tài nguyên được tải về lần đầu. Kiểm tra mạng."
+   ]
+  ],
+  "related": [
+   "c4d-project-asset-inspector",
+   "c4d-material-manager"
+  ],
+  "lessons": [
+   "L5.9"
+  ]
+ },
+ {
+  "id": "c4d-project-asset-inspector",
+  "name": "Project Asset Inspector",
+  "what": "Liệt kê mọi file cảnh đang dùng: ảnh, cache, âm thanh, và báo file bị mất.",
+  "when": [
+   "Mở cảnh ở máy khác bị báo thiếu texture."
+  ],
+  "params": [
+   [
+    "Dấu đỏ",
+    "File không tìm thấy."
+   ],
+   [
+    "Relink Assets",
+    "Chọn thư mục để tự nối lại."
+   ],
+   [
+    "Consolidate Assets",
+    "Gom hết file về cạnh cảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trước khi gửi cảnh đi",
+    "Dùng Save Project with Assets."
+   ]
+  ],
+  "related": [
+   "c4d-asset-browser",
+   "c4d-xref"
+  ],
+  "lessons": [
+   "L5.9"
+  ]
+ },
+ {
+  "id": "c4d-viewport-settings",
+  "name": "Viewport Settings",
+  "what": "Chỉnh khung nhìn: lọc vật hiện, khung an toàn, chữ thông tin, ảnh nền.",
+  "when": [
+   "Muốn thấy khung hình sẽ render, hoặc hiện số mặt."
+  ],
+  "params": [
+   [
+    "Filter",
+    "Ẩn hiện từng loại vật."
+   ],
+   [
+    "Safe Frames",
+    "Viền vùng sẽ render."
+   ],
+   [
+    "HUD",
+    "Hiện số mặt, tốc độ khung hình, tên vật."
+   ],
+   [
+    "Shift + V",
+    "Phím tắt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn trông khác tỉ lệ ảnh render",
+    "Bật Safe Frames và tăng Opacity phần ngoài."
+   ]
+  ],
+  "related": [
+   "c4d-attribute-manager",
+   "c4d-display-tag"
+  ],
+  "lessons": [
+   "L1.1"
+  ]
+ },
+ {
+  "id": "c4d-modeling-settings",
+  "name": "Modeling Settings",
+  "what": "Gom các thiết lập khi dựng: bắt dính, bước kéo, kiểm tra lưới.",
+  "when": [
+   "Cần kéo theo bước 10 cm hoặc xoay từng 15°."
+  ],
+  "params": [
+   [
+    "Snap",
+    "Loại đích được bắt dính."
+   ],
+   [
+    "Quantize",
+    "Bước dời, xoay, phóng."
+   ],
+   [
+    "Mesh Checking",
+    "Tô màu chỗ lưới lỗi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lưới có lỗi mà không thấy màu",
+    "Bật Mesh Checking và chọn vật ở chế độ điểm, cạnh, mặt."
+   ]
+  ],
+  "related": [
+   "c4d-snapping",
+   "c4d-resolve-non-manifold"
+  ],
+  "lessons": [
+   "DH1"
+  ]
+ },
+ {
+  "id": "c4d-object-profiler",
+  "name": "Object Profiler",
+  "what": "Đo thời gian tính của từng vật và tag để biết cái nào làm cảnh chậm.",
+  "when": [
+   "Khung nhìn giật mà không biết vì đâu."
+  ],
+  "params": [
+   [
+    "Danh sách",
+    "Vật, tag kèm thời gian tính bằng mili giây."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Số nhỏ mà khung nhìn vẫn chậm",
+    "Chậm do vẽ quá nhiều mặt, không phải do tính. Giảm hiển thị bằng Display Tag."
+   ]
+  ],
+  "related": [
+   "c4d-display-tag",
+   "c4d-render-settings"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "c4d-export",
+  "name": "Export",
+  "what": "Lưu cảnh sang FBX, OBJ, Alembic, USD, glTF và các định dạng khác.",
+  "when": [
+   "Đưa sang Unreal, Blender, Houdini, máy in 3D."
+  ],
+  "params": [
+   [
+    "FBX",
+    "Mô hình, xương, chuyển động."
+   ],
+   [
+    "Alembic",
+    "Chuyển động lưới đã tính."
+   ],
+   [
+    "USD",
+    "Cả cảnh, trao đổi giữa nhiều phần mềm."
+   ],
+   [
+    "OBJ / STL",
+    "Chỉ hình, STL cho in 3D."
+   ],
+   [
+    "Scale",
+    "Kiểm tra đơn vị, thường lệch 100 lần giữa cm và m."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sang bên kia mất vật liệu",
+    "Vật liệu node của renderer không đi theo. Nướng ra ảnh rồi nối lại."
+   ]
+  ],
+  "related": [
+   "c4d-save-selected-objects-as",
+   "c4d-bake-as-alembic",
+   "c4d-merge-objects"
+  ],
+  "lessons": [
+   "L5.10"
+  ]
+ },
+ {
+  "id": "c4d-script-manager",
+  "name": "Script Manager",
+  "what": "Viết, lưu và chạy đoạn mã Python, gắn được lên thanh công cụ.",
+  "when": [
+   "Lặp lại một việc nhiều lần: đổi tên, gán layer, dọn cảnh."
+  ],
+  "params": [
+   [
+    "New Script",
+    "Tạo mới."
+   ],
+   [
+    "Execute",
+    "Chạy."
+   ],
+   [
+    "Load Icon",
+    "Đặt hình để nhận ra nút."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có gì xảy ra",
+    "Mở Console để đọc báo lỗi."
+   ]
+  ],
+  "related": [
+   "c4d-console",
+   "c4d-python-tag"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-console",
+  "name": "Console",
+  "what": "Hiện dòng in ra và báo lỗi của script, có số dòng bị sai.",
+  "when": [
+   "Script không chạy hoặc plugin báo lỗi."
+  ],
+  "params": [
+   [
+    "Shift + F10",
+    "Mở Console."
+   ],
+   [
+    "Traceback",
+    "Đọc dòng cuối cùng trước, đó là lý do lỗi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Quá nhiều dòng cũ",
+    "Bấm nút xóa rồi chạy lại."
+   ]
+  ],
+  "related": [
+   "c4d-script-manager"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-customize",
+  "name": "Customize",
+  "what": "Sắp lại cửa sổ, thanh công cụ, phím tắt và lưu thành bố cục riêng.",
+  "when": [
+   "Hay dùng vài lệnh nằm sâu trong menu."
+  ],
+  "params": [
+   [
+    "Customize Commands",
+    "Tìm lệnh, gán phím, kéo ra thanh công cụ."
+   ],
+   [
+    "Save Layout As",
+    "Lưu bố cục."
+   ],
+   [
+    "Save as Startup Layout",
+    "Dùng mỗi lần mở máy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lỡ làm rối giao diện",
+    "Chọn lại bố cục Standard."
+   ]
+  ],
+  "related": [
+   "c4d-the-commander"
+  ],
+  "lessons": [
+   "L1.1"
+  ]
+ },
+ {
+  "id": "c4d-moextrude",
+  "name": "MoExtrude",
+  "what": "Deformer đùn mặt nhiều bước, Effector điều khiển từng bước.",
+  "when": [
+   "Gai mọc, bề mặt phập phồng, thành phố mọc lên."
+  ],
+  "params": [
+   [
+    "Transform",
+    "Per Step: tính từng bước. From Root: tính dọc cả nhánh."
+   ],
+   [
+    "Extrusion Steps",
+    "Số bước."
+   ],
+   [
+    "Polygon Selection",
+    "Chỉ đùn vùng chọn."
+   ],
+   [
+    "Effectors",
+    "Kéo Random, Shader vào đây."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mặt chỉ nổi lên mà không xoắn",
+    "Đặt góc xoay và tỉ lệ ở thẻ Transform."
+   ]
+  ],
+  "related": [
+   "c4d-matrix-extrude",
+   "c4d-polyfx",
+   "c4d-randomize"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-polyfx",
+  "name": "PolyFX",
+  "what": "Coi mỗi mặt là một bản sao để Effector đẩy, xoay, thu nhỏ.",
+  "when": [
+   "Vật tan thành mảnh, chữ ghép lại từ các mặt."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Full: mỗi mặt nguyên vẹn. Partial: giữ các mặt còn dính nhau."
+   ],
+   [
+    "Effectors",
+    "Kéo Plain, Random vào."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mảnh mỏng như giấy",
+    "Mỗi mặt không có bề dày. Đặt vào Thicken, hoặc dùng Voronoi Fracture."
+   ]
+  ],
+  "related": [
+   "c4d-explosion",
+   "c4d-fracture-object",
+   "c4d-plain"
+  ],
+  "lessons": [
+   "L1.7",
+   "L4.4"
+  ]
+ },
+ {
+  "id": "c4d-mograph-selection-tool",
+  "name": "MoGraph Selection Tool",
+  "what": "Bấm hoặc quét để chọn từng bản sao, lưu vào MoGraph Selection Tag.",
+  "when": [
+   "Chỉ muốn Effector tác động vài bản sao."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Cọ, khung chữ nhật, khung nhiều góc, vòng tròn."
+   ],
+   [
+    "Giữ Shift / Ctrl",
+    "Thêm hoặc bớt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bấm mà không chọn được",
+    "Phải chọn Cloner trước. Bản sao hiện chấm nhỏ là chọn được."
+   ]
+  ],
+  "related": [
+   "c4d-mograph-selection",
+   "c4d-mograph-weight-paintbrush"
+  ],
+  "lessons": [
+   "L1.7"
+  ]
+ },
+ {
+  "id": "c4d-mograph-color-shader",
+  "name": "MoGraph Color Shader",
+  "what": "Đưa màu của bản sao vào vật liệu đời cũ, hoặc vào Octane.",
+  "when": [
+   "Mỗi bản sao một màu do Effector quyết định."
+  ],
+  "params": [
+   [
+    "Channel",
+    "Color: lấy màu. Index Ratio: lấy theo thứ tự."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dùng với Redshift",
+    "Thay bằng node Color User Data."
+   ]
+  ],
+  "related": [
+   "rs-color-user-data",
+   "oc-mograph-color-shader",
+   "rs-cinema-4d-mograph"
+  ],
+  "lessons": [
+   "L4.4"
+  ]
+ },
+ {
+  "id": "c4d-sculpting-layer-manager",
+  "name": "Sculpting Layer Manager",
+  "what": "Bảng lớp điêu khắc: mỗi lớp giữ một phần chi tiết, chỉnh mạnh yếu được.",
+  "when": [
+   "Tách nếp nhăn lớn, lỗ chân lông, vết sẹo thành lớp riêng."
+  ],
+  "params": [
+   [
+    "Subdivision",
+    "Chia mịn thêm một mức."
+   ],
+   [
+    "Increase / Decrease",
+    "Lên xuống giữa các mức đã chia."
+   ],
+   [
+    "Strength",
+    "Độ mạnh của lớp."
+   ],
+   [
+    "Mask",
+    "Che vùng của lớp."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Máy đứng khi chia thêm mức",
+    "Mỗi mức nhân bốn số mặt. Dừng ở mức vừa đủ."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-tag",
+   "c4d-sculpt-brush-draw",
+   "c4d-baking-sculpt-objects"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-sculpt-brush-draw",
+  "name": "Sculpt Brush Draw",
+  "what": "Cọ cơ bản: đắp lên hoặc ấn xuống theo hướng bề mặt.",
+  "when": [
+   "Phác khối, đắp thêm chi tiết với stamp."
+  ],
+  "params": [
+   [
+    "Size / Pressure",
+    "Cỡ và lực cọ."
+   ],
+   [
+    "Ctrl",
+    "Ấn xuống. Shift = Chuyển tạm sang cọ mượt."
+   ],
+   [
+    "Stamp / Stencil",
+    "Dùng ảnh làm hoa văn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bề mặt gãy góc",
+    "Chưa đủ mức chia. Bấm Subdivide."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-brush-wax",
+   "c4d-sculpt-brush-smooth",
+   "c4d-sculpting-layer-manager"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-sculpt-brush-grab",
+  "name": "Sculpt Brush Grab",
+  "what": "Nắm và kéo cả vùng lưới, hợp để đổi dáng lớn.",
+  "when": [
+   "Kéo cằm, tai, chỉnh tỉ lệ khi lưới còn thô."
+  ],
+  "params": [
+   [
+    "Size",
+    "Để lớn khi chỉnh dáng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo ra bị nhọn và giãn",
+    "Làm ở mức chia thấp rồi mới lên mức cao."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-brush-draw",
+   "c4d-magnet"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-sculpt-brush-smooth",
+  "name": "Sculpt Brush Smooth",
+  "what": "Làm mượt chỗ gồ ghề. Giữ Shift ở cọ khác để gọi nhanh.",
+  "when": [
+   "Xóa vết cọ, làm phẳng nhiễu."
+  ],
+  "params": [
+   [
+    "Pressure",
+    "Nên để thấp và quét nhiều lượt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mất hết chi tiết",
+    "Giảm lực, hoặc làm mượt trên đúng lớp."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-brush-flatten",
+   "c4d-sculpt-brush-draw"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-baking-sculpt-objects",
+  "name": "Baking Sculpt Objects",
+  "what": "Chuyển chi tiết điêu khắc thành normal map và displacement cho lưới nhẹ.",
+  "when": [
+   "Vật nặng hàng triệu mặt cần dùng trong phim, game."
+  ],
+  "params": [
+   [
+    "Displacement / Normal",
+    "Loại ảnh cần xuất."
+   ],
+   [
+    "Source / Target Object",
+    "Vật lấy chi tiết và lưới nhận."
+   ],
+   [
+    "Filename",
+    "Chỗ lưu ảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh có đường nối",
+    "UV bị chồng hoặc viền quá mỏng."
+   ]
+  ],
+  "related": [
+   "c4d-sculpting-layer-manager",
+   "rs-displacement",
+   "rs-bump-map"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-project-mesh",
+  "name": "Project Mesh",
+  "what": "Ép lưới sạch theo hình của khối chi tiết, chuyển chi tiết sang lưới mới.",
+  "when": [
+   "Đã retopo xong và cần lấy lại chi tiết."
+  ],
+  "params": [
+   [
+    "Source / Target",
+    "Lưới sạch và khối chi tiết."
+   ],
+   [
+    "Subdivision",
+    "Số mức chia khi ép."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lưới bị đâm xuyên",
+    "Hai vật phải khớp vị trí. Làm từng phần khó như tai, ngón tay."
+   ]
+  ],
+  "related": [
+   "c4d-remesh",
+   "c4d-property-transfer",
+   "c4d-baking-sculpt-objects"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-sketch-and-toon",
+  "name": "Sketch and Toon",
+  "what": "Hiệu ứng render vẽ nét theo cạnh, viền, góc gập của vật, thuộc renderer cũ.",
+  "when": [
+   "Minh họa kỹ thuật, bản vẽ, kiểu truyện tranh."
+  ],
+  "params": [
+   [
+    "Lines",
+    "Loại nét: Outline, Folds, Creases, Edges."
+   ],
+   [
+    "Shading",
+    "Cách tô phần bên trong."
+   ],
+   [
+    "Combine",
+    "Nối các nét rời."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đang dùng Redshift",
+    "Dùng Toon Material với Contour thay thế."
+   ]
+  ],
+  "related": [
+   "c4d-sketch-material",
+   "rs-contour",
+   "rs-toon-material"
+  ],
+  "lessons": [
+   "L5.14"
+  ]
+ },
+ {
+  "id": "c4d-sketch-material",
+  "name": "Sketch Material",
+  "what": "Vật liệu cho nét: độ dày, màu, độ run, tự vẽ dần.",
+  "when": [
+   "Muốn nét như bút chì, bút lông, hoặc tự vẽ ra."
+  ],
+  "params": [
+   [
+    "Thickness",
+    "Độ dày, thay đổi dọc nét được."
+   ],
+   [
+    "Adjustment",
+    "Độ lệch, độ run."
+   ],
+   [
+    "Animate",
+    "Cho nét tự vẽ theo thời gian."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nét đều như máy",
+    "Thêm Variation ở độ dày và vị trí."
+   ]
+  ],
+  "related": [
+   "c4d-sketch-and-toon",
+   "c4d-sketch-style-tag"
+  ],
+  "lessons": [
+   "L5.14"
+  ]
  }
 ]

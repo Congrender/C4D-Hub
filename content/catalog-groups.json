@@ -115,5 +115,17 @@
  "Texture Topics": "Chuẩn bị texture",
  "Render View": "Cửa sổ xem trước",
  "Understanding Emission": "Phát sáng của Octane",
- "Octane Render": "Render với Octane"
+ "Octane Render": "Render với Octane",
+ "Environment": "Bầu trời, sàn, nền",
+ "XRefs": "Tham chiếu, bake, AI",
+ "Render Menu": "Render",
+ "Managers": "Cửa sổ quản lý",
+ "Files": "Xuất nhập, liên kết phần mềm",
+ "Scripts": "Script, tùy biến",
+ "Sculpting": "Điêu khắc chung",
+ "Brush": "Cọ điêu khắc",
+ "Clone Tools": "Cọ và công cụ nhân bản",
+ "Shaders": "Shader MoGraph",
+ "MoGraph Nodes": "Node XPresso cho MoGraph",
+ "Sketch and Toon": "Sketch and Toon"
 }

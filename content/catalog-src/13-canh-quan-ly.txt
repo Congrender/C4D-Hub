@@ -1,0 +1,473 @@
+# Môi trường, đèn, máy quay
+@c4d-floor-object | Sàn vô tận | mặt sàn floor
+Mặt sàn trải dài vô tận, nằm ngang tại gốc cảnh.
+? Cần nền ngang nhanh cho cảnh ngoài trời, mặt biển xa.
+- Vị trí Y = Độ cao của sàn.
+- Material = Gán vật liệu như vật thường, ảnh lặp theo Tile.
+! Redshift, Octane render thấy sàn cụt = Dùng Plane lớn hoặc dựng phông cong thay thế.
+~ plane-object sky-object | L4.2
+@c4d-sky-object | Bầu trời | sky hdri cầu trời
+Quả cầu lớn vô hạn bao quanh cảnh, để dán ảnh trời hoặc HDRI.
+? Cảnh đời cũ dùng Sky. Dự án mới dùng Dome Light hoặc HDRI Environment.
+- Material = Ảnh trời đặt vào kênh phát sáng.
+- Xoay vật = Đổi hướng ánh sáng của ảnh.
+! Redshift không nhận ảnh trời = Dùng Redshift Dome Light.
+~ rs-dome-light oc-hdr-texture-environment physical-sky | L3.2
+@c4d-background-object | Ảnh nền | background phông nền
+Ảnh luôn phủ kín phía sau, không đổi khi xoay máy quay.
+? Đặt ảnh chụp, video làm nền để ghép 3D.
+- Material = Ảnh hoặc video.
+- Compositing Tag = Dùng Compositing Background để sàn nhận bóng mà hòa với nền.
+! Ảnh bị kéo giãn = Tỉ lệ ảnh khác tỉ lệ render. Chỉnh lại Length ở Material Tag.
+~ camera-calibrator foreground-object stage-object | VX2
+@c4d-stage-object | Đạo diễn cắt cảnh | chuyển máy quay stage
+Chọn máy quay, trời, nền nào được dùng ở từng thời điểm.
+? Một phim nhiều góc máy, cắt cảnh ngay trong một file.
+- Camera = Kéo máy quay vào và đặt keyframe để đổi.
+- Sky / Background / Environment = Đổi theo cách tương tự.
+! Khung nhìn không theo Stage = Bật dùng máy quay render trong khung nhìn.
+! Cần render từng cảnh riêng = Dùng Take.
+~ take-manager camera-morph | CD2 DA2
+@c4d-redshift-environment | Sương mù toàn cảnh | fog god rays redshift
+Thêm không khí cho cả cảnh Redshift: sương theo độ cao, tia sáng.
+? Nắng xiên qua cửa sổ, rừng sương.
+- Scattering = Lượng sương bắt sáng từ đèn.
+- Attenuation = Vật ở xa mờ dần.
+- Fog Height / Ground = Sương thấp gần đất.
+! Bật rồi mà không thấy tia = Mỗi đèn có Volume Contribution riêng, phải lớn hơn 0.
+! Ảnh nhiễu = Tăng Volume Samples của đèn.
+~ rs-volumetric-scattering-and-fog rs-redshift-light | L3.6 L4.3
+@c4d-physical-sky | Trời thật đời cũ | physical sky sky manager
+Bầu trời theo ngày giờ và địa điểm, thuộc renderer cũ của Cinema 4D.
+? Đọc cảnh kiến trúc đời trước, hoặc xem bóng nắng nhanh.
+- Time and Location = Ngày, giờ, thành phố.
+- Sky / Sun / Clouds = Bật từng phần.
+! Dự án mới = Dùng Redshift Sun & Sky hoặc Octane Daylight.
+~ rs-sun-sky oc-octane-daylight-environment sun-expression | RD2
+@c4d-xref | Nhúng file khác vào cảnh | xref tham chiếu
+Nối cả một file .c4d vào cảnh, file gốc sửa thì cảnh cập nhật.
+? Nhiều người cùng làm, một mẫu dùng ở nhiều cảnh.
+- Reference = Đường dẫn tới file.
+- Show Objects = Hiện cây vật bên trong.
+- Proxy = File nhẹ thay thế lúc làm việc.
+! Mở ở máy khác bị mất = Chép kèm file gốc, dùng đường dẫn tương đối.
+~ reference-manager instance-object rs-redshift-proxy | L5.9
+@c4d-bake-as-alembic | Ghi thành Alembic | bake alembic cache
+Ghi chuyển động của vật thành file Alembic và phát lại từ đó.
+? Mô phỏng, MoGraph nặng cần chạy mượt, hoặc gửi máy khác.
+- Bake as Alembic = Giữ vật gốc.
+- Bake as Alembic and Delete = Xóa vật gốc sau khi ghi.
+! Muốn sửa lại chuyển động = Giữ bản gốc trong một layer ẩn. Alembic không sửa ngược được.
+~ mograph-cache point-cache alembic-morph-tag | L5.10 RD5
+@c4d-redshift-bakeset | Nướng ánh sáng ra texture | bake lightmap redshift
+Render ánh sáng, AO hoặc AOV ra ảnh theo UV.
+? Xuất sang game, web, hoặc giữ ánh sáng cố định cho phim nhanh.
+- Width / Height = Cỡ ảnh.
+- UV Source = Bộ UV dùng để nướng, không được chồng.
+- Objects = Danh sách vật.
+! Có viền đen ở mép UV = Tăng phần viền thêm quanh mảnh.
+~ uv-packing oc-baking-camera rs-intro-to-aovs | L1.10
+@c4d-environment-object | Ánh sáng nền, sương đời cũ | environment ambient fog
+Đặt ánh sáng nền và sương cho cả cảnh trong renderer cũ.
+@c4d-foreground-object | Ảnh phía trước | foreground watermark
+Ảnh luôn nằm trước mọi vật, như khung, logo, chữ bản quyền.
+@c4d-camera-object-classic | Máy quay đời cũ | camera cũ
+Máy quay của renderer cũ. Dự án mới dùng Redshift Camera, khái niệm giống nhau.
+@c4d-light-object-classic | Đèn đời cũ | light cũ
+Đèn của renderer cũ. Có nút Convert to Redshift để đổi sang đèn mới.
+@c4d-reference-manager | Quản lý XRef | xref manager
+Bảng xem mọi file nhúng trong cảnh, tình trạng và đường dẫn.
+@c4d-ai-model-generator | Tạo mô hình bằng AI | ai text to 3d
+Tạo mô hình từ chữ, ảnh, nét phác qua dịch vụ Maxon Plus. Cần mạng và gói trả phí riêng.
+@c4d-ai-texture-generator | Tạo texture bằng AI | ai texture
+Tạo texture cho mô hình của bạn qua dịch vụ Maxon Plus. Cần mạng và gói trả phí riêng.
+
+# Render
+@c4d-render-settings | Thiết lập render | render settings cỡ ảnh định dạng
+Nơi chọn renderer, cỡ ảnh, khoảng frame, chỗ lưu file.
+? Trước mỗi lần render thật.
+- Renderer = Redshift, Octane hoặc loại khác.
+- Output = Cỡ ảnh, tốc độ khung hình, đoạn cần render.
+- Save = Chỗ lưu và định dạng.
+- Multi-Pass = Lưu các lớp riêng.
+! Chỉ ra một ảnh thay vì cả phim = Frame Range đang là Current Frame. Đổi sang All Frames.
+~ render-to-picture-viewer render-queue rs-basic-render-settings | L4.6 RD5
+@c4d-render-to-picture-viewer | Render ra ảnh | shift r render thật
+Render cảnh ra cửa sổ Picture Viewer và lưu file.
+? Render ảnh cuối, phim cuối.
+- Shift + R = Phím tắt.
+- Save = Phải bật trong Render Settings thì mới lưu tự động.
+! Render cả đêm mà không có file = Kiểm tra đường dẫn ở Save trước khi bấm.
+~ render-settings picture-viewer render-queue | RD5
+@c4d-render-queue | Hàng chờ render | batch render queue
+Xếp nhiều file để render lần lượt mà không phải ngồi canh.
+? Render qua đêm nhiều cảnh, nhiều Take.
+- Open = Thêm file, hoặc kéo thả vào.
+- Take / Camera / Render Setting = Đổi cho từng việc mà không mở file.
+- Start Rendering = Chạy.
+! Một việc lỗi làm dừng hết = Xem log, và render thử vài frame của từng việc trước.
+~ add-to-render-queue take-manager render-settings | RD5
+@c4d-picture-viewer | Cửa sổ ảnh render | picture viewer so sánh ảnh
+Xem ảnh vừa render, so hai bản, xem từng lớp, lưu lại.
+? So trước và sau khi chỉnh ánh sáng.
+- History = Các ảnh đã render trong phiên này.
+- Layer = Xem từng lớp Multi-Pass.
+- Compare = Đặt ảnh A và B để kéo so.
+- Save As = Lưu lại khi quên đặt đường dẫn.
+! Màu khác khi mở bằng phần mềm khác = File EXR là dữ liệu chưa qua chuyển màu hiển thị.
+~ render-to-picture-viewer rs-render-view | L4.6
+@c4d-redshift-aov-manager | Bảng AOV của Redshift | aov manager redshift
+Nơi bật, đặt tên và chọn cách lưu từng AOV.
+? Tách lớp để hậu kỳ.
+- Danh sách trái = Kéo AOV cần dùng sang phải.
+- Direct Output / Multi-Pass = Redshift tự lưu, hoặc lưu chung với ảnh.
+- Name = Tên lớp trong file.
+! Thêm AOV mà không thấy file = Chưa bật Multi-Pass trong Render Settings, hoặc chưa đặt đường dẫn.
+~ rs-integrated-aovs rs-cryptomatte render-settings | L3.7 L4.6
+@c4d-render-view-viewport | Render trong khung nhìn | ctrl r render thử
+Render thử ngay trên khung nhìn, không lưu file.
+@c4d-render-region | Render một vùng | region ô
+Kéo khung để chỉ render thử một vùng của khung nhìn.
+@c4d-render-selection | Render vật đang chọn | chỉ vật chọn
+Chỉ render vật đang chọn. Không dùng được với Redshift.
+@c4d-add-to-render-queue | Thêm cảnh vào hàng chờ | thêm việc render
+Đưa cảnh đang mở vào Render Queue.
+@c4d-interactive-render-region | Khung render liên tục đời cũ | irr alt r
+Khung cập nhật liên tục trong khung nhìn cho renderer cũ. Redshift dùng Render View.
+@c4d-viewport-renderer | Render bằng khung nhìn | hardware nháp
+Render nhanh bằng chất lượng khung nhìn, hợp làm bản nháp chuyển động.
+@c4d-post-effects | Hiệu ứng sau render đời cũ | effects glow
+Hiệu ứng thêm sau khi render trong renderer cũ. Không dùng với Redshift.
+@c4d-node-space | Chọn bộ node vật liệu | node space redshift octane
+Chọn đang làm vật liệu cho renderer nào, để Node Editor hiện đúng bộ node.
+@c4d-lens-distortion-tool | Đo độ méo ống kính | lens distortion ảnh thật
+Đo và sửa độ méo của ảnh quay thật trước khi dựng máy quay.
+
+# Cửa sổ quản lý
+@c4d-object-manager | Object Manager | cây đối tượng danh sách vật
+Cây chứa mọi vật trong cảnh, thứ tự cha con và tag.
+? Dùng suốt quá trình làm việc.
+- Hai chấm tròn = Hiện ẩn trong khung nhìn và khi render.
+- Dấu tích = Bật tắt generator, deformer.
+- Cột phải = Tag của vật.
+! Vật có trong cây mà không thấy = Kiểm tra hai chấm tròn, layer và chế độ Solo.
+~ attribute-manager layer-manager | L1.2
+@c4d-attribute-manager | Attribute Manager | thông số thuộc tính
+Hiện mọi thông số của thứ đang chọn: vật, tag, công cụ, vật liệu.
+? Chỉnh bất kỳ con số nào.
+- Hình thoi cạnh thông số = Bấm để đặt keyframe.
+- Mode = Mở Project Settings, thiết lập khung nhìn, thiết lập dựng hình.
+- Chuột phải lên mũi tên = Trả thông số về mặc định.
+! Thông số biến mất khi chọn vật khác = Bấm hình ổ khóa để giữ cửa sổ, hoặc mở cửa sổ thứ hai.
+~ object-manager user-data viewport-settings | L1.1
+@c4d-user-data | Thông số tự tạo | user data slider thanh trượt
+Tạo thanh trượt, ô chọn, ô màu của riêng bạn trên một vật.
+? Gom điều khiển của rig hoặc cảnh vào một chỗ.
+- Interface = Kiểu ô: thanh trượt, ô tích, danh sách, màu.
+- Unit / Min / Max = Đơn vị và giới hạn.
+! Kéo thanh trượt không có gì xảy ra = Phải nối vào thông số thật bằng XPresso hoặc Driver Tag.
+~ user-data-tag xpresso-tag driver-tag | L5.11 NV4
+@c4d-coordinate-manager | Nhập tọa độ, kích thước | số đo position size
+Nhập chính xác vị trí, kích thước, góc của vật hoặc phần đang chọn.
+? Dựng theo bản vẽ, căn vật bằng số.
+- Position / Size / Rotation = Ba nhóm số.
+- Object / World = Tính theo vật cha hay theo cả cảnh.
+- Phép tính = Gõ được 100+25 hoặc x*2.
+! Đổi Size của khối có thông số bị méo trục = Chỉnh ở Object Properties của khối.
+~ move scale measure-tool | L1.1 DH2
+@c4d-material-manager | Material Manager | danh sách vật liệu
+Kho vật liệu của cảnh: tạo, sắp xếp, gán.
+? Tạo vật liệu mới, dọn vật liệu thừa.
+- Bấm đúp chỗ trống = Tạo vật liệu.
+- Kéo thả = Gán lên vật hoặc vùng mặt đang chọn.
+- Remove Unused Materials = Xóa vật liệu không dùng.
+! Kéo vào vật đang có vật liệu = Vật liệu mới đè lên vì tag nằm bên phải.
+~ material-tag node-space | L3.3
+@c4d-layer-manager | Layer | layer ẩn khóa nhóm
+Gom vật, vật liệu, tag vào layer để ẩn, khóa, tắt cùng lúc.
+? Cảnh đông vật, file CAD hàng nghìn mảnh.
+- S / V / R = Chỉ hiện layer này, hiện trong khung nhìn, hiện khi render.
+- M = Ẩn khỏi Object Manager cho gọn.
+- L = Khóa không cho chọn.
+! Vật biến mất khỏi danh sách = Layer đang tắt cột M.
+~ object-manager viewport-solo-mode | L5.9
+@c4d-take-manager | Take: nhiều phiên bản trong một file | take phiên bản màu góc máy
+Giữ nhiều phiên bản trong một file: màu khác, góc máy khác, thiết lập khác.
+? Một sản phẩm ba màu, năm góc máy.
+- New Take = Thêm phiên bản.
+- Auto Take = Tự ghi thay đổi vào Take đang mở.
+- Camera / Render Setting = Mỗi Take có máy quay và thiết lập riêng.
+- Render All Takes = Render hết một lượt.
+! Sửa ở Take này mà các Take khác đổi theo = Bạn sửa ở Main. Bật Auto Take hoặc Override trước khi sửa.
+~ render-queue override-operator stage-object | L5.9 DA3
+@c4d-asset-browser | Kho tài nguyên | asset browser thư viện vật liệu model
+Kho mô hình, vật liệu, HDRI của Maxon và của bạn.
+? Tìm nhanh đồ trang trí, cây, vật liệu, HDRI.
+- Tìm kiếm = Gõ tên tiếng Anh, lọc theo loại.
+- Kéo thả = Đưa thẳng vào cảnh.
+- New Database = Tạo thư viện riêng.
+! Bấm mà chờ mãi = Tài nguyên được tải về lần đầu. Kiểm tra mạng.
+~ project-asset-inspector material-manager | L5.9
+@c4d-project-asset-inspector | Kiểm tra file bị thiếu | mất texture đường dẫn asset
+Liệt kê mọi file cảnh đang dùng: ảnh, cache, âm thanh, và báo file bị mất.
+? Mở cảnh ở máy khác bị báo thiếu texture.
+- Dấu đỏ = File không tìm thấy.
+- Relink Assets = Chọn thư mục để tự nối lại.
+- Consolidate Assets = Gom hết file về cạnh cảnh.
+! Trước khi gửi cảnh đi = Dùng Save Project with Assets.
+~ asset-browser xref | L5.9
+@c4d-viewport-settings | Thiết lập khung nhìn | viewport khung an toàn hud
+Chỉnh khung nhìn: lọc vật hiện, khung an toàn, chữ thông tin, ảnh nền.
+? Muốn thấy khung hình sẽ render, hoặc hiện số mặt.
+- Filter = Ẩn hiện từng loại vật.
+- Safe Frames = Viền vùng sẽ render.
+- HUD = Hiện số mặt, tốc độ khung hình, tên vật.
+- Shift + V = Phím tắt.
+! Khung nhìn trông khác tỉ lệ ảnh render = Bật Safe Frames và tăng Opacity phần ngoài.
+~ attribute-manager display-tag | L1.1
+@c4d-modeling-settings | Thiết lập dựng hình | modeling snap quantize mesh checking
+Gom các thiết lập khi dựng: bắt dính, bước kéo, kiểm tra lưới.
+? Cần kéo theo bước 10 cm hoặc xoay từng 15°.
+- Snap = Loại đích được bắt dính.
+- Quantize = Bước dời, xoay, phóng.
+- Mesh Checking = Tô màu chỗ lưới lỗi.
+! Lưới có lỗi mà không thấy màu = Bật Mesh Checking và chọn vật ở chế độ điểm, cạnh, mặt.
+~ snapping resolve-non-manifold | DH1
+@c4d-object-profiler | Tìm vật làm chậm cảnh | profiler chậm lag
+Đo thời gian tính của từng vật và tag để biết cái nào làm cảnh chậm.
+? Khung nhìn giật mà không biết vì đâu.
+- Danh sách = Vật, tag kèm thời gian tính bằng mili giây.
+! Số nhỏ mà khung nhìn vẫn chậm = Chậm do vẽ quá nhiều mặt, không phải do tính. Giảm hiển thị bằng Display Tag.
+~ display-tag render-settings | L3.8
+@c4d-structure-manager | Bảng điểm, mặt | structure tọa độ điểm
+Bảng số liệt kê tọa độ điểm, mặt, UV, trọng số của lưới.
+@c4d-projection-man | Vẽ và chiếu theo máy quay | camera mapping matte painting
+Hỗ trợ chiếu ảnh vẽ từ nhiều máy quay lên khối dựng, hợp với matte painting.
+@c4d-ai-search-asset-browser | Tìm tài nguyên bằng AI | ai search ảnh
+Tìm trong Asset Browser bằng mô tả hoặc bằng ảnh, chạy ngay trên máy. Có từ 2025.3.
+@c4d-task-manager | Việc đang chạy ngầm | task hủy việc
+Danh sách việc máy đang làm, bấm để hủy.
+
+# Xuất nhập, script
+@c4d-export | Xuất sang phần mềm khác | fbx obj alembic usd gltf
+Lưu cảnh sang FBX, OBJ, Alembic, USD, glTF và các định dạng khác.
+? Đưa sang Unreal, Blender, Houdini, máy in 3D.
+- FBX = Mô hình, xương, chuyển động.
+- Alembic = Chuyển động lưới đã tính.
+- USD = Cả cảnh, trao đổi giữa nhiều phần mềm.
+- OBJ / STL = Chỉ hình, STL cho in 3D.
+- Scale = Kiểm tra đơn vị, thường lệch 100 lần giữa cm và m.
+! Sang bên kia mất vật liệu = Vật liệu node của renderer không đi theo. Nướng ra ảnh rồi nối lại.
+~ save-selected-objects-as bake-as-alembic merge-objects | L5.10
+@c4d-script-manager | Script Python | script python tự động
+Viết, lưu và chạy đoạn mã Python, gắn được lên thanh công cụ.
+? Lặp lại một việc nhiều lần: đổi tên, gán layer, dọn cảnh.
+- New Script = Tạo mới.
+- Execute = Chạy.
+- Load Icon = Đặt hình để nhận ra nút.
+! Không có gì xảy ra = Mở Console để đọc báo lỗi.
+~ console python-tag | PY1
+@c4d-console | Console: xem báo lỗi | lỗi python console
+Hiện dòng in ra và báo lỗi của script, có số dòng bị sai.
+? Script không chạy hoặc plugin báo lỗi.
+- Shift + F10 = Mở Console.
+- Traceback = Đọc dòng cuối cùng trước, đó là lý do lỗi.
+! Quá nhiều dòng cũ = Bấm nút xóa rồi chạy lại.
+~ script-manager | PY1
+@c4d-customize | Tùy biến giao diện | layout phím tắt bảng lệnh
+Sắp lại cửa sổ, thanh công cụ, phím tắt và lưu thành bố cục riêng.
+? Hay dùng vài lệnh nằm sâu trong menu.
+- Customize Commands = Tìm lệnh, gán phím, kéo ra thanh công cụ.
+- Save Layout As = Lưu bố cục.
+- Save as Startup Layout = Dùng mỗi lần mở máy.
+! Lỡ làm rối giao diện = Chọn lại bố cục Standard.
+~ the-commander | L1.1
+@c4d-merge-objects | Nhập file vào cảnh đang mở | merge ghép file
+Đưa vật và vật liệu của file khác vào cảnh hiện tại.
+@c4d-save-selected-objects-as | Lưu riêng vật đang chọn | lưu một vật
+Lưu vật đang chọn thành một file riêng.
+@c4d-scene-info | Đếm mặt, dung lượng cảnh | số polygon bộ nhớ
+Hiện số vật, số điểm, số mặt và bộ nhớ của cảnh hoặc vật đang chọn.
+@c4d-ae-live-link | Nối với After Effects | after effects live link
+Ngắt kết nối trực tiếp với After Effects. Muốn nối thì bật từ phía After Effects.
+@c4d-go-zbrush | Chuyển qua ZBrush | goz zbrush
+Gửi lưới, UV và một phần vật liệu qua lại với ZBrush.
+@c4d-combine-scene | Gộp cảnh từ phần mềm kiến trúc | archicad vectorworks allplan
+Gộp vật theo vật liệu hoặc layer cho cảnh xuất từ Vectorworks, ArchiCAD, Allplan.
+@c4d-spatial-preview | Xem trên Apple Vision Pro | vision pro usd
+Gửi cảnh sang kính Apple Vision Pro để xem trực tiếp. Có từ bản 2027.
+@c4d-substance | File Substance trong Cinema 4D | sbsar substance designer
+Nạp và quản lý file SBSAR làm texture chỉnh được.
+@c4d-substance-connector | Nối thẳng với Substance Sampler | substance 3d sampler
+Trao đổi vật liệu trực tiếp với Adobe Substance 3D Sampler khi mở cả hai.
+@c4d-staircases | Cầu thang có sẵn | cầu thang preset
+Mẫu cầu thang thẳng và cong, chỉnh bằng thông số.
+@c4d-fold-my-design | Gấp hộp từ hình phẳng | hộp giấy bao bì gấp
+Mẫu gấp hộp từ bản trải phẳng, dùng cho thiết kế bao bì.
+
+# MoGraph
+@c4d-moextrude | Đùn nhiều bước, điều khiển bằng Effector | moextrude gai mọc
+Deformer đùn mặt nhiều bước, Effector điều khiển từng bước.
+? Gai mọc, bề mặt phập phồng, thành phố mọc lên.
+- Transform = Per Step: tính từng bước. From Root: tính dọc cả nhánh.
+- Extrusion Steps = Số bước.
+- Polygon Selection = Chỉ đùn vùng chọn.
+- Effectors = Kéo Random, Shader vào đây.
+! Mặt chỉ nổi lên mà không xoắn = Đặt góc xoay và tỉ lệ ở thẻ Transform.
+~ matrix-extrude polyfx randomize | L1.7
+@c4d-polyfx | Biến từng mặt thành bản sao | polyfx tan rã lắp ghép
+Coi mỗi mặt là một bản sao để Effector đẩy, xoay, thu nhỏ.
+? Vật tan thành mảnh, chữ ghép lại từ các mặt.
+- Mode = Full: mỗi mặt nguyên vẹn. Partial: giữ các mặt còn dính nhau.
+- Effectors = Kéo Plain, Random vào.
+! Mảnh mỏng như giấy = Mỗi mặt không có bề dày. Đặt vào Thicken, hoặc dùng Voronoi Fracture.
+~ explosion fracture-object plain | L1.7 L4.4
+@c4d-mograph-selection-tool | Chọn bản sao | mograph selection cọ
+Bấm hoặc quét để chọn từng bản sao, lưu vào MoGraph Selection Tag.
+? Chỉ muốn Effector tác động vài bản sao.
+- Mode = Cọ, khung chữ nhật, khung nhiều góc, vòng tròn.
+- Giữ Shift / Ctrl = Thêm hoặc bớt.
+! Bấm mà không chọn được = Phải chọn Cloner trước. Bản sao hiện chấm nhỏ là chọn được.
+~ mograph-selection mograph-weight-paintbrush | L1.7
+@c4d-mograph-color-shader | Màu bản sao cho vật liệu cũ | color shader mograph
+Đưa màu của bản sao vào vật liệu đời cũ, hoặc vào Octane.
+? Mỗi bản sao một màu do Effector quyết định.
+- Channel = Color: lấy màu. Index Ratio: lấy theo thứ tự.
+! Dùng với Redshift = Thay bằng node Color User Data.
+~ rs-color-user-data oc-mograph-color-shader rs-cinema-4d-mograph | L4.4
+@c4d-mograph-weight-paintbrush | Cọ tô trọng số bản sao | weight cọ mograph
+Tô độ mạnh yếu cho từng bản sao, Effector đọc theo.
+@c4d-linear-clone-tool | Kéo ra hàng bản sao | clone thẳng
+Kéo chuột để tạo Cloner xếp thành hàng.
+@c4d-radial-clone-tool | Kéo ra vòng bản sao | clone tròn
+Kéo chuột để tạo Cloner xếp thành vòng.
+@c4d-grid-clone-tool | Kéo ra lưới bản sao | clone khối
+Kéo chuột để tạo Cloner xếp thành khối.
+@c4d-beat-shader | Nhấp nháy theo nhịp | beat bpm nhịp tim
+Chuyển đen trắng theo số nhịp mỗi phút.
+@c4d-multi-shader | Nhiều ảnh cho nhiều bản sao | multi shader ảnh
+Chia nhiều ảnh cho các bản sao theo thứ tự hoặc theo màu.
+@c4d-camera-shader | Hình từ máy quay khác | tivi camera shader
+Lấy hình của một máy quay làm texture, như màn hình giám sát.
+@c4d-mograph-falloff-node | Field trong XPresso | falloff xpresso
+Cho XPresso đọc giá trị của Field tại một vị trí.
+@c4d-motion-graphics-data | Đọc dữ liệu bản sao | mograph data xpresso
+Đọc vị trí, màu, trọng số của từng bản sao trong XPresso.
+@c4d-sample-effector | Đọc kết quả Effector | sample effector xpresso
+Lấy giá trị Effector tạo ra để áp cho vật thường trong XPresso.
+@c4d-mograph-selection-node | Đọc, sửa vùng chọn bản sao | xpresso mograph selection
+Đọc hoặc đổi trạng thái chọn của từng bản sao trong XPresso.
+@c4d-mograph-weight-node | Đọc, sửa trọng số bản sao | xpresso mograph weight
+Đọc hoặc đặt trọng số của từng bản sao trong XPresso.
+
+# Điêu khắc
+@c4d-sculpting-layer-manager | Lớp điêu khắc | sculpt layer mức chia
+Bảng lớp điêu khắc: mỗi lớp giữ một phần chi tiết, chỉnh mạnh yếu được.
+? Tách nếp nhăn lớn, lỗ chân lông, vết sẹo thành lớp riêng.
+- Subdivision = Chia mịn thêm một mức.
+- Increase / Decrease = Lên xuống giữa các mức đã chia.
+- Strength = Độ mạnh của lớp.
+- Mask = Che vùng của lớp.
+! Máy đứng khi chia thêm mức = Mỗi mức nhân bốn số mặt. Dừng ở mức vừa đủ.
+~ sculpt-tag sculpt-brush-draw baking-sculpt-objects | L5.8
+@c4d-sculpt-brush-draw | Cọ đắp | pull kéo lên đắp
+Cọ cơ bản: đắp lên hoặc ấn xuống theo hướng bề mặt.
+? Phác khối, đắp thêm chi tiết với stamp.
+- Size / Pressure = Cỡ và lực cọ.
+- Ctrl = Ấn xuống. Shift = Chuyển tạm sang cọ mượt.
+- Stamp / Stencil = Dùng ảnh làm hoa văn.
+! Bề mặt gãy góc = Chưa đủ mức chia. Bấm Subdivide.
+~ sculpt-brush-wax sculpt-brush-smooth sculpting-layer-manager | L5.8
+@c4d-sculpt-brush-grab | Cọ kéo khối | grab kéo hình
+Nắm và kéo cả vùng lưới, hợp để đổi dáng lớn.
+? Kéo cằm, tai, chỉnh tỉ lệ khi lưới còn thô.
+- Size = Để lớn khi chỉnh dáng.
+! Kéo ra bị nhọn và giãn = Làm ở mức chia thấp rồi mới lên mức cao.
+~ sculpt-brush-draw magnet | L5.8
+@c4d-sculpt-brush-smooth | Cọ làm mượt | smooth mượt điêu khắc
+Làm mượt chỗ gồ ghề. Giữ Shift ở cọ khác để gọi nhanh.
+? Xóa vết cọ, làm phẳng nhiễu.
+- Pressure = Nên để thấp và quét nhiều lượt.
+! Mất hết chi tiết = Giảm lực, hoặc làm mượt trên đúng lớp.
+~ sculpt-brush-flatten sculpt-brush-draw | L5.8
+@c4d-baking-sculpt-objects | Nướng chi tiết ra texture | bake sculpt displacement normal
+Chuyển chi tiết điêu khắc thành normal map và displacement cho lưới nhẹ.
+? Vật nặng hàng triệu mặt cần dùng trong phim, game.
+- Displacement / Normal = Loại ảnh cần xuất.
+- Source / Target Object = Vật lấy chi tiết và lưới nhận.
+- Filename = Chỗ lưu ảnh.
+! Ảnh có đường nối = UV bị chồng hoặc viền quá mỏng.
+~ sculpting-layer-manager rs-displacement rs-bump-map | L5.8
+@c4d-project-mesh | Ép lưới sạch lên khối điêu khắc | retopo project mesh
+Ép lưới sạch theo hình của khối chi tiết, chuyển chi tiết sang lưới mới.
+? Đã retopo xong và cần lấy lại chi tiết.
+- Source / Target = Lưới sạch và khối chi tiết.
+- Subdivision = Số mức chia khi ép.
+! Lưới bị đâm xuyên = Hai vật phải khớp vị trí. Làm từng phần khó như tai, ngón tay.
+~ remesh property-transfer baking-sculpt-objects | L5.8
+@c4d-sculpt-symmetry | Soi gương bản điêu khắc | sculpt mirror
+Chép chi tiết từ bên này sang bên kia sau khi đã nặn một bên.
+@c4d-unsubdivide | Dò ngược mức chia | unsubdivide zbrush
+Tìm lại các mức chia thấp của lưới dày nhập từ phần mềm khác.
+@c4d-sculpt-tag | Tag giữ dữ liệu điêu khắc | sculpt tag
+Giữ mức chia, lớp, mặt nạ điêu khắc của vật. Xóa tag là mất chi tiết.
+@c4d-sculpt-layer-menu | Sculpt: menu Layer | lớp điêu khắc lệnh
+Lệnh thêm, xóa, gộp lớp và thư mục điêu khắc.
+@c4d-sculpt-tools-menu | Sculpt: menu Tools | lệnh điêu khắc
+Lệnh tạo bản lưới thường, đóng băng, chỉnh hiển thị vật điêu khắc.
+@c4d-sculpting-tips-and-tricks | Mẹo điêu khắc | bài đọc mẹo điêu khắc
+Các quy tắc: lưới bốn cạnh, ô đều nhau, chia mức vừa đủ.
+@c4d-sculpt-brush-wax | Cọ đắp sáp | wax đất sét
+Đắp thêm như trát đất sét, vừa đắp vừa làm phẳng nhẹ.
+@c4d-sculpt-brush-knife | Cọ rạch | knife vết cắt
+Rạch đường sắc, tạo vết cắt, nếp gấp.
+@c4d-sculpt-brush-pinch | Cọ chụm nét | pinch cạnh sắc
+Chụm bề mặt lại để làm sắc cạnh, gờ, mép môi.
+@c4d-sculpt-brush-flatten | Cọ làm phẳng | flatten mặt phẳng
+Ép vùng dưới cọ về mặt phẳng, hợp tạo khối cứng.
+@c4d-sculpt-brush-inflate | Cọ làm phồng | inflate phồng
+Đẩy phồng ra ngoài, giữ Ctrl thì lõm vào.
+@c4d-sculpt-brush-amplify | Cọ tăng nét | amplify tương phản
+Làm chỗ lồi lồi hơn, chỗ lõm lõm hơn.
+@c4d-sculpt-brush-fill | Cọ lấp chỗ lõm | fill lấp
+Đắp đầy chỗ lõm, giữ nguyên chỗ cao.
+@c4d-sculpt-brush-repeat | Cọ đóng hoa văn nối tiếp | repeat đường chỉ vảy
+Đóng một ảnh lặp dọc theo nét cọ, như đường chỉ, dây xích, vảy.
+@c4d-sculpt-brush-scrape | Cọ cạo chỗ lồi | scrape bào
+Cạo bớt chỗ nhô cao, giữ nguyên chỗ lõm.
+@c4d-sculpt-brush-erase | Cọ xóa | erase xóa điêu khắc
+Xóa chi tiết của lớp đang chọn, trả về như chưa nặn.
+@c4d-sculpt-brush-select | Cọ chọn khi điêu khắc | select sculpt
+Tô vùng chọn, các cọ khác chỉ tác động trong vùng này.
+@c4d-sculpt-brush-mask | Cọ che | mask mặt nạ
+Tô vùng cần giữ yên, các cọ khác không đụng tới.
+
+# Sketch and Toon
+@c4d-sketch-and-toon | Vẽ nét viền kiểu minh họa | npr nét vẽ sketch toon
+Hiệu ứng render vẽ nét theo cạnh, viền, góc gập của vật, thuộc renderer cũ.
+? Minh họa kỹ thuật, bản vẽ, kiểu truyện tranh.
+- Lines = Loại nét: Outline, Folds, Creases, Edges.
+- Shading = Cách tô phần bên trong.
+- Combine = Nối các nét rời.
+! Đang dùng Redshift = Dùng Toon Material với Contour thay thế.
+~ sketch-material rs-contour rs-toon-material | L5.14
+@c4d-sketch-material | Kiểu nét | nét cọ bút chì sketch material
+Vật liệu cho nét: độ dày, màu, độ run, tự vẽ dần.
+? Muốn nét như bút chì, bút lông, hoặc tự vẽ ra.
+- Thickness = Độ dày, thay đổi dọc nét được.
+- Adjustment = Độ lệch, độ run.
+- Animate = Cho nét tự vẽ theo thời gian.
+! Nét đều như máy = Thêm Variation ở độ dày và vị trí.
+~ sketch-and-toon sketch-style-tag | L5.14
+@c4d-sketch-and-toon-quickstart | Bắt đầu với Sketch and Toon | bài đọc sketch toon
+Bài mở đầu: thêm hiệu ứng, chọn loại nét, chỉnh vật liệu nét.
+@c4d-sketch-and-toon-faq | Hỏi đáp Sketch and Toon | bài đọc hỏi đáp sketch
+Các lỗi và câu hỏi thường gặp khi vẽ nét.
+@c4d-art-shader | Tô theo ảnh quả cầu | art shader matcap
+Tô vật theo ảnh một quả cầu vẽ sẵn, không cần đèn.
+@c4d-cel-shader | Tô mảng kiểu hoạt hình | cel shader anime
+Chia sáng tối thành vài mảng rõ như phim hoạt hình.
+@c4d-hatch-shader | Tô gạch chéo | hatch gạch chéo
+Tô bằng nhiều nét gạch theo vùng sáng tối.
+@c4d-spots-shader | Chấm in báo | halftone chấm
+Tạo chấm to nhỏ theo độ sáng, như ảnh in báo cũ.

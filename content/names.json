@@ -3694,5 +3694,441 @@
  "oc-render-layer": [
   "Tách render theo lớp",
   "render layer id"
+ ],
+ "c4d-floor-object": [
+  "Sàn vô tận",
+  "mặt sàn floor"
+ ],
+ "c4d-sky-object": [
+  "Bầu trời",
+  "sky hdri cầu trời"
+ ],
+ "c4d-background-object": [
+  "Ảnh nền",
+  "background phông nền"
+ ],
+ "c4d-stage-object": [
+  "Đạo diễn cắt cảnh",
+  "chuyển máy quay stage"
+ ],
+ "c4d-redshift-environment": [
+  "Sương mù toàn cảnh",
+  "fog god rays redshift"
+ ],
+ "c4d-physical-sky": [
+  "Trời thật đời cũ",
+  "physical sky sky manager"
+ ],
+ "c4d-xref": [
+  "Nhúng file khác vào cảnh",
+  "xref tham chiếu"
+ ],
+ "c4d-bake-as-alembic": [
+  "Ghi thành Alembic",
+  "bake alembic cache"
+ ],
+ "c4d-redshift-bakeset": [
+  "Nướng ánh sáng ra texture",
+  "bake lightmap redshift"
+ ],
+ "c4d-environment-object": [
+  "Ánh sáng nền, sương đời cũ",
+  "environment ambient fog"
+ ],
+ "c4d-foreground-object": [
+  "Ảnh phía trước",
+  "foreground watermark"
+ ],
+ "c4d-camera-object-classic": [
+  "Máy quay đời cũ",
+  "camera cũ"
+ ],
+ "c4d-light-object-classic": [
+  "Đèn đời cũ",
+  "light cũ"
+ ],
+ "c4d-reference-manager": [
+  "Quản lý XRef",
+  "xref manager"
+ ],
+ "c4d-ai-model-generator": [
+  "Tạo mô hình bằng AI",
+  "ai text to 3d"
+ ],
+ "c4d-ai-texture-generator": [
+  "Tạo texture bằng AI",
+  "ai texture"
+ ],
+ "c4d-render-settings": [
+  "Thiết lập render",
+  "render settings cỡ ảnh định dạng"
+ ],
+ "c4d-render-to-picture-viewer": [
+  "Render ra ảnh",
+  "shift r render thật"
+ ],
+ "c4d-render-queue": [
+  "Hàng chờ render",
+  "batch render queue"
+ ],
+ "c4d-picture-viewer": [
+  "Cửa sổ ảnh render",
+  "picture viewer so sánh ảnh"
+ ],
+ "c4d-redshift-aov-manager": [
+  "Bảng AOV của Redshift",
+  "aov manager redshift"
+ ],
+ "c4d-render-view-viewport": [
+  "Render trong khung nhìn",
+  "ctrl r render thử"
+ ],
+ "c4d-render-region": [
+  "Render một vùng",
+  "region ô"
+ ],
+ "c4d-render-selection": [
+  "Render vật đang chọn",
+  "chỉ vật chọn"
+ ],
+ "c4d-add-to-render-queue": [
+  "Thêm cảnh vào hàng chờ",
+  "thêm việc render"
+ ],
+ "c4d-interactive-render-region": [
+  "Khung render liên tục đời cũ",
+  "irr alt r"
+ ],
+ "c4d-viewport-renderer": [
+  "Render bằng khung nhìn",
+  "hardware nháp"
+ ],
+ "c4d-post-effects": [
+  "Hiệu ứng sau render đời cũ",
+  "effects glow"
+ ],
+ "c4d-node-space": [
+  "Chọn bộ node vật liệu",
+  "node space redshift octane"
+ ],
+ "c4d-lens-distortion-tool": [
+  "Đo độ méo ống kính",
+  "lens distortion ảnh thật"
+ ],
+ "c4d-object-manager": [
+  "Object Manager",
+  "cây đối tượng danh sách vật"
+ ],
+ "c4d-attribute-manager": [
+  "Attribute Manager",
+  "thông số thuộc tính"
+ ],
+ "c4d-user-data": [
+  "Thông số tự tạo",
+  "user data slider thanh trượt"
+ ],
+ "c4d-coordinate-manager": [
+  "Nhập tọa độ, kích thước",
+  "số đo position size"
+ ],
+ "c4d-material-manager": [
+  "Material Manager",
+  "danh sách vật liệu"
+ ],
+ "c4d-layer-manager": [
+  "Layer",
+  "layer ẩn khóa nhóm"
+ ],
+ "c4d-take-manager": [
+  "Take: nhiều phiên bản trong một file",
+  "take phiên bản màu góc máy"
+ ],
+ "c4d-asset-browser": [
+  "Kho tài nguyên",
+  "asset browser thư viện vật liệu model"
+ ],
+ "c4d-project-asset-inspector": [
+  "Kiểm tra file bị thiếu",
+  "mất texture đường dẫn asset"
+ ],
+ "c4d-viewport-settings": [
+  "Thiết lập khung nhìn",
+  "viewport khung an toàn hud"
+ ],
+ "c4d-modeling-settings": [
+  "Thiết lập dựng hình",
+  "modeling snap quantize mesh checking"
+ ],
+ "c4d-object-profiler": [
+  "Tìm vật làm chậm cảnh",
+  "profiler chậm lag"
+ ],
+ "c4d-structure-manager": [
+  "Bảng điểm, mặt",
+  "structure tọa độ điểm"
+ ],
+ "c4d-projection-man": [
+  "Vẽ và chiếu theo máy quay",
+  "camera mapping matte painting"
+ ],
+ "c4d-ai-search-asset-browser": [
+  "Tìm tài nguyên bằng AI",
+  "ai search ảnh"
+ ],
+ "c4d-task-manager": [
+  "Việc đang chạy ngầm",
+  "task hủy việc"
+ ],
+ "c4d-export": [
+  "Xuất sang phần mềm khác",
+  "fbx obj alembic usd gltf"
+ ],
+ "c4d-script-manager": [
+  "Script Python",
+  "script python tự động"
+ ],
+ "c4d-console": [
+  "Console: xem báo lỗi",
+  "lỗi python console"
+ ],
+ "c4d-customize": [
+  "Tùy biến giao diện",
+  "layout phím tắt bảng lệnh"
+ ],
+ "c4d-merge-objects": [
+  "Nhập file vào cảnh đang mở",
+  "merge ghép file"
+ ],
+ "c4d-save-selected-objects-as": [
+  "Lưu riêng vật đang chọn",
+  "lưu một vật"
+ ],
+ "c4d-scene-info": [
+  "Đếm mặt, dung lượng cảnh",
+  "số polygon bộ nhớ"
+ ],
+ "c4d-ae-live-link": [
+  "Nối với After Effects",
+  "after effects live link"
+ ],
+ "c4d-go-zbrush": [
+  "Chuyển qua ZBrush",
+  "goz zbrush"
+ ],
+ "c4d-combine-scene": [
+  "Gộp cảnh từ phần mềm kiến trúc",
+  "archicad vectorworks allplan"
+ ],
+ "c4d-spatial-preview": [
+  "Xem trên Apple Vision Pro",
+  "vision pro usd"
+ ],
+ "c4d-substance": [
+  "File Substance trong Cinema 4D",
+  "sbsar substance designer"
+ ],
+ "c4d-substance-connector": [
+  "Nối thẳng với Substance Sampler",
+  "substance 3d sampler"
+ ],
+ "c4d-staircases": [
+  "Cầu thang có sẵn",
+  "cầu thang preset"
+ ],
+ "c4d-fold-my-design": [
+  "Gấp hộp từ hình phẳng",
+  "hộp giấy bao bì gấp"
+ ],
+ "c4d-moextrude": [
+  "Đùn nhiều bước, điều khiển bằng Effector",
+  "moextrude gai mọc"
+ ],
+ "c4d-polyfx": [
+  "Biến từng mặt thành bản sao",
+  "polyfx tan rã lắp ghép"
+ ],
+ "c4d-mograph-selection-tool": [
+  "Chọn bản sao",
+  "mograph selection cọ"
+ ],
+ "c4d-mograph-color-shader": [
+  "Màu bản sao cho vật liệu cũ",
+  "color shader mograph"
+ ],
+ "c4d-mograph-weight-paintbrush": [
+  "Cọ tô trọng số bản sao",
+  "weight cọ mograph"
+ ],
+ "c4d-linear-clone-tool": [
+  "Kéo ra hàng bản sao",
+  "clone thẳng"
+ ],
+ "c4d-radial-clone-tool": [
+  "Kéo ra vòng bản sao",
+  "clone tròn"
+ ],
+ "c4d-grid-clone-tool": [
+  "Kéo ra lưới bản sao",
+  "clone khối"
+ ],
+ "c4d-beat-shader": [
+  "Nhấp nháy theo nhịp",
+  "beat bpm nhịp tim"
+ ],
+ "c4d-multi-shader": [
+  "Nhiều ảnh cho nhiều bản sao",
+  "multi shader ảnh"
+ ],
+ "c4d-camera-shader": [
+  "Hình từ máy quay khác",
+  "tivi camera shader"
+ ],
+ "c4d-mograph-falloff-node": [
+  "Field trong XPresso",
+  "falloff xpresso"
+ ],
+ "c4d-motion-graphics-data": [
+  "Đọc dữ liệu bản sao",
+  "mograph data xpresso"
+ ],
+ "c4d-sample-effector": [
+  "Đọc kết quả Effector",
+  "sample effector xpresso"
+ ],
+ "c4d-mograph-selection-node": [
+  "Đọc, sửa vùng chọn bản sao",
+  "xpresso mograph selection"
+ ],
+ "c4d-mograph-weight-node": [
+  "Đọc, sửa trọng số bản sao",
+  "xpresso mograph weight"
+ ],
+ "c4d-sculpting-layer-manager": [
+  "Lớp điêu khắc",
+  "sculpt layer mức chia"
+ ],
+ "c4d-sculpt-brush-draw": [
+  "Cọ đắp",
+  "pull kéo lên đắp"
+ ],
+ "c4d-sculpt-brush-grab": [
+  "Cọ kéo khối",
+  "grab kéo hình"
+ ],
+ "c4d-sculpt-brush-smooth": [
+  "Cọ làm mượt",
+  "smooth mượt điêu khắc"
+ ],
+ "c4d-baking-sculpt-objects": [
+  "Nướng chi tiết ra texture",
+  "bake sculpt displacement normal"
+ ],
+ "c4d-project-mesh": [
+  "Ép lưới sạch lên khối điêu khắc",
+  "retopo project mesh"
+ ],
+ "c4d-sculpt-symmetry": [
+  "Soi gương bản điêu khắc",
+  "sculpt mirror"
+ ],
+ "c4d-unsubdivide": [
+  "Dò ngược mức chia",
+  "unsubdivide zbrush"
+ ],
+ "c4d-sculpt-tag": [
+  "Tag giữ dữ liệu điêu khắc",
+  "sculpt tag"
+ ],
+ "c4d-sculpt-layer-menu": [
+  "Sculpt: menu Layer",
+  "lớp điêu khắc lệnh"
+ ],
+ "c4d-sculpt-tools-menu": [
+  "Sculpt: menu Tools",
+  "lệnh điêu khắc"
+ ],
+ "c4d-sculpting-tips-and-tricks": [
+  "Mẹo điêu khắc",
+  "bài đọc mẹo điêu khắc"
+ ],
+ "c4d-sculpt-brush-wax": [
+  "Cọ đắp sáp",
+  "wax đất sét"
+ ],
+ "c4d-sculpt-brush-knife": [
+  "Cọ rạch",
+  "knife vết cắt"
+ ],
+ "c4d-sculpt-brush-pinch": [
+  "Cọ chụm nét",
+  "pinch cạnh sắc"
+ ],
+ "c4d-sculpt-brush-flatten": [
+  "Cọ làm phẳng",
+  "flatten mặt phẳng"
+ ],
+ "c4d-sculpt-brush-inflate": [
+  "Cọ làm phồng",
+  "inflate phồng"
+ ],
+ "c4d-sculpt-brush-amplify": [
+  "Cọ tăng nét",
+  "amplify tương phản"
+ ],
+ "c4d-sculpt-brush-fill": [
+  "Cọ lấp chỗ lõm",
+  "fill lấp"
+ ],
+ "c4d-sculpt-brush-repeat": [
+  "Cọ đóng hoa văn nối tiếp",
+  "repeat đường chỉ vảy"
+ ],
+ "c4d-sculpt-brush-scrape": [
+  "Cọ cạo chỗ lồi",
+  "scrape bào"
+ ],
+ "c4d-sculpt-brush-erase": [
+  "Cọ xóa",
+  "erase xóa điêu khắc"
+ ],
+ "c4d-sculpt-brush-select": [
+  "Cọ chọn khi điêu khắc",
+  "select sculpt"
+ ],
+ "c4d-sculpt-brush-mask": [
+  "Cọ che",
+  "mask mặt nạ"
+ ],
+ "c4d-sketch-and-toon": [
+  "Vẽ nét viền kiểu minh họa",
+  "npr nét vẽ sketch toon"
+ ],
+ "c4d-sketch-material": [
+  "Kiểu nét",
+  "nét cọ bút chì sketch material"
+ ],
+ "c4d-sketch-and-toon-quickstart": [
+  "Bắt đầu với Sketch and Toon",
+  "bài đọc sketch toon"
+ ],
+ "c4d-sketch-and-toon-faq": [
+  "Hỏi đáp Sketch and Toon",
+  "bài đọc hỏi đáp sketch"
+ ],
+ "c4d-art-shader": [
+  "Tô theo ảnh quả cầu",
+  "art shader matcap"
+ ],
+ "c4d-cel-shader": [
+  "Tô mảng kiểu hoạt hình",
+  "cel shader anime"
+ ],
+ "c4d-hatch-shader": [
+  "Tô gạch chéo",
+  "hatch gạch chéo"
+ ],
+ "c4d-spots-shader": [
+  "Chấm in báo",
+  "halftone chấm"
  ]
 }

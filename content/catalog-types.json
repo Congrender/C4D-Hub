@@ -54,6 +54,15 @@
   }
  },
  {
+  "id": "mograph",
+  "scope": "c4d",
+  "icon": "Boxes",
+  "title": {
+   "vi": "MoGraph: cọ, shader, node",
+   "en": "MoGraph: cọ, shader, node"
+  }
+ },
+ {
   "id": "tag",
   "scope": "c4d",
   "icon": "Link2",
@@ -69,6 +78,15 @@
   "title": {
    "vi": "Công cụ lưới và spline",
    "en": "Công cụ lưới và spline"
+  }
+ },
+ {
+  "id": "sculpt",
+  "scope": "c4d",
+  "icon": "Brush",
+  "title": {
+   "vi": "Điêu khắc",
+   "en": "Điêu khắc"
   }
  },
  {
@@ -114,6 +132,33 @@
   "title": {
    "vi": "Bám cảnh quay",
    "en": "Bám cảnh quay"
+  }
+ },
+ {
+  "id": "env",
+  "scope": "c4d",
+  "icon": "Lightbulb",
+  "title": {
+   "vi": "Môi trường, đèn, máy quay",
+   "en": "Môi trường, đèn, máy quay"
+  }
+ },
+ {
+  "id": "sketch",
+  "scope": "c4d",
+  "icon": "Palette",
+  "title": {
+   "vi": "Sketch and Toon",
+   "en": "Sketch and Toon"
+  }
+ },
+ {
+  "id": "manage",
+  "scope": "c4d",
+  "icon": "LayoutDashboard",
+  "title": {
+   "vi": "Cửa sổ, render, xuất nhập",
+   "en": "Cửa sổ, render, xuất nhập"
   }
  },
  {
@@ -204,6 +249,15 @@
   "title": {
    "vi": "AOV",
    "en": "AOV"
+  }
+ },
+ {
+  "id": "read",
+  "scope": "render",
+  "icon": "BookOpenText",
+  "title": {
+   "vi": "Bài đọc tổng quan",
+   "en": "Bài đọc tổng quan"
   }
  }
 ]

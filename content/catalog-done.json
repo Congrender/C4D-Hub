@@ -1,1 +1,1 @@
-["primitive", "spline", "generator", "deformer", "effector", "field", "tool", "common", "tag", "sim", "character", "tracker", "anim", "xpresso", "scene", "material", "texture", "light", "camera", "volume", "render", "aov"]
+["primitive", "spline", "generator", "deformer", "effector", "field", "tool", "common", "tag", "sim", "character", "tracker", "anim", "xpresso", "scene", "material", "texture", "light", "camera", "volume", "render", "aov", "env", "manage", "sculpt", "mograph", "sketch", "read"]
