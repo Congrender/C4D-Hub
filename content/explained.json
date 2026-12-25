@@ -18406,5 +18406,950 @@
   "lessons": [
    "VX1"
   ]
+ },
+ {
+  "id": "c4d-timeline",
+  "name": "Timeline",
+  "what": "Cửa sổ xem và sửa mọi keyframe theo thời gian.",
+  "when": [
+   "Dời, giãn, lặp keyframe của nhiều vật.",
+   "Chỉnh nhịp bằng đường cong F-Curve."
+  ],
+  "params": [
+   [
+    "Dope Sheet",
+    "Xem keyframe dạng ô, hợp để chỉnh thời điểm."
+   ],
+   [
+    "F-Curve Mode",
+    "Xem đường cong, hợp để chỉnh nhanh chậm."
+   ],
+   [
+    "Shift + F3",
+    "Mở Timeline."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mở lên trống trơn",
+    "Vật đang chọn chưa có keyframe, hoặc bộ lọc đang ẩn nó."
+   ]
+  ],
+  "related": [
+   "c4d-timeline-f-curves-menu",
+   "c4d-timeline-keys-menu",
+   "c4d-animation-palette"
+  ],
+  "lessons": [
+   "L1.8",
+   "CD1"
+  ]
+ },
+ {
+  "id": "c4d-animation-palette",
+  "name": "Animation Palette",
+  "what": "Thanh dưới khung nhìn: chạy thử, kéo thời gian, đặt keyframe.",
+  "when": [
+   "Dùng cho hầu hết việc diễn hoạt đơn giản."
+  ],
+  "params": [
+   [
+    "Timeline Ruler",
+    "Kéo để đổi frame. Keyframe hiện thành vạch, kéo được."
+   ],
+   [
+    "Record / Autokeying",
+    "Đặt keyframe bằng tay hoặc tự động."
+   ],
+   [
+    "P / S / R",
+    "Chọn ghi vị trí, tỉ lệ, góc hay thông số khác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bấm Record mà thông số không được ghi",
+    "Bật biểu tượng loại thông số đó, hoặc bấm hình thoi cạnh thông số."
+   ]
+  ],
+  "related": [
+   "c4d-record-active-objects",
+   "c4d-autokeying",
+   "c4d-timeline"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-timeline-keys-menu",
+  "name": "Timeline: Keys Menu",
+  "what": "Các lệnh đổi kiểu keyframe: thẳng, bậc, mềm vào, mềm ra.",
+  "when": [
+   "Chuyển động bị trôi hoặc quá đều."
+  ],
+  "params": [
+   [
+    "Linear / Step / Spline",
+    "Đều, nhảy nấc, hoặc cong."
+   ],
+   [
+    "Ease In / Ease Out / Ease Ease",
+    "Mềm vào, mềm ra, mềm cả hai."
+   ],
+   [
+    "Clamp",
+    "Không cho đường cong vọt quá giá trị giữa hai key bằng nhau."
+   ],
+   [
+    "Breakdown",
+    "Đánh dấu key phụ, tự dời theo key chính."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật trượt nhẹ giữa hai key giống nhau",
+    "Bật Clamp cho hai key đó."
+   ]
+  ],
+  "related": [
+   "c4d-timeline",
+   "c4d-timeline-f-curves-menu",
+   "c4d-tween-tool"
+  ],
+  "lessons": [
+   "CD1"
+  ]
+ },
+ {
+  "id": "c4d-timeline-f-curves-menu",
+  "name": "Timeline: F-Curves Menu",
+  "what": "Lệnh cho đường cong: chụp lại bản cũ để so, chọn cách hiện, kéo mềm nhiều key.",
+  "when": [
+   "Thử nhiều kiểu nhịp mà vẫn so được với bản trước."
+  ],
+  "params": [
+   [
+    "Snapshot",
+    "Nhớ đường cong hiện tại, hiện màu xám phía sau. Đổi qua lại giữa hai bản được."
+   ],
+   [
+    "Reduced Modification Mode",
+    "Dời một key thì các key xung quanh đi theo mềm dần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo một key mà cả đoạn đổi theo",
+    "Reduced Modification Mode đang bật."
+   ]
+  ],
+  "related": [
+   "c4d-timeline",
+   "c4d-timeline-keys-menu"
+  ],
+  "lessons": [
+   "CD1",
+   "L4.1"
+  ]
+ },
+ {
+  "id": "c4d-timeline-functions-menu",
+  "name": "Timeline: Functions Menu",
+  "what": "Lệnh sửa hàng loạt: ghi mọi frame thành key, bớt key thừa, làm mượt, đảo ngược.",
+  "when": [
+   "Mocap quá nhiều key, hoặc cần chốt mô phỏng thành keyframe."
+  ],
+  "params": [
+   [
+    "Bake Objects / Bake Tracks",
+    "Ghi kết quả của expression, constraint thành key."
+   ],
+   [
+    "Clean / Reduce",
+    "Bỏ key thừa mà giữ hình đường cong."
+   ],
+   [
+    "Reverse Sequence",
+    "Đảo ngược chuyển động."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bớt key xong chuyển động sai",
+    "Hạ sai số cho phép."
+   ]
+  ],
+  "related": [
+   "c4d-timeline",
+   "c4d-track-modifier"
+  ],
+  "lessons": [
+   "NV7",
+   "L5.10"
+  ]
+ },
+ {
+  "id": "c4d-motion-system",
+  "name": "Motion System",
+  "what": "Ghép, trộn, lặp các đoạn chuyển động như dựng video.",
+  "when": [
+   "Trộn bước đi với cái vẫy tay.",
+   "Chỉnh thêm lên mocap mà không đụng key gốc."
+  ],
+  "params": [
+   [
+    "Animation Layer",
+    "Lớp chồng lên chuyển động có sẵn."
+   ],
+   [
+    "Motion Clip",
+    "Đoạn chuyển động đóng gói, kéo dài, lặp, trộn được."
+   ],
+   [
+    "Motion Mode",
+    "Chế độ xem trong Timeline."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa key mà không thấy đổi",
+    "Đang chọn sai lớp chuyển động."
+   ]
+  ],
+  "related": [
+   "c4d-add-animation-layer",
+   "c4d-add-motion-clip",
+   "c4d-pivot"
+  ],
+  "lessons": [
+   "NV6",
+   "NV7"
+  ]
+ },
+ {
+  "id": "c4d-record-active-objects",
+  "name": "Record Active Objects",
+  "what": "Đặt key cho vật đang chọn tại frame hiện tại.",
+  "when": [
+   "Chốt một dáng, một vị trí."
+  ],
+  "params": [
+   [
+    "F9",
+    "Phím tắt."
+   ],
+   [
+    "Loại được ghi",
+    "Theo các nút vị trí, tỉ lệ, góc, thông số, PLA trên thanh Animation."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đặt key cho một thông số riêng",
+    "Bấm hình thoi cạnh thông số trong Attribute Manager."
+   ]
+  ],
+  "related": [
+   "c4d-autokeying",
+   "c4d-record-animated",
+   "c4d-animation-palette"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-autokeying",
+  "name": "Autokeying",
+  "what": "Bật lên thì mọi thay đổi đều tự thành key. Khung nhìn có viền đỏ.",
+  "when": [
+   "Tạo dáng nhanh cho nhiều bộ điều khiển."
+  ],
+  "params": [
+   [
+    "Keyframe Selection",
+    "Giới hạn vật được ghi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật bay lung tung sau khi chỉnh cảnh",
+    "Quên tắt Autokey. Xóa key thừa và tắt nút đỏ."
+   ]
+  ],
+  "related": [
+   "c4d-record-active-objects",
+   "c4d-keyframe-selection",
+   "c4d-selection-object"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-tween-tool",
+  "name": "Tween Tool",
+  "what": "Kéo thanh để tạo dáng giữa nghiêng về key trước hoặc key sau.",
+  "when": [
+   "Thêm dáng phụ cho chuyển động bớt máy móc."
+  ],
+  "params": [
+   [
+    "Breakdown",
+    "Tạo key ở frame hiện tại, trộn giữa hai key kế bên."
+   ],
+   [
+    "Timing",
+    "Dời nhanh các key phía sau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có gì đổi",
+    "Vật phải có key ở cả hai bên frame hiện tại."
+   ]
+  ],
+  "related": [
+   "c4d-timeline-keys-menu",
+   "c4d-timeline"
+  ],
+  "lessons": [
+   "CD1",
+   "NV6"
+  ]
+ },
+ {
+  "id": "c4d-record-position-scale-rotation",
+  "name": "Record (Position, Scale, Rotation)",
+  "what": "Chọn loại dữ liệu được ghi khi bấm Record: vị trí, tỉ lệ, góc, thông số, điểm.",
+  "when": [
+   "Chỉ muốn ghi góc xoay, không ghi vị trí."
+  ],
+  "params": [
+   [
+    "Position / Scale / Rotation",
+    "Ba loại cơ bản."
+   ],
+   [
+    "Parameter",
+    "Các thông số khác."
+   ],
+   [
+    "Point Level Animation",
+    "Ghi vị trí từng điểm của lưới."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phóng to bằng keyframe bị sai",
+    "Chuyển sang Object Mode khi ghi tỉ lệ."
+   ]
+  ],
+  "related": [
+   "c4d-record-active-objects",
+   "c4d-object-mode"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-make-preview",
+  "name": "Make Preview",
+  "what": "Xuất nhanh video từ khung nhìn để xem nhịp.",
+  "when": [
+   "Kiểm tra chuyển động trước khi render thật."
+  ],
+  "params": [
+   [
+    "Preview Mode",
+    "Chất lượng: theo khung nhìn hoặc render đầy đủ."
+   ],
+   [
+    "Preview Range",
+    "Đoạn cần xuất."
+   ],
+   [
+    "Image Size / Frame Rate",
+    "Cỡ ảnh và số hình mỗi giây."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Video chạy khác khung nhìn",
+    "Khung nhìn bỏ bớt frame khi máy chậm. Bản preview mới đúng nhịp."
+   ]
+  ],
+  "related": [
+   "c4d-playback-frame-rate",
+   "c4d-play-mode"
+  ],
+  "lessons": [
+   "L1.8",
+   "RD5"
+  ]
+ },
+ {
+  "id": "c4d-set-driven-keys",
+  "name": "Set Driven Keys",
+  "what": "Cho một thông số điều khiển thông số khác, không cần mở XPresso.",
+  "when": [
+   "Nhân vật tới gần thì cửa mở."
+  ],
+  "params": [
+   [
+    "Set Driver",
+    "Chọn thông số đi điều khiển."
+   ],
+   [
+    "Set Driven",
+    "Chọn thông số bị kéo theo. Absolute: đúng giá trị. Relative: cộng thêm."
+   ],
+   [
+    "Nơi bấm",
+    "Chuột phải lên tên thông số trong Attribute Manager."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn chỉnh khoảng giá trị",
+    "Mở XPresso Tag vừa tạo và sửa node Range Mapper."
+   ]
+  ],
+  "related": [
+   "c4d-driver-tag",
+   "c4d-rangemapper-operator",
+   "c4d-xpresso-tag"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-xpresso-editor",
+  "name": "XPresso Editor",
+  "what": "Nơi nối các node để thông số này điều khiển thông số kia.",
+  "when": [
+   "Kim đồng hồ, bánh xe, bảng điều khiển rig."
+  ],
+  "params": [
+   [
+    "Kéo vật vào cửa sổ",
+    "Tạo Object Node."
+   ],
+   [
+    "Góc xanh / góc đỏ",
+    "Thêm cổng vào và cổng ra."
+   ],
+   [
+    "Kéo từ cổng ra sang cổng vào",
+    "Nối dây."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nối rồi mà không chạy",
+    "Hai cổng có thể khác kiểu dữ liệu, ví dụ số và vector. Tách vector ra từng trục."
+   ]
+  ],
+  "related": [
+   "c4d-object-operator",
+   "c4d-xpresso-tag",
+   "c4d-math-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-object-operator",
+  "name": "Object Operator",
+  "what": "Đưa vật, vật liệu hoặc tag vào XPresso để đọc và ghi thông số.",
+  "when": [
+   "Bước đầu của mọi mạch XPresso."
+  ],
+  "params": [
+   [
+    "Cổng vào",
+    "Ghi giá trị vào thông số."
+   ],
+   [
+    "Cổng ra",
+    "Đọc thông số."
+   ],
+   [
+    "Kéo thông số từ Attribute Manager lên node",
+    "Tạo đúng cổng đó."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cổng Position trả về ba số",
+    "Đó là vector. Chọn Position.X, Y, Z nếu cần từng trục."
+   ]
+  ],
+  "related": [
+   "c4d-xpresso-editor",
+   "c4d-reference-operator",
+   "c4d-vector2real-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-rangemapper-operator",
+  "name": "RangeMapper Operator",
+  "what": "Đổi một khoảng số sang khoảng khác, ví dụ 0 đến 100 cm thành 0 đến 90 độ.",
+  "when": [
+   "Quãng đường bánh xe thành góc xoay, thanh trượt thành góc mở cửa."
+  ],
+  "params": [
+   [
+    "Input Lower / Upper",
+    "Khoảng vào."
+   ],
+   [
+    "Output Lower / Upper",
+    "Khoảng ra."
+   ],
+   [
+    "Input / Output Range",
+    "Kiểu số: thường, độ, phần trăm."
+   ],
+   [
+    "Clamp Lower / Upper",
+    "Không cho vượt khoảng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Góc xoay sai rất nhiều",
+    "Đặt Output Range là Degree."
+   ]
+  ],
+  "related": [
+   "c4d-math-operator",
+   "c4d-clamp-operator",
+   "c4d-set-driven-keys"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-math-operator",
+  "name": "Math Operator",
+  "what": "Cộng, trừ, nhân, chia hai giá trị.",
+  "when": [
+   "Nhân tốc độ, cộng thêm khoảng lệch."
+  ],
+  "params": [
+   [
+    "Function",
+    "Add, Subtract, Multiply, Divide, Modulo."
+   ],
+   [
+    "Data Type",
+    "Số hay vector."
+   ],
+   [
+    "Input",
+    "Các cổng số vào, thêm được khi phép tính cho phép."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trừ ra số ngược",
+    "Thứ tự cổng trên dưới quyết định số bị trừ."
+   ]
+  ],
+  "related": [
+   "c4d-formula-operator",
+   "c4d-floatmath-operator",
+   "c4d-rangemapper-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-formula-operator",
+  "name": "Formula Operator",
+  "what": "Viết công thức thay cho nhiều node Math.",
+  "when": [
+   "Sóng sin, phép tính dài."
+  ],
+  "params": [
+   [
+    "Formula",
+    "Ví dụ sin($1*2). $1 là cổng vào thứ nhất."
+   ],
+   [
+    "Use Portnames",
+    "Gọi biến bằng tên cổng."
+   ],
+   [
+    "Angle Type",
+    "Độ hay radian."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả luôn bằng 0",
+    "Sai tên cổng hoặc sai cú pháp."
+   ]
+  ],
+  "related": [
+   "c4d-math-operator",
+   "c4d-trigonometric-operator",
+   "c4d-time-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-python-operator",
+  "name": "Python Operator",
+  "what": "Viết mã Python ngay trong mạch XPresso.",
+  "when": [
+   "Phép tính nhiều điều kiện, nối node quá rối."
+  ],
+  "params": [
+   [
+    "Cổng vào / cổng ra",
+    "Tự thêm, đặt tên, dùng làm biến trong mã."
+   ],
+   [
+    "Code",
+    "Chỗ viết mã."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lỗi kiểu dữ liệu",
+    "Kiểu cổng không đổi được trong mã. Xóa cổng và tạo lại đúng kiểu."
+   ]
+  ],
+  "related": [
+   "c4d-python-tag",
+   "c4d-formula-operator"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-condition-operator",
+  "name": "Condition Operator",
+  "what": "Dựa vào số ở cổng Switch để đưa ra giá trị thứ mấy.",
+  "when": [
+   "Menu chọn kiểu, công tắc bật tắt hai trạng thái."
+  ],
+  "params": [
+   [
+    "Switch",
+    "0 lấy giá trị đầu, 1 lấy giá trị thứ hai."
+   ],
+   [
+    "Input",
+    "Thêm cổng cho mỗi trạng thái."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ có hai trạng thái",
+    "Nối thẳng Compare vào Switch."
+   ]
+  ],
+  "related": [
+   "c4d-compare-operator",
+   "c4d-bool-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-compare-operator",
+  "name": "Compare Operator",
+  "what": "So sánh hai số, trả về 1 nếu đúng, 0 nếu sai.",
+  "when": [
+   "Khi khoảng cách nhỏ hơn 50 thì mở cửa."
+  ],
+  "params": [
+   [
+    "Function",
+    "Bằng, lớn hơn, nhỏ hơn, khác."
+   ],
+   [
+    "Data Type",
+    "Kiểu dữ liệu so sánh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn chuyển mềm",
+    "Dùng Range Mapper thay vì so sánh."
+   ]
+  ],
+  "related": [
+   "c4d-condition-operator",
+   "c4d-distance-operator",
+   "c4d-bool-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-distance-operator",
+  "name": "Distance Operator",
+  "what": "Tính khoảng cách giữa hai vị trí.",
+  "when": [
+   "Đèn sáng dần khi nhân vật tới gần."
+  ],
+  "params": [
+   [
+    "Input 1 / 2",
+    "Nối Global Position của hai vật."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Số đo sai khi vật có cha",
+    "Dùng Global Position, không dùng Position."
+   ]
+  ],
+  "related": [
+   "c4d-rangemapper-operator",
+   "c4d-compare-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-time-operator",
+  "name": "Time Operator",
+  "what": "Đưa ra thời gian hiện tại: giây, số frame, tốc độ khung hình.",
+  "when": [
+   "Quay đều không cần keyframe, đồng hồ đếm."
+  ],
+  "params": [
+   [
+    "Time",
+    "Giây."
+   ],
+   [
+    "Frame",
+    "Số frame."
+   ],
+   [
+    "Delta",
+    "Thời gian của một frame."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tua thanh thời gian thì nhảy",
+    "Bình thường: giá trị tính thẳng từ thời gian hiện tại."
+   ]
+  ],
+  "related": [
+   "c4d-math-operator",
+   "c4d-formula-operator",
+   "c4d-noise-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-iterate-operator",
+  "name": "Iterate Operator",
+  "what": "Chạy một mạch nhiều lần trong một frame, mỗi lần một số thứ tự.",
+  "when": [
+   "Đặt vị trí cho hàng loạt vật."
+  ],
+  "params": [
+   [
+    "Iteration Start / End",
+    "Khoảng số chạy."
+   ],
+   [
+    "Iteration",
+    "Cổng ra: số của lần đang chạy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ vật cuối cùng đổi",
+    "Phải dùng số thứ tự để chọn vật, qua Link List hoặc Hierarchy."
+   ]
+  ],
+  "related": [
+   "c4d-hierarchy-operator",
+   "c4d-linklist-operator",
+   "c4d-objectlist-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-hierarchy-operator",
+  "name": "Hierarchy Operator",
+  "what": "Lần lượt đưa ra từng vật trong một nhánh của cây.",
+  "when": [
+   "Xử lý mọi khớp xương, mọi vật trong một Null."
+  ],
+  "params": [
+   [
+    "Start / Reference Path",
+    "Bắt đầu từ đâu trong cây."
+   ],
+   [
+    "Iteration Path",
+    "Đi theo hướng nào: xuống, sang."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sót hoặc thừa vật",
+    "Kiểm tra đường đi. D là xuống con đầu, N là sang vật kế."
+   ]
+  ],
+  "related": [
+   "c4d-iterate-operator",
+   "c4d-reference-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-ray-operator",
+  "name": "Ray Operator",
+  "what": "Bắn một tia và cho biết nó chạm bề mặt ở đâu.",
+  "when": [
+   "Xe, chân nhân vật bám mặt đất gồ ghề."
+  ],
+  "params": [
+   [
+    "Ray Point1 / Ray Point2",
+    "Điểm đầu và điểm cuối của tia."
+   ],
+   [
+    "Collision",
+    "Có chạm hay không."
+   ],
+   [
+    "Hit Position / Face Normal",
+    "Điểm chạm và hướng mặt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không bao giờ chạm",
+    "Bề mặt phải là lưới polygon. Make Editable trước."
+   ]
+  ],
+  "related": [
+   "c4d-get-nearest-point-operator",
+   "c4d-collision-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-memory-operator",
+  "name": "Memory Operator",
+  "what": "Giữ lại giá trị của các frame trước.",
+  "when": [
+   "Tính tốc độ, làm vật đi trễ theo sau."
+  ],
+  "params": [
+   [
+    "History Depth",
+    "Nhớ bao nhiêu lần."
+   ],
+   [
+    "History Level",
+    "Lấy lại giá trị cách mấy lần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tua nhảy frame thì sai",
+    "Nó nhớ theo lần tính, không theo thời gian. Chạy từ đầu."
+   ]
+  ],
+  "related": [
+   "c4d-freeze-operator",
+   "c4d-time-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-reference-operator",
+  "name": "Reference Operator",
+  "what": "Tìm vật khác theo đường đi trong cây, ví dụ cha hoặc vật kế bên.",
+  "when": [
+   "Làm mạch chép sang vật khác vẫn chạy."
+  ],
+  "params": [
+   [
+    "Path",
+    "U lên cha, D xuống con, N vật kế, P vật trước."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi thứ tự trong cây thì hỏng",
+    "Đường đi tính theo vị trí, không theo tên."
+   ]
+  ],
+  "related": [
+   "c4d-object-operator",
+   "c4d-hierarchy-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-xgroup",
+  "name": "XGroup",
+  "what": "Gom nhiều node vào một hộp, có cổng vào ra riêng.",
+  "when": [
+   "Mạch lớn, muốn gọn và dùng lại được."
+  ],
+  "params": [
+   [
+    "Inputs First",
+    "Tính các node bên ngoài trước."
+   ],
+   [
+    "Lưu và nạp",
+    "Lưu nhóm ra file từ menu của XPresso Editor để dùng cho cảnh khác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả trễ một lần tính",
+    "Bật Inputs First."
+   ]
+  ],
+  "related": [
+   "c4d-xpresso-editor",
+   "c4d-xpresso-pool"
+  ],
+  "lessons": []
  }
 ]

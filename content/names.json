@@ -2058,5 +2058,485 @@
  "c4d-the-motion-tracker-graph": [
   "Biểu đồ chất lượng điểm bám",
   "graph tracker"
+ ],
+ "c4d-timeline": [
+  "Timeline",
+  "dòng thời gian dope sheet keyframe"
+ ],
+ "c4d-animation-palette": [
+  "Thanh phát và đặt keyframe",
+  "play record thanh thời gian"
+ ],
+ "c4d-timeline-keys-menu": [
+  "Timeline: menu Keys",
+  "nội suy ease linear step"
+ ],
+ "c4d-timeline-f-curves-menu": [
+  "Timeline: menu F-Curves",
+  "đường cong snapshot"
+ ],
+ "c4d-timeline-functions-menu": [
+  "Timeline: menu Functions",
+  "bake dọn key đảo ngược"
+ ],
+ "c4d-motion-system": [
+  "Lớp và đoạn chuyển động",
+  "motion clip nla layer"
+ ],
+ "c4d-record-active-objects": [
+  "Đặt keyframe",
+  "f9 ghi key record"
+ ],
+ "c4d-autokeying": [
+  "Tự ghi keyframe",
+  "autokey khung đỏ"
+ ],
+ "c4d-tween-tool": [
+  "Chỉnh dáng ở giữa",
+  "tween breakdown nhịp"
+ ],
+ "c4d-record-position-scale-rotation": [
+  "Chọn thứ cần ghi",
+  "record psr pla"
+ ],
+ "c4d-make-preview": [
+  "Xuất bản xem thử",
+  "preview playblast video nhanh"
+ ],
+ "c4d-set-driven-keys": [
+  "Nối hai thông số bằng key",
+  "driven keys cửa tự mở"
+ ],
+ "c4d-keyframe-selection": [
+  "Giới hạn vật được ghi",
+  "lọc autokey"
+ ],
+ "c4d-various-methods-of-creating-tracks-and-keys": [
+  "Các cách đặt keyframe",
+  "bài đọc keyframe"
+ ],
+ "c4d-timeline-navigation": [
+  "Timeline: dời và phóng khung",
+  "zoom timeline"
+ ],
+ "c4d-timeline-objects-area": [
+  "Timeline: cột tên vật",
+  "track danh sách"
+ ],
+ "c4d-timeline-ruler": [
+  "Timeline: thước thời gian",
+  "marker preview range"
+ ],
+ "c4d-timeline-keys-area": [
+  "Timeline: vùng keyframe",
+  "ô key"
+ ],
+ "c4d-timeline-layers-palette": [
+  "Timeline: cột layer",
+  "khóa solo track"
+ ],
+ "c4d-timeline-create-menu": [
+  "Timeline: menu Create",
+  "tạo track"
+ ],
+ "c4d-timeline-edit-menu": [
+  "Timeline: menu Edit",
+  "cắt dán key"
+ ],
+ "c4d-timeline-filter-menu": [
+  "Timeline: menu Filter",
+  "lọc track"
+ ],
+ "c4d-timeline-view-menu": [
+  "Timeline: menu View",
+  "preview range"
+ ],
+ "c4d-timeline-frames-menu": [
+  "Timeline: menu Frames",
+  "nhảy key"
+ ],
+ "c4d-timeline-marker-menu": [
+  "Timeline: menu Marker",
+  "mốc thời gian nhạc"
+ ],
+ "c4d-timeline-bookmark-menu": [
+  "Timeline: menu Bookmark",
+  "lưu bộ lọc"
+ ],
+ "c4d-play-mode": [
+  "Kiểu phát",
+  "lặp ping pong"
+ ],
+ "c4d-play-forwards-play-backwards-stop": [
+  "Phát, phát ngược, dừng",
+  "play f8"
+ ],
+ "c4d-play-sound": [
+  "Phát kèm âm thanh",
+  "nghe nhạc timeline"
+ ],
+ "c4d-goto-start-goto-end": [
+  "Về đầu, tới cuối",
+  "frame đầu cuối"
+ ],
+ "c4d-goto-frame": [
+  "Tới frame chỉ định",
+  "nhập số frame"
+ ],
+ "c4d-goto-next-frame-goto-previous-frame": [
+  "Tới, lui một frame",
+  "bước từng frame"
+ ],
+ "c4d-goto-next-key-goto-previous-key": [
+  "Tới key kế, key trước",
+  "nhảy keyframe"
+ ],
+ "c4d-record-animated": [
+  "Chỉ ghi thông số đã có key",
+  "record animated"
+ ],
+ "c4d-record-hierarchy": [
+  "Ghi cả vật con",
+  "record hierarchy rig"
+ ],
+ "c4d-delete-keys": [
+  "Xóa key tại frame này",
+  "xóa keyframe"
+ ],
+ "c4d-playback-frame-rate": [
+  "Tốc độ phát thử",
+  "all frames fps"
+ ],
+ "c4d-show-tracks": [
+  "Mở đường cong của vật",
+  "f-curve nhanh"
+ ],
+ "c4d-cappuccino-tool": [
+  "Ghi chuyển động chuột",
+  "mocap chuột cappuccino"
+ ],
+ "c4d-add-animation-layer": [
+  "Thêm lớp chuyển động",
+  "animation layer"
+ ],
+ "c4d-add-motion-clip": [
+  "Đóng gói thành Motion Clip",
+  "motion clip"
+ ],
+ "c4d-add-empty-motion-layer": [
+  "Thêm lớp Motion trống",
+  "motion layer trống"
+ ],
+ "c4d-pivot": [
+  "Dời cả đoạn Motion Clip",
+  "pivot motion"
+ ],
+ "c4d-auto-redraw": [
+  "Tự vẽ lại khung nhìn",
+  "auto redraw ik"
+ ],
+ "c4d-xpresso-editor": [
+  "Cửa sổ XPresso",
+  "nối node xpresso"
+ ],
+ "c4d-object-operator": [
+  "Node vật",
+  "object node cổng"
+ ],
+ "c4d-rangemapper-operator": [
+  "Đổi khoảng giá trị",
+  "range mapper chuyển đơn vị"
+ ],
+ "c4d-math-operator": [
+  "Phép tính",
+  "cộng trừ nhân chia math"
+ ],
+ "c4d-formula-operator": [
+  "Tính bằng công thức",
+  "formula sin node"
+ ],
+ "c4d-python-operator": [
+  "Node Python",
+  "python xpresso"
+ ],
+ "c4d-condition-operator": [
+  "Chọn một trong nhiều giá trị",
+  "condition switch chọn"
+ ],
+ "c4d-compare-operator": [
+  "So sánh",
+  "lớn hơn nhỏ hơn compare"
+ ],
+ "c4d-distance-operator": [
+  "Khoảng cách",
+  "đo khoảng cách hai vật"
+ ],
+ "c4d-time-operator": [
+  "Thời gian",
+  "thời gian frame giây time"
+ ],
+ "c4d-iterate-operator": [
+  "Lặp qua một dãy số",
+  "vòng lặp iteration"
+ ],
+ "c4d-hierarchy-operator": [
+  "Lặp qua cây vật con",
+  "hierarchy vật con"
+ ],
+ "c4d-ray-operator": [
+  "Bắn tia tìm bề mặt",
+  "ray va chạm địa hình"
+ ],
+ "c4d-memory-operator": [
+  "Nhớ giá trị cũ",
+  "memory frame trước"
+ ],
+ "c4d-reference-operator": [
+  "Trỏ vật theo vị trí trong cây",
+  "reference đường dẫn"
+ ],
+ "c4d-xgroup": [
+  "Gom node thành nhóm",
+  "xgroup gói node"
+ ],
+ "c4d-xpresso-editor-menu": [
+  "XPresso: menu",
+  "menu xpresso"
+ ],
+ "c4d-xpresso-context-menus": [
+  "XPresso: menu chuột phải",
+  "chuột phải node"
+ ],
+ "c4d-xpresso-manager": [
+  "XPresso: danh sách node",
+  "thứ tự node"
+ ],
+ "c4d-xpresso-pool": [
+  "XPresso: kho node",
+  "pool node sẵn"
+ ],
+ "c4d-bitmap-operator": [
+  "Đọc màu trong ảnh",
+  "bitmap điểm ảnh"
+ ],
+ "c4d-bounding-box-operator": [
+  "Kích thước hộp bao",
+  "cỡ vật bounding box"
+ ],
+ "c4d-monoflop-operator": [
+  "Bật trong số frame định sẵn",
+  "hẹn giờ monoflop"
+ ],
+ "c4d-freeze-operator": [
+  "Giữ nguyên giá trị",
+  "freeze đóng băng"
+ ],
+ "c4d-color-temperature-operator": [
+  "Nhiệt độ màu",
+  "kelvin màu"
+ ],
+ "c4d-flipflop-operator": [
+  "Công tắc giữ trạng thái",
+  "flipflop bật tắt"
+ ],
+ "c4d-collision-operator": [
+  "Phát hiện va chạm",
+  "hai vật chạm nhau"
+ ],
+ "c4d-remark-operator": [
+  "Ghi chú trong mạch",
+  "comment xpresso"
+ ],
+ "c4d-constant-operator": [
+  "Giá trị cố định",
+  "hằng số constant"
+ ],
+ "c4d-linklist-operator": [
+  "Danh sách vật",
+  "link list vật"
+ ],
+ "c4d-noise-operator": [
+  "Nhiễu mềm",
+  "noise dao động"
+ ],
+ "c4d-get-nearest-point-on-spline-operator": [
+  "Điểm gần nhất trên spline",
+  "bám spline gần nhất"
+ ],
+ "c4d-get-nearest-point-operator": [
+  "Điểm gần nhất trên lưới",
+  "bám bề mặt gần nhất"
+ ],
+ "c4d-index-operator": [
+  "Lấy số thứ tự khi lặp",
+  "index vòng lặp"
+ ],
+ "c4d-polygon-operator": [
+  "Đọc mặt của lưới",
+  "số mặt polygon node"
+ ],
+ "c4d-point-operator": [
+  "Đọc và dời điểm",
+  "điểm lưới point node"
+ ],
+ "c4d-result-operator": [
+  "Hiện giá trị để kiểm tra",
+  "xem số result"
+ ],
+ "c4d-sound-operator": [
+  "Phát âm thanh",
+  "tiếng động sound"
+ ],
+ "c4d-spy-operator": [
+  "Xem giá trị giữa đường",
+  "spy dò lỗi"
+ ],
+ "c4d-vertex-color-operator": [
+  "Đọc, ghi Vertex Color",
+  "màu điểm xpresso"
+ ],
+ "c4d-vertex-map-operator": [
+  "Đọc, ghi Vertex Map",
+  "trọng số điểm xpresso"
+ ],
+ "c4d-spline-operator": [
+  "Vị trí trên spline",
+  "chạy theo đường spline node"
+ ],
+ "c4d-track-operator": [
+  "Đọc đường diễn hoạt",
+  "track trễ thời gian"
+ ],
+ "c4d-random-operator": [
+  "Số ngẫu nhiên",
+  "random xpresso"
+ ],
+ "c4d-bool-operator": [
+  "Và, hoặc, không",
+  "and or boole"
+ ],
+ "c4d-negate-operator-boole": [
+  "Đảo đúng sai",
+  "not đảo"
+ ],
+ "c4d-switch-operator": [
+  "Công tắc đúng sai",
+  "bật tắt switch"
+ ],
+ "c4d-abs-operator": [
+  "Bỏ dấu âm",
+  "giá trị tuyệt đối abs"
+ ],
+ "c4d-clamp-operator": [
+  "Chặn trong khoảng",
+  "giới hạn clamp"
+ ],
+ "c4d-colorspace-operator": [
+  "Đổi hệ màu",
+  "rgb hsv màu"
+ ],
+ "c4d-floatfunc-operator": [
+  "Hàm toán, làm tròn",
+  "làm tròn floor sqrt"
+ ],
+ "c4d-floatmath-operator": [
+  "Tính khác kiểu dữ liệu",
+  "nhân vector với số"
+ ],
+ "c4d-inv-operator": [
+  "Nghịch đảo",
+  "1 chia x ma trận ngược"
+ ],
+ "c4d-cross-operator": [
+  "Tích có hướng",
+  "vector vuông góc cross"
+ ],
+ "c4d-matrixmulvector-operator": [
+  "Đổi vị trí riêng sang chung",
+  "local global ma trận"
+ ],
+ "c4d-matrix2hpb-operator": [
+  "Ma trận thành góc xoay",
+  "góc hpb"
+ ],
+ "c4d-mix-operator": [
+  "Trộn hai giá trị",
+  "pha trộn mix blend"
+ ],
+ "c4d-negate-operator-number": [
+  "Đổi dấu",
+  "số âm negate"
+ ],
+ "c4d-dot-operator": [
+  "Tích vô hướng",
+  "góc giữa hai hướng dot"
+ ],
+ "c4d-trigonometric-operator": [
+  "Sin, cos, tan",
+  "lượng giác sóng"
+ ],
+ "c4d-vector2matrix-operator": [
+  "Hướng thành ma trận",
+  "xoay theo hướng"
+ ],
+ "c4d-degree-operator": [
+  "Đổi độ và radian",
+  "độ radian"
+ ],
+ "c4d-command-line-argument": [
+  "Nhận tham số từ dòng lệnh",
+  "render dòng lệnh"
+ ],
+ "c4d-equal-operator": [
+  "Kiểm tra bằng nhau",
+  "bằng equal"
+ ],
+ "c4d-null-operator": [
+  "Kiểm tra bằng 0",
+  "bằng không"
+ ],
+ "c4d-order-operator": [
+  "Số nào lớn hơn",
+  "so lớn nhỏ order"
+ ],
+ "c4d-override-operator": [
+  "Giá trị riêng cho từng Take",
+  "take override"
+ ],
+ "c4d-material-operator": [
+  "Lặp qua vật liệu",
+  "danh sách vật liệu"
+ ],
+ "c4d-objectlist-operator": [
+  "Lặp qua danh sách vật",
+  "object list lặp"
+ ],
+ "c4d-selection-operator": [
+  "Lặp qua vùng chọn",
+  "selection tag lặp"
+ ],
+ "c4d-tag-operator": [
+  "Lặp qua tag của vật",
+  "tag lặp"
+ ],
+ "c4d-adapter-operator": [
+  "Ép kiểu dữ liệu",
+  "chuyển kiểu adapter"
+ ],
+ "c4d-matrix2vector-operator": [
+  "Tách ma trận",
+  "vị trí và trục"
+ ],
+ "c4d-real2vector-operator": [
+  "Gộp ba số thành vector",
+  "xyz thành vector"
+ ],
+ "c4d-vectors2matrix-operator": [
+  "Gộp trục thành ma trận",
+  "dựng ma trận"
+ ],
+ "c4d-vector2real-operator": [
+  "Tách vector thành ba số",
+  "lấy x y z"
  ]
 }

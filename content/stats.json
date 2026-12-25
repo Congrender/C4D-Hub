@@ -4,7 +4,7 @@
   "rs": 237,
   "oc": 312
  },
- "catalog": 1302,
+ "catalog": 1422,
  "types": {
   "tag": 66,
   "node": 530,
@@ -25,10 +25,12 @@
   "aov": 15,
   "common": 84,
   "character": 19,
-  "tracker": 8
+  "anim": 43,
+  "tracker": 8,
+  "xpresso": 77
  },
  "src": {
-  "c4d": 1045,
+  "c4d": 1165,
   "rs": 128,
   "oc": 129
  }

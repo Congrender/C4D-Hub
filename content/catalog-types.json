@@ -90,6 +90,15 @@
   }
  },
  {
+  "id": "anim",
+  "scope": "c4d",
+  "icon": "Play",
+  "title": {
+   "vi": "Hoạt hình",
+   "en": "Hoạt hình"
+  }
+ },
+ {
   "id": "character",
   "scope": "c4d",
   "icon": "PersonStanding",
@@ -105,6 +114,15 @@
   "title": {
    "vi": "Bám cảnh quay",
    "en": "Bám cảnh quay"
+  }
+ },
+ {
+  "id": "xpresso",
+  "scope": "c4d",
+  "icon": "Network",
+  "title": {
+   "vi": "XPresso",
+   "en": "XPresso"
   }
  },
  {

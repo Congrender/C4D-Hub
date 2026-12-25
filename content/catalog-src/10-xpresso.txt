@@ -1,0 +1,239 @@
+@c4d-xpresso-editor | Cửa sổ XPresso | nối node xpresso
+Nơi nối các node để thông số này điều khiển thông số kia.
+? Kim đồng hồ, bánh xe, bảng điều khiển rig.
+- Kéo vật vào cửa sổ = Tạo Object Node.
+- Góc xanh / góc đỏ = Thêm cổng vào và cổng ra.
+- Kéo từ cổng ra sang cổng vào = Nối dây.
+! Nối rồi mà không chạy = Hai cổng có thể khác kiểu dữ liệu, ví dụ số và vector. Tách vector ra từng trục.
+~ object-operator xpresso-tag math-operator | L5.11
+@c4d-object-operator | Node vật | object node cổng
+Đưa vật, vật liệu hoặc tag vào XPresso để đọc và ghi thông số.
+? Bước đầu của mọi mạch XPresso.
+- Cổng vào = Ghi giá trị vào thông số.
+- Cổng ra = Đọc thông số.
+- Kéo thông số từ Attribute Manager lên node = Tạo đúng cổng đó.
+! Cổng Position trả về ba số = Đó là vector. Chọn Position.X, Y, Z nếu cần từng trục.
+~ xpresso-editor reference-operator vector2real-operator | L5.11
+@c4d-rangemapper-operator | Đổi khoảng giá trị | range mapper chuyển đơn vị
+Đổi một khoảng số sang khoảng khác, ví dụ 0 đến 100 cm thành 0 đến 90 độ.
+? Quãng đường bánh xe thành góc xoay, thanh trượt thành góc mở cửa.
+- Input Lower / Upper = Khoảng vào.
+- Output Lower / Upper = Khoảng ra.
+- Input / Output Range = Kiểu số: thường, độ, phần trăm.
+- Clamp Lower / Upper = Không cho vượt khoảng.
+! Góc xoay sai rất nhiều = Đặt Output Range là Degree.
+~ math-operator clamp-operator set-driven-keys | L5.11
+@c4d-math-operator | Phép tính | cộng trừ nhân chia math
+Cộng, trừ, nhân, chia hai giá trị.
+? Nhân tốc độ, cộng thêm khoảng lệch.
+- Function = Add, Subtract, Multiply, Divide, Modulo.
+- Data Type = Số hay vector.
+- Input = Các cổng số vào, thêm được khi phép tính cho phép.
+! Trừ ra số ngược = Thứ tự cổng trên dưới quyết định số bị trừ.
+~ formula-operator floatmath-operator rangemapper-operator | L5.11
+@c4d-formula-operator | Tính bằng công thức | formula sin node
+Viết công thức thay cho nhiều node Math.
+? Sóng sin, phép tính dài.
+- Formula = Ví dụ sin($1*2). $1 là cổng vào thứ nhất.
+- Use Portnames = Gọi biến bằng tên cổng.
+- Angle Type = Độ hay radian.
+! Kết quả luôn bằng 0 = Sai tên cổng hoặc sai cú pháp.
+~ math-operator trigonometric-operator time-operator | L5.11
+@c4d-python-operator | Node Python | python xpresso
+Viết mã Python ngay trong mạch XPresso.
+? Phép tính nhiều điều kiện, nối node quá rối.
+- Cổng vào / cổng ra = Tự thêm, đặt tên, dùng làm biến trong mã.
+- Code = Chỗ viết mã.
+! Lỗi kiểu dữ liệu = Kiểu cổng không đổi được trong mã. Xóa cổng và tạo lại đúng kiểu.
+~ python-tag formula-operator | PY1
+@c4d-condition-operator | Chọn một trong nhiều giá trị | condition switch chọn
+Dựa vào số ở cổng Switch để đưa ra giá trị thứ mấy.
+? Menu chọn kiểu, công tắc bật tắt hai trạng thái.
+- Switch = 0 lấy giá trị đầu, 1 lấy giá trị thứ hai.
+- Input = Thêm cổng cho mỗi trạng thái.
+! Chỉ có hai trạng thái = Nối thẳng Compare vào Switch.
+~ compare-operator bool-operator | L5.11
+@c4d-compare-operator | So sánh | lớn hơn nhỏ hơn compare
+So sánh hai số, trả về 1 nếu đúng, 0 nếu sai.
+? Khi khoảng cách nhỏ hơn 50 thì mở cửa.
+- Function = Bằng, lớn hơn, nhỏ hơn, khác.
+- Data Type = Kiểu dữ liệu so sánh.
+! Muốn chuyển mềm = Dùng Range Mapper thay vì so sánh.
+~ condition-operator distance-operator bool-operator | L5.11
+@c4d-distance-operator | Khoảng cách | đo khoảng cách hai vật
+Tính khoảng cách giữa hai vị trí.
+? Đèn sáng dần khi nhân vật tới gần.
+- Input 1 / 2 = Nối Global Position của hai vật.
+! Số đo sai khi vật có cha = Dùng Global Position, không dùng Position.
+~ rangemapper-operator compare-operator | L5.11
+@c4d-time-operator | Thời gian | thời gian frame giây time
+Đưa ra thời gian hiện tại: giây, số frame, tốc độ khung hình.
+? Quay đều không cần keyframe, đồng hồ đếm.
+- Time = Giây.
+- Frame = Số frame.
+- Delta = Thời gian của một frame.
+! Tua thanh thời gian thì nhảy = Bình thường: giá trị tính thẳng từ thời gian hiện tại.
+~ math-operator formula-operator noise-operator | L5.11
+@c4d-iterate-operator | Lặp qua một dãy số | vòng lặp iteration
+Chạy một mạch nhiều lần trong một frame, mỗi lần một số thứ tự.
+? Đặt vị trí cho hàng loạt vật.
+- Iteration Start / End = Khoảng số chạy.
+- Iteration = Cổng ra: số của lần đang chạy.
+! Chỉ vật cuối cùng đổi = Phải dùng số thứ tự để chọn vật, qua Link List hoặc Hierarchy.
+~ hierarchy-operator linklist-operator objectlist-operator | L5.11
+@c4d-hierarchy-operator | Lặp qua cây vật con | hierarchy vật con
+Lần lượt đưa ra từng vật trong một nhánh của cây.
+? Xử lý mọi khớp xương, mọi vật trong một Null.
+- Start / Reference Path = Bắt đầu từ đâu trong cây.
+- Iteration Path = Đi theo hướng nào: xuống, sang.
+! Sót hoặc thừa vật = Kiểm tra đường đi. D là xuống con đầu, N là sang vật kế.
+~ iterate-operator reference-operator | L5.11
+@c4d-ray-operator | Bắn tia tìm bề mặt | ray va chạm địa hình
+Bắn một tia và cho biết nó chạm bề mặt ở đâu.
+? Xe, chân nhân vật bám mặt đất gồ ghề.
+- Ray Point1 / Ray Point2 = Điểm đầu và điểm cuối của tia.
+- Collision = Có chạm hay không.
+- Hit Position / Face Normal = Điểm chạm và hướng mặt.
+! Không bao giờ chạm = Bề mặt phải là lưới polygon. Make Editable trước.
+~ get-nearest-point-operator collision-operator | L5.11
+@c4d-memory-operator | Nhớ giá trị cũ | memory frame trước
+Giữ lại giá trị của các frame trước.
+? Tính tốc độ, làm vật đi trễ theo sau.
+- History Depth = Nhớ bao nhiêu lần.
+- History Level = Lấy lại giá trị cách mấy lần.
+! Tua nhảy frame thì sai = Nó nhớ theo lần tính, không theo thời gian. Chạy từ đầu.
+~ freeze-operator time-operator | L5.11
+@c4d-reference-operator | Trỏ vật theo vị trí trong cây | reference đường dẫn
+Tìm vật khác theo đường đi trong cây, ví dụ cha hoặc vật kế bên.
+? Làm mạch chép sang vật khác vẫn chạy.
+- Path = U lên cha, D xuống con, N vật kế, P vật trước.
+! Đổi thứ tự trong cây thì hỏng = Đường đi tính theo vị trí, không theo tên.
+~ object-operator hierarchy-operator | L5.11
+@c4d-xgroup | Gom node thành nhóm | xgroup gói node
+Gom nhiều node vào một hộp, có cổng vào ra riêng.
+? Mạch lớn, muốn gọn và dùng lại được.
+- Inputs First = Tính các node bên ngoài trước.
+- Lưu và nạp = Lưu nhóm ra file từ menu của XPresso Editor để dùng cho cảnh khác.
+! Kết quả trễ một lần tính = Bật Inputs First.
+~ xpresso-editor xpresso-pool
+
+@c4d-xpresso-editor-menu | XPresso: menu | menu xpresso
+Lệnh nạp, lưu nhóm node, căn hàng và chỉnh cách tính của mạch.
+@c4d-xpresso-context-menus | XPresso: menu chuột phải | chuột phải node
+Menu khi bấm chuột phải lên node, cổng, hoặc chỗ trống để thêm node.
+@c4d-xpresso-manager | XPresso: danh sách node | thứ tự node
+Danh sách dạng cây của mọi node trong mạch, dùng để chọn và đổi thứ tự.
+@c4d-xpresso-pool | XPresso: kho node | pool node sẵn
+Kho chứa mọi node để kéo vào, thêm được bộ node tự chỉnh sẵn.
+@c4d-bitmap-operator | Đọc màu trong ảnh | bitmap điểm ảnh
+Đọc màu của ảnh tại một tọa độ.
+@c4d-bounding-box-operator | Kích thước hộp bao | cỡ vật bounding box
+Cho biết kích thước và tâm hộp bao quanh vật.
+@c4d-monoflop-operator | Bật trong số frame định sẵn | hẹn giờ monoflop
+Khi được kích thì trả về đúng trong một số frame rồi tự tắt.
+@c4d-freeze-operator | Giữ nguyên giá trị | freeze đóng băng
+Khi công tắc bật thì giữ giá trị cũ, tắt thì cho giá trị mới đi qua.
+@c4d-color-temperature-operator | Nhiệt độ màu | kelvin màu
+Đổi độ Kelvin thành màu.
+@c4d-flipflop-operator | Công tắc giữ trạng thái | flipflop bật tắt
+Một tín hiệu để bật, một tín hiệu để tắt, ở giữa giữ nguyên.
+@c4d-collision-operator | Phát hiện va chạm | hai vật chạm nhau
+Báo khi hai vật chạm nhau. Cả hai phải là lưới polygon.
+@c4d-remark-operator | Ghi chú trong mạch | comment xpresso
+Ô ghi chú để nhớ mạch làm gì.
+@c4d-constant-operator | Giá trị cố định | hằng số constant
+Đưa một số, vector hoặc chữ cố định vào mạch.
+@c4d-linklist-operator | Danh sách vật | link list vật
+Giữ danh sách vật tự chọn, lấy ra theo số thứ tự.
+@c4d-noise-operator | Nhiễu mềm | noise dao động
+Tạo số ngẫu nhiên thay đổi mềm theo thời gian và vị trí.
+@c4d-get-nearest-point-on-spline-operator | Điểm gần nhất trên spline | bám spline gần nhất
+Tìm điểm trên spline gần một vị trí nhất, kèm hướng của đường.
+@c4d-get-nearest-point-operator | Điểm gần nhất trên lưới | bám bề mặt gần nhất
+Tìm điểm trên lưới gần một vị trí nhất.
+@c4d-index-operator | Lấy số thứ tự khi lặp | index vòng lặp
+Cho biết vòng lặp đang ở phần tử thứ mấy.
+@c4d-polygon-operator | Đọc mặt của lưới | số mặt polygon node
+Cho biết tổng số mặt và vị trí tâm của mặt được chọn.
+@c4d-point-operator | Đọc và dời điểm | điểm lưới point node
+Đọc tổng số điểm, đọc hoặc đặt vị trí một điểm của lưới.
+@c4d-result-operator | Hiện giá trị để kiểm tra | xem số result
+Hiện ngay trên node giá trị đi vào. Dùng khi dò lỗi.
+@c4d-sound-operator | Phát âm thanh | tiếng động sound
+Phát file âm thanh khi được kích, chỉ nghe trong phần mềm, không vào bản render.
+@c4d-spy-operator | Xem giá trị giữa đường | spy dò lỗi
+Hiện giá trị đi qua dây mà vẫn cho nó đi tiếp.
+@c4d-vertex-color-operator | Đọc, ghi Vertex Color | màu điểm xpresso
+Đọc hoặc đặt màu của từng điểm trong Vertex Color Tag.
+@c4d-vertex-map-operator | Đọc, ghi Vertex Map | trọng số điểm xpresso
+Đọc hoặc đặt trọng số của từng điểm trong Vertex Map.
+@c4d-spline-operator | Vị trí trên spline | chạy theo đường spline node
+Cho vị trí và hướng tại phần trăm bất kỳ của spline.
+@c4d-track-operator | Đọc đường diễn hoạt | track trễ thời gian
+Đọc giá trị của một đường keyframe tại thời điểm bất kỳ, tiện làm chuyển động trễ.
+@c4d-random-operator | Số ngẫu nhiên | random xpresso
+Tạo số ngẫu nhiên, có thể đổi theo từng frame.
+@c4d-bool-operator | Và, hoặc, không | and or boole
+Ghép các điều kiện đúng sai: AND, OR, XOR và các phép khác.
+@c4d-negate-operator-boole | Đảo đúng sai | not đảo
+Đúng thành sai, sai thành đúng.
+@c4d-switch-operator | Công tắc đúng sai | bật tắt switch
+Đưa ra đúng hoặc sai cố định, bật tắt trong Attribute Manager.
+@c4d-abs-operator | Bỏ dấu âm | giá trị tuyệt đối abs
+Đổi số âm thành số dương.
+@c4d-clamp-operator | Chặn trong khoảng | giới hạn clamp
+Giữ số không vượt mức dưới và mức trên.
+@c4d-colorspace-operator | Đổi hệ màu | rgb hsv màu
+Đổi màu giữa RGB, HSV và các hệ khác.
+@c4d-floatfunc-operator | Hàm toán, làm tròn | làm tròn floor sqrt
+Các hàm như làm tròn, căn bậc hai, lũy thừa.
+@c4d-floatmath-operator | Tính khác kiểu dữ liệu | nhân vector với số
+Tính giữa hai cổng khác kiểu, ví dụ nhân vector với một số.
+@c4d-inv-operator | Nghịch đảo | 1 chia x ma trận ngược
+Đổi 5 thành 0,2, hoặc đảo ngược ma trận.
+@c4d-cross-operator | Tích có hướng | vector vuông góc cross
+Cho vector vuông góc với cả hai vector vào.
+@c4d-matrixmulvector-operator | Đổi vị trí riêng sang chung | local global ma trận
+Nhân ma trận với vector, dùng để đổi giữa trục của vật và trục của cảnh.
+@c4d-matrix2hpb-operator | Ma trận thành góc xoay | góc hpb
+Lấy ba góc xoay H, P, B từ ma trận.
+@c4d-mix-operator | Trộn hai giá trị | pha trộn mix blend
+Trộn hai giá trị theo phần trăm.
+@c4d-negate-operator-number | Đổi dấu | số âm negate
+Đổi 2 thành -2.
+@c4d-dot-operator | Tích vô hướng | góc giữa hai hướng dot
+Cho biết hai hướng giống nhau tới mức nào.
+@c4d-trigonometric-operator | Sin, cos, tan | lượng giác sóng
+Tính sin, cos, tan và hàm ngược. Góc vào tính bằng radian.
+@c4d-vector2matrix-operator | Hướng thành ma trận | xoay theo hướng
+Biến một hướng thành góc xoay để vật quay theo hướng đó.
+@c4d-degree-operator | Đổi độ và radian | độ radian
+Đổi qua lại giữa độ và radian.
+@c4d-command-line-argument | Nhận tham số từ dòng lệnh | render dòng lệnh
+Đọc thông tin truyền vào khi render bằng dòng lệnh.
+@c4d-equal-operator | Kiểm tra bằng nhau | bằng equal
+Trả về đúng khi hai giá trị bằng nhau.
+@c4d-null-operator | Kiểm tra bằng 0 | bằng không
+Trả về đúng khi giá trị vào bằng 0.
+@c4d-order-operator | Số nào lớn hơn | so lớn nhỏ order
+Trả về 1, 0 hoặc -1 để biết số nào lớn hơn.
+@c4d-override-operator | Giá trị riêng cho từng Take | take override
+Đưa ra giá trị khác nhau tùy Take đang mở.
+@c4d-material-operator | Lặp qua vật liệu | danh sách vật liệu
+Lần lượt đưa ra từng vật liệu trong cảnh.
+@c4d-objectlist-operator | Lặp qua danh sách vật | object list lặp
+Lần lượt đưa ra từng vật trong danh sách tự chọn.
+@c4d-selection-operator | Lặp qua vùng chọn | selection tag lặp
+Lần lượt đưa ra số thứ tự các điểm hoặc mặt trong Selection Tag.
+@c4d-tag-operator | Lặp qua tag của vật | tag lặp
+Lần lượt đưa ra các tag trên một vật, lọc theo loại.
+@c4d-adapter-operator | Ép kiểu dữ liệu | chuyển kiểu adapter
+Đổi dữ liệu sang kiểu khác khi XPresso không tự đổi đúng ý.
+@c4d-matrix2vector-operator | Tách ma trận | vị trí và trục
+Tách ma trận thành vị trí và ba trục.
+@c4d-real2vector-operator | Gộp ba số thành vector | xyz thành vector
+Gộp X, Y, Z thành một vector.
+@c4d-vectors2matrix-operator | Gộp trục thành ma trận | dựng ma trận
+Gộp vị trí và ba trục thành ma trận.
+@c4d-vector2real-operator | Tách vector thành ba số | lấy x y z
+Tách vector thành X, Y, Z để dùng riêng.

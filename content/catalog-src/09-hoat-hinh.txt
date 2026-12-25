@@ -1,0 +1,159 @@
+@c4d-timeline | Timeline | dòng thời gian dope sheet keyframe
+Cửa sổ xem và sửa mọi keyframe theo thời gian.
+? Dời, giãn, lặp keyframe của nhiều vật.
+? Chỉnh nhịp bằng đường cong F-Curve.
+- Dope Sheet = Xem keyframe dạng ô, hợp để chỉnh thời điểm.
+- F-Curve Mode = Xem đường cong, hợp để chỉnh nhanh chậm.
+- Shift + F3 = Mở Timeline.
+! Mở lên trống trơn = Vật đang chọn chưa có keyframe, hoặc bộ lọc đang ẩn nó.
+~ timeline-f-curves-menu timeline-keys-menu animation-palette | L1.8 CD1
+@c4d-animation-palette | Thanh phát và đặt keyframe | play record thanh thời gian
+Thanh dưới khung nhìn: chạy thử, kéo thời gian, đặt keyframe.
+? Dùng cho hầu hết việc diễn hoạt đơn giản.
+- Timeline Ruler = Kéo để đổi frame. Keyframe hiện thành vạch, kéo được.
+- Record / Autokeying = Đặt keyframe bằng tay hoặc tự động.
+- P / S / R = Chọn ghi vị trí, tỉ lệ, góc hay thông số khác.
+! Bấm Record mà thông số không được ghi = Bật biểu tượng loại thông số đó, hoặc bấm hình thoi cạnh thông số.
+~ record-active-objects autokeying timeline | L1.8
+@c4d-timeline-keys-menu | Timeline: menu Keys | nội suy ease linear step
+Các lệnh đổi kiểu keyframe: thẳng, bậc, mềm vào, mềm ra.
+? Chuyển động bị trôi hoặc quá đều.
+- Linear / Step / Spline = Đều, nhảy nấc, hoặc cong.
+- Ease In / Ease Out / Ease Ease = Mềm vào, mềm ra, mềm cả hai.
+- Clamp = Không cho đường cong vọt quá giá trị giữa hai key bằng nhau.
+- Breakdown = Đánh dấu key phụ, tự dời theo key chính.
+! Vật trượt nhẹ giữa hai key giống nhau = Bật Clamp cho hai key đó.
+~ timeline timeline-f-curves-menu tween-tool | CD1
+@c4d-timeline-f-curves-menu | Timeline: menu F-Curves | đường cong snapshot
+Lệnh cho đường cong: chụp lại bản cũ để so, chọn cách hiện, kéo mềm nhiều key.
+? Thử nhiều kiểu nhịp mà vẫn so được với bản trước.
+- Snapshot = Nhớ đường cong hiện tại, hiện màu xám phía sau. Đổi qua lại giữa hai bản được.
+- Reduced Modification Mode = Dời một key thì các key xung quanh đi theo mềm dần.
+! Kéo một key mà cả đoạn đổi theo = Reduced Modification Mode đang bật.
+~ timeline timeline-keys-menu | CD1 L4.1
+@c4d-timeline-functions-menu | Timeline: menu Functions | bake dọn key đảo ngược
+Lệnh sửa hàng loạt: ghi mọi frame thành key, bớt key thừa, làm mượt, đảo ngược.
+? Mocap quá nhiều key, hoặc cần chốt mô phỏng thành keyframe.
+- Bake Objects / Bake Tracks = Ghi kết quả của expression, constraint thành key.
+- Clean / Reduce = Bỏ key thừa mà giữ hình đường cong.
+- Reverse Sequence = Đảo ngược chuyển động.
+! Bớt key xong chuyển động sai = Hạ sai số cho phép.
+~ timeline track-modifier | NV7 L5.10
+@c4d-motion-system | Lớp và đoạn chuyển động | motion clip nla layer
+Ghép, trộn, lặp các đoạn chuyển động như dựng video.
+? Trộn bước đi với cái vẫy tay.
+? Chỉnh thêm lên mocap mà không đụng key gốc.
+- Animation Layer = Lớp chồng lên chuyển động có sẵn.
+- Motion Clip = Đoạn chuyển động đóng gói, kéo dài, lặp, trộn được.
+- Motion Mode = Chế độ xem trong Timeline.
+! Sửa key mà không thấy đổi = Đang chọn sai lớp chuyển động.
+~ add-animation-layer add-motion-clip pivot | NV6 NV7
+@c4d-record-active-objects | Đặt keyframe | f9 ghi key record
+Đặt key cho vật đang chọn tại frame hiện tại.
+? Chốt một dáng, một vị trí.
+- F9 = Phím tắt.
+- Loại được ghi = Theo các nút vị trí, tỉ lệ, góc, thông số, PLA trên thanh Animation.
+! Đặt key cho một thông số riêng = Bấm hình thoi cạnh thông số trong Attribute Manager.
+~ autokeying record-animated animation-palette | L1.8
+@c4d-autokeying | Tự ghi keyframe | autokey khung đỏ
+Bật lên thì mọi thay đổi đều tự thành key. Khung nhìn có viền đỏ.
+? Tạo dáng nhanh cho nhiều bộ điều khiển.
+- Keyframe Selection = Giới hạn vật được ghi.
+! Vật bay lung tung sau khi chỉnh cảnh = Quên tắt Autokey. Xóa key thừa và tắt nút đỏ.
+~ record-active-objects keyframe-selection selection-object | L1.8
+@c4d-tween-tool | Chỉnh dáng ở giữa | tween breakdown nhịp
+Kéo thanh để tạo dáng giữa nghiêng về key trước hoặc key sau.
+? Thêm dáng phụ cho chuyển động bớt máy móc.
+- Breakdown = Tạo key ở frame hiện tại, trộn giữa hai key kế bên.
+- Timing = Dời nhanh các key phía sau.
+! Không có gì đổi = Vật phải có key ở cả hai bên frame hiện tại.
+~ timeline-keys-menu timeline | CD1 NV6
+@c4d-record-position-scale-rotation | Chọn thứ cần ghi | record psr pla
+Chọn loại dữ liệu được ghi khi bấm Record: vị trí, tỉ lệ, góc, thông số, điểm.
+? Chỉ muốn ghi góc xoay, không ghi vị trí.
+- Position / Scale / Rotation = Ba loại cơ bản.
+- Parameter = Các thông số khác.
+- Point Level Animation = Ghi vị trí từng điểm của lưới.
+! Phóng to bằng keyframe bị sai = Chuyển sang Object Mode khi ghi tỉ lệ.
+~ record-active-objects object-mode | L1.8
+@c4d-make-preview | Xuất bản xem thử | preview playblast video nhanh
+Xuất nhanh video từ khung nhìn để xem nhịp.
+? Kiểm tra chuyển động trước khi render thật.
+- Preview Mode = Chất lượng: theo khung nhìn hoặc render đầy đủ.
+- Preview Range = Đoạn cần xuất.
+- Image Size / Frame Rate = Cỡ ảnh và số hình mỗi giây.
+! Video chạy khác khung nhìn = Khung nhìn bỏ bớt frame khi máy chậm. Bản preview mới đúng nhịp.
+~ playback-frame-rate play-mode | L1.8 RD5
+@c4d-set-driven-keys | Nối hai thông số bằng key | driven keys cửa tự mở
+Cho một thông số điều khiển thông số khác, không cần mở XPresso.
+? Nhân vật tới gần thì cửa mở.
+- Set Driver = Chọn thông số đi điều khiển.
+- Set Driven = Chọn thông số bị kéo theo. Absolute: đúng giá trị. Relative: cộng thêm.
+- Nơi bấm = Chuột phải lên tên thông số trong Attribute Manager.
+! Muốn chỉnh khoảng giá trị = Mở XPresso Tag vừa tạo và sửa node Range Mapper.
+~ driver-tag rangemapper-operator xpresso-tag | L5.11
+@c4d-keyframe-selection | Giới hạn vật được ghi | lọc autokey
+Chọn chỉ ghi cho vật đang chọn, hoặc cho các vật trong một Selection Object.
+
+@c4d-various-methods-of-creating-tracks-and-keys | Các cách đặt keyframe | bài đọc keyframe
+Trang tổng hợp mọi cách tạo keyframe và đường diễn hoạt.
+@c4d-timeline-navigation | Timeline: dời và phóng khung | zoom timeline
+Các nút và phím để cuộn, phóng to vùng xem của Timeline.
+@c4d-timeline-objects-area | Timeline: cột tên vật | track danh sách
+Cột bên trái liệt kê vật và các đường diễn hoạt của nó.
+@c4d-timeline-ruler | Timeline: thước thời gian | marker preview range
+Thước đo trên cùng, nơi đặt mốc và kéo khoảng xem thử.
+@c4d-timeline-keys-area | Timeline: vùng keyframe | ô key
+Vùng hiện các key theo thời gian. Bấm đúp để đổi giá trị.
+@c4d-timeline-layers-palette | Timeline: cột layer | khóa solo track
+Cột gán layer, tắt hoặc chỉ hiện riêng từng đường diễn hoạt.
+@c4d-timeline-create-menu | Timeline: menu Create | tạo track
+Tạo đường diễn hoạt bằng tay cho một thông số.
+@c4d-timeline-edit-menu | Timeline: menu Edit | cắt dán key
+Cắt, chép, dán keyframe giữa các vật và thời điểm.
+@c4d-timeline-filter-menu | Timeline: menu Filter | lọc track
+Lọc để chỉ hiện loại vật, loại đường diễn hoạt cần xem.
+@c4d-timeline-view-menu | Timeline: menu View | preview range
+Đặt khoảng xem thử và cách Timeline đi theo vật đang chọn.
+@c4d-timeline-frames-menu | Timeline: menu Frames | nhảy key
+Nhảy tới key trước, key sau hoặc đưa vùng cần xem vào khung.
+@c4d-timeline-marker-menu | Timeline: menu Marker | mốc thời gian nhạc
+Tạo và quản lý mốc, hữu ích khi canh chuyển động theo nhạc.
+@c4d-timeline-bookmark-menu | Timeline: menu Bookmark | lưu bộ lọc
+Lưu cách lọc và góc xem của Timeline để gọi lại.
+@c4d-play-mode | Kiểu phát | lặp ping pong
+Phát một lần, lặp vòng hoặc chạy tới rồi lui.
+@c4d-play-forwards-play-backwards-stop | Phát, phát ngược, dừng | play f8
+Chạy thử chuyển động trong khung nhìn. Phím tắt F8.
+@c4d-play-sound | Phát kèm âm thanh | nghe nhạc timeline
+Bật để nghe âm thanh trong cảnh khi chạy thử.
+@c4d-goto-start-goto-end | Về đầu, tới cuối | frame đầu cuối
+Nhảy về đầu hoặc cuối. Giữ Alt để theo khoảng xem thử.
+@c4d-goto-frame | Tới frame chỉ định | nhập số frame
+Gõ số frame để nhảy thẳng tới đó.
+@c4d-goto-next-frame-goto-previous-frame | Tới, lui một frame | bước từng frame
+Bước tới hoặc lui đúng một frame.
+@c4d-goto-next-key-goto-previous-key | Tới key kế, key trước | nhảy keyframe
+Nhảy giữa các keyframe của vật đang chọn.
+@c4d-record-animated | Chỉ ghi thông số đã có key | record animated
+Đặt key cho những đường diễn hoạt đã có, bỏ qua thông số chưa từng có key.
+@c4d-record-hierarchy | Ghi cả vật con | record hierarchy rig
+Như Record Animated nhưng áp cho cả cây vật con, tiện khi chốt dáng rig.
+@c4d-delete-keys | Xóa key tại frame này | xóa keyframe
+Xóa mọi key của vật đang chọn ở đúng frame hiện tại.
+@c4d-playback-frame-rate | Tốc độ phát thử | all frames fps
+Chọn phát đủ mọi frame hoặc giữ đúng tốc độ và bỏ bớt frame khi máy chậm.
+@c4d-show-tracks | Mở đường cong của vật | f-curve nhanh
+Mở nhanh đường cong vị trí, tỉ lệ, góc của vật đang chọn.
+@c4d-cappuccino-tool | Ghi chuyển động chuột | mocap chuột cappuccino
+Kéo vật bằng chuột và ghi lại thành keyframe theo thời gian thật.
+@c4d-add-animation-layer | Thêm lớp chuyển động | animation layer
+Thêm lớp mới lên trên chuyển động có sẵn để chỉnh thêm hoặc ghi đè.
+@c4d-add-motion-clip | Đóng gói thành Motion Clip | motion clip
+Biến chuyển động của vật thành một đoạn để dời, lặp, trộn.
+@c4d-add-empty-motion-layer | Thêm lớp Motion trống | motion layer trống
+Tạo lớp trống để thả Motion Clip vào.
+@c4d-pivot | Dời cả đoạn Motion Clip | pivot motion
+Vật dùng để dời, xoay cả đoạn chuyển động đã đóng gói trong khung nhìn.
+@c4d-auto-redraw | Tự vẽ lại khung nhìn | auto redraw ik
+Cho khung nhìn tự cập nhật liên tục để thấy IK, dynamics lắng xuống mà không cần chạy.
