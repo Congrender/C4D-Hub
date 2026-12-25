@@ -109,7 +109,7 @@ Biến vùng quanh các hạt thành vùng ảnh hưởng.
 ? Dùng dòng hạt để điều khiển Effector hoặc Vertex Map.
 - Mode = Cách lấy giá trị từ hạt: hạt gần nhất, theo số thứ tự, hoặc trong bán kính.
 - Radius = Vùng ảnh hưởng của mỗi hạt.
-- Distance Falloff = Giảm dần theo khoảng cách.
+- Value Source = Lấy giá trị theo khoảng cách, tốc độ, tuổi hoặc thuộc tính khác của hạt.
 ! Cả vật bị tác động = Mode Nearest không giới hạn khoảng cách. Chọn kiểu có bán kính, hoặc nhân thêm một field khác.
 ~ particle-emitter vertex-map-tag freeze | MP1
 @c4d-step-field-layer | Tăng dần theo thứ tự | bậc thang step field

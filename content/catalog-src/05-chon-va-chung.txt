@@ -60,8 +60,8 @@ Sửa một bên thì bên kia tự đổi theo, dùng chung cho nhiều công c
 @c4d-workplanes | Mặt phẳng làm việc | workplane lưới nghiêng
 Mặt lưới tự đặt để vẽ, bắt dính và đặt vật theo một hướng riêng.
 ? Vẽ hoặc dựng trên mái nghiêng, mặt bàn xoay.
-- Align to Selection = Đặt mặt phẳng theo mặt đang chọn.
-- Lock Workplane = Giữ yên, không tự đổi theo góc nhìn.
+- Align Workplane to X / Y / Z = Xoay mặt phẳng theo một trục. Còn lệnh đặt theo phần đang chọn.
+- Locked Workplane = Giữ yên, không tự đổi theo góc nhìn.
 ! Vật mới tạo nằm ở chỗ lạ = Mặt phẳng làm việc đang bị dời. Đưa về World.
 ~ workplane-modes snapping
 @c4d-viewport-solo-mode | Chỉ hiện vật đang chọn | solo ẩn vật khác
@@ -97,11 +97,11 @@ Dùng công cụ dời, xoay để lái máy quay của khung nhìn thay vì v�
 @c4d-brush-selection | Chọn bằng cọ | live selection cọ chọn
 Quét cọ lên điểm, cạnh, mặt để chọn. Đây là công cụ chọn mặc định.
 ? Chọn nhanh một vùng bằng tay.
-? Tô trọng số điểm vào Vertex Map.
+? Có bảng vẽ và muốn cỡ cọ theo lực nhấn.
 - Size = Cỡ cọ.
-- Only Select Visible Elements = Bật thì không chọn nhầm mặt sau.
-- Mode = Normal: chọn thường. Soft Selection: vùng ảnh hưởng mềm. Vertex Painting: tô trọng số.
-! Kéo điểm mà mặt sau cũng bị kéo = Bật Only Select Visible Elements rồi chọn lại.
+- Visible Only = Bật thì không chọn nhầm mặt sau.
+- Tolerant Selection = Bật thì cọ chạm vào là chọn, không cần phủ hết mặt.
+! Kéo điểm mà mặt sau cũng bị kéo = Bật Visible Only rồi chọn lại.
 ~ rectangle-selection lasso-selection set-vertex-weight | L1.4
 @c4d-rectangle-selection | Chọn bằng khung | khung chữ nhật chọn
 Kéo khung chữ nhật để chọn mọi thứ bên trong.
@@ -113,7 +113,7 @@ Kéo khung chữ nhật để chọn mọi thứ bên trong.
 @c4d-loop-selection | Chọn vòng cạnh | loop vòng cạnh
 Bấm một lần để chọn cả vòng cạnh, điểm hoặc mặt nối tiếp nhau.
 ? Bevel, cắt, hoặc xóa cả vòng.
-- Stop at Boundary Edges / Selections / Non-Quads / Poles = Dừng vòng chọn khi gặp mép, vùng đã chọn, mặt không phải bốn cạnh, hoặc điểm nhiều cạnh.
+- Stop at Selections / Non-Quads / Poles = Dừng vòng chọn khi gặp vùng đã chọn, mặt không phải bốn cạnh, hoặc điểm nhiều cạnh.
 ! Vòng chọn đứt giữa chừng = Có mặt tam giác hoặc N-gon chặn đường. Sửa lưới chỗ đó.
 ~ ring-selection path-loop-cut path-selection | L1.4
 @c4d-ring-selection | Chọn dãy cạnh song song | ring cạnh song song

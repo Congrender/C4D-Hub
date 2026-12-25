@@ -1418,5 +1418,645 @@
  "c4d-polygon-groups-to-objects": [
   "Tách mảnh rời thành vật",
   "tách mảnh islands"
+ ],
+ "c4d-align-to-spline-expression": [
+  "Chạy theo spline",
+  "bám đường align spline"
+ ],
+ "c4d-target-expression": [
+  "Luôn nhìn về đích",
+  "target nhìn theo"
+ ],
+ "c4d-vibrate-expression": [
+  "Rung ngẫu nhiên",
+  "rung lắc vibrate"
+ ],
+ "c4d-look-at-camera-expression": [
+  "Luôn quay về máy quay",
+  "billboard look at camera"
+ ],
+ "c4d-motion-camera": [
+  "Máy quay cầm tay",
+  "rung tay motion camera"
+ ],
+ "c4d-phong-tag": [
+  "Đổ bóng mượt",
+  "phong cạnh mượt"
+ ],
+ "c4d-sds-weighting": [
+  "Trọng số cạnh khi làm mịn",
+  "sds weight"
+ ],
+ "c4d-mograph-cache": [
+  "Lưu cache MoGraph",
+  "cache mograph"
+ ],
+ "c4d-mograph-selection": [
+  "Chọn bản sao",
+  "mograph selection"
+ ],
+ "c4d-vertex-map-tag": [
+  "Trọng số trên điểm",
+  "vertex map"
+ ],
+ "c4d-xpresso-tag": [
+  "Tag chứa XPresso",
+  "xpresso tag"
+ ],
+ "c4d-redshift-object-tag": [
+  "Tùy chọn riêng cho Redshift",
+  "redshift object tag tessellation"
+ ],
+ "c4d-constraint": [
+  "Ràng buộc",
+  "dính theo constraint parent"
+ ],
+ "c4d-ik": [
+  "IK: kéo bàn tay, cả cánh tay theo",
+  "ik chuỗi xương"
+ ],
+ "c4d-pose-morph": [
+  "Lưu và trộn dáng",
+  "morph biểu cảm"
+ ],
+ "c4d-weight": [
+  "Tag trọng số xương",
+  "weight tag"
+ ],
+ "c4d-camera-morph": [
+  "Chuyển giữa nhiều máy quay",
+  "camera morph"
+ ],
+ "c4d-mograph-weightmap": [
+  "Tô trọng số bản sao",
+  "weightmap mograph"
+ ],
+ "c4d-align-to-path-expression": [
+  "Quay đầu theo hướng chạy",
+  "máy bay xe quay đầu align path"
+ ],
+ "c4d-track-modifier": [
+  "Sửa diễn hoạt có sẵn",
+  "thêm nhiễu làm mượt keyframe track modifier"
+ ],
+ "c4d-field-driver": [
+  "Field điều khiển thông số",
+  "field driver thông số"
+ ],
+ "c4d-camera-crane": [
+  "Cần cẩu máy quay",
+  "crane boom cẩu"
+ ],
+ "c4d-material-tag": [
+  "Tag vật liệu",
+  "gán vật liệu texture tag projection"
+ ],
+ "c4d-pin-material-tag": [
+  "Ghim texture khi biến dạng",
+  "texture trôi trượt pin"
+ ],
+ "c4d-normal-tag": [
+  "Tag hướng bóng",
+  "normal tag cad nhập"
+ ],
+ "c4d-stop-tag": [
+  "Chặn generator, deformer",
+  "stop loại trừ"
+ ],
+ "c4d-boolean-tag": [
+  "Phép cắt riêng cho từng vật",
+  "boolean tag"
+ ],
+ "c4d-scatter-tag": [
+  "Tỉ lệ và luật rải riêng",
+  "scatter tag tỉ lệ"
+ ],
+ "c4d-vertex-color-tag": [
+  "Màu trên điểm",
+  "vertex color màu điểm game"
+ ],
+ "c4d-python-tag": [
+  "Tag chạy Python",
+  "python tag script"
+ ],
+ "c4d-user-data-tag": [
+  "Tag chứa thanh điều khiển",
+  "user data slider"
+ ],
+ "c4d-interaction-tag": [
+  "Bấm vào vật để điều khiển",
+  "interaction rig tay"
+ ],
+ "c4d-compositing-tag": [
+  "Ẩn hiện theo tia, matte",
+  "compositing tag matte bóng"
+ ],
+ "c4d-display-tag": [
+  "Kiểu hiện trong khung nhìn",
+  "display tag wireframe ẩn"
+ ],
+ "c4d-sun-expression": [
+  "Mặt trời theo giờ và địa điểm",
+  "nắng thật sun"
+ ],
+ "c4d-driver-tag": [
+  "Thông số này kéo thông số kia",
+  "driver slider morph"
+ ],
+ "c4d-ik-spline": [
+  "Xương chạy theo spline",
+  "đuôi cột sống vòi ik spline"
+ ],
+ "c4d-point-cache": [
+  "Ghi chuyển động của điểm",
+  "cache lưới point cache"
+ ],
+ "c4d-protection-tag": [
+  "Khóa vật khỏi bị dời",
+  "khóa máy quay protection"
+ ],
+ "c4d-retarget-expression-tag": [
+  "Chép chuyển động giữa hai rig",
+  "retarget cũ"
+ ],
+ "c4d-shift-priority": [
+  "Dời thứ tự tính của cả nhóm",
+  "trễ một frame priority"
+ ],
+ "c4d-tension-tag": [
+  "Đo độ căng của lưới",
+  "nếp nhăn căng co tension"
+ ],
+ "c4d-visual-selector": [
+  "Bảng bấm chọn bộ điều khiển",
+  "visual selector bảng rig"
+ ],
+ "c4d-camera-calibrator": [
+  "Dựng máy quay từ ảnh",
+  "ghép ảnh phối cảnh calibrator"
+ ],
+ "c4d-attribute-transfer": [
+  "Chép dữ liệu giữa hai lưới",
+  "attribute transfer uvw tag"
+ ],
+ "c4d-motions": [
+  "Lớp chuyển động",
+  "motion clip layer"
+ ],
+ "c4d-dynamics-body-tag": [
+  "Tag va chạm đời cũ",
+  "bullet dynamics body"
+ ],
+ "c4d-collider": [
+  "Vật cản cho tóc",
+  "hair collider tóc va chạm"
+ ],
+ "c4d-hair-material": [
+  "Gán vật liệu tóc",
+  "hair material tag"
+ ],
+ "c4d-selection": [
+  "Lưu vùng chọn tóc",
+  "hair selection"
+ ],
+ "c4d-hair-vertex-tag": [
+  "Trọng số trên sợi tóc",
+  "hair vertex"
+ ],
+ "c4d-light": [
+  "Bóng tóc theo từng đèn",
+  "hair light bóng"
+ ],
+ "c4d-render": [
+  "Render vật như tóc",
+  "hair render spline"
+ ],
+ "c4d-uvw-from-projection": [
+  "Tạo UV theo kiểu chiếu",
+  "uvw projection nhanh"
+ ],
+ "c4d-metaball-tag": [
+  "Sức hút riêng trong Metaball",
+  "metaball tag bán kính"
+ ],
+ "c4d-initial-state": [
+  "Dáng ban đầu của vải",
+  "initial state fabric"
+ ],
+ "c4d-annotation-tag": [
+  "Ghi chú trên vật",
+  "annotation ghi chú"
+ ],
+ "c4d-to-do-tag": [
+  "Việc cần làm",
+  "todo danh sách"
+ ],
+ "c4d-external-compositing-tag": [
+  "Xuất vị trí sang After Effects",
+  "cineware null after effects"
+ ],
+ "c4d-motion-blur": [
+  "Nhòe chuyển động riêng",
+  "motion blur vật"
+ ],
+ "c4d-sketch-render-tag": [
+  "Nét vẽ riêng cho vật",
+  "sketch toon render"
+ ],
+ "c4d-sketch-style-tag": [
+  "Kiểu nét riêng cho vật",
+  "sketch toon style"
+ ],
+ "c4d-alembic-morph-tag": [
+  "Giữ chuyển động Alembic",
+  "alembic lưới cache"
+ ],
+ "c4d-character-component": [
+  "Đánh dấu bộ phận của rig mẫu",
+  "component template rig"
+ ],
+ "c4d-delta-mush-tag": [
+  "Độ mượt riêng cho từng lưới",
+  "delta mush tag"
+ ],
+ "c4d-restriction-tag": [
+  "Giới hạn deformer theo vùng",
+  "restriction vùng"
+ ],
+ "c4d-attractor-object": [
+  "Lực hút",
+  "hút nam châm attractor"
+ ],
+ "c4d-turbulence-object": [
+  "Lực xáo trộn",
+  "nhiễu loạn turbulence"
+ ],
+ "c4d-wind-object-forces": [
+  "Lực gió",
+  "gió wind"
+ ],
+ "c4d-field-force-object": [
+  "Lực theo Field",
+  "field force hướng"
+ ],
+ "c4d-pyro-simulation-introduction": [
+  "Hệ khói lửa Pyro",
+  "khói lửa nổ pyro"
+ ],
+ "c4d-simulation-scene": [
+  "Cảnh mô phỏng riêng",
+  "simulation scene"
+ ],
+ "c4d-connector": [
+  "Khớp nối vật rắn",
+  "bản lề connector"
+ ],
+ "c4d-particle-emitter": [
+  "Nguồn phát hạt",
+  "emitter hạt"
+ ],
+ "c4d-particle-groups": [
+  "Nhóm hạt",
+  "group hạt"
+ ],
+ "c4d-liquid-mesh": [
+  "Bề mặt chất lỏng",
+  "nước lưới liquid mesh"
+ ],
+ "c4d-rigid-body": [
+  "Vật rắn rơi, va",
+  "rơi va chạm rigid"
+ ],
+ "c4d-cloth-tag": [
+  "Vải",
+  "vải cloth"
+ ],
+ "c4d-belt-tag": [
+  "Gắn vải vào vật",
+  "thắt lưng belt"
+ ],
+ "c4d-rope": [
+  "Dây",
+  "dây thừng rope"
+ ],
+ "c4d-rope-belt-tag": [
+  "Gắn dây vào vật",
+  "buộc dây rope belt"
+ ],
+ "c4d-collider-tag": [
+  "Vật cản",
+  "vật đứng yên collider"
+ ],
+ "c4d-pyro-emitter-tag": [
+  "Nguồn khói lửa",
+  "phát khói pyro emitter"
+ ],
+ "c4d-mesh-emitter": [
+  "Phát hạt từ lưới",
+  "mesh emitter"
+ ],
+ "c4d-spline-emitter": [
+  "Phát hạt từ spline",
+  "spline emitter"
+ ],
+ "c4d-liquid-fill-emitter": [
+  "Đổ đầy chất lỏng",
+  "đầy ly nước fill"
+ ],
+ "c4d-follow-spline": [
+  "Hạt chạy theo spline",
+  "dòng chảy follow"
+ ],
+ "c4d-pyro-advect": [
+  "Khói đẩy hạt",
+  "advect tàn lửa"
+ ],
+ "c4d-pyro-output": [
+  "Kết quả khói lửa",
+  "cache pyro output"
+ ],
+ "c4d-gravity-object": [
+  "Lực hút xuống trong vùng",
+  "trọng lực gravity"
+ ],
+ "c4d-friction-object": [
+  "Lực cản, làm chậm",
+  "hãm ma sát friction"
+ ],
+ "c4d-spring": [
+  "Lò xo",
+  "lò xo giảm xóc spring"
+ ],
+ "c4d-motor": [
+  "Động cơ",
+  "bánh xe quay motor"
+ ],
+ "c4d-force": [
+  "Hút đẩy giữa các vật rắn",
+  "hút nhau hành tinh force"
+ ],
+ "c4d-connector-tag": [
+  "Nối vật mềm với nhau",
+  "connector tag vải dây"
+ ],
+ "c4d-pyro-fuel-tag": [
+  "Nhiên liệu gây nổ",
+  "nổ bùng fuel pyro"
+ ],
+ "c4d-particle-property-manager": [
+  "Bảng thuộc tính của hạt",
+  "thuộc tính riêng property"
+ ],
+ "c4d-volume-set": [
+  "Gói nhiều kênh VDB",
+  "volume set"
+ ],
+ "c4d-hair": [
+  "Hệ tóc và lông",
+  "tóc lông hair sợi"
+ ],
+ "c4d-basic-emitter": [
+  "Phát hạt cơ bản",
+  "basic emitter hạt"
+ ],
+ "c4d-reproduce": [
+  "Hạt sinh ra hạt",
+  "pháo hoa nở reproduce"
+ ],
+ "c4d-liquid-flow-emitter": [
+  "Dòng nước chảy",
+  "vòi nước thác flow"
+ ],
+ "c4d-liquid-fx-emitter": [
+  "Bọt, tia nước, bong bóng",
+  "foam spray bubble liquid fx"
+ ],
+ "c4d-condition": [
+  "Điều kiện lọc hạt",
+  "nếu thì condition"
+ ],
+ "c4d-field-condition": [
+  "Lọc hạt theo Field",
+  "vùng lọc hạt"
+ ],
+ "c4d-time-condition": [
+  "Lọc hạt theo thời gian",
+  "thời điểm chu kỳ"
+ ],
+ "c4d-color-mapper": [
+  "Tô màu hạt",
+  "màu hạt color mapper"
+ ],
+ "c4d-data-mapper": [
+  "Lấy thuộc tính này đổi thuộc tính kia",
+  "data mapper tốc độ bán kính"
+ ],
+ "c4d-kill": [
+  "Xóa hạt",
+  "xóa hạt kill"
+ ],
+ "c4d-switch-group": [
+  "Chuyển hạt sang nhóm khác",
+  "đổi nhóm giai đoạn"
+ ],
+ "c4d-turn": [
+  "Bẻ hướng bay",
+  "rẽ góc turn"
+ ],
+ "c4d-spin": [
+  "Cho hạt tự xoay",
+  "xoay hạt spin"
+ ],
+ "c4d-look": [
+  "Hướng của hạt",
+  "quay mặt hạt look"
+ ],
+ "c4d-flock": [
+  "Bay theo đàn",
+  "đàn chim cá flock"
+ ],
+ "c4d-collide": [
+  "Hạt va vào vật",
+  "va chạm hạt collide"
+ ],
+ "c4d-stick": [
+  "Hạt dính vào bề mặt",
+  "tuyết đọng dính stick"
+ ],
+ "c4d-surface-attract": [
+  "Hút về bề mặt",
+  "bò theo bề mặt attract"
+ ],
+ "c4d-liquify": [
+  "Đổi hạt thành chất lỏng",
+  "hóa lỏng liquify"
+ ],
+ "c4d-math": [
+  "Tính toán thuộc tính hạt",
+  "phép tính math hạt"
+ ],
+ "c4d-particle-node-modifier": [
+  "Modifier hạt bằng node",
+  "node hạt particle"
+ ],
+ "c4d-blending": [
+  "Hòa thuộc tính giữa các hạt gần nhau",
+  "blending trộn"
+ ],
+ "c4d-predator-prey": [
+  "Kẻ săn và con mồi",
+  "săn đuổi predator"
+ ],
+ "c4d-liquid-fx-modifier": [
+  "Đổi hạt thành bọt nước",
+  "foam liquid fx modifier"
+ ],
+ "c4d-deflector-object": [
+  "Tường chắn hạt đời cũ",
+  "deflector hạt cũ"
+ ],
+ "c4d-rotation-object": [
+  "Lực xoáy đời cũ",
+  "xoáy lốc rotation"
+ ],
+ "c4d-destructor-object": [
+  "Vùng xóa hạt đời cũ",
+  "destructor xóa hạt"
+ ],
+ "c4d-the-various-simulation-tags": [
+  "Các tag mô phỏng",
+  "bài đọc tag mô phỏng"
+ ],
+ "c4d-particle-conditions": [
+  "Tổng quan điều kiện hạt",
+  "bài đọc conditions"
+ ],
+ "c4d-particle-modifiers": [
+  "Tổng quan modifier hạt",
+  "bài đọc modifiers"
+ ],
+ "c4d-volume-object": [
+  "Một kênh VDB",
+  "volume object"
+ ],
+ "c4d-modeling-clothes": [
+  "Dựng quần áo",
+  "bài đọc may áo"
+ ],
+ "c4d-cloth-cache-tool": [
+  "Sửa cache vải",
+  "cache tool vải"
+ ],
+ "c4d-cloth-tips": [
+  "Mẹo làm vải",
+  "bài đọc mẹo vải"
+ ],
+ "c4d-pose-libraries": [
+  "Thư viện dáng",
+  "lưu dáng pose library"
+ ],
+ "c4d-weight-manager": [
+  "Bảng quản lý trọng số",
+  "weight manager xương"
+ ],
+ "c4d-property-transfer": [
+  "Chép dữ liệu giữa hai vật",
+  "vamp property transfer"
+ ],
+ "c4d-character-object": [
+  "Rig dựng sẵn",
+  "character rig mẫu"
+ ],
+ "c4d-cmotion": [
+  "Tạo bước đi",
+  "walk cycle đi bộ cmotion"
+ ],
+ "c4d-joint-tool": [
+  "Vẽ xương",
+  "joint tool xương"
+ ],
+ "c4d-joint-align": [
+  "Thống nhất trục xương",
+  "joint align trục"
+ ],
+ "c4d-mirror-tool-rigging": [
+  "Soi gương rig",
+  "mirror xương trái phải"
+ ],
+ "c4d-bind": [
+  "Gắn da vào xương",
+  "bind skin rig"
+ ],
+ "c4d-weight-tool": [
+  "Cọ tô trọng số",
+  "tô trọng số weight da"
+ ],
+ "c4d-joint-object": [
+  "Khớp xương",
+  "joint xương"
+ ],
+ "c4d-skin": [
+  "Da bám theo xương",
+  "skin deformer"
+ ],
+ "c4d-cluster": [
+  "Kéo một nhóm điểm",
+  "cluster điểm"
+ ],
+ "c4d-character-definition-tag": [
+  "Khai báo bộ xương",
+  "character definition mocap"
+ ],
+ "c4d-character-solver-tag": [
+  "Chuyển động tác sang rig khác",
+  "character solver retarget"
+ ],
+ "c4d-falloff-object": [
+  "Vùng ảnh hưởng cho Weight",
+  "falloff object"
+ ],
+ "c4d-cmotion-step": [
+  "Dấu bước chân",
+  "bước chân cmotion step"
+ ],
+ "c4d-build-character": [
+  "Quản lý mẫu rig",
+  "template character"
+ ],
+ "c4d-rigging-conversion-commands": [
+  "Lệnh đổi spline, null thành xương",
+  "spline to joints"
+ ],
+ "c4d-motion-tracker-object": [
+  "Dựng lại máy quay từ video",
+  "motion tracker camera tracking"
+ ],
+ "c4d-object-tracker": [
+  "Bám vật đang chạy",
+  "object tracker màn hình xe"
+ ],
+ "c4d-position-constraint": [
+  "Đặt gốc cảnh",
+  "gốc tọa độ tracker"
+ ],
+ "c4d-vector-constraint": [
+  "Đặt tỉ lệ và trục",
+  "tỉ lệ thật tracker"
+ ],
+ "c4d-planar-constraint": [
+  "Đặt mặt sàn",
+  "sàn tracker mặt phẳng"
+ ],
+ "c4d-mask-constraint": [
+  "Che vùng chuyển động",
+  "mặt nạ tracker"
+ ],
+ "c4d-camera-orientation-constraint": [
+  "Khớp hướng máy quay với trục",
+  "camera orientation tracker"
+ ],
+ "c4d-the-motion-tracker-graph": [
+  "Biểu đồ chất lượng điểm bám",
+  "graph tracker"
  ]
 }

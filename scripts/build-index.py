@@ -35,11 +35,15 @@ RULES = [
 MORE = [
   (C, "common", ["Modes Menu"], 1), (C, "common", ["Modes Menu"], 2), (C, "common", ["Select Menu"], 1), (C, "common", ["Select Menu"], 2),
   (C, "common", ["Tools Menu"], 1), (C, "common", ["Tools Menu", "Doodle (sketching)"], 1),
+  (C, "character", ["Character Menu"], 1), (C, "character", ["Character Menu", "Commands"], 1), (C, "character", ["Character Menu", "Motion Retargeting"], 1),
+  (C, "tracker", ["Motion Tracker"], 1), (C, "tracker", ["Motion Tracker", "Motion Tracker Tags"], 1), (C, "tracker", ["Motion Tracker", "Tracker Menu"], 1),
 ]
 # Tên đặt lại cho rõ, khi tên gốc quá chung hoặc trùng với công cụ khác.
 TITLE = {"html/5490.html": "Points Mode", "html/5492.html": "Edges Mode", "html/5491.html": "Polygons Mode", "html/5494.html": "Model Mode", "html/5489.html": "Object Mode", "html/5498.html": "Animation Mode", "html/5495.html": "Texture Mode",
-  "html/54037.html": "Tweak Mode", "html/5488.html": "Camera Mode", "html/Symmetry.html": "Symmetry Mode", "html/5499.html": "Axis Lock (X, Y, Z)", "html/5647.html": "Invert Selection", "html/68788.html": "Replace With"}
-DROP = {"html/45149.html", "html/68782.html", "html/51894.html", "html/5636.html", "html/32186.html"}  # trang chỉ để gom nhóm
+  "html/54037.html": "Tweak Mode", "html/5488.html": "Camera Mode", "html/Symmetry.html": "Symmetry Mode", "html/5499.html": "Axis Lock (X, Y, Z)", "html/5647.html": "Invert Selection", "html/68788.html": "Replace With",
+  "html/TOOLCAJOINT.html": "Joint Tool", "html/OCAJOINT.html": "Joint Object", "html/TOOLCAWEIGHT.html": "Weight Tool", "html/OCHARACTERBASE.html": "Character Object", "html/TOOLCAMIRROR.html": "Mirror Tool (Rigging)", "html/11486.html": "Rigging Conversion Commands", "html/OFALLOFFOBJECT.html": "Falloff Object", "html/45428.html": "Bind"}
+DROP = {"html/45149.html", "html/68782.html", "html/51894.html", "html/5636.html", "html/32186.html",
+  "html/11493.html", "html/78468.html", "html/53374.html", "html/53440.html", "html/OCAMUSCLE.html", "html/OCAMUSCLEDEFORMER.html"}  # trang chỉ để gom nhóm
 ONLY = {"html/ONULL.html": "generator", "html/Intro+to+Proxies.html": "render"}  # mục lẻ không theo nhóm nào
 man = collections.defaultdict(list); cat = {}; st = []; cur = None
 for turn, (src, d, title, path) in [(0, x) for x in rows] + [(1, x) for x in rows]:

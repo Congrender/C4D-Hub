@@ -1,0 +1,297 @@
+@c4d-attractor-object | Lực hút | hút nam châm attractor
+@c4d-turbulence-object | Lực xáo trộn | nhiễu loạn turbulence
+@c4d-wind-object-forces | Lực gió | gió wind
+@c4d-field-force-object | Lực theo Field | field force hướng
+@c4d-pyro-simulation-introduction | Hệ khói lửa Pyro | khói lửa nổ pyro
+@c4d-simulation-scene | Cảnh mô phỏng riêng | simulation scene
+@c4d-connector | Khớp nối vật rắn | bản lề connector
+@c4d-particle-emitter | Nguồn phát hạt | emitter hạt
+@c4d-particle-groups | Nhóm hạt | group hạt
+@c4d-liquid-mesh | Bề mặt chất lỏng | nước lưới liquid mesh
+@c4d-rigid-body | Vật rắn rơi, va | rơi va chạm rigid
+@c4d-cloth-tag | Vải | vải cloth
+@c4d-belt-tag | Gắn vải vào vật | thắt lưng belt
+@c4d-rope | Dây | dây thừng rope
+@c4d-rope-belt-tag | Gắn dây vào vật | buộc dây rope belt
+@c4d-collider-tag | Vật cản | vật đứng yên collider
+@c4d-pyro-emitter-tag | Nguồn khói lửa | phát khói pyro emitter
+@c4d-mesh-emitter | Phát hạt từ lưới | mesh emitter
+@c4d-spline-emitter | Phát hạt từ spline | spline emitter
+@c4d-liquid-fill-emitter | Đổ đầy chất lỏng | đầy ly nước fill
+@c4d-follow-spline | Hạt chạy theo spline | dòng chảy follow
+@c4d-pyro-advect | Khói đẩy hạt | advect tàn lửa
+@c4d-pyro-output | Kết quả khói lửa | cache pyro output
+Đối tượng chứa kết quả mô phỏng khói lửa Pyro.
+? Gán vật liệu volume, ghi cache.
+- Object Properties = Chọn kênh nào được ghi: Density, Temperature, Fire, Velocity.
+- Cache = Ghi kết quả ra file VDB.
+- Material = Gán Redshift Volume, Redshift Pyro hoặc Octane Volume tại đây.
+! Render không thấy khói = Chưa gán vật liệu volume cho đối tượng này.
+~ pyro-simulation-introduction pyro-emitter-tag | L3.6
+
+@c4d-gravity-object | Lực hút xuống trong vùng | trọng lực gravity
+Kéo hạt và vật mô phỏng xuống trong một vùng.
+? Cần trọng lực khác hẳn ở một chỗ, hoặc kéo ngược lên.
+- Acceleration = Độ mạnh. Số âm thì đẩy ngược.
+- Mode = Acceleration: không xét khối lượng. Force: vật nặng bị ảnh hưởng ít hơn.
+! Trọng lực gấp đôi = Cảnh đã có trọng lực chung trong Simulation Settings. Tắt một trong hai.
+~ attractor-object wind-object-forces simulation-scene | L5.1
+@c4d-friction-object | Lực cản, làm chậm | hãm ma sát friction
+Làm chậm hạt và vật mô phỏng đi vào vùng.
+? Hạt bay loạn, cần dịu lại ở một chỗ.
+- Strength = Độ hãm. Số âm thì tăng tốc.
+- Angular Strength = Hãm phần xoay của vật rắn.
+! Vật dừng quá gấp = Giảm Strength, hoặc dùng Field cho chuyển dần.
+~ gravity-object turbulence-object | MP1
+@c4d-spring | Lò xo | lò xo giảm xóc spring
+Nối hai vật rắn bằng lực kéo về vị trí nghỉ.
+? Giảm xóc, bập bênh, cửa tự đóng.
+- Type = Linear: lò xo thẳng. Rotation: lò xo xoắn quanh trục.
+- Object A / B = Hai vật được nối.
+- Rest Length = Độ dài lúc không có lực.
+- Stiffness / Damping = Độ cứng và độ tắt dần.
+! Nảy mãi không dừng = Tăng Damping.
+~ connector motor rigid-body | L5.1
+@c4d-motor | Động cơ | bánh xe quay motor
+Tác dụng lực hoặc lực xoay liên tục lên vật rắn.
+? Bánh xe tự lăn, cánh quạt, băng chuyền.
+- Type = Linear: đẩy theo trục Z. Angular: xoay quanh trục Z.
+- Object A / B = Vật nhận lực và vật chịu phản lực.
+- Speed / Torque = Tốc độ đích và lực tối đa.
+! Bánh quay tại chỗ, xe không chạy = Tăng ma sát của bánh và mặt đường, và nối bánh vào xe bằng Connector.
+~ connector spring rigid-body | L5.1
+@c4d-force | Hút đẩy giữa các vật rắn | hút nhau hành tinh force
+Cho mọi vật rắn trong vùng hút hoặc đẩy lẫn nhau.
+? Các viên bi tụ lại thành khối, hành tinh quay quanh nhau.
+- Strength = Dương là hút, âm là đẩy.
+- Damping = Làm chậm dần cho khỏi quay mãi.
+- Respect Mass = Tính theo khối lượng.
+! Vật rung mạnh khi chạm nhau = Giảm Strength và tăng Damping.
+~ attractor-object rigid-body | L5.1
+@c4d-connector-tag | Nối vật mềm với nhau | connector tag vải dây
+Nối các vật mô phỏng với nhau tại các điểm gần nhau.
+? May hai tấm vải, buộc dây vào vải.
+- Search Radius = Khoảng cách tìm điểm để nối.
+- Create = Tạo mối nối ở trạng thái ban đầu.
+- Always Draw = Luôn hiện đường nối màu vàng.
+! Muốn gắn vào vật không mô phỏng = Dùng Belt Tag.
+! Đổi thông số lúc đang chạy không thấy gì = Về frame đầu và chạy lại.
+~ belt-tag cloth-tag rope-belt-tag | L5.2
+@c4d-pyro-fuel-tag | Nhiên liệu gây nổ | nổ bùng fuel pyro
+Pyro Emitter chỉnh sẵn cho vụ nổ: chỉ phát nhiên liệu, cháy thì thành nhiệt, khói và áp lực.
+? Vụ nổ, bùng lửa trong chốc lát.
+- Fuel = Lượng nhiên liệu phát ra.
+- Pyro trong Simulation Settings = Chỉnh nhiệt độ bắt cháy, tốc độ cháy.
+! Chỉ có khói lờ đờ, không nổ = Cho phát trong vài frame đầu với lượng lớn thay vì phát đều.
+~ pyro-emitter-tag pyro-simulation-introduction | L3.6
+@c4d-particle-property-manager | Bảng thuộc tính của hạt | thuộc tính riêng property
+Nơi xem và tạo thuộc tính cho hạt như màu, bán kính, dữ liệu riêng.
+? Cần gắn thêm một con số cho mỗi hạt để dùng về sau.
+- System / Automatic Properties = Thuộc tính có sẵn.
+- Manual Properties = Thuộc tính tự tạo.
+! Modifier không thấy thuộc tính riêng = Gõ đúng tên và đúng kiểu dữ liệu.
+~ data-mapper math color-mapper | MP1
+@c4d-volume-set | Gói nhiều kênh VDB | volume set
+Gom các kênh trong một file VDB như density, temperature thành một vật.
+? File khói có nhiều kênh, cần dời chung.
+- Filepath = Đường dẫn tới file .vdb.
+- Danh sách = Bật, tắt hoặc tách từng kênh.
+! Mở cảnh ở máy khác bị mất khói = File nằm trong thư mục vol cạnh cảnh. Chép kèm thư mục này.
+~ volume-loader volume-object redshift-volume | L3.6
+@c4d-hair | Hệ tóc và lông | tóc lông hair sợi
+Hệ tạo sợi: tóc, lông thú, cỏ, chổi. Mọc theo sợi dẫn và mô phỏng được.
+? Cần chải, cắt, tạo kiểu tóc.
+- Guides = Số sợi dẫn, dùng để tạo kiểu và mô phỏng.
+- Hairs = Số sợi thật khi render.
+- Dynamics = Phần làm tóc bay, rơi theo trọng lực.
+- Hair Material = Màu, độ dày, độ xoăn.
+! Redshift không ra tóc = Hiệu ứng Hair Renderer trong Render Settings vẫn phải có và đang bật.
+~ fur rs-principled-hair oc-hair-material | L5.13
+@c4d-basic-emitter | Phát hạt cơ bản | basic emitter hạt
+Nguồn phát hạt có hình đơn giản: chữ nhật, tròn, hộp, cầu, điểm.
+? Bắt đầu mọi hiệu ứng hạt.
+- Shape / Size = Hình và cỡ vùng phát.
+- Rate = Số hạt mỗi giây.
+- Speed = Tốc độ ban đầu, theo trục Z của emitter.
+- Lifetime = Hạt sống bao lâu.
+! Chỉ thấy chấm, render không có gì = Hạt cần hình. Gắn vật qua Particle Group hoặc bật render hạt trong Redshift Object Tag.
+~ particle-emitter particle-groups mesh-emitter | L4.5
+@c4d-reproduce | Hạt sinh ra hạt | pháo hoa nở reproduce
+Sinh thêm hạt mới từ hạt đang có.
+? Pháo hoa nổ thành tia, vệt khói sau hạt.
+- Count = Số hạt con.
+- Scatter = Per Particle: mỗi hạt vỡ ra. Distribute: rải giữa các hạt.
+- Inherit = Hạt con lấy lại tốc độ, màu của hạt gốc.
+! Số hạt tăng không ngừng = Hạt con cũng sinh tiếp. Cho hạt con sang nhóm khác và đặt thời gian sống ngắn.
+~ basic-emitter switch-group kill | MP1
+@c4d-liquid-flow-emitter | Dòng nước chảy | vòi nước thác flow
+Phát liên tục một dòng chất lỏng.
+? Vòi nước, thác, rót từ chai.
+- Shape / Size = Hình và cỡ miệng vòi.
+- Speed = Tốc độ dòng.
+- Viscosity / Surface Tension = Độ đặc và độ căng bề mặt, chỉnh ngay trên emitter.
+! Dòng nước đứt thành hạt = Tăng mật độ hạt, hoặc giảm tốc độ.
+~ liquid-fill-emitter liquid-mesh liquify | L5.5
+@c4d-liquid-fx-emitter | Bọt, tia nước, bong bóng | foam spray bubble liquid fx
+Tự thêm tia nước, bọt và bong bóng vào mô phỏng chất lỏng có sẵn. Có từ bản 2027.
+? Sóng vỗ, nước đổ mạnh trông thật hơn.
+- Resolution = Mật độ hạt thêm vào.
+- Spray / Foam / Bubble = Ba loại hạt, mỗi loại một nhóm riêng.
+- Seed = Đổi kiểu ngẫu nhiên.
+! Không có bọt = Nó cần chất lỏng đang chuyển động mạnh. Hạ ngưỡng sinh hạt.
+~ liquid-flow-emitter liquid-fx-modifier liquid-mesh | L5.5
+@c4d-condition | Điều kiện lọc hạt | nếu thì condition
+Lọc hạt theo thuộc tính, chỉ hạt thỏa điều kiện mới chịu các modifier bên trong.
+? Hạt già hơn 30 frame thì đổi màu, hạt nhanh thì bị hãm.
+- Property = Thuộc tính cần xét: Age, Speed, Position.
+- So sánh = Lớn hơn, nhỏ hơn, bằng, trong khoảng.
+- Combine Mode = Ghép nhiều điều kiện: And, Or.
+! Điều kiện không có tác dụng = Modifier phải là vật con của Condition.
+~ field-condition time-condition switch-group kill | MP1
+@c4d-field-condition | Lọc hạt theo Field | vùng lọc hạt
+Chọn hạt nằm trong vùng của một Field.
+? Hạt đi vào quả cầu thì đổi nhóm.
+- Fields = Vùng lọc.
+- Combine Mode = Ghép với điều kiện khác.
+- Bypass = Tạm bỏ qua, mọi hạt đều lọt.
+! Mọi hạt đều lọt qua = Field đang phủ khắp, hoặc Bypass đang bật.
+~ condition time-condition spherical-field | MP1
+@c4d-time-condition | Lọc hạt theo thời gian | thời điểm chu kỳ
+Chỉ cho modifier bên trong chạy trong khoảng thời gian đã chọn.
+? Gió chỉ thổi từ giây thứ hai.
+- Mode = Khoảng thời gian, hoặc lặp theo chu kỳ.
+- Start / End = Lúc bắt đầu và kết thúc.
+! Cần theo tuổi từng hạt = Dùng Condition với Age. Điều kiện này xét thời gian của cảnh.
+~ condition field-condition | MP1
+@c4d-color-mapper | Tô màu hạt | màu hạt color mapper
+Gán màu cho hạt: ngẫu nhiên, theo thuộc tính hoặc theo Field.
+? Hạt nóng dần từ xanh sang đỏ theo tốc độ.
+- Source = Lấy từ đâu: ngẫu nhiên, tốc độ, tuổi, Field.
+- Gradient = Dải màu.
+- Target Property = Tô thẳng vào hạt, hoặc ghi vào thuộc tính riêng.
+! Màu có trong khung nhìn nhưng render thì không = Đọc thuộc tính màu hạt trong vật liệu bằng node User Data.
+~ data-mapper rs-color-user-data | MP1
+@c4d-data-mapper | Lấy thuộc tính này đổi thuộc tính kia | data mapper tốc độ bán kính
+Nối hai thuộc tính của hạt, ví dụ tốc độ quyết định bán kính.
+? Hạt nhanh thì nhỏ, hạt già thì teo dần.
+- Source = Thuộc tính, Field hoặc Noise.
+- Output Property = Thuộc tính bị đổi.
+- Input / Output Range = Khoảng giá trị vào và ra.
+- Mix = Mức áp dụng.
+! Hạt biến mất = Khoảng ra đang bằng 0. Kiểm tra Output Range.
+~ color-mapper math condition | MP1
+@c4d-kill | Xóa hạt | xóa hạt kill
+Xóa hạt lọt vào modifier này.
+? Dọn hạt đã rơi quá xa, hạt quá già.
+- Chance = Tỉ lệ hạt bị xóa ở mỗi frame.
+- Đặt trong Condition = Chỉ xóa hạt thỏa điều kiện.
+! Mọi hạt biến mất = Chưa có Condition phía trên.
+~ condition switch-group | MP1
+@c4d-switch-group | Chuyển hạt sang nhóm khác | đổi nhóm giai đoạn
+Chuyển hạt sang một Particle Group khác để đổi cách hành xử.
+? Hiệu ứng nhiều giai đoạn: bay, chạm đất, rồi cháy.
+- Target Group = Nhóm đích.
+- Đặt trong Condition = Chỉ chuyển hạt thỏa điều kiện.
+! Nhóm mới vẫn chịu lực cũ = Kiểm tra danh sách nhóm trong thẻ của từng lực và modifier.
+~ condition particle-groups reproduce | MP1
+@c4d-turn | Bẻ hướng bay | rẽ góc turn
+Bẻ hướng bay của hạt theo góc và trục đã đặt.
+? Hạt rẽ vuông góc kiểu mạch điện, hoặc lượn mềm.
+- Mode = Set: rẽ ngay. Kiểu còn lại đổi dần.
+- Angle / Axis = Góc và trục rẽ.
+- Delay = Khoảng cách giữa hai lần rẽ.
+! Hạt quay vòng tại chỗ = Modifier chạy ở mọi frame. Thêm Delay hoặc Time Condition.
+~ spin look follow-spline | MP1
+@c4d-spin | Cho hạt tự xoay | xoay hạt spin
+Đặt tốc độ và trục tự xoay của hạt.
+? Lá rơi, mảnh vỡ xoay tròn khi bay.
+- Speed = Tốc độ xoay.
+- Spin Vector = Trục xoay.
+- Mix = Mức áp dụng.
+! Không thấy xoay = Hạt đang hiện dạng chấm. Gắn vật cho hạt mới thấy.
+~ look turn particle-groups | MP1
+@c4d-look | Hướng của hạt | quay mặt hạt look
+Xoay trục Z của hạt về đích, máy quay hoặc hướng bay.
+? Mũi tên, cá, chim quay đầu theo hướng bay.
+- Target = Hướng bay, vật đích hoặc máy quay.
+- Mix = Mức áp dụng.
+! Vật quay ngang = Trục Z của vật gắn vào hạt phải là đầu.
+~ spin turn target-expression | MP1
+@c4d-flock | Bay theo đàn | đàn chim cá flock
+Cho hạt giữ khoảng cách, cùng hướng và bay thành đàn.
+? Đàn chim, đàn cá, bầy ong.
+- Separation / Alignment / Cohesion = Tránh nhau, cùng hướng, gom lại.
+- Maximum Speed = Giới hạn tốc độ.
+- Neighbour Search = Độ chính xác khi tìm hạt gần, ảnh hưởng thời gian tính.
+! Đàn chụm thành một cục = Giảm Cohesion, tăng Separation.
+~ predator-prey turn look | MP1
+@c4d-collide | Hạt va vào vật | va chạm hạt collide
+Cho hạt nảy khỏi bề mặt, hoặc biến mất, đổi nhóm khi chạm.
+? Mưa rơi trên mái, tia lửa nảy trên sàn.
+- Mode = Collide: nảy. Kill: xóa. Repel: đẩy ra.
+- Contact On = Lúc nào tính là chạm.
+- Switch on Contact = Chuyển hạt sang nhóm khác khi chạm.
+! Hạt xuyên qua sàn = Sàn cần Collider Tag. Hạt quá nhanh thì tăng Substeps.
+~ collider-tag stick switch-group | MP1 L4.5
+@c4d-stick | Hạt dính vào bề mặt | tuyết đọng dính stick
+Làm hạt bám lại khi chạm bề mặt.
+? Tuyết đọng, giọt nước bám kính.
+- Mode = Stick on Collision: dính khi chạm. Change Strength: đổi độ dính của hạt đã dính.
+- Strength = Độ dính. Cao thì trọng lực không kéo rơi.
+! Hạt không dính = Bề mặt cần Collider Tag hoặc Rigid Body Tag.
+~ collide surface-attract | MP1
+@c4d-surface-attract | Hút về bề mặt | bò theo bề mặt attract
+Kéo hạt về phía bề mặt, hoặc cho hạt trượt theo mặt cong.
+? Hạt bò kín một vật, mạt sắt hút vào nam châm.
+- Mode = Follow: trượt theo mặt gặp trên đường. Attract: hút về mặt gần nhất.
+- Strength / Distance = Lực và tầm hút.
+! Hạt xuyên vào trong = Dùng thêm Collide hoặc Stick.
+~ stick collide attractor-object | MP1
+@c4d-liquify | Đổi hạt thành chất lỏng | hóa lỏng liquify
+Biến hạt thường thành hạt chất lỏng, và đổi ngược lại.
+? Tia bụi nước chạm sàn thì gom thành vũng.
+- Mode = Liquify: thành chất lỏng. Unliquify: trở lại hạt thường.
+- Viscosity / Surface Tension = Độ đặc và độ căng.
+! Hạt vẫn rời rạc = Mật độ hạt quá thưa so với bán kính.
+~ liquid-flow-emitter liquid-mesh | L5.5
+@c4d-math | Tính toán thuộc tính hạt | phép tính math hạt
+Đọc, tính rồi ghi lại một thuộc tính của hạt bằng phép tính.
+? Bán kính bằng tuổi nhân với một số, vị trí dao động.
+- Target Property = Thuộc tính bị ghi.
+- Operator = Phép cộng, trừ, nhân, chia và hàm khác.
+! Kết quả lệch gấp trăm lần = Khoảng cách được đổi sang mét khi tính. 90 cm là 0,9.
+~ data-mapper particle-node-modifier | MP1
+@c4d-particle-node-modifier | Modifier hạt bằng node | node hạt particle
+Tự viết cách hạt hành xử bằng node.
+? Cần quy luật mà các modifier có sẵn không có.
+- Bấm đúp biểu tượng = Mở trong Node Editor.
+- Thuộc tính hạt = Đọc và ghi qua các node vào ra.
+! Hạt không đổi = Chưa nối kết quả vào node đầu ra.
+~ math scene-nodes-field | MP1 SN3
+
+@c4d-blending | Hòa thuộc tính giữa các hạt gần nhau | blending trộn
+Trộn màu, bán kính hoặc hướng bay giữa các hạt ở cạnh nhau.
+@c4d-predator-prey | Kẻ săn và con mồi | săn đuổi predator
+Cho một nhóm hạt đuổi theo, nhóm kia bỏ chạy.
+@c4d-liquid-fx-modifier | Đổi hạt thành bọt nước | foam liquid fx modifier
+Biến hạt thành tia nước, bọt hoặc bong bóng ngay tại chỗ bạn muốn. Có từ bản 2027.
+@c4d-deflector-object | Tường chắn hạt đời cũ | deflector hạt cũ
+Mặt phẳng làm hạt của hệ hạt cũ nảy lại. Hệ hạt mới dùng Collide.
+@c4d-rotation-object | Lực xoáy đời cũ | xoáy lốc rotation
+Xoáy hạt quanh một trục, thuộc hệ hạt cũ.
+@c4d-destructor-object | Vùng xóa hạt đời cũ | destructor xóa hạt
+Xóa hạt bay vào vùng, thuộc hệ hạt cũ. Hệ hạt mới dùng Field Condition với Kill.
+@c4d-the-various-simulation-tags | Các tag mô phỏng | bài đọc tag mô phỏng
+Trang tổng quan các tag biến vật thành vải, dây, vật rắn, vật cản.
+@c4d-particle-conditions | Tổng quan điều kiện hạt | bài đọc conditions
+Trang tổng quan về cách lọc hạt bằng điều kiện.
+@c4d-particle-modifiers | Tổng quan modifier hạt | bài đọc modifiers
+Trang tổng quan các modifier thay đổi hạt khi đang bay.
+@c4d-volume-object | Một kênh VDB | volume object
+Giữ một kênh voxel riêng, có được khi Make Editable Volume Builder hoặc tách từ Volume Set.
+@c4d-modeling-clothes | Dựng quần áo | bài đọc may áo
+Bài hướng dẫn dựng các mảnh áo rồi may lại bằng mô phỏng.
+@c4d-cloth-cache-tool | Sửa cache vải | cache tool vải
+Chỉnh lại từng điểm trong bản mô phỏng vải đã ghi: kéo hoặc làm mượt theo thời gian.
+@c4d-cloth-tips | Mẹo làm vải | bài đọc mẹo vải
+Các quy tắc về độ dày lưới, khoảng cách với cơ thể và tốc độ tính.

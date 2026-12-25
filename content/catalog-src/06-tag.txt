@@ -1,0 +1,283 @@
+@c4d-align-to-spline-expression | Chạy theo spline | bám đường align spline
+@c4d-target-expression | Luôn nhìn về đích | target nhìn theo
+@c4d-vibrate-expression | Rung ngẫu nhiên | rung lắc vibrate
+@c4d-look-at-camera-expression | Luôn quay về máy quay | billboard look at camera
+@c4d-motion-camera | Máy quay cầm tay | rung tay motion camera
+@c4d-phong-tag | Đổ bóng mượt | phong cạnh mượt
+@c4d-sds-weighting | Trọng số cạnh khi làm mịn | sds weight
+@c4d-mograph-cache | Lưu cache MoGraph | cache mograph
+@c4d-mograph-selection | Chọn bản sao | mograph selection
+@c4d-vertex-map-tag | Trọng số trên điểm | vertex map
+@c4d-xpresso-tag | Tag chứa XPresso | xpresso tag
+@c4d-redshift-object-tag | Tùy chọn riêng cho Redshift | redshift object tag tessellation
+@c4d-constraint | Ràng buộc | dính theo constraint parent
+@c4d-ik | IK: kéo bàn tay, cả cánh tay theo | ik chuỗi xương
+@c4d-pose-morph | Lưu và trộn dáng | morph biểu cảm
+@c4d-weight | Tag trọng số xương | weight tag
+@c4d-camera-morph | Chuyển giữa nhiều máy quay | camera morph
+Tag chuyển mượt giữa nhiều camera.
+? Đi qua nhiều góc máy mà không phải vẽ đường bay.
+- Source Mode = Simple Morph: hai máy. Multi Morph: cả danh sách máy trong ô List.
+- Blend = Kéo từ 0% đến 100% để đi từ máy đầu tới máy cuối.
+! Máy quay khựng ở mỗi góc = Đổi Interpolation từ Linear sang Soft 1 hoặc Soft 2.
+~ motion-camera camera-crane | L1.9 CD2
+@c4d-mograph-weightmap | Tô trọng số bản sao | weightmap mograph
+Tag lưu trọng số tô tay cho từng bản sao.
+? Chọn vùng bị tác động bằng cọ, có chuyển mềm ở mép.
+- Cọ MoGraph Selection = Tô lên bản sao, màu đổi theo trọng số.
+- Use Fields = Lấy trọng số từ Field thay vì tô tay.
+! Tô rồi mà Effector vẫn tác động đều = Chưa kéo tag vào ô Selection của Effector.
+~ mograph-selection plain | L1.7
+
+@c4d-align-to-path-expression | Quay đầu theo hướng chạy | máy bay xe quay đầu align path
+Cho vật luôn hướng về phía nó đang di chuyển.
+? Xe, máy bay, cá chạy bằng keyframe vị trí.
+- Look Ahead = Nhìn trước bao nhiêu frame. Cao thì quay đầu mềm hơn.
+! Vật đi ngang như con cua = Đầu vật phải nằm theo trục Z của nó.
+! Vật chạy theo spline = Dùng Align to Spline với tùy chọn Tangential.
+~ align-to-spline-expression target-expression | L1.8
+@c4d-track-modifier | Sửa diễn hoạt có sẵn | thêm nhiễu làm mượt keyframe track modifier
+Thêm rung, trễ, nảy hoặc làm mượt keyframe có sẵn mà không sửa từng keyframe.
+? Mocap bị rung, cần mượt lại.
+? Muốn nhiều bản cùng một chuyển động nhưng lệch nhau.
+- Mode = Spring: nảy theo quán tính. Các kiểu khác thêm nhiễu, làm mượt hoặc làm bậc.
+- Strength = Độ mạnh.
+- Offset / Time Factor = Lệch thời gian và đổi tốc độ.
+! Không có tác dụng = Vật phải có sẵn keyframe. Kiểu Spring chỉ chạy với vị trí, tỉ lệ, góc.
+~ vibrate-expression delay-effectors jiggle | NV7
+@c4d-field-driver | Field điều khiển thông số | field driver thông số
+Dùng Field để đổi gần như mọi thông số của vật hoặc tag.
+? Đèn tắt dần khi tới gần tường, vật liệu đổi khi vật đi qua.
+- Strength = 0% là chỉ lấy mức Min, 100% là dùng cả khoảng.
+- Evaluation Mode = Dùng giá trị, màu hay hướng của Field.
+- Parameters = Danh sách thông số bị điều khiển, mỗi dòng có Min và Max.
+- Fields = Vùng ảnh hưởng.
+! Thông số không đổi = Kéo thông số từ Attribute Manager vào danh sách Parameters của tag.
+~ spherical-field xpresso-tag driver-tag | MG1
+@c4d-camera-crane | Cần cẩu máy quay | crane boom cẩu
+Giả cần cẩu máy quay thật: đế, tay cần, đầu máy.
+? Cú máy bay từ thấp lên cao, vòng qua đầu nhân vật.
+- Link / Pos = Đặt đế lên một Null hoặc chạy dọc spline.
+- Base / Arm / Head / Cam = Bốn nhóm chỉnh từng khớp, đều đặt được keyframe.
+! Cẩu nằm nghiêng khi chạy theo spline = Trục Y của spline phải hướng lên.
+~ motion-camera camera-morph | L1.9 CD2
+@c4d-material-tag | Tag vật liệu | gán vật liệu texture tag projection
+Nối vật liệu với vật, và quy định texture được dán thế nào.
+? Đổi kiểu chiếu, độ lặp, vị trí texture.
+? Giới hạn vật liệu trong một vùng chọn.
+- Projection = UVW Mapping: theo UV. Cubic, Spherical, Flat: chiếu theo hình đơn giản.
+- Selection = Tên vùng chọn được nhận vật liệu.
+- Tiles / Length = Số lần lặp và cỡ ảnh.
+- Tile = Tắt để ảnh chỉ hiện một lần.
+! Vật liệu phủ sai vùng = Nhiều tag thì tag bên phải đè lên. Kiểm tra thứ tự và ô Selection.
+~ polygon-selection-tag uv-projection pin-material-tag | L3.3
+@c4d-pin-material-tag | Ghim texture khi biến dạng | texture trôi trượt pin
+Giữ texture dính vào bề mặt khi vật bị uốn.
+? Dùng kiểu chiếu Cubic, Flat mà vật có deformer.
+- Record = Nhớ vị trí các điểm hiện tại.
+- Reset = Đưa lưới về trạng thái đã nhớ.
+! Texture vẫn trôi = Bấm Record lúc vật chưa biến dạng.
+! Cách chắc hơn = Trải UV cho vật.
+~ material-tag uv-projection
+@c4d-normal-tag | Tag hướng bóng | normal tag cad nhập
+Lưu hướng bóng riêng cho từng điểm, đè lên Phong Tag.
+? Vật nhập từ CAD hoặc game cần giữ đúng độ mượt gốc.
+- Source Tag = Chép hướng bóng từ vật khác.
+! Sửa lưới xong bóng bị lạ = Dữ liệu cũ không còn khớp. Xóa Normal Tag để Phong Tag tính lại.
+~ phong-tag normal-editing-manager
+@c4d-stop-tag | Chặn generator, deformer | stop loại trừ
+Cho một vật con không bị generator hoặc deformer phía trên tác động.
+? Trong nhóm đang làm mịn có một vật cần giữ nguyên.
+- Stop Generators = Chặn Subdivision Surface và các generator khác.
+- Stop Deformers = Chặn deformer.
+! Vật không bị chặn = Tag phải đặt trên đúng vật đó hoặc trên cha của nó, bên dưới generator.
+~ subdivision-surface bend-object
+@c4d-boolean-tag | Phép cắt riêng cho từng vật | boolean tag
+Đặt phép cộng, trừ, giao riêng cho từng vật trong Boolean Generator.
+? Một khối vừa cần khoét chỗ này vừa cộng thêm chỗ kia.
+- Operation = Phép tính của vật mang tag.
+- Resolve Self-Intersections = Bật khi vật tự đâm xuyên mình.
+! Tag không có tác dụng = Chỉ chạy với Boolean Generator, không chạy với Boole cũ.
+~ boolean-generator boole-object-legacy | DH1
+@c4d-scatter-tag | Tỉ lệ và luật rải riêng | scatter tag tỉ lệ
+Chỉnh riêng từng vật trong Scatter Object: hiện nhiều hay ít, to hay nhỏ. Có từ bản 2027.
+? Đá lớn chiếm hết chỗ, cần cỏ nhiều hơn.
+- Probability = Tỉ lệ xuất hiện. 0% là bỏ hẳn, trên 100% là nhiều hơn.
+! Đặt 50% cho cả hai mà không đổi = Đây là tỉ lệ so với nhau. Chỉ hạ một vật.
+~ scatter-object | L5.7
+@c4d-vertex-color-tag | Màu trên điểm | vertex color màu điểm game
+Lưu màu và độ trong suốt cho từng điểm của lưới.
+? Tô vùng để trộn vật liệu, xuất sang game.
+? Nhận màu từ Field.
+- Paint Tool = Cọ để tô.
+- Use Fields = Lấy màu từ danh sách Field.
+- Alpha = Kênh trong suốt, có thể dùng làm mặt nạ thứ tư.
+! Không thấy màu trong Redshift = Đọc tag bằng node Color User Data hoặc Vertex Attribute.
+~ vertex-map-tag paint rs-color-user-data | RD3
+@c4d-python-tag | Tag chạy Python | python tag script
+Chạy đoạn mã Python mỗi khi cảnh cập nhật.
+? Tự động việc lặp lại mà XPresso rối.
+- Code = Chỗ viết mã.
+- Reset on Frame 0 = Xóa biến khi về frame 0.
+- Priority = Thứ tự chạy so với các tag khác.
+! Khung nhìn chậm = Mã chạy ở mọi lần cập nhật. Bỏ việc nặng ra khỏi đó.
+~ xpresso-tag python-generator | PY1
+@c4d-user-data-tag | Tag chứa thanh điều khiển | user data slider
+Tag trống để chứa thông số tự tạo, dễ thấy trong Object Manager.
+? Gom thanh trượt của rig vào một chỗ.
+- User Data = Thêm thông số trong Attribute Manager, menu User Data.
+! Kéo thanh mà không có gì xảy ra = User Data chỉ là con số. Nối nó bằng XPresso, Driver Tag hoặc Python.
+~ xpresso-tag driver-tag | NV4 L5.11
+@c4d-interaction-tag | Bấm vào vật để điều khiển | interaction rig tay
+Cho bấm, kéo thẳng trên vật trong khung nhìn để chạy hành động riêng.
+? Rig không cần bộ điều khiển: kéo thẳng vào tay, chân.
+- Tweakable = Cho kéo vật khi bấm vào.
+- Disable Viewport Selection = Không cho chọn vật trong khung nhìn.
+! Bấm vào lưới mà không chọn được bộ điều khiển = Kiểm tra vật đích trong tag và tắt tùy chọn khóa chọn.
+~ visual-selector python-tag | NV4
+@c4d-compositing-tag | Ẩn hiện theo tia, matte | compositing tag matte bóng
+Quy định vật có đổ bóng, có hiện trước máy quay, có phản chiếu hay không.
+? Vật chỉ để đổ bóng, vật chỉ hiện trong phản chiếu.
+- Cast / Receive Shadows = Đổ bóng và nhận bóng.
+- Seen by Camera / Rays = Hiện trước máy quay, hiện trong phản chiếu.
+- Matte Object = Vật thành mảng đặc để tách lớp.
+! Redshift hoặc Octane không theo = Hai renderer này có tag riêng. Dùng Redshift Object Tag hoặc Octane Object Tag.
+~ redshift-object-tag display-tag | L4.6
+@c4d-display-tag | Kiểu hiện trong khung nhìn | display tag wireframe ẩn
+Đổi cách hiện của riêng một vật trong khung nhìn.
+? Vật nặng cần hiện dạng khung dây hoặc hộp.
+? Kính cần nhìn xuyên khi làm việc.
+- Shading Mode = Kiểu tô của vật này.
+- Level of Detail = Giảm chi tiết khi hiển thị.
+- Visibility = Độ trong suốt trong khung nhìn.
+! Render vẫn như cũ = Đúng vậy, tag chỉ đổi khung nhìn.
+~ compositing-tag viewport-solo-mode lod | L3.8
+@c4d-sun-expression | Mặt trời theo giờ và địa điểm | nắng thật sun
+Xoay đèn theo vị trí mặt trời thật của ngày, giờ, địa điểm.
+? Xem nắng chiếu vào nhà lúc nào, hướng nào.
+- Time = Ngày và giờ.
+- Latitude / Longitude = Vị trí công trình.
+! Nắng sai hướng = Hướng bắc của cảnh chưa khớp bản vẽ. Xoay vật cha của đèn.
+~ rs-sun-sky oc-octane-daylight-environment | RD2
+@c4d-driver-tag | Thông số này kéo thông số kia | driver slider morph
+Nối thông số của vật này với vật khác mà không cần XPresso.
+? Thanh trượt điều khiển Pose Morph.
+? Khớp gập thì dáng sửa lỗi tự bật.
+- Driving Parameter = Thông số đi điều khiển, nằm trên vật mang tag.
+- Driven Object / Parameter = Vật và thông số bị kéo theo.
+- Min / Max = Khoảng giá trị tương ứng ở hai bên.
+! Không chọn được thông số = Tag phải nằm trên vật có thông số điều khiển, và thông số đó là số hoặc vector.
+~ xpresso-tag pose-morph user-data-tag | NV4 NV5
+@c4d-ik-spline | Xương chạy theo spline | đuôi cột sống vòi ik spline
+Cho chuỗi xương nằm dọc theo một spline.
+? Đuôi, cột sống, vòi, dây xích mềm.
+- Spline = Đường dẫn của chuỗi xương.
+- Type = Fit: co giãn cho vừa cả đường. Equal: giữ xương đều nhau. None: tắt.
+- Handles = Bộ điều khiển các điểm của spline.
+- Twist = Xoắn dọc chuỗi.
+! Xương xoắn lộn = Đặt vật chỉ hướng lên cho các Handle.
+~ ik constraint joint-object | NV2 L5.12
+@c4d-point-cache | Ghi chuyển động của điểm | cache lưới point cache
+Ghi lại mọi biến dạng của lưới để phát lại nhanh và ổn định.
+? Nhân vật, vải nặng cần phát mượt.
+? Gửi render farm mà không muốn tính lại.
+- Calculate = Bắt đầu ghi.
+- Transform = Ghi cả vị trí, góc, tỉ lệ của vật.
+- Use Deformer = Chỉ phát qua Point Cache Deformer.
+! Sửa hình mà vật không đổi = Đang phát bản đã ghi. Xóa cache rồi ghi lại.
+~ point-cache-deformer mograph-cache | RD5
+@c4d-protection-tag | Khóa vật khỏi bị dời | khóa máy quay protection
+Khóa vị trí, tỉ lệ, góc để không lỡ tay làm lệch.
+? Đã chốt góc máy và sợ xoay nhầm khung nhìn.
+- Position / Scale / Rotation = None: không khóa. Lock: khóa. Limit: chỉ cho đi trong khoảng.
+! Đặt keyframe mới không được = Tạm tắt tag, chỉnh xong bật lại.
+~ camera-morph constraint | L1.9
+@c4d-retarget-expression-tag | Chép chuyển động giữa hai rig | retarget cũ
+Truyền chuyển động từ nhân vật này sang nhân vật khác theo cây xương.
+? Hai bộ xương gần giống nhau về cấu trúc và tên.
+- Source / Target = Vật trên cùng của cây xương nguồn và đích.
+- Use Hierarchy = So theo vị trí trong cây thay vì theo tên.
+! Hai bộ xương khác cấu trúc = Dùng Character Definition và Character Solver.
+~ character-definition-tag character-solver-tag | NV7
+@c4d-shift-priority | Dời thứ tự tính của cả nhóm | trễ một frame priority
+Cộng hoặc trừ mức ưu tiên cho mọi expression bên trong một nhóm.
+? Rig bị trễ một frame, tag này chạy trước tag kia.
+- Shift Priority = Số bậc cần dời, âm là chạy sớm hơn.
+- Filter = Chỉ áp cho một số vật hoặc loại tag.
+! Vẫn trễ = Kiểm tra vật bám và vật được bám: thứ được bám phải tính trước.
+~ constraint xpresso-tag drawing-pipeline | NV4
+@c4d-tension-tag | Đo độ căng của lưới | nếp nhăn căng co tension
+Ghi chỗ lưới bị giãn hoặc nén vào Vertex Map khi vật chuyển động.
+? Nếp nhăn hiện khi cười, da đỏ khi gập, áo mòn ở khuỷu.
+- Fix Tension = Lấy trạng thái hiện tại làm mốc.
+- Mode = Relative: so với mốc theo tỉ lệ. Absolute: theo khoảng cách thật.
+- Vertex Map = Kết quả dùng trong vật liệu hoặc deformer.
+! Cả vật một màu = Chưa bấm Fix Tension ở dáng gốc.
+~ vertex-map-tag pose-morph | NV5
+@c4d-visual-selector | Bảng bấm chọn bộ điều khiển | visual selector bảng rig
+Bảng hình nhân vật có các vùng bấm để chọn bộ điều khiển.
+? Rig nhiều bộ điều khiển chồng nhau, khó bấm trong khung nhìn.
+- Hotspots = Vùng bấm, vẽ tay hoặc dùng hình có sẵn.
+- Kéo vật vào vùng = Nối vùng với bộ điều khiển.
+! Bấm vào vùng mà chỉ sửa vùng = Đang ở thẻ sửa. Chuyển về thẻ dùng.
+~ interaction-tag selection-object | NV4
+@c4d-camera-calibrator | Dựng máy quay từ ảnh | ghép ảnh phối cảnh calibrator
+Tìm tiêu cự và góc máy từ một tấm ảnh bằng các đường phối cảnh.
+? Ghép công trình, sản phẩm 3D vào ảnh chụp.
+- Image = Ảnh nền.
+- Add Line = Vạch theo cạnh thật trong ảnh và gán trục X, Y hoặc Z.
+- Focal Length = Tiêu cự tìm được.
+- Create Camera Mapping Tag = Chiếu ảnh lên hình dựng.
+! Không ra kết quả = Cần đường của ít nhất hai trục, ảnh không bị cắt lệch và không méo ống kính.
+~ motion-tracker-object uv-projection | VX2
+@c4d-attribute-transfer | Chép dữ liệu giữa hai lưới | attribute transfer uvw tag
+Chép UV, trọng số, hướng bóng từ tag của vật này sang vật khác lưới.
+? Sửa lưới xong muốn lấy lại UV từ bản cũ.
+- Source Tag = Tag nguồn.
+- Evaluation Method = Cách tìm điểm tương ứng, thường là điểm gần nhất.
+- Use Deformed Points = So theo hình đã biến dạng hay hình gốc.
+! Kết quả lệch = Hai vật phải nằm chồng khít nhau trong cảnh.
+~ property-transfer normal-tag
+
+@c4d-motions | Lớp chuyển động | motion clip layer
+Tag của hệ Motion Clip, giữ các lớp chuyển động để trộn và chỉnh thời gian.
+@c4d-dynamics-body-tag | Tag va chạm đời cũ | bullet dynamics body
+Tag của hệ Bullet cũ, chỉ gặp trong cảnh đời trước. Dự án mới dùng Rigid Body.
+@c4d-collider | Vật cản cho tóc | hair collider tóc va chạm
+Cho tóc và lông va vào vật này thay vì xuyên qua.
+@c4d-hair-material | Gán vật liệu tóc | hair material tag
+Nối vật liệu tóc với Hair, và quy định cách trộn khi có nhiều vật liệu.
+@c4d-selection | Lưu vùng chọn tóc | hair selection
+Lưu nhóm sợi dẫn hoặc điểm trên sợi để chải, gán vật liệu riêng.
+@c4d-hair-vertex-tag | Trọng số trên sợi tóc | hair vertex
+Lưu trọng số tô bằng cọ Hair cho từng điểm trên sợi dẫn.
+@c4d-light | Bóng tóc theo từng đèn | hair light bóng
+Chỉnh bóng của tóc cho riêng một đèn. Redshift bỏ qua tag này.
+@c4d-render | Render vật như tóc | hair render spline
+Render spline, điểm hoặc hạt thành sợi tóc. Redshift bỏ qua tag này.
+@c4d-uvw-from-projection | Tạo UV theo kiểu chiếu | uvw projection nhanh
+Tạo nhanh UV cho nhiều vật cùng lúc theo một kiểu chiếu.
+@c4d-metaball-tag | Sức hút riêng trong Metaball | metaball tag bán kính
+Chỉnh bán kính, độ mạnh hoặc lực đẩy của từng vật trong Metaball.
+@c4d-initial-state | Dáng ban đầu của vải | initial state fabric
+Lưu dáng và lực căng của lưới cho Fabric Brush, tự tạo khi dùng cọ này.
+@c4d-annotation-tag | Ghi chú trên vật | annotation ghi chú
+Gắn khung chữ gập lại được lên vật trong khung nhìn, có thể kèm đường link.
+@c4d-to-do-tag | Việc cần làm | todo danh sách
+Ghi việc cần làm vào file, xem lại tập trung trong Project Settings.
+@c4d-external-compositing-tag | Xuất vị trí sang After Effects | cineware null after effects
+Đánh dấu vật để xuất thành Null có chuyển động sang phần mềm hậu kỳ.
+@c4d-motion-blur | Nhòe chuyển động riêng | motion blur vật
+Bật, tắt hoặc chỉnh nhòe chuyển động cho từng vật trong renderer cũ của Cinema 4D.
+@c4d-sketch-render-tag | Nét vẽ riêng cho vật | sketch toon render
+Chỉnh cách Sketch and Toon vẽ nét và tô bóng cho riêng một vật.
+@c4d-sketch-style-tag | Kiểu nét riêng cho vật | sketch toon style
+Gán kiểu nét khác cho một vật hoặc một vùng chọn trong Sketch and Toon.
+@c4d-alembic-morph-tag | Giữ chuyển động Alembic | alembic lưới cache
+Giữ chuyển động của file Alembic sau khi Make Editable.
+@c4d-character-component | Đánh dấu bộ phận của rig mẫu | component template rig
+Khai báo tay, chân, đầu cho rig mẫu dùng với Character Object.
+@c4d-delta-mush-tag | Độ mượt riêng cho từng lưới | delta mush tag
+Đè thông số của Delta Mush Deformer cho riêng một vật.
+@c4d-restriction-tag | Giới hạn deformer theo vùng | restriction vùng
+Giới hạn deformer trong vùng chọn hoặc Vertex Map. Fields làm được việc này và linh hoạt hơn.

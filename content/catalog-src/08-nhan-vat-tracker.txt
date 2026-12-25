@@ -1,0 +1,175 @@
+@c4d-pose-libraries | Thư viện dáng | lưu dáng pose library
+Lưu dáng của rig để gọi lại hoặc trộn vào sau.
+? Dùng lại dáng tay, biểu cảm cho nhiều cảnh.
+- Pose Library Browser = Tạo thư viện, nhóm và lưu dáng mới.
+- Thumbnail View = Xem dáng bằng ảnh nhỏ, kéo thanh Strength để áp một phần.
+! Áp dáng mà vài phần không đổi = Lúc lưu chưa chọn đủ bộ điều khiển.
+~ pose-morph selection-object | NV4
+@c4d-weight-manager | Bảng quản lý trọng số | weight manager xương
+Bảng số để đặt, làm mượt, soi gương trọng số của da vào xương.
+? Tay tô bằng cọ không đủ chính xác.
+- Mode = Add, Subtract, Absolute, Smooth.
+- Strength = Giá trị áp cho phần đang chọn.
+- Auto Weight = Tính lại trọng số tự động.
+- Normalize = Giữ tổng trọng số mỗi điểm bằng 100%.
+! Điểm bị bỏ lại khi nhân vật đi = Tổng trọng số chưa đủ 100%. Bật Normalize.
+~ weight-tool weight bind | NV2
+@c4d-property-transfer | Chép dữ liệu giữa hai vật | vamp property transfer
+Chép trọng số, UV, vùng chọn, Pose Morph giữa hai lưới khác nhau.
+? Đổi lưới nhân vật mà không muốn tô lại trọng số.
+- Source / Target = Vật nguồn và vật nhận.
+- Loại dữ liệu = Chọn thứ cần chép.
+- Space = So theo vị trí trong cảnh hay theo trục riêng.
+! Trọng số lem từ tay sang thân = Hai phần quá gần nhau. Đặt nhân vật ở dáng chữ T rồi chép lại.
+~ attribute-transfer weight pose-morph | NV2
+@c4d-character-object | Rig dựng sẵn | character rig mẫu
+Dựng cả bộ rig từ mẫu: người, thú bốn chân, chim.
+? Cần rig đầy đủ mà không tự nối từng khớp.
+- Build = Thêm bộ phận từ mẫu.
+- Adjust = Đặt điểm khớp với lưới nhân vật.
+- Bind = Gắn lưới vào xương.
+- Animate = Tạo dáng, đặt keyframe.
+! Khớp lệch khỏi lưới = Quay lại Adjust và chỉnh trước khi Bind.
+~ bind cmotion weight | NV3
+@c4d-cmotion | Tạo bước đi | walk cycle đi bộ cmotion
+Tạo chu kỳ bước đi hoặc chuyển động lặp bằng thông số.
+? Nhân vật đi, chạy, sâu bò, máy móc lặp nhịp.
+- Walk = Static: đi tại chỗ. Line: đi thẳng. Path: theo spline.
+- Stride / Time = Sải chân và thời gian một bước.
+- Actions = Đường cong cho từng bộ phận: Lift, Push, Lean.
+! Bàn chân trượt trên đất = Sải chân chưa khớp tốc độ đi. Chỉnh Stride.
+~ character-object cmotion-step | NV6
+@c4d-joint-tool | Vẽ xương | joint tool xương
+Bấm trong khung nhìn để vẽ chuỗi khớp xương.
+? Dựng bộ xương từ đầu.
+- Ctrl + bấm = Đặt khớp mới.
+- IK Chain = None: không tạo. 2D hoặc 3D: tự tạo IK cho chuỗi.
+- Bone = Cách vẽ xương giữa các khớp.
+! Khớp nằm ngoài thân = Vẽ ở góc nhìn vuông góc, rồi chỉnh ở góc bên.
+~ joint-object joint-align ik | NV2 L5.12
+@c4d-joint-align | Thống nhất trục xương | joint align trục
+Cho trục các khớp cùng hướng, để xoay và IK chạy đúng.
+? Vừa vẽ xong xương, trước khi Bind.
+- Axis = Trục chạy dọc xương, thường là Z.
+- Direction = Bone: theo xương. World, Object, Aim: theo hướng khác.
+- Up Axis = Trục hướng lên.
+! Gập khuỷu bị vẹo = Trục khớp lệch nhau. Chạy lệnh cho cả chuỗi.
+~ joint-tool joint-object mirror-tool-rigging | NV2
+@c4d-mirror-tool-rigging | Soi gương rig | mirror xương trái phải
+Chép xương, IK, trọng số từ bên trái sang bên phải.
+? Chỉ rig một nửa người.
+- Origin = Mặt gương nằm ở đâu.
+- Naming = Tự đổi chữ L thành R trong tên.
+- Weights = Chép luôn trọng số.
+! Bên kia lệch vị trí = Đặt Origin là World và để nhân vật ở giữa cảnh.
+~ joint-tool weight-tool name | NV2
+@c4d-bind | Gắn da vào xương | bind skin rig
+Gắn lưới vào xương: tạo Skin, Weight Tag và trọng số ban đầu cùng lúc.
+? Xương đã nằm đúng chỗ trong lưới.
+- Cách dùng = Chọn lưới và mọi khớp, rồi chạy lệnh.
+! Có khớp không kéo được lưới = Khớp đó chưa được chọn lúc Bind. Kéo thêm vào Weight Tag.
+~ skin weight weight-tool | NV2
+@c4d-weight-tool | Cọ tô trọng số | tô trọng số weight da
+Tô xem mỗi khớp kéo vùng da nào, mạnh bao nhiêu.
+? Nách, háng, khuỷu bị móp sau khi Bind.
+- Mode = Add, Subtract, Absolute, Smooth.
+- Strength / Radius = Độ mạnh và cỡ cọ.
+- Auto Normalize = Tô thêm cho khớp này thì khớp kia tự giảm.
+- Visible Only = Không tô nhầm mặt sau.
+! Tô mãi không đều = Tô xong dùng Smooth nhẹ vài lượt.
+~ weight-manager weight bind delta-mush | NV2
+@c4d-joint-object | Khớp xương | joint xương
+Một khớp trong bộ xương. Xương là đoạn nối giữa hai khớp.
+? Dựng nhân vật, tay máy, đuôi.
+- Bone = Vẽ xương theo trục, từ cha hay tới con.
+- Kinematics = Giới hạn góc và độ cứng khi dùng IK.
+- Symmetry = Bên trái, bên phải, dùng khi soi gương.
+! Di chuyển khớp làm hỏng da = Sau khi Bind, muốn dời khớp phải đặt lại Bind Pose.
+~ joint-tool ik skin | NV2 L5.12
+@c4d-skin | Da bám theo xương | skin deformer
+Deformer làm lưới đi theo xương, dựa trên Weight Tag.
+? Mọi nhân vật có xương.
+- Type = Linear: nhanh. Spherical hoặc Blend: đỡ xẹp ở cổ tay khi xoay.
+- Include = Chỉ định lưới chịu tác động.
+! Cổ tay bị vặn như kẹo = Đổi Type khỏi Linear, hoặc thêm khớp xoắn ở cẳng tay.
+~ bind weight delta-mush | NV2
+@c4d-cluster | Kéo một nhóm điểm | cluster điểm
+Dời, xoay, phóng một nhóm điểm như một vật.
+? Thêm chuyển động nhỏ lên mặt mà không cần xương.
+- Points = Vùng chọn hoặc Vertex Map.
+- Weights = Độ mạnh từng điểm.
+- Fields = Giới hạn vùng.
+! Cả vật bị kéo = Ô Points đang trống.
+~ correction-deformer pose-morph joint-object | NV5
+@c4d-character-definition-tag | Khai báo bộ xương | character definition mocap
+Gán tên chuẩn cho xương: hông, đùi, tay, để hai rig khác nhau hiểu nhau.
+? Bước đầu khi chuyển mocap sang nhân vật khác.
+- Set Reference Pose = Ghi dáng gốc. Hai nhân vật nên cùng dáng, cùng nhìn về -Z.
+- Manager = Bảng gán xương cho từng bộ phận.
+! Tay chân vặn khi chuyển = Dáng gốc hai bên khác nhau. Đưa cả hai về dáng chữ T rồi ghi lại.
+~ character-solver-tag retarget-expression-tag | NV7
+@c4d-character-solver-tag | Chuyển động tác sang rig khác | character solver retarget
+Truyền chuyển động từ rig nguồn sang rig đích.
+? Dùng lại mocap Mixamo hoặc bước đi có sẵn.
+- Source / Target Character = Hai Character Definition Tag.
+- Go to Reference Pose = Về dáng gốc để chỉnh.
+- Transfer Mode / Strength = Cách truyền và mức áp dụng.
+! Không bật được Set Reference Pose = Tắt Solver Tag trước khi ghi lại dáng gốc.
+~ character-definition-tag track-modifier | NV7
+@c4d-falloff-object | Vùng ảnh hưởng cho Weight | falloff object
+Tách vùng ảnh hưởng thành một vật riêng, dùng cho rig nhanh không cần tô trọng số.
+@c4d-cmotion-step | Dấu bước chân | bước chân cmotion step
+Các điểm đặt chân do CMotion tạo ra, dời được từng bước cho khớp địa hình.
+@c4d-build-character | Quản lý mẫu rig | template character
+Nhóm lệnh mở, lưu và nạp lại mẫu cho Character Object.
+@c4d-rigging-conversion-commands | Lệnh đổi spline, null thành xương | spline to joints
+Nhóm lệnh đổi qua lại giữa spline, null, polygon và chuỗi khớp.
+
+@c4d-motion-tracker-object | Dựng lại máy quay từ video | motion tracker camera tracking
+Phân tích video, theo dõi các điểm rồi dựng lại chuyển động máy quay.
+? Ghép vật 3D vào cảnh quay có máy di chuyển.
+- Footage = Video hoặc chuỗi ảnh. Nên dùng chuỗi ảnh.
+- 2D Tracking = Theo dõi điểm tự động hoặc tự đặt.
+- 3D Solve = Dựng máy quay từ các điểm.
+- Reconstruction = Tạo đám điểm hoặc lưới thô của bối cảnh.
+! Giải không ra = Cần nhiều điểm bám rải khắp khung, không nằm trên vật đang chạy. Máy quay chỉ xoay tại chỗ thì đổi Solve Mode.
+~ planar-constraint vector-constraint position-constraint | VX1
+@c4d-object-tracker | Bám vật đang chạy | object tracker màn hình xe
+Dựng lại chuyển động của một vật trong video, tách khỏi máy quay.
+? Gắn đồ vào xe đang chạy, thay màn hình điện thoại.
+- Motion Tracker = Bộ theo dõi đi kèm, phải có sẵn.
+- Geometry Object = Mô hình thô của vật để giải chính xác hơn.
+! Kết quả trôi = Vật cần nhiều điểm bám rõ, không nằm trên một mặt phẳng.
+~ motion-tracker-object | VX1
+@c4d-position-constraint | Đặt gốc cảnh | gốc tọa độ tracker
+Chọn một điểm bám làm gốc 0, 0, 0 của cảnh.
+? Vừa giải xong, cảnh nằm lung tung.
+- Mode = Feature to Position: đặt điểm bám vào vị trí. Camera to Position: đặt máy quay.
+- P.X / P.Y / P.Z = Vị trí muốn đặt.
+! Không có điểm để chọn = Phải chạy 3D Solve trước.
+~ planar-constraint vector-constraint | VX1
+@c4d-vector-constraint | Đặt tỉ lệ và trục | tỉ lệ thật tracker
+Chọn hai điểm bám để đặt chiều dài thật và hướng trục.
+? Biết trước một khoảng cách ngoài đời, ví dụ mặt bàn dài 1,2 m.
+- Axis = Trục mà đoạn thẳng đại diện.
+- Length = Chiều dài thật. Đây là chỗ đặt tỉ lệ cho cả cảnh.
+! Vật 3D trông quá to hoặc quá nhỏ = Chưa đặt Length.
+~ position-constraint planar-constraint | VX1
+@c4d-planar-constraint | Đặt mặt sàn | sàn tracker mặt phẳng
+Chọn từ ba điểm bám trở lên trên sàn để cảnh nằm thẳng.
+? Sàn trong cảnh 3D đang nghiêng.
+- Mode = Features Define Plane: theo điểm bám.
+- Axis = Trục vuông góc với mặt phẳng, sàn là Y.
+! Sàn vẫn nghiêng = Có điểm chọn nhầm nằm trên đồ vật. Bỏ điểm đó.
+~ position-constraint vector-constraint | VX1
+@c4d-mask-constraint | Che vùng chuyển động | mặt nạ tracker
+Vẽ mặt nạ để bỏ qua xe, người, mặt nước đang chạy trong video.
+? Điểm bám dính vào vật chuyển động làm sai máy quay.
+- Tracking = Theo dõi bên trong hay bên ngoài mặt nạ.
+- Active From / To = Khoảng thời gian có hiệu lực.
+! Mặt nạ không theo kịp = Đặt keyframe cho hình mặt nạ.
+~ motion-tracker-object the-motion-tracker-graph | VX1
+@c4d-camera-orientation-constraint | Khớp hướng máy quay với trục | camera orientation tracker
+Xoay cả cảnh cho trục máy quay trùng trục thế giới ở một frame.
+@c4d-the-motion-tracker-graph | Biểu đồ chất lượng điểm bám | graph tracker
+Cửa sổ xem điểm bám nào tốt, đứt ở đâu để sửa hoặc xóa.

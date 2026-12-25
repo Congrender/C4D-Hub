@@ -789,16 +789,25 @@
   "when": [
    "Chọn vùng bị tác động bằng cọ, có chuyển mềm ở mép."
   ],
-  "params": [],
+  "params": [
+   [
+    "Cọ MoGraph Selection",
+    "Tô lên bản sao, màu đổi theo trọng số."
+   ],
+   [
+    "Use Fields",
+    "Lấy trọng số từ Field thay vì tô tay."
+   ]
+  ],
   "pitfalls": [
    [
-    "Tô xong nhưng Effector không đổi",
-    "Kéo tag vào ô Selection ở tab Effector của Effector đó."
+    "Tô rồi mà Effector vẫn tác động đều",
+    "Chưa kéo tag vào ô Selection của Effector."
    ]
   ],
   "related": [
-   "c4d-step",
-   "c4d-spherical-field"
+   "c4d-mograph-selection",
+   "c4d-plain"
   ],
   "pair": "",
   "lessons": [
@@ -812,14 +821,30 @@
   "when": [
    "Đi qua nhiều góc máy mà không phải vẽ đường bay."
   ],
-  "params": [],
-  "pitfalls": [],
+  "params": [
+   [
+    "Source Mode",
+    "Simple Morph: hai máy. Multi Morph: cả danh sách máy trong ô List."
+   ],
+   [
+    "Blend",
+    "Kéo từ 0% đến 100% để đi từ máy đầu tới máy cuối."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Máy quay khựng ở mỗi góc",
+    "Đổi Interpolation từ Linear sang Soft 1 hoặc Soft 2."
+   ]
+  ],
   "related": [
-   "rs-redshift-camera"
+   "c4d-motion-camera",
+   "c4d-camera-crane"
   ],
   "pair": "",
   "lessons": [
-   "L1.9"
+   "L1.9",
+   "CD2"
   ]
  },
  {
@@ -1716,24 +1741,35 @@
   "name": "Pyro Output",
   "what": "Đối tượng chứa kết quả mô phỏng khói lửa Pyro.",
   "when": [
-   "Gán vật liệu volume, cache mô phỏng."
+   "Gán vật liệu volume, ghi cache."
   ],
-  "params": [],
+  "params": [
+   [
+    "Object Properties",
+    "Chọn kênh nào được ghi: Density, Temperature, Fire, Velocity."
+   ],
+   [
+    "Cache",
+    "Ghi kết quả ra file VDB."
+   ],
+   [
+    "Material",
+    "Gán Redshift Volume, Redshift Pyro hoặc Octane Volume tại đây."
+   ]
+  ],
   "pitfalls": [
    [
-    "Khói nhảy khi tua timeline",
-    "Mô phỏng phải chạy từ đầu. Hãy cache trước khi chỉnh đèn."
+    "Render không thấy khói",
+    "Chưa gán vật liệu volume cho đối tượng này."
    ]
   ],
   "related": [
    "c4d-pyro-simulation-introduction",
-   "rs-standard-volume-shader",
-   "oc-standard-volume-medium"
+   "c4d-pyro-emitter-tag"
   ],
   "pair": "",
   "lessons": [
-   "L3.6",
-   "L4.5"
+   "L3.6"
   ]
  },
  {
@@ -11920,8 +11956,8 @@
     "Vùng ảnh hưởng của mỗi hạt."
    ],
    [
-    "Distance Falloff",
-    "Giảm dần theo khoảng cách."
+    "Value Source",
+    "Lấy giá trị theo khoảng cách, tốc độ, tuổi hoặc thuộc tính khác của hạt."
    ]
   ],
   "pitfalls": [
@@ -14434,11 +14470,11 @@
   ],
   "params": [
    [
-    "Align to Selection",
-    "Đặt mặt phẳng theo mặt đang chọn."
+    "Align Workplane to X / Y / Z",
+    "Xoay mặt phẳng theo một trục. Còn lệnh đặt theo phần đang chọn."
    ],
    [
-    "Lock Workplane",
+    "Locked Workplane",
     "Giữ yên, không tự đổi theo góc nhìn."
    ]
   ],
@@ -14522,7 +14558,7 @@
   "what": "Quét cọ lên điểm, cạnh, mặt để chọn. Đây là công cụ chọn mặc định.",
   "when": [
    "Chọn nhanh một vùng bằng tay.",
-   "Tô trọng số điểm vào Vertex Map."
+   "Có bảng vẽ và muốn cỡ cọ theo lực nhấn."
   ],
   "params": [
    [
@@ -14530,18 +14566,18 @@
     "Cỡ cọ."
    ],
    [
-    "Only Select Visible Elements",
+    "Visible Only",
     "Bật thì không chọn nhầm mặt sau."
    ],
    [
-    "Mode",
-    "Normal: chọn thường. Soft Selection: vùng ảnh hưởng mềm. Vertex Painting: tô trọng số."
+    "Tolerant Selection",
+    "Bật thì cọ chạm vào là chọn, không cần phủ hết mặt."
    ]
   ],
   "pitfalls": [
    [
     "Kéo điểm mà mặt sau cũng bị kéo",
-    "Bật Only Select Visible Elements rồi chọn lại."
+    "Bật Visible Only rồi chọn lại."
    ]
   ],
   "related": [
@@ -14594,8 +14630,8 @@
   ],
   "params": [
    [
-    "Stop at Boundary Edges / Selections / Non-Quads / Poles",
-    "Dừng vòng chọn khi gặp mép, vùng đã chọn, mặt không phải bốn cạnh, hoặc điểm nhiều cạnh."
+    "Stop at Selections / Non-Quads / Poles",
+    "Dừng vòng chọn khi gặp vùng đã chọn, mặt không phải bốn cạnh, hoặc điểm nhiều cạnh."
    ]
   ],
   "pitfalls": [
@@ -15670,5 +15706,2705 @@
    "c4d-uv-unwrap-and-relax"
   ],
   "lessons": []
+ },
+ {
+  "id": "c4d-align-to-path-expression",
+  "name": "Align to Path Expression",
+  "what": "Cho vật luôn hướng về phía nó đang di chuyển.",
+  "when": [
+   "Xe, máy bay, cá chạy bằng keyframe vị trí."
+  ],
+  "params": [
+   [
+    "Look Ahead",
+    "Nhìn trước bao nhiêu frame. Cao thì quay đầu mềm hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật đi ngang như con cua",
+    "Đầu vật phải nằm theo trục Z của nó."
+   ],
+   [
+    "Vật chạy theo spline",
+    "Dùng Align to Spline với tùy chọn Tangential."
+   ]
+  ],
+  "related": [
+   "c4d-align-to-spline-expression",
+   "c4d-target-expression"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-track-modifier",
+  "name": "Track Modifier",
+  "what": "Thêm rung, trễ, nảy hoặc làm mượt keyframe có sẵn mà không sửa từng keyframe.",
+  "when": [
+   "Mocap bị rung, cần mượt lại.",
+   "Muốn nhiều bản cùng một chuyển động nhưng lệch nhau."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Spring: nảy theo quán tính. Các kiểu khác thêm nhiễu, làm mượt hoặc làm bậc."
+   ],
+   [
+    "Strength",
+    "Độ mạnh."
+   ],
+   [
+    "Offset / Time Factor",
+    "Lệch thời gian và đổi tốc độ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có tác dụng",
+    "Vật phải có sẵn keyframe. Kiểu Spring chỉ chạy với vị trí, tỉ lệ, góc."
+   ]
+  ],
+  "related": [
+   "c4d-vibrate-expression",
+   "c4d-delay-effectors",
+   "c4d-jiggle"
+  ],
+  "lessons": [
+   "NV7"
+  ]
+ },
+ {
+  "id": "c4d-field-driver",
+  "name": "Field Driver",
+  "what": "Dùng Field để đổi gần như mọi thông số của vật hoặc tag.",
+  "when": [
+   "Đèn tắt dần khi tới gần tường, vật liệu đổi khi vật đi qua."
+  ],
+  "params": [
+   [
+    "Strength",
+    "0% là chỉ lấy mức Min, 100% là dùng cả khoảng."
+   ],
+   [
+    "Evaluation Mode",
+    "Dùng giá trị, màu hay hướng của Field."
+   ],
+   [
+    "Parameters",
+    "Danh sách thông số bị điều khiển, mỗi dòng có Min và Max."
+   ],
+   [
+    "Fields",
+    "Vùng ảnh hưởng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thông số không đổi",
+    "Kéo thông số từ Attribute Manager vào danh sách Parameters của tag."
+   ]
+  ],
+  "related": [
+   "c4d-spherical-field",
+   "c4d-xpresso-tag",
+   "c4d-driver-tag"
+  ],
+  "lessons": [
+   "MG1"
+  ]
+ },
+ {
+  "id": "c4d-camera-crane",
+  "name": "Camera Crane",
+  "what": "Giả cần cẩu máy quay thật: đế, tay cần, đầu máy.",
+  "when": [
+   "Cú máy bay từ thấp lên cao, vòng qua đầu nhân vật."
+  ],
+  "params": [
+   [
+    "Link / Pos",
+    "Đặt đế lên một Null hoặc chạy dọc spline."
+   ],
+   [
+    "Base / Arm / Head / Cam",
+    "Bốn nhóm chỉnh từng khớp, đều đặt được keyframe."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cẩu nằm nghiêng khi chạy theo spline",
+    "Trục Y của spline phải hướng lên."
+   ]
+  ],
+  "related": [
+   "c4d-motion-camera",
+   "c4d-camera-morph"
+  ],
+  "lessons": [
+   "L1.9",
+   "CD2"
+  ]
+ },
+ {
+  "id": "c4d-material-tag",
+  "name": "Material Tag",
+  "what": "Nối vật liệu với vật, và quy định texture được dán thế nào.",
+  "when": [
+   "Đổi kiểu chiếu, độ lặp, vị trí texture.",
+   "Giới hạn vật liệu trong một vùng chọn."
+  ],
+  "params": [
+   [
+    "Projection",
+    "UVW Mapping: theo UV. Cubic, Spherical, Flat: chiếu theo hình đơn giản."
+   ],
+   [
+    "Selection",
+    "Tên vùng chọn được nhận vật liệu."
+   ],
+   [
+    "Tiles / Length",
+    "Số lần lặp và cỡ ảnh."
+   ],
+   [
+    "Tile",
+    "Tắt để ảnh chỉ hiện một lần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật liệu phủ sai vùng",
+    "Nhiều tag thì tag bên phải đè lên. Kiểm tra thứ tự và ô Selection."
+   ]
+  ],
+  "related": [
+   "c4d-polygon-selection-tag",
+   "c4d-uv-projection",
+   "c4d-pin-material-tag"
+  ],
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "c4d-pin-material-tag",
+  "name": "Pin Material Tag",
+  "what": "Giữ texture dính vào bề mặt khi vật bị uốn.",
+  "when": [
+   "Dùng kiểu chiếu Cubic, Flat mà vật có deformer."
+  ],
+  "params": [
+   [
+    "Record",
+    "Nhớ vị trí các điểm hiện tại."
+   ],
+   [
+    "Reset",
+    "Đưa lưới về trạng thái đã nhớ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Texture vẫn trôi",
+    "Bấm Record lúc vật chưa biến dạng."
+   ],
+   [
+    "Cách chắc hơn",
+    "Trải UV cho vật."
+   ]
+  ],
+  "related": [
+   "c4d-material-tag",
+   "c4d-uv-projection"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-normal-tag",
+  "name": "Normal Tag",
+  "what": "Lưu hướng bóng riêng cho từng điểm, đè lên Phong Tag.",
+  "when": [
+   "Vật nhập từ CAD hoặc game cần giữ đúng độ mượt gốc."
+  ],
+  "params": [
+   [
+    "Source Tag",
+    "Chép hướng bóng từ vật khác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa lưới xong bóng bị lạ",
+    "Dữ liệu cũ không còn khớp. Xóa Normal Tag để Phong Tag tính lại."
+   ]
+  ],
+  "related": [
+   "c4d-phong-tag",
+   "c4d-normal-editing-manager"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-stop-tag",
+  "name": "Stop Tag",
+  "what": "Cho một vật con không bị generator hoặc deformer phía trên tác động.",
+  "when": [
+   "Trong nhóm đang làm mịn có một vật cần giữ nguyên."
+  ],
+  "params": [
+   [
+    "Stop Generators",
+    "Chặn Subdivision Surface và các generator khác."
+   ],
+   [
+    "Stop Deformers",
+    "Chặn deformer."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật không bị chặn",
+    "Tag phải đặt trên đúng vật đó hoặc trên cha của nó, bên dưới generator."
+   ]
+  ],
+  "related": [
+   "c4d-subdivision-surface",
+   "c4d-bend-object"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-boolean-tag",
+  "name": "Boolean Tag",
+  "what": "Đặt phép cộng, trừ, giao riêng cho từng vật trong Boolean Generator.",
+  "when": [
+   "Một khối vừa cần khoét chỗ này vừa cộng thêm chỗ kia."
+  ],
+  "params": [
+   [
+    "Operation",
+    "Phép tính của vật mang tag."
+   ],
+   [
+    "Resolve Self-Intersections",
+    "Bật khi vật tự đâm xuyên mình."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tag không có tác dụng",
+    "Chỉ chạy với Boolean Generator, không chạy với Boole cũ."
+   ]
+  ],
+  "related": [
+   "c4d-boolean-generator",
+   "c4d-boole-object-legacy"
+  ],
+  "lessons": [
+   "DH1"
+  ]
+ },
+ {
+  "id": "c4d-scatter-tag",
+  "name": "Scatter Tag",
+  "what": "Chỉnh riêng từng vật trong Scatter Object: hiện nhiều hay ít, to hay nhỏ. Có từ bản 2027.",
+  "when": [
+   "Đá lớn chiếm hết chỗ, cần cỏ nhiều hơn."
+  ],
+  "params": [
+   [
+    "Probability",
+    "Tỉ lệ xuất hiện. 0% là bỏ hẳn, trên 100% là nhiều hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đặt 50% cho cả hai mà không đổi",
+    "Đây là tỉ lệ so với nhau. Chỉ hạ một vật."
+   ]
+  ],
+  "related": [
+   "c4d-scatter-object"
+  ],
+  "lessons": [
+   "L5.7"
+  ]
+ },
+ {
+  "id": "c4d-vertex-color-tag",
+  "name": "Vertex Color Tag",
+  "what": "Lưu màu và độ trong suốt cho từng điểm của lưới.",
+  "when": [
+   "Tô vùng để trộn vật liệu, xuất sang game.",
+   "Nhận màu từ Field."
+  ],
+  "params": [
+   [
+    "Paint Tool",
+    "Cọ để tô."
+   ],
+   [
+    "Use Fields",
+    "Lấy màu từ danh sách Field."
+   ],
+   [
+    "Alpha",
+    "Kênh trong suốt, có thể dùng làm mặt nạ thứ tư."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy màu trong Redshift",
+    "Đọc tag bằng node Color User Data hoặc Vertex Attribute."
+   ]
+  ],
+  "related": [
+   "c4d-vertex-map-tag",
+   "c4d-paint",
+   "rs-color-user-data"
+  ],
+  "lessons": [
+   "RD3"
+  ]
+ },
+ {
+  "id": "c4d-python-tag",
+  "name": "Python Tag",
+  "what": "Chạy đoạn mã Python mỗi khi cảnh cập nhật.",
+  "when": [
+   "Tự động việc lặp lại mà XPresso rối."
+  ],
+  "params": [
+   [
+    "Code",
+    "Chỗ viết mã."
+   ],
+   [
+    "Reset on Frame 0",
+    "Xóa biến khi về frame 0."
+   ],
+   [
+    "Priority",
+    "Thứ tự chạy so với các tag khác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn chậm",
+    "Mã chạy ở mọi lần cập nhật. Bỏ việc nặng ra khỏi đó."
+   ]
+  ],
+  "related": [
+   "c4d-xpresso-tag",
+   "c4d-python-generator"
+  ],
+  "lessons": [
+   "PY1"
+  ]
+ },
+ {
+  "id": "c4d-user-data-tag",
+  "name": "User Data Tag",
+  "what": "Tag trống để chứa thông số tự tạo, dễ thấy trong Object Manager.",
+  "when": [
+   "Gom thanh trượt của rig vào một chỗ."
+  ],
+  "params": [
+   [
+    "User Data",
+    "Thêm thông số trong Attribute Manager, menu User Data."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kéo thanh mà không có gì xảy ra",
+    "User Data chỉ là con số. Nối nó bằng XPresso, Driver Tag hoặc Python."
+   ]
+  ],
+  "related": [
+   "c4d-xpresso-tag",
+   "c4d-driver-tag"
+  ],
+  "lessons": [
+   "NV4",
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-interaction-tag",
+  "name": "Interaction Tag",
+  "what": "Cho bấm, kéo thẳng trên vật trong khung nhìn để chạy hành động riêng.",
+  "when": [
+   "Rig không cần bộ điều khiển: kéo thẳng vào tay, chân."
+  ],
+  "params": [
+   [
+    "Tweakable",
+    "Cho kéo vật khi bấm vào."
+   ],
+   [
+    "Disable Viewport Selection",
+    "Không cho chọn vật trong khung nhìn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bấm vào lưới mà không chọn được bộ điều khiển",
+    "Kiểm tra vật đích trong tag và tắt tùy chọn khóa chọn."
+   ]
+  ],
+  "related": [
+   "c4d-visual-selector",
+   "c4d-python-tag"
+  ],
+  "lessons": [
+   "NV4"
+  ]
+ },
+ {
+  "id": "c4d-compositing-tag",
+  "name": "Compositing Tag",
+  "what": "Quy định vật có đổ bóng, có hiện trước máy quay, có phản chiếu hay không.",
+  "when": [
+   "Vật chỉ để đổ bóng, vật chỉ hiện trong phản chiếu."
+  ],
+  "params": [
+   [
+    "Cast / Receive Shadows",
+    "Đổ bóng và nhận bóng."
+   ],
+   [
+    "Seen by Camera / Rays",
+    "Hiện trước máy quay, hiện trong phản chiếu."
+   ],
+   [
+    "Matte Object",
+    "Vật thành mảng đặc để tách lớp."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Redshift hoặc Octane không theo",
+    "Hai renderer này có tag riêng. Dùng Redshift Object Tag hoặc Octane Object Tag."
+   ]
+  ],
+  "related": [
+   "c4d-redshift-object-tag",
+   "c4d-display-tag"
+  ],
+  "lessons": [
+   "L4.6"
+  ]
+ },
+ {
+  "id": "c4d-display-tag",
+  "name": "Display Tag",
+  "what": "Đổi cách hiện của riêng một vật trong khung nhìn.",
+  "when": [
+   "Vật nặng cần hiện dạng khung dây hoặc hộp.",
+   "Kính cần nhìn xuyên khi làm việc."
+  ],
+  "params": [
+   [
+    "Shading Mode",
+    "Kiểu tô của vật này."
+   ],
+   [
+    "Level of Detail",
+    "Giảm chi tiết khi hiển thị."
+   ],
+   [
+    "Visibility",
+    "Độ trong suốt trong khung nhìn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render vẫn như cũ",
+    "Đúng vậy, tag chỉ đổi khung nhìn."
+   ]
+  ],
+  "related": [
+   "c4d-compositing-tag",
+   "c4d-viewport-solo-mode",
+   "c4d-lod"
+  ],
+  "lessons": [
+   "L3.8"
+  ]
+ },
+ {
+  "id": "c4d-sun-expression",
+  "name": "Sun Expression",
+  "what": "Xoay đèn theo vị trí mặt trời thật của ngày, giờ, địa điểm.",
+  "when": [
+   "Xem nắng chiếu vào nhà lúc nào, hướng nào."
+  ],
+  "params": [
+   [
+    "Time",
+    "Ngày và giờ."
+   ],
+   [
+    "Latitude / Longitude",
+    "Vị trí công trình."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nắng sai hướng",
+    "Hướng bắc của cảnh chưa khớp bản vẽ. Xoay vật cha của đèn."
+   ]
+  ],
+  "related": [
+   "rs-sun-sky",
+   "oc-octane-daylight-environment"
+  ],
+  "lessons": [
+   "RD2"
+  ]
+ },
+ {
+  "id": "c4d-driver-tag",
+  "name": "Driver Tag",
+  "what": "Nối thông số của vật này với vật khác mà không cần XPresso.",
+  "when": [
+   "Thanh trượt điều khiển Pose Morph.",
+   "Khớp gập thì dáng sửa lỗi tự bật."
+  ],
+  "params": [
+   [
+    "Driving Parameter",
+    "Thông số đi điều khiển, nằm trên vật mang tag."
+   ],
+   [
+    "Driven Object / Parameter",
+    "Vật và thông số bị kéo theo."
+   ],
+   [
+    "Min / Max",
+    "Khoảng giá trị tương ứng ở hai bên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không chọn được thông số",
+    "Tag phải nằm trên vật có thông số điều khiển, và thông số đó là số hoặc vector."
+   ]
+  ],
+  "related": [
+   "c4d-xpresso-tag",
+   "c4d-pose-morph",
+   "c4d-user-data-tag"
+  ],
+  "lessons": [
+   "NV4",
+   "NV5"
+  ]
+ },
+ {
+  "id": "c4d-ik-spline",
+  "name": "IK-Spline",
+  "what": "Cho chuỗi xương nằm dọc theo một spline.",
+  "when": [
+   "Đuôi, cột sống, vòi, dây xích mềm."
+  ],
+  "params": [
+   [
+    "Spline",
+    "Đường dẫn của chuỗi xương."
+   ],
+   [
+    "Type",
+    "Fit: co giãn cho vừa cả đường. Equal: giữ xương đều nhau. None: tắt."
+   ],
+   [
+    "Handles",
+    "Bộ điều khiển các điểm của spline."
+   ],
+   [
+    "Twist",
+    "Xoắn dọc chuỗi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Xương xoắn lộn",
+    "Đặt vật chỉ hướng lên cho các Handle."
+   ]
+  ],
+  "related": [
+   "c4d-ik",
+   "c4d-constraint",
+   "c4d-joint-object"
+  ],
+  "lessons": [
+   "NV2",
+   "L5.12"
+  ]
+ },
+ {
+  "id": "c4d-point-cache",
+  "name": "Point Cache",
+  "what": "Ghi lại mọi biến dạng của lưới để phát lại nhanh và ổn định.",
+  "when": [
+   "Nhân vật, vải nặng cần phát mượt.",
+   "Gửi render farm mà không muốn tính lại."
+  ],
+  "params": [
+   [
+    "Calculate",
+    "Bắt đầu ghi."
+   ],
+   [
+    "Transform",
+    "Ghi cả vị trí, góc, tỉ lệ của vật."
+   ],
+   [
+    "Use Deformer",
+    "Chỉ phát qua Point Cache Deformer."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sửa hình mà vật không đổi",
+    "Đang phát bản đã ghi. Xóa cache rồi ghi lại."
+   ]
+  ],
+  "related": [
+   "c4d-point-cache-deformer",
+   "c4d-mograph-cache"
+  ],
+  "lessons": [
+   "RD5"
+  ]
+ },
+ {
+  "id": "c4d-protection-tag",
+  "name": "Protection Tag",
+  "what": "Khóa vị trí, tỉ lệ, góc để không lỡ tay làm lệch.",
+  "when": [
+   "Đã chốt góc máy và sợ xoay nhầm khung nhìn."
+  ],
+  "params": [
+   [
+    "Position / Scale / Rotation",
+    "None: không khóa. Lock: khóa. Limit: chỉ cho đi trong khoảng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đặt keyframe mới không được",
+    "Tạm tắt tag, chỉnh xong bật lại."
+   ]
+  ],
+  "related": [
+   "c4d-camera-morph",
+   "c4d-constraint"
+  ],
+  "lessons": [
+   "L1.9"
+  ]
+ },
+ {
+  "id": "c4d-retarget-expression-tag",
+  "name": "Retarget Expression Tag",
+  "what": "Truyền chuyển động từ nhân vật này sang nhân vật khác theo cây xương.",
+  "when": [
+   "Hai bộ xương gần giống nhau về cấu trúc và tên."
+  ],
+  "params": [
+   [
+    "Source / Target",
+    "Vật trên cùng của cây xương nguồn và đích."
+   ],
+   [
+    "Use Hierarchy",
+    "So theo vị trí trong cây thay vì theo tên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hai bộ xương khác cấu trúc",
+    "Dùng Character Definition và Character Solver."
+   ]
+  ],
+  "related": [
+   "c4d-character-definition-tag",
+   "c4d-character-solver-tag"
+  ],
+  "lessons": [
+   "NV7"
+  ]
+ },
+ {
+  "id": "c4d-shift-priority",
+  "name": "Shift Priority",
+  "what": "Cộng hoặc trừ mức ưu tiên cho mọi expression bên trong một nhóm.",
+  "when": [
+   "Rig bị trễ một frame, tag này chạy trước tag kia."
+  ],
+  "params": [
+   [
+    "Shift Priority",
+    "Số bậc cần dời, âm là chạy sớm hơn."
+   ],
+   [
+    "Filter",
+    "Chỉ áp cho một số vật hoặc loại tag."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vẫn trễ",
+    "Kiểm tra vật bám và vật được bám: thứ được bám phải tính trước."
+   ]
+  ],
+  "related": [
+   "c4d-constraint",
+   "c4d-xpresso-tag",
+   "c4d-drawing-pipeline"
+  ],
+  "lessons": [
+   "NV4"
+  ]
+ },
+ {
+  "id": "c4d-tension-tag",
+  "name": "Tension Tag",
+  "what": "Ghi chỗ lưới bị giãn hoặc nén vào Vertex Map khi vật chuyển động.",
+  "when": [
+   "Nếp nhăn hiện khi cười, da đỏ khi gập, áo mòn ở khuỷu."
+  ],
+  "params": [
+   [
+    "Fix Tension",
+    "Lấy trạng thái hiện tại làm mốc."
+   ],
+   [
+    "Mode",
+    "Relative: so với mốc theo tỉ lệ. Absolute: theo khoảng cách thật."
+   ],
+   [
+    "Vertex Map",
+    "Kết quả dùng trong vật liệu hoặc deformer."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả vật một màu",
+    "Chưa bấm Fix Tension ở dáng gốc."
+   ]
+  ],
+  "related": [
+   "c4d-vertex-map-tag",
+   "c4d-pose-morph"
+  ],
+  "lessons": [
+   "NV5"
+  ]
+ },
+ {
+  "id": "c4d-visual-selector",
+  "name": "Visual Selector",
+  "what": "Bảng hình nhân vật có các vùng bấm để chọn bộ điều khiển.",
+  "when": [
+   "Rig nhiều bộ điều khiển chồng nhau, khó bấm trong khung nhìn."
+  ],
+  "params": [
+   [
+    "Hotspots",
+    "Vùng bấm, vẽ tay hoặc dùng hình có sẵn."
+   ],
+   [
+    "Kéo vật vào vùng",
+    "Nối vùng với bộ điều khiển."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bấm vào vùng mà chỉ sửa vùng",
+    "Đang ở thẻ sửa. Chuyển về thẻ dùng."
+   ]
+  ],
+  "related": [
+   "c4d-interaction-tag",
+   "c4d-selection-object"
+  ],
+  "lessons": [
+   "NV4"
+  ]
+ },
+ {
+  "id": "c4d-camera-calibrator",
+  "name": "Camera Calibrator",
+  "what": "Tìm tiêu cự và góc máy từ một tấm ảnh bằng các đường phối cảnh.",
+  "when": [
+   "Ghép công trình, sản phẩm 3D vào ảnh chụp."
+  ],
+  "params": [
+   [
+    "Image",
+    "Ảnh nền."
+   ],
+   [
+    "Add Line",
+    "Vạch theo cạnh thật trong ảnh và gán trục X, Y hoặc Z."
+   ],
+   [
+    "Focal Length",
+    "Tiêu cự tìm được."
+   ],
+   [
+    "Create Camera Mapping Tag",
+    "Chiếu ảnh lên hình dựng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không ra kết quả",
+    "Cần đường của ít nhất hai trục, ảnh không bị cắt lệch và không méo ống kính."
+   ]
+  ],
+  "related": [
+   "c4d-motion-tracker-object",
+   "c4d-uv-projection"
+  ],
+  "lessons": [
+   "VX2"
+  ]
+ },
+ {
+  "id": "c4d-attribute-transfer",
+  "name": "Attribute Transfer",
+  "what": "Chép UV, trọng số, hướng bóng từ tag của vật này sang vật khác lưới.",
+  "when": [
+   "Sửa lưới xong muốn lấy lại UV từ bản cũ."
+  ],
+  "params": [
+   [
+    "Source Tag",
+    "Tag nguồn."
+   ],
+   [
+    "Evaluation Method",
+    "Cách tìm điểm tương ứng, thường là điểm gần nhất."
+   ],
+   [
+    "Use Deformed Points",
+    "So theo hình đã biến dạng hay hình gốc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả lệch",
+    "Hai vật phải nằm chồng khít nhau trong cảnh."
+   ]
+  ],
+  "related": [
+   "c4d-property-transfer",
+   "c4d-normal-tag"
+  ],
+  "lessons": []
+ },
+ {
+  "id": "c4d-gravity-object",
+  "name": "Gravity Object",
+  "what": "Kéo hạt và vật mô phỏng xuống trong một vùng.",
+  "when": [
+   "Cần trọng lực khác hẳn ở một chỗ, hoặc kéo ngược lên."
+  ],
+  "params": [
+   [
+    "Acceleration",
+    "Độ mạnh. Số âm thì đẩy ngược."
+   ],
+   [
+    "Mode",
+    "Acceleration: không xét khối lượng. Force: vật nặng bị ảnh hưởng ít hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trọng lực gấp đôi",
+    "Cảnh đã có trọng lực chung trong Simulation Settings. Tắt một trong hai."
+   ]
+  ],
+  "related": [
+   "c4d-attractor-object",
+   "c4d-wind-object-forces",
+   "c4d-simulation-scene"
+  ],
+  "lessons": [
+   "L5.1"
+  ]
+ },
+ {
+  "id": "c4d-friction-object",
+  "name": "Friction Object",
+  "what": "Làm chậm hạt và vật mô phỏng đi vào vùng.",
+  "when": [
+   "Hạt bay loạn, cần dịu lại ở một chỗ."
+  ],
+  "params": [
+   [
+    "Strength",
+    "Độ hãm. Số âm thì tăng tốc."
+   ],
+   [
+    "Angular Strength",
+    "Hãm phần xoay của vật rắn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật dừng quá gấp",
+    "Giảm Strength, hoặc dùng Field cho chuyển dần."
+   ]
+  ],
+  "related": [
+   "c4d-gravity-object",
+   "c4d-turbulence-object"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-spring",
+  "name": "Spring",
+  "what": "Nối hai vật rắn bằng lực kéo về vị trí nghỉ.",
+  "when": [
+   "Giảm xóc, bập bênh, cửa tự đóng."
+  ],
+  "params": [
+   [
+    "Type",
+    "Linear: lò xo thẳng. Rotation: lò xo xoắn quanh trục."
+   ],
+   [
+    "Object A / B",
+    "Hai vật được nối."
+   ],
+   [
+    "Rest Length",
+    "Độ dài lúc không có lực."
+   ],
+   [
+    "Stiffness / Damping",
+    "Độ cứng và độ tắt dần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nảy mãi không dừng",
+    "Tăng Damping."
+   ]
+  ],
+  "related": [
+   "c4d-connector",
+   "c4d-motor",
+   "c4d-rigid-body"
+  ],
+  "lessons": [
+   "L5.1"
+  ]
+ },
+ {
+  "id": "c4d-motor",
+  "name": "Motor",
+  "what": "Tác dụng lực hoặc lực xoay liên tục lên vật rắn.",
+  "when": [
+   "Bánh xe tự lăn, cánh quạt, băng chuyền."
+  ],
+  "params": [
+   [
+    "Type",
+    "Linear: đẩy theo trục Z. Angular: xoay quanh trục Z."
+   ],
+   [
+    "Object A / B",
+    "Vật nhận lực và vật chịu phản lực."
+   ],
+   [
+    "Speed / Torque",
+    "Tốc độ đích và lực tối đa."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bánh quay tại chỗ, xe không chạy",
+    "Tăng ma sát của bánh và mặt đường, và nối bánh vào xe bằng Connector."
+   ]
+  ],
+  "related": [
+   "c4d-connector",
+   "c4d-spring",
+   "c4d-rigid-body"
+  ],
+  "lessons": [
+   "L5.1"
+  ]
+ },
+ {
+  "id": "c4d-force",
+  "name": "Force",
+  "what": "Cho mọi vật rắn trong vùng hút hoặc đẩy lẫn nhau.",
+  "when": [
+   "Các viên bi tụ lại thành khối, hành tinh quay quanh nhau."
+  ],
+  "params": [
+   [
+    "Strength",
+    "Dương là hút, âm là đẩy."
+   ],
+   [
+    "Damping",
+    "Làm chậm dần cho khỏi quay mãi."
+   ],
+   [
+    "Respect Mass",
+    "Tính theo khối lượng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật rung mạnh khi chạm nhau",
+    "Giảm Strength và tăng Damping."
+   ]
+  ],
+  "related": [
+   "c4d-attractor-object",
+   "c4d-rigid-body"
+  ],
+  "lessons": [
+   "L5.1"
+  ]
+ },
+ {
+  "id": "c4d-connector-tag",
+  "name": "Connector Tag",
+  "what": "Nối các vật mô phỏng với nhau tại các điểm gần nhau.",
+  "when": [
+   "May hai tấm vải, buộc dây vào vải."
+  ],
+  "params": [
+   [
+    "Search Radius",
+    "Khoảng cách tìm điểm để nối."
+   ],
+   [
+    "Create",
+    "Tạo mối nối ở trạng thái ban đầu."
+   ],
+   [
+    "Always Draw",
+    "Luôn hiện đường nối màu vàng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn gắn vào vật không mô phỏng",
+    "Dùng Belt Tag."
+   ],
+   [
+    "Đổi thông số lúc đang chạy không thấy gì",
+    "Về frame đầu và chạy lại."
+   ]
+  ],
+  "related": [
+   "c4d-belt-tag",
+   "c4d-cloth-tag",
+   "c4d-rope-belt-tag"
+  ],
+  "lessons": [
+   "L5.2"
+  ]
+ },
+ {
+  "id": "c4d-pyro-fuel-tag",
+  "name": "Pyro Fuel Tag",
+  "what": "Pyro Emitter chỉnh sẵn cho vụ nổ: chỉ phát nhiên liệu, cháy thì thành nhiệt, khói và áp lực.",
+  "when": [
+   "Vụ nổ, bùng lửa trong chốc lát."
+  ],
+  "params": [
+   [
+    "Fuel",
+    "Lượng nhiên liệu phát ra."
+   ],
+   [
+    "Pyro trong Simulation Settings",
+    "Chỉnh nhiệt độ bắt cháy, tốc độ cháy."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ có khói lờ đờ, không nổ",
+    "Cho phát trong vài frame đầu với lượng lớn thay vì phát đều."
+   ]
+  ],
+  "related": [
+   "c4d-pyro-emitter-tag",
+   "c4d-pyro-simulation-introduction"
+  ],
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "c4d-particle-property-manager",
+  "name": "Particle Property Manager",
+  "what": "Nơi xem và tạo thuộc tính cho hạt như màu, bán kính, dữ liệu riêng.",
+  "when": [
+   "Cần gắn thêm một con số cho mỗi hạt để dùng về sau."
+  ],
+  "params": [
+   [
+    "System / Automatic Properties",
+    "Thuộc tính có sẵn."
+   ],
+   [
+    "Manual Properties",
+    "Thuộc tính tự tạo."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Modifier không thấy thuộc tính riêng",
+    "Gõ đúng tên và đúng kiểu dữ liệu."
+   ]
+  ],
+  "related": [
+   "c4d-data-mapper",
+   "c4d-math",
+   "c4d-color-mapper"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-volume-set",
+  "name": "Volume Set",
+  "what": "Gom các kênh trong một file VDB như density, temperature thành một vật.",
+  "when": [
+   "File khói có nhiều kênh, cần dời chung."
+  ],
+  "params": [
+   [
+    "Filepath",
+    "Đường dẫn tới file .vdb."
+   ],
+   [
+    "Danh sách",
+    "Bật, tắt hoặc tách từng kênh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mở cảnh ở máy khác bị mất khói",
+    "File nằm trong thư mục vol cạnh cảnh. Chép kèm thư mục này."
+   ]
+  ],
+  "related": [
+   "c4d-volume-loader",
+   "c4d-volume-object",
+   "c4d-redshift-volume"
+  ],
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "c4d-hair",
+  "name": "Hair",
+  "what": "Hệ tạo sợi: tóc, lông thú, cỏ, chổi. Mọc theo sợi dẫn và mô phỏng được.",
+  "when": [
+   "Cần chải, cắt, tạo kiểu tóc."
+  ],
+  "params": [
+   [
+    "Guides",
+    "Số sợi dẫn, dùng để tạo kiểu và mô phỏng."
+   ],
+   [
+    "Hairs",
+    "Số sợi thật khi render."
+   ],
+   [
+    "Dynamics",
+    "Phần làm tóc bay, rơi theo trọng lực."
+   ],
+   [
+    "Hair Material",
+    "Màu, độ dày, độ xoăn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Redshift không ra tóc",
+    "Hiệu ứng Hair Renderer trong Render Settings vẫn phải có và đang bật."
+   ]
+  ],
+  "related": [
+   "c4d-fur",
+   "rs-principled-hair",
+   "oc-hair-material"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "c4d-basic-emitter",
+  "name": "Basic Emitter",
+  "what": "Nguồn phát hạt có hình đơn giản: chữ nhật, tròn, hộp, cầu, điểm.",
+  "when": [
+   "Bắt đầu mọi hiệu ứng hạt."
+  ],
+  "params": [
+   [
+    "Shape / Size",
+    "Hình và cỡ vùng phát."
+   ],
+   [
+    "Rate",
+    "Số hạt mỗi giây."
+   ],
+   [
+    "Speed",
+    "Tốc độ ban đầu, theo trục Z của emitter."
+   ],
+   [
+    "Lifetime",
+    "Hạt sống bao lâu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ thấy chấm, render không có gì",
+    "Hạt cần hình. Gắn vật qua Particle Group hoặc bật render hạt trong Redshift Object Tag."
+   ]
+  ],
+  "related": [
+   "c4d-particle-emitter",
+   "c4d-particle-groups",
+   "c4d-mesh-emitter"
+  ],
+  "lessons": [
+   "L4.5"
+  ]
+ },
+ {
+  "id": "c4d-reproduce",
+  "name": "Reproduce",
+  "what": "Sinh thêm hạt mới từ hạt đang có.",
+  "when": [
+   "Pháo hoa nổ thành tia, vệt khói sau hạt."
+  ],
+  "params": [
+   [
+    "Count",
+    "Số hạt con."
+   ],
+   [
+    "Scatter",
+    "Per Particle: mỗi hạt vỡ ra. Distribute: rải giữa các hạt."
+   ],
+   [
+    "Inherit",
+    "Hạt con lấy lại tốc độ, màu của hạt gốc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Số hạt tăng không ngừng",
+    "Hạt con cũng sinh tiếp. Cho hạt con sang nhóm khác và đặt thời gian sống ngắn."
+   ]
+  ],
+  "related": [
+   "c4d-basic-emitter",
+   "c4d-switch-group",
+   "c4d-kill"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-liquid-flow-emitter",
+  "name": "Liquid Flow Emitter",
+  "what": "Phát liên tục một dòng chất lỏng.",
+  "when": [
+   "Vòi nước, thác, rót từ chai."
+  ],
+  "params": [
+   [
+    "Shape / Size",
+    "Hình và cỡ miệng vòi."
+   ],
+   [
+    "Speed",
+    "Tốc độ dòng."
+   ],
+   [
+    "Viscosity / Surface Tension",
+    "Độ đặc và độ căng bề mặt, chỉnh ngay trên emitter."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dòng nước đứt thành hạt",
+    "Tăng mật độ hạt, hoặc giảm tốc độ."
+   ]
+  ],
+  "related": [
+   "c4d-liquid-fill-emitter",
+   "c4d-liquid-mesh",
+   "c4d-liquify"
+  ],
+  "lessons": [
+   "L5.5"
+  ]
+ },
+ {
+  "id": "c4d-liquid-fx-emitter",
+  "name": "Liquid FX Emitter",
+  "what": "Tự thêm tia nước, bọt và bong bóng vào mô phỏng chất lỏng có sẵn. Có từ bản 2027.",
+  "when": [
+   "Sóng vỗ, nước đổ mạnh trông thật hơn."
+  ],
+  "params": [
+   [
+    "Resolution",
+    "Mật độ hạt thêm vào."
+   ],
+   [
+    "Spray / Foam / Bubble",
+    "Ba loại hạt, mỗi loại một nhóm riêng."
+   ],
+   [
+    "Seed",
+    "Đổi kiểu ngẫu nhiên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có bọt",
+    "Nó cần chất lỏng đang chuyển động mạnh. Hạ ngưỡng sinh hạt."
+   ]
+  ],
+  "related": [
+   "c4d-liquid-flow-emitter",
+   "c4d-liquid-fx-modifier",
+   "c4d-liquid-mesh"
+  ],
+  "lessons": [
+   "L5.5"
+  ]
+ },
+ {
+  "id": "c4d-condition",
+  "name": "Condition",
+  "what": "Lọc hạt theo thuộc tính, chỉ hạt thỏa điều kiện mới chịu các modifier bên trong.",
+  "when": [
+   "Hạt già hơn 30 frame thì đổi màu, hạt nhanh thì bị hãm."
+  ],
+  "params": [
+   [
+    "Property",
+    "Thuộc tính cần xét: Age, Speed, Position."
+   ],
+   [
+    "So sánh",
+    "Lớn hơn, nhỏ hơn, bằng, trong khoảng."
+   ],
+   [
+    "Combine Mode",
+    "Ghép nhiều điều kiện: And, Or."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Điều kiện không có tác dụng",
+    "Modifier phải là vật con của Condition."
+   ]
+  ],
+  "related": [
+   "c4d-field-condition",
+   "c4d-time-condition",
+   "c4d-switch-group",
+   "c4d-kill"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-field-condition",
+  "name": "Field Condition",
+  "what": "Chọn hạt nằm trong vùng của một Field.",
+  "when": [
+   "Hạt đi vào quả cầu thì đổi nhóm."
+  ],
+  "params": [
+   [
+    "Fields",
+    "Vùng lọc."
+   ],
+   [
+    "Combine Mode",
+    "Ghép với điều kiện khác."
+   ],
+   [
+    "Bypass",
+    "Tạm bỏ qua, mọi hạt đều lọt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi hạt đều lọt qua",
+    "Field đang phủ khắp, hoặc Bypass đang bật."
+   ]
+  ],
+  "related": [
+   "c4d-condition",
+   "c4d-time-condition",
+   "c4d-spherical-field"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-time-condition",
+  "name": "Time Condition",
+  "what": "Chỉ cho modifier bên trong chạy trong khoảng thời gian đã chọn.",
+  "when": [
+   "Gió chỉ thổi từ giây thứ hai."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Khoảng thời gian, hoặc lặp theo chu kỳ."
+   ],
+   [
+    "Start / End",
+    "Lúc bắt đầu và kết thúc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cần theo tuổi từng hạt",
+    "Dùng Condition với Age. Điều kiện này xét thời gian của cảnh."
+   ]
+  ],
+  "related": [
+   "c4d-condition",
+   "c4d-field-condition"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-color-mapper",
+  "name": "Color Mapper",
+  "what": "Gán màu cho hạt: ngẫu nhiên, theo thuộc tính hoặc theo Field.",
+  "when": [
+   "Hạt nóng dần từ xanh sang đỏ theo tốc độ."
+  ],
+  "params": [
+   [
+    "Source",
+    "Lấy từ đâu: ngẫu nhiên, tốc độ, tuổi, Field."
+   ],
+   [
+    "Gradient",
+    "Dải màu."
+   ],
+   [
+    "Target Property",
+    "Tô thẳng vào hạt, hoặc ghi vào thuộc tính riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Màu có trong khung nhìn nhưng render thì không",
+    "Đọc thuộc tính màu hạt trong vật liệu bằng node User Data."
+   ]
+  ],
+  "related": [
+   "c4d-data-mapper",
+   "rs-color-user-data"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-data-mapper",
+  "name": "Data Mapper",
+  "what": "Nối hai thuộc tính của hạt, ví dụ tốc độ quyết định bán kính.",
+  "when": [
+   "Hạt nhanh thì nhỏ, hạt già thì teo dần."
+  ],
+  "params": [
+   [
+    "Source",
+    "Thuộc tính, Field hoặc Noise."
+   ],
+   [
+    "Output Property",
+    "Thuộc tính bị đổi."
+   ],
+   [
+    "Input / Output Range",
+    "Khoảng giá trị vào và ra."
+   ],
+   [
+    "Mix",
+    "Mức áp dụng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt biến mất",
+    "Khoảng ra đang bằng 0. Kiểm tra Output Range."
+   ]
+  ],
+  "related": [
+   "c4d-color-mapper",
+   "c4d-math",
+   "c4d-condition"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-kill",
+  "name": "Kill",
+  "what": "Xóa hạt lọt vào modifier này.",
+  "when": [
+   "Dọn hạt đã rơi quá xa, hạt quá già."
+  ],
+  "params": [
+   [
+    "Chance",
+    "Tỉ lệ hạt bị xóa ở mỗi frame."
+   ],
+   [
+    "Đặt trong Condition",
+    "Chỉ xóa hạt thỏa điều kiện."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi hạt biến mất",
+    "Chưa có Condition phía trên."
+   ]
+  ],
+  "related": [
+   "c4d-condition",
+   "c4d-switch-group"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-switch-group",
+  "name": "Switch Group",
+  "what": "Chuyển hạt sang một Particle Group khác để đổi cách hành xử.",
+  "when": [
+   "Hiệu ứng nhiều giai đoạn: bay, chạm đất, rồi cháy."
+  ],
+  "params": [
+   [
+    "Target Group",
+    "Nhóm đích."
+   ],
+   [
+    "Đặt trong Condition",
+    "Chỉ chuyển hạt thỏa điều kiện."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhóm mới vẫn chịu lực cũ",
+    "Kiểm tra danh sách nhóm trong thẻ của từng lực và modifier."
+   ]
+  ],
+  "related": [
+   "c4d-condition",
+   "c4d-particle-groups",
+   "c4d-reproduce"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-turn",
+  "name": "Turn",
+  "what": "Bẻ hướng bay của hạt theo góc và trục đã đặt.",
+  "when": [
+   "Hạt rẽ vuông góc kiểu mạch điện, hoặc lượn mềm."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Set: rẽ ngay. Kiểu còn lại đổi dần."
+   ],
+   [
+    "Angle / Axis",
+    "Góc và trục rẽ."
+   ],
+   [
+    "Delay",
+    "Khoảng cách giữa hai lần rẽ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt quay vòng tại chỗ",
+    "Modifier chạy ở mọi frame. Thêm Delay hoặc Time Condition."
+   ]
+  ],
+  "related": [
+   "c4d-spin",
+   "c4d-look",
+   "c4d-follow-spline"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-spin",
+  "name": "Spin",
+  "what": "Đặt tốc độ và trục tự xoay của hạt.",
+  "when": [
+   "Lá rơi, mảnh vỡ xoay tròn khi bay."
+  ],
+  "params": [
+   [
+    "Speed",
+    "Tốc độ xoay."
+   ],
+   [
+    "Spin Vector",
+    "Trục xoay."
+   ],
+   [
+    "Mix",
+    "Mức áp dụng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy xoay",
+    "Hạt đang hiện dạng chấm. Gắn vật cho hạt mới thấy."
+   ]
+  ],
+  "related": [
+   "c4d-look",
+   "c4d-turn",
+   "c4d-particle-groups"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-look",
+  "name": "Look",
+  "what": "Xoay trục Z của hạt về đích, máy quay hoặc hướng bay.",
+  "when": [
+   "Mũi tên, cá, chim quay đầu theo hướng bay."
+  ],
+  "params": [
+   [
+    "Target",
+    "Hướng bay, vật đích hoặc máy quay."
+   ],
+   [
+    "Mix",
+    "Mức áp dụng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật quay ngang",
+    "Trục Z của vật gắn vào hạt phải là đầu."
+   ]
+  ],
+  "related": [
+   "c4d-spin",
+   "c4d-turn",
+   "c4d-target-expression"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-flock",
+  "name": "Flock",
+  "what": "Cho hạt giữ khoảng cách, cùng hướng và bay thành đàn.",
+  "when": [
+   "Đàn chim, đàn cá, bầy ong."
+  ],
+  "params": [
+   [
+    "Separation / Alignment / Cohesion",
+    "Tránh nhau, cùng hướng, gom lại."
+   ],
+   [
+    "Maximum Speed",
+    "Giới hạn tốc độ."
+   ],
+   [
+    "Neighbour Search",
+    "Độ chính xác khi tìm hạt gần, ảnh hưởng thời gian tính."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đàn chụm thành một cục",
+    "Giảm Cohesion, tăng Separation."
+   ]
+  ],
+  "related": [
+   "c4d-predator-prey",
+   "c4d-turn",
+   "c4d-look"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-collide",
+  "name": "Collide",
+  "what": "Cho hạt nảy khỏi bề mặt, hoặc biến mất, đổi nhóm khi chạm.",
+  "when": [
+   "Mưa rơi trên mái, tia lửa nảy trên sàn."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Collide: nảy. Kill: xóa. Repel: đẩy ra."
+   ],
+   [
+    "Contact On",
+    "Lúc nào tính là chạm."
+   ],
+   [
+    "Switch on Contact",
+    "Chuyển hạt sang nhóm khác khi chạm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt xuyên qua sàn",
+    "Sàn cần Collider Tag. Hạt quá nhanh thì tăng Substeps."
+   ]
+  ],
+  "related": [
+   "c4d-collider-tag",
+   "c4d-stick",
+   "c4d-switch-group"
+  ],
+  "lessons": [
+   "MP1",
+   "L4.5"
+  ]
+ },
+ {
+  "id": "c4d-stick",
+  "name": "Stick",
+  "what": "Làm hạt bám lại khi chạm bề mặt.",
+  "when": [
+   "Tuyết đọng, giọt nước bám kính."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Stick on Collision: dính khi chạm. Change Strength: đổi độ dính của hạt đã dính."
+   ],
+   [
+    "Strength",
+    "Độ dính. Cao thì trọng lực không kéo rơi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt không dính",
+    "Bề mặt cần Collider Tag hoặc Rigid Body Tag."
+   ]
+  ],
+  "related": [
+   "c4d-collide",
+   "c4d-surface-attract"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-surface-attract",
+  "name": "Surface Attract",
+  "what": "Kéo hạt về phía bề mặt, hoặc cho hạt trượt theo mặt cong.",
+  "when": [
+   "Hạt bò kín một vật, mạt sắt hút vào nam châm."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Follow: trượt theo mặt gặp trên đường. Attract: hút về mặt gần nhất."
+   ],
+   [
+    "Strength / Distance",
+    "Lực và tầm hút."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt xuyên vào trong",
+    "Dùng thêm Collide hoặc Stick."
+   ]
+  ],
+  "related": [
+   "c4d-stick",
+   "c4d-collide",
+   "c4d-attractor-object"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-liquify",
+  "name": "Liquify",
+  "what": "Biến hạt thường thành hạt chất lỏng, và đổi ngược lại.",
+  "when": [
+   "Tia bụi nước chạm sàn thì gom thành vũng."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Liquify: thành chất lỏng. Unliquify: trở lại hạt thường."
+   ],
+   [
+    "Viscosity / Surface Tension",
+    "Độ đặc và độ căng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt vẫn rời rạc",
+    "Mật độ hạt quá thưa so với bán kính."
+   ]
+  ],
+  "related": [
+   "c4d-liquid-flow-emitter",
+   "c4d-liquid-mesh"
+  ],
+  "lessons": [
+   "L5.5"
+  ]
+ },
+ {
+  "id": "c4d-math",
+  "name": "Math",
+  "what": "Đọc, tính rồi ghi lại một thuộc tính của hạt bằng phép tính.",
+  "when": [
+   "Bán kính bằng tuổi nhân với một số, vị trí dao động."
+  ],
+  "params": [
+   [
+    "Target Property",
+    "Thuộc tính bị ghi."
+   ],
+   [
+    "Operator",
+    "Phép cộng, trừ, nhân, chia và hàm khác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả lệch gấp trăm lần",
+    "Khoảng cách được đổi sang mét khi tính. 90 cm là 0,9."
+   ]
+  ],
+  "related": [
+   "c4d-data-mapper",
+   "c4d-particle-node-modifier"
+  ],
+  "lessons": [
+   "MP1"
+  ]
+ },
+ {
+  "id": "c4d-particle-node-modifier",
+  "name": "Particle Node Modifier",
+  "what": "Tự viết cách hạt hành xử bằng node.",
+  "when": [
+   "Cần quy luật mà các modifier có sẵn không có."
+  ],
+  "params": [
+   [
+    "Bấm đúp biểu tượng",
+    "Mở trong Node Editor."
+   ],
+   [
+    "Thuộc tính hạt",
+    "Đọc và ghi qua các node vào ra."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hạt không đổi",
+    "Chưa nối kết quả vào node đầu ra."
+   ]
+  ],
+  "related": [
+   "c4d-math",
+   "c4d-scene-nodes-field"
+  ],
+  "lessons": [
+   "MP1",
+   "SN3"
+  ]
+ },
+ {
+  "id": "c4d-pose-libraries",
+  "name": "Pose Libraries",
+  "what": "Lưu dáng của rig để gọi lại hoặc trộn vào sau.",
+  "when": [
+   "Dùng lại dáng tay, biểu cảm cho nhiều cảnh."
+  ],
+  "params": [
+   [
+    "Pose Library Browser",
+    "Tạo thư viện, nhóm và lưu dáng mới."
+   ],
+   [
+    "Thumbnail View",
+    "Xem dáng bằng ảnh nhỏ, kéo thanh Strength để áp một phần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Áp dáng mà vài phần không đổi",
+    "Lúc lưu chưa chọn đủ bộ điều khiển."
+   ]
+  ],
+  "related": [
+   "c4d-pose-morph",
+   "c4d-selection-object"
+  ],
+  "lessons": [
+   "NV4"
+  ]
+ },
+ {
+  "id": "c4d-weight-manager",
+  "name": "Weight Manager",
+  "what": "Bảng số để đặt, làm mượt, soi gương trọng số của da vào xương.",
+  "when": [
+   "Tay tô bằng cọ không đủ chính xác."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Add, Subtract, Absolute, Smooth."
+   ],
+   [
+    "Strength",
+    "Giá trị áp cho phần đang chọn."
+   ],
+   [
+    "Auto Weight",
+    "Tính lại trọng số tự động."
+   ],
+   [
+    "Normalize",
+    "Giữ tổng trọng số mỗi điểm bằng 100%."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Điểm bị bỏ lại khi nhân vật đi",
+    "Tổng trọng số chưa đủ 100%. Bật Normalize."
+   ]
+  ],
+  "related": [
+   "c4d-weight-tool",
+   "c4d-weight",
+   "c4d-bind"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-property-transfer",
+  "name": "Property Transfer",
+  "what": "Chép trọng số, UV, vùng chọn, Pose Morph giữa hai lưới khác nhau.",
+  "when": [
+   "Đổi lưới nhân vật mà không muốn tô lại trọng số."
+  ],
+  "params": [
+   [
+    "Source / Target",
+    "Vật nguồn và vật nhận."
+   ],
+   [
+    "Loại dữ liệu",
+    "Chọn thứ cần chép."
+   ],
+   [
+    "Space",
+    "So theo vị trí trong cảnh hay theo trục riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trọng số lem từ tay sang thân",
+    "Hai phần quá gần nhau. Đặt nhân vật ở dáng chữ T rồi chép lại."
+   ]
+  ],
+  "related": [
+   "c4d-attribute-transfer",
+   "c4d-weight",
+   "c4d-pose-morph"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-character-object",
+  "name": "Character Object",
+  "what": "Dựng cả bộ rig từ mẫu: người, thú bốn chân, chim.",
+  "when": [
+   "Cần rig đầy đủ mà không tự nối từng khớp."
+  ],
+  "params": [
+   [
+    "Build",
+    "Thêm bộ phận từ mẫu."
+   ],
+   [
+    "Adjust",
+    "Đặt điểm khớp với lưới nhân vật."
+   ],
+   [
+    "Bind",
+    "Gắn lưới vào xương."
+   ],
+   [
+    "Animate",
+    "Tạo dáng, đặt keyframe."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khớp lệch khỏi lưới",
+    "Quay lại Adjust và chỉnh trước khi Bind."
+   ]
+  ],
+  "related": [
+   "c4d-bind",
+   "c4d-cmotion",
+   "c4d-weight"
+  ],
+  "lessons": [
+   "NV3"
+  ]
+ },
+ {
+  "id": "c4d-cmotion",
+  "name": "CMotion",
+  "what": "Tạo chu kỳ bước đi hoặc chuyển động lặp bằng thông số.",
+  "when": [
+   "Nhân vật đi, chạy, sâu bò, máy móc lặp nhịp."
+  ],
+  "params": [
+   [
+    "Walk",
+    "Static: đi tại chỗ. Line: đi thẳng. Path: theo spline."
+   ],
+   [
+    "Stride / Time",
+    "Sải chân và thời gian một bước."
+   ],
+   [
+    "Actions",
+    "Đường cong cho từng bộ phận: Lift, Push, Lean."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bàn chân trượt trên đất",
+    "Sải chân chưa khớp tốc độ đi. Chỉnh Stride."
+   ]
+  ],
+  "related": [
+   "c4d-character-object",
+   "c4d-cmotion-step"
+  ],
+  "lessons": [
+   "NV6"
+  ]
+ },
+ {
+  "id": "c4d-joint-tool",
+  "name": "Joint Tool",
+  "what": "Bấm trong khung nhìn để vẽ chuỗi khớp xương.",
+  "when": [
+   "Dựng bộ xương từ đầu."
+  ],
+  "params": [
+   [
+    "Ctrl + bấm",
+    "Đặt khớp mới."
+   ],
+   [
+    "IK Chain",
+    "None: không tạo. 2D hoặc 3D: tự tạo IK cho chuỗi."
+   ],
+   [
+    "Bone",
+    "Cách vẽ xương giữa các khớp."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khớp nằm ngoài thân",
+    "Vẽ ở góc nhìn vuông góc, rồi chỉnh ở góc bên."
+   ]
+  ],
+  "related": [
+   "c4d-joint-object",
+   "c4d-joint-align",
+   "c4d-ik"
+  ],
+  "lessons": [
+   "NV2",
+   "L5.12"
+  ]
+ },
+ {
+  "id": "c4d-joint-align",
+  "name": "Joint Align",
+  "what": "Cho trục các khớp cùng hướng, để xoay và IK chạy đúng.",
+  "when": [
+   "Vừa vẽ xong xương, trước khi Bind."
+  ],
+  "params": [
+   [
+    "Axis",
+    "Trục chạy dọc xương, thường là Z."
+   ],
+   [
+    "Direction",
+    "Bone: theo xương. World, Object, Aim: theo hướng khác."
+   ],
+   [
+    "Up Axis",
+    "Trục hướng lên."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Gập khuỷu bị vẹo",
+    "Trục khớp lệch nhau. Chạy lệnh cho cả chuỗi."
+   ]
+  ],
+  "related": [
+   "c4d-joint-tool",
+   "c4d-joint-object",
+   "c4d-mirror-tool-rigging"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-mirror-tool-rigging",
+  "name": "Mirror Tool (Rigging)",
+  "what": "Chép xương, IK, trọng số từ bên trái sang bên phải.",
+  "when": [
+   "Chỉ rig một nửa người."
+  ],
+  "params": [
+   [
+    "Origin",
+    "Mặt gương nằm ở đâu."
+   ],
+   [
+    "Naming",
+    "Tự đổi chữ L thành R trong tên."
+   ],
+   [
+    "Weights",
+    "Chép luôn trọng số."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bên kia lệch vị trí",
+    "Đặt Origin là World và để nhân vật ở giữa cảnh."
+   ]
+  ],
+  "related": [
+   "c4d-joint-tool",
+   "c4d-weight-tool",
+   "c4d-name"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-bind",
+  "name": "Bind",
+  "what": "Gắn lưới vào xương: tạo Skin, Weight Tag và trọng số ban đầu cùng lúc.",
+  "when": [
+   "Xương đã nằm đúng chỗ trong lưới."
+  ],
+  "params": [
+   [
+    "Cách dùng",
+    "Chọn lưới và mọi khớp, rồi chạy lệnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Có khớp không kéo được lưới",
+    "Khớp đó chưa được chọn lúc Bind. Kéo thêm vào Weight Tag."
+   ]
+  ],
+  "related": [
+   "c4d-skin",
+   "c4d-weight",
+   "c4d-weight-tool"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-weight-tool",
+  "name": "Weight Tool",
+  "what": "Tô xem mỗi khớp kéo vùng da nào, mạnh bao nhiêu.",
+  "when": [
+   "Nách, háng, khuỷu bị móp sau khi Bind."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Add, Subtract, Absolute, Smooth."
+   ],
+   [
+    "Strength / Radius",
+    "Độ mạnh và cỡ cọ."
+   ],
+   [
+    "Auto Normalize",
+    "Tô thêm cho khớp này thì khớp kia tự giảm."
+   ],
+   [
+    "Visible Only",
+    "Không tô nhầm mặt sau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tô mãi không đều",
+    "Tô xong dùng Smooth nhẹ vài lượt."
+   ]
+  ],
+  "related": [
+   "c4d-weight-manager",
+   "c4d-weight",
+   "c4d-bind",
+   "c4d-delta-mush"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-joint-object",
+  "name": "Joint Object",
+  "what": "Một khớp trong bộ xương. Xương là đoạn nối giữa hai khớp.",
+  "when": [
+   "Dựng nhân vật, tay máy, đuôi."
+  ],
+  "params": [
+   [
+    "Bone",
+    "Vẽ xương theo trục, từ cha hay tới con."
+   ],
+   [
+    "Kinematics",
+    "Giới hạn góc và độ cứng khi dùng IK."
+   ],
+   [
+    "Symmetry",
+    "Bên trái, bên phải, dùng khi soi gương."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Di chuyển khớp làm hỏng da",
+    "Sau khi Bind, muốn dời khớp phải đặt lại Bind Pose."
+   ]
+  ],
+  "related": [
+   "c4d-joint-tool",
+   "c4d-ik",
+   "c4d-skin"
+  ],
+  "lessons": [
+   "NV2",
+   "L5.12"
+  ]
+ },
+ {
+  "id": "c4d-skin",
+  "name": "Skin",
+  "what": "Deformer làm lưới đi theo xương, dựa trên Weight Tag.",
+  "when": [
+   "Mọi nhân vật có xương."
+  ],
+  "params": [
+   [
+    "Type",
+    "Linear: nhanh. Spherical hoặc Blend: đỡ xẹp ở cổ tay khi xoay."
+   ],
+   [
+    "Include",
+    "Chỉ định lưới chịu tác động."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cổ tay bị vặn như kẹo",
+    "Đổi Type khỏi Linear, hoặc thêm khớp xoắn ở cẳng tay."
+   ]
+  ],
+  "related": [
+   "c4d-bind",
+   "c4d-weight",
+   "c4d-delta-mush"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-cluster",
+  "name": "Cluster",
+  "what": "Dời, xoay, phóng một nhóm điểm như một vật.",
+  "when": [
+   "Thêm chuyển động nhỏ lên mặt mà không cần xương."
+  ],
+  "params": [
+   [
+    "Points",
+    "Vùng chọn hoặc Vertex Map."
+   ],
+   [
+    "Weights",
+    "Độ mạnh từng điểm."
+   ],
+   [
+    "Fields",
+    "Giới hạn vùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả vật bị kéo",
+    "Ô Points đang trống."
+   ]
+  ],
+  "related": [
+   "c4d-correction-deformer",
+   "c4d-pose-morph",
+   "c4d-joint-object"
+  ],
+  "lessons": [
+   "NV5"
+  ]
+ },
+ {
+  "id": "c4d-character-definition-tag",
+  "name": "Character Definition Tag",
+  "what": "Gán tên chuẩn cho xương: hông, đùi, tay, để hai rig khác nhau hiểu nhau.",
+  "when": [
+   "Bước đầu khi chuyển mocap sang nhân vật khác."
+  ],
+  "params": [
+   [
+    "Set Reference Pose",
+    "Ghi dáng gốc. Hai nhân vật nên cùng dáng, cùng nhìn về -Z."
+   ],
+   [
+    "Manager",
+    "Bảng gán xương cho từng bộ phận."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tay chân vặn khi chuyển",
+    "Dáng gốc hai bên khác nhau. Đưa cả hai về dáng chữ T rồi ghi lại."
+   ]
+  ],
+  "related": [
+   "c4d-character-solver-tag",
+   "c4d-retarget-expression-tag"
+  ],
+  "lessons": [
+   "NV7"
+  ]
+ },
+ {
+  "id": "c4d-character-solver-tag",
+  "name": "Character Solver Tag",
+  "what": "Truyền chuyển động từ rig nguồn sang rig đích.",
+  "when": [
+   "Dùng lại mocap Mixamo hoặc bước đi có sẵn."
+  ],
+  "params": [
+   [
+    "Source / Target Character",
+    "Hai Character Definition Tag."
+   ],
+   [
+    "Go to Reference Pose",
+    "Về dáng gốc để chỉnh."
+   ],
+   [
+    "Transfer Mode / Strength",
+    "Cách truyền và mức áp dụng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không bật được Set Reference Pose",
+    "Tắt Solver Tag trước khi ghi lại dáng gốc."
+   ]
+  ],
+  "related": [
+   "c4d-character-definition-tag",
+   "c4d-track-modifier"
+  ],
+  "lessons": [
+   "NV7"
+  ]
+ },
+ {
+  "id": "c4d-motion-tracker-object",
+  "name": "Motion Tracker Object",
+  "what": "Phân tích video, theo dõi các điểm rồi dựng lại chuyển động máy quay.",
+  "when": [
+   "Ghép vật 3D vào cảnh quay có máy di chuyển."
+  ],
+  "params": [
+   [
+    "Footage",
+    "Video hoặc chuỗi ảnh. Nên dùng chuỗi ảnh."
+   ],
+   [
+    "2D Tracking",
+    "Theo dõi điểm tự động hoặc tự đặt."
+   ],
+   [
+    "3D Solve",
+    "Dựng máy quay từ các điểm."
+   ],
+   [
+    "Reconstruction",
+    "Tạo đám điểm hoặc lưới thô của bối cảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Giải không ra",
+    "Cần nhiều điểm bám rải khắp khung, không nằm trên vật đang chạy. Máy quay chỉ xoay tại chỗ thì đổi Solve Mode."
+   ]
+  ],
+  "related": [
+   "c4d-planar-constraint",
+   "c4d-vector-constraint",
+   "c4d-position-constraint"
+  ],
+  "lessons": [
+   "VX1"
+  ]
+ },
+ {
+  "id": "c4d-object-tracker",
+  "name": "Object Tracker",
+  "what": "Dựng lại chuyển động của một vật trong video, tách khỏi máy quay.",
+  "when": [
+   "Gắn đồ vào xe đang chạy, thay màn hình điện thoại."
+  ],
+  "params": [
+   [
+    "Motion Tracker",
+    "Bộ theo dõi đi kèm, phải có sẵn."
+   ],
+   [
+    "Geometry Object",
+    "Mô hình thô của vật để giải chính xác hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả trôi",
+    "Vật cần nhiều điểm bám rõ, không nằm trên một mặt phẳng."
+   ]
+  ],
+  "related": [
+   "c4d-motion-tracker-object"
+  ],
+  "lessons": [
+   "VX1"
+  ]
+ },
+ {
+  "id": "c4d-position-constraint",
+  "name": "Position Constraint",
+  "what": "Chọn một điểm bám làm gốc 0, 0, 0 của cảnh.",
+  "when": [
+   "Vừa giải xong, cảnh nằm lung tung."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Feature to Position: đặt điểm bám vào vị trí. Camera to Position: đặt máy quay."
+   ],
+   [
+    "P.X / P.Y / P.Z",
+    "Vị trí muốn đặt."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không có điểm để chọn",
+    "Phải chạy 3D Solve trước."
+   ]
+  ],
+  "related": [
+   "c4d-planar-constraint",
+   "c4d-vector-constraint"
+  ],
+  "lessons": [
+   "VX1"
+  ]
+ },
+ {
+  "id": "c4d-vector-constraint",
+  "name": "Vector Constraint",
+  "what": "Chọn hai điểm bám để đặt chiều dài thật và hướng trục.",
+  "when": [
+   "Biết trước một khoảng cách ngoài đời, ví dụ mặt bàn dài 1,2 m."
+  ],
+  "params": [
+   [
+    "Axis",
+    "Trục mà đoạn thẳng đại diện."
+   ],
+   [
+    "Length",
+    "Chiều dài thật. Đây là chỗ đặt tỉ lệ cho cả cảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật 3D trông quá to hoặc quá nhỏ",
+    "Chưa đặt Length."
+   ]
+  ],
+  "related": [
+   "c4d-position-constraint",
+   "c4d-planar-constraint"
+  ],
+  "lessons": [
+   "VX1"
+  ]
+ },
+ {
+  "id": "c4d-planar-constraint",
+  "name": "Planar Constraint",
+  "what": "Chọn từ ba điểm bám trở lên trên sàn để cảnh nằm thẳng.",
+  "when": [
+   "Sàn trong cảnh 3D đang nghiêng."
+  ],
+  "params": [
+   [
+    "Mode",
+    "Features Define Plane: theo điểm bám."
+   ],
+   [
+    "Axis",
+    "Trục vuông góc với mặt phẳng, sàn là Y."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sàn vẫn nghiêng",
+    "Có điểm chọn nhầm nằm trên đồ vật. Bỏ điểm đó."
+   ]
+  ],
+  "related": [
+   "c4d-position-constraint",
+   "c4d-vector-constraint"
+  ],
+  "lessons": [
+   "VX1"
+  ]
+ },
+ {
+  "id": "c4d-mask-constraint",
+  "name": "Mask Constraint",
+  "what": "Vẽ mặt nạ để bỏ qua xe, người, mặt nước đang chạy trong video.",
+  "when": [
+   "Điểm bám dính vào vật chuyển động làm sai máy quay."
+  ],
+  "params": [
+   [
+    "Tracking",
+    "Theo dõi bên trong hay bên ngoài mặt nạ."
+   ],
+   [
+    "Active From / To",
+    "Khoảng thời gian có hiệu lực."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mặt nạ không theo kịp",
+    "Đặt keyframe cho hình mặt nạ."
+   ]
+  ],
+  "related": [
+   "c4d-motion-tracker-object",
+   "c4d-the-motion-tracker-graph"
+  ],
+  "lessons": [
+   "VX1"
+  ]
  }
 ]

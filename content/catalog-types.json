@@ -90,6 +90,24 @@
   }
  },
  {
+  "id": "character",
+  "scope": "c4d",
+  "icon": "PersonStanding",
+  "title": {
+   "vi": "Nhân vật",
+   "en": "Nhân vật"
+  }
+ },
+ {
+  "id": "tracker",
+  "scope": "c4d",
+  "icon": "Eye",
+  "title": {
+   "vi": "Bám cảnh quay",
+   "en": "Bám cảnh quay"
+  }
+ },
+ {
   "id": "node",
   "scope": "c4d",
   "icon": "Network",
