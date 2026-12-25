@@ -40,6 +40,8 @@ Ba lớp tách rời, sửa lớp này không ảnh hưởng lớp kia.
 - **Module** (`content/modules.json`): nhóm theo kỹ năng, gọi bằng tên. Bài thuộc module nào khai ở trường `module`.
 - **Lộ trình** (`content/tracks.json`): `stages` là bài chính theo thứ tự học, `extra` là bài nên xem thêm. Số “Bài 5/22” tự tính.
 
+- **Bài tập theo lộ trình** (`content/practice.json`): các bài nền dùng chung cho nhiều lộ trình, nên mỗi lộ trình có một bài tập riêng. Đặt `<Practice />` trong mdx, trước phần Kiểm tra. Thêm lộ trình mới thì phải viết bài tập cho các bài nền mà lộ trình đó dùng.
+
 Thêm một bài: khai một dòng trong `lessons.json`, viết tệp mdx, đưa mã vào ít nhất một lộ trình, xếp vào chủ đề trong `scripts/build-topics.py` rồi chạy tệp đó. Dự án thì thêm bảng tự chấm trong `content/rubrics.json`. `npm test` báo lỗi khi thiếu bước nào, và cảnh báo khi hai lộ trình trùng nhau quá 65%.
 
 ## Kiểm tra trước khi đăng

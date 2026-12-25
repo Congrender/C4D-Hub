@@ -4,6 +4,7 @@ export const SECTION_ICONS: { match: RegExp; icon: string; tone: "accent" | "inf
   { match: /^(xem|watch)/, icon: "Eye", tone: "info" },
   { match: /^(hieu|understand)/, icon: "Lightbulb", tone: "warning" },
   { match: /^(lam-thu|try-it)/, icon: "MousePointerClick", tone: "success" },
+  { match: /^(bai-tap)/, icon: "Route", tone: "success" },
   { match: /^(kiem-tra|check)/, icon: "CircleCheck", tone: "accent" },
   { match: /^(tra-sau|go-deeper)/, icon: "BookOpenText", tone: "neutral" },
 ];

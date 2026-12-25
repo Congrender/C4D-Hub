@@ -81,6 +81,8 @@ import SubdivSandbox from "@/components/SubdivSandbox";
 import TreeSandbox from "@/components/TreeSandbox";
 import LessonNav, { TrackSpot } from "@/components/LessonNav";
 import Rubric from "@/components/Rubric";
+import Practice, { type PracticeSet } from "@/components/Practice";
+import practice from "@/content/practice.json";
 import rubrics from "@/content/rubrics.json";
 import { getLessons, modules, readLesson, tracks } from "@/lib/content";
 import { SOURCES, fold, splitKey } from "@/lib/app";
@@ -102,7 +104,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
     components: {
       h2: ({ children }: { children?: ReactNode }) => { const s = slug(String(children)), sec = sectionOf(s); return <h2 id={s} className="lesson-h2">{sec && <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${TONE[sec.tone]}`}><Icon name={sec.icon} size={20} /></span>}<span className="min-w-0">{children}</span></h2>; },
       table: ({ children }: { children?: ReactNode }) => <div className="overflow-x-auto"><table>{children}</table></div>,
-      OpenPbr, Callout, Engine, Kbd, ArchMatSandbox, LayerMatSandbox, DayNightSandbox, ProductLightSandbox, ShotSandbox, RoomSandbox, HardEdgeSandbox, SoundSandbox, PlateSandbox, TrackSandbox, ParticleRuleSandbox, PySandbox, PackSandbox, FaceNodeSandbox, LoopNodeSandbox, NodeWireSandbox, CapsuleSandbox, FieldMixSandbox, ClipSandbox, WalkSandbox, BounceSandbox, MorphSandbox, ControlSandbox, RigFitSandbox, WeightSandbox, TopoSandbox, XpressoSandbox, IKSandbox, HairSandbox, ToonSandbox, VolBuildSandbox, ScatterSandbox, SculptSandbox, TakeSandbox, ExportSandbox, RigidSandbox, ClothSandbox, FractureSandbox, GrowSandbox, LiquidSandbox, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
+      OpenPbr, Callout, Engine, Kbd, ArchMatSandbox, LayerMatSandbox, DayNightSandbox, ProductLightSandbox, ShotSandbox, RoomSandbox, HardEdgeSandbox, SoundSandbox, PlateSandbox, TrackSandbox, ParticleRuleSandbox, PySandbox, PackSandbox, FaceNodeSandbox, LoopNodeSandbox, NodeWireSandbox, CapsuleSandbox, FieldMixSandbox, ClipSandbox, WalkSandbox, BounceSandbox, MorphSandbox, ControlSandbox, RigFitSandbox, WeightSandbox, TopoSandbox, XpressoSandbox, IKSandbox, HairSandbox, ToonSandbox, VolBuildSandbox, ScatterSandbox, SculptSandbox, TakeSandbox, ExportSandbox, RigidSandbox, ClothSandbox, FractureSandbox, GrowSandbox, LiquidSandbox, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Practice: () => <Practice id={id} data={(practice as Record<string, PracticeSet>)[id]} tracks={tracks.map((t) => ({ id: t.id, title: t.title.vi, icon: t.icon }))} />, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
     },
   });
   return (

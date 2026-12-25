@@ -36,6 +36,10 @@ for (const t of tracks) {
 }
 for (const [a, x] of main) for (const [b, y] of main) if (a < b) { const r = x.filter((id) => y.includes(id)).length / Math.min(x.length, y.length); if (r > 0.65) warn.push(`${a} và ${b} trùng nhau ${Math.round(r * 100)}%`); }
 for (const id of lessons) if (!tracks.some((t) => main.get(t.id).includes(id) || t.extra.includes(id))) bad(id, "chưa thuộc lộ trình nào");
+// Bài tập riêng theo lộ trình: bài nào có thì phải có cho mọi lộ trình đang dùng bài đó.
+const practice = json("practice"), body = (id) => has(id) ? readFileSync(`content/lessons/${id}.vi.mdx`, "utf8") : "";
+for (const [id, set] of Object.entries(practice)) { if (!body(id).includes("<Practice />")) bad(id, "có bài tập riêng nhưng trong bài chưa đặt <Practice />"); for (const t of tracks) { const use = main.get(t.id).includes(id); if (use && !set[t.id]) bad(id, `thiếu bài tập cho lộ trình ${t.id}`); } for (const t of Object.keys(set)) if (!main.has(t)) bad(id, `bài tập cho lộ trình không có: ${t}`); }
+for (const id of lessons) if (body(id).includes("<Practice />") && !practice[id]) bad(id, "đặt <Practice /> nhưng chưa có bài tập trong practice.json");
 const inTopic = new Set(topics.flatMap((t) => t.tools));
 for (const id of ids) if (!inTopic.has(id)) bad(id, "chưa thuộc chủ đề nào");
 for (const id of deepIds) { if (!deep[id]) bad(id, "có trong deep-ids nhưng không có nội dung"); if (!ids.has(id)) bad(id, "đào sâu nhưng chưa có mục giải thích"); }

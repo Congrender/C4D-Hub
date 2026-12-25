@@ -1,0 +1,518 @@
+{
+ "L1.1": {
+  "motion": {
+   "t": "Xếp ba khối thành bố cục logo",
+   "s": [
+    "Tạo một Cube, một Sphere, một Cylinder.",
+    "Xếp chúng cạnh nhau trong góc nhìn trước, cao thấp khác nhau.",
+    "Quay về khung phối cảnh, xoay tới góc thấy cả ba mà không che nhau.",
+    "Phóng nhanh vào từng khối bằng phím S."
+   ],
+   "ok": "Người khác nhìn vào thấy một cụm, không phải ba vật rời."
+  },
+  "product": {
+   "t": "Đặt một lon nước lên bàn",
+   "s": [
+    "Tạo Cylinder cao 12 cm, bán kính 3,3 cm: đúng cỡ lon nước.",
+    "Tạo Cube 60 × 3 × 40 cm làm mặt bàn.",
+    "Dùng góc nhìn trước để hạ lon chạm đúng mặt bàn.",
+    "Xoay tới góc ngang tầm lon như người đang ngồi."
+   ],
+   "ok": "Phóng sát chân lon, không hở và không lún."
+  },
+  "interior": {
+   "t": "Đi một vòng trong căn phòng khối",
+   "s": [
+    "Tạo Cube 400 × 280 × 500 cm làm phòng.",
+    "Đi vào trong phòng bằng phím 2 và 3.",
+    "Đứng ở góc phòng, cao 160 cm, nhìn chéo sang góc đối diện.",
+    "Thêm Cube 160 × 45 × 200 cm làm giường, đặt sát tường."
+   ],
+   "ok": "Bạn đi hết một vòng quanh giường mà không xuyên tường."
+  },
+  "character": {
+   "t": "Người tuyết ba khối",
+   "s": [
+    "Tạo ba Sphere bán kính 40, 28 và 18 cm.",
+    "Xếp chồng trong góc nhìn trước.",
+    "Chuyển sang góc nhìn bên để chắc chúng thẳng hàng.",
+    "Thêm hai quả cầu nhỏ làm mắt, một Cone làm mũi hướng về trước."
+   ],
+   "ok": "Nhìn từ trước, bên và trên đều đúng chỗ."
+  },
+  "procedural": {
+   "t": "Dùng ô số như máy tính",
+   "s": [
+    "Tạo Cube 100 cm. Trong ô kích thước, gõ thêm *1.5 rồi Enter.",
+    "Chép khối, dời đúng 150 cm bằng cách cộng thêm vào ô P.X.",
+    "Làm lại ba lần, mỗi lần chỉ gõ phép tính, không kéo chuột.",
+    "Bật Fillet cho cả năm khối cùng lúc bằng cách chọn hết."
+   ],
+   "ok": "Khoảng cách giữa các khối bằng nhau tới từng cm."
+  },
+  "vfx": {
+   "t": "Dựng sân khấu cho một cú rơi",
+   "s": [
+    "Tạo Plane 500 × 500 cm làm sàn.",
+    "Tạo Sphere bán kính 15 cm, đặt cao đúng 200 cm so với sàn.",
+    "Xoay tới góc thấp nhìn ngược lên quả cầu.",
+    "Thêm một Cube cao 170 cm bên cạnh để so cỡ với người."
+   ],
+   "ok": "Quả cầu nằm giữa khoảng trống, còn chỗ để rơi và văng."
+  }
+ },
+ "L1.2": {
+  "motion": {
+   "t": "Nhóm để xoay cả cụm",
+   "s": [
+    "Tạo sáu Cube nhỏ xếp thành hàng, gom vào một Null.",
+    "Dời trục của Null về giữa hàng.",
+    "Xoay Null 45°, cả hàng xoay theo.",
+    "Đặt Null này vào một Null khác, và chỉ dùng Null ngoài để di chuyển."
+   ],
+   "ok": "Xoay và dời là hai Null khác nhau, không đụng vào sáu khối."
+  },
+  "product": {
+   "t": "Cây đối tượng cho một chai",
+   "s": [
+    "Dựng chai bằng ba khối: thân, cổ, nắp.",
+    "Gom vào Null tên Chai, đặt trục ở đáy.",
+    "Cho nắp vào một Null riêng tên Nap, để sau này mở được.",
+    "Xoay Null Nap, thân chai không đổi."
+   ],
+   "ok": "Đọc cây đối tượng là biết phần nào là phần nào."
+  },
+  "interior": {
+   "t": "Tổ chức căn phòng",
+   "s": [
+    "Tạo năm Null: Tuong, San, Do_dac, Den, May_quay.",
+    "Đưa các khối trong phòng vào đúng nhóm.",
+    "Ẩn nhóm Do_dac bằng chấm trên, khóa nhóm Tuong bằng Layer.",
+    "Chép nhóm Do_dac và dời sang chỗ khác để thử phương án hai."
+   ],
+   "ok": "Ẩn và hiện từng nhóm chỉ bằng một cú bấm."
+  },
+  "character": {
+   "t": "Cánh tay búp bê",
+   "s": [
+    "Tạo hai Capsule cho bắp tay và cẳng tay, một Sphere cho bàn tay.",
+    "Dời trục bắp tay về vai, trục cẳng tay về khuỷu.",
+    "Cho bàn tay làm con của cẳng tay, cẳng tay làm con của bắp tay.",
+    "Xoay vai, rồi xoay khuỷu."
+   ],
+   "ok": "Xoay khuỷu thì bàn tay đi theo, bắp tay đứng yên."
+  },
+  "procedural": {
+   "t": "Thứ tự cha con đổi kết quả",
+   "s": [
+    "Tạo Cube có nhiều phân đoạn, đặt Bend làm con.",
+    "Đưa cả hai vào Subdivision Surface.",
+    "Đảo chỗ: để Bend làm con của Subdivision Surface, cạnh Cube.",
+    "Viết ra giấy vì sao hai kết quả khác nhau."
+   ],
+   "ok": "Bạn đoán đúng kết quả trước khi đổi chỗ lần thứ ba."
+  },
+  "vfx": {
+   "t": "Chia cảnh theo vai trò",
+   "s": [
+    "Tạo ba Null: Va_cham, Se_vo, Hieu_ung.",
+    "Đưa sàn vào Va_cham, quả cầu và khối vào Se_vo.",
+    "Gán mỗi nhóm một Layer có màu riêng.",
+    "Dùng Solo để chỉ xem một nhóm."
+   ],
+   "ok": "Khi cảnh nặng, bạn tắt được đúng nhóm đang không cần."
+  }
+ },
+ "L1.3": {
+  "motion": {
+   "t": "Chữ nổi có dây chạy quanh",
+   "s": [
+    "Làm chữ bằng spline Text và Extrude, dày 15 cm, bo cạnh nhẹ.",
+    "Vẽ một đường cong lượn quanh chữ.",
+    "Dùng Sweep với Circle bán kính 1 cm.",
+    "Kéo End Growth từ 0 lên 100% để dây mọc ra."
+   ],
+   "ok": "Dây đi trước và sau chữ, không cắt qua nét chữ."
+  },
+  "product": {
+   "t": "Chai mỹ phẩm bằng Lathe",
+   "s": [
+    "Vẽ nửa biên dạng chai cao 14 cm trong góc nhìn trước.",
+    "Vẽ cả bề dày thành chai, không chỉ đường ngoài.",
+    "Đưa vào Lathe, tăng phân đoạn tới khi viền mượt.",
+    "Sửa một điểm ở vai chai và xem dáng đổi."
+   ],
+   "ok": "Nhìn vào miệng chai thấy thành có độ dày."
+  },
+  "interior": {
+   "t": "Phào chân tường",
+   "s": [
+    "Vẽ hình chữ nhật 400 × 500 cm theo mép phòng.",
+    "Vẽ tiết diện phào cao 8 cm, dày 1,5 cm, có một nấc lõm.",
+    "Dùng Sweep. Tiết diện nằm trên, đường đi nằm dưới.",
+    "Xoay tiết diện trong Sweep nếu phào quay ngược."
+   ],
+   "ok": "Bốn góc phòng nối kín, phào áp sát tường."
+  },
+  "character": {
+   "t": "Mũ và khăn cho người tuyết",
+   "s": [
+    "Vẽ nửa biên dạng cái mũ, đưa vào Lathe.",
+    "Vẽ đường xoắn quanh cổ, dùng Sweep làm khăn.",
+    "Dùng tiết diện dẹt thay cho hình tròn để khăn trông mỏng.",
+    "Cho mũ làm con của đầu."
+   ],
+   "ok": "Xoay đầu thì mũ nghiêng theo, khăn ở lại cổ."
+  },
+  "procedural": {
+   "t": "Một spline, bốn kết quả",
+   "s": [
+    "Vẽ một spline đóng kín hình lá.",
+    "Chép ra bốn bản bằng Instance.",
+    "Dùng Extrude, Lathe, Sweep làm tiết diện và Loft với bản phóng to.",
+    "Sửa điểm ở spline gốc."
+   ],
+   "ok": "Cả bốn khối đổi theo một lần sửa."
+  },
+  "vfx": {
+   "t": "Cái ly sẽ bị vỡ",
+   "s": [
+    "Vẽ nửa biên dạng ly, có bề dày thành 0,3 cm và đáy dày hơn.",
+    "Đưa vào Lathe, kiểm tra ly kín và không có mặt chồng.",
+    "Bấm C để chuyển thành lưới.",
+    "Kiểm tra mặt quay đúng hướng ra ngoài."
+   ],
+   "ok": "Ly là khối kín, dùng được cho Voronoi Fracture."
+  }
+ },
+ "L1.4": {
+  "motion": {
+   "t": "Biểu tượng bo tròn",
+   "s": [
+    "Từ Cube dẹt, dựng biểu tượng nút Play có viền nổi.",
+    "Dùng Inset rồi Extrude để tạo viền.",
+    "Bo cạnh bằng Bevel, 3 đoạn.",
+    "Đặt vào Subdivision Surface nếu muốn mềm hơn."
+   ],
+   "ok": "Cạnh nào cũng có vệt sáng khi xoay vật."
+  },
+  "product": {
+   "t": "Hộp kem có nắp",
+   "s": [
+    "Từ Cylinder 24 cạnh, bấm C, dùng Inset và Extrude để khoét lòng.",
+    "Tách nắp thành vật riêng, chừa khe 0,1 cm.",
+    "Giữ mép sắc bằng vòng cạnh sát mép.",
+    "Đưa vào Subdivision Surface."
+   ],
+   "ok": "Khe giữa nắp và thân là một đường tối mảnh, đều."
+  },
+  "interior": {
+   "t": "Ghế đôn đơn giản",
+   "s": [
+    "Từ Cube 45 × 40 × 45 cm, làm mặt đệm phồng nhẹ.",
+    "Đùn bốn chân từ mặt đáy, cao 12 cm.",
+    "Thêm vòng cạnh ở chỗ chân nối thân.",
+    "Đưa vào Subdivision Surface, so với người cao 170 cm."
+   ],
+   "ok": "Đệm mềm, chân gọn, chiều cao ngồi khoảng 45 cm."
+  },
+  "character": {
+   "t": "Đầu nhân vật từ khối hộp",
+   "s": [
+    "Từ Cube, chia mịn một lần để được khối gần tròn.",
+    "Đặt trong Symmetry, chỉ sửa một nửa.",
+    "Kéo cằm nhỏ lại, đẩy trán ra, ấn hốc mắt.",
+    "Thêm hai vòng cạnh quanh hốc mắt."
+   ],
+   "ok": "Vòng cạnh chạy tròn quanh mắt, không có tam giác ở đó."
+  },
+  "procedural": {
+   "t": "Dựng mà không bấm C",
+   "s": [
+    "Dựng lại hộp nhựa của bài này bằng Bevel Deformer thay cho Bevel Tool.",
+    "Khoét lõm bằng Boolean Generator thay cho Extrude.",
+    "Giữ mọi khối gốc còn thông số.",
+    "Đổi kích thước khối gốc gấp đôi."
+   ],
+   "ok": "Bo cạnh và chỗ khoét vẫn đúng sau khi đổi cỡ."
+  },
+  "vfx": {
+   "t": "Thùng gỗ để phá",
+   "s": [
+    "Dựng một tấm ván từ Cube, bo cạnh nhẹ.",
+    "Chép ra để ghép thành thùng, mỗi ván là một vật riêng.",
+    "Xê dịch và xoay mỗi tấm một chút cho tự nhiên.",
+    "Chừa khe rất nhỏ, đừng để ván xuyên nhau."
+   ],
+   "ok": "Không có hai ván nào chồng vào nhau."
+  }
+ },
+ "L1.8": {
+  "motion": {
+   "t": "Logo bật lên có quá đà",
+   "s": [
+    "Đặt logo cỡ 0 ở khung 0, cỡ 1 ở khung 12.",
+    "Thêm key cỡ 1,12 ở khung 9, và 0,97 ở khung 15.",
+    "Chỉnh F-Curve cho đoạn đầu dốc, đoạn sau êm.",
+    "Thử giảm tất cả xuống một nửa số khung và so nhịp."
+   ],
+   "ok": "Bật nhanh, vượt nhẹ rồi về chỗ, không rung quá hai lần."
+  },
+  "product": {
+   "t": "Nắp chai tự mở",
+   "s": [
+    "Dời trục nắp về giữa miệng chai.",
+    "Đặt key xoay 720° và nâng lên 6 cm trong 40 khung.",
+    "Cho nắp bắt đầu nâng sau khi xoay được một nửa vòng.",
+    "Làm êm đoạn cuối để nắp như lơ lửng."
+   ],
+   "ok": "Nắp không xuyên vào ren chai ở khung nào."
+  },
+  "interior": {
+   "t": "Cánh cửa mở có sức nặng",
+   "s": [
+    "Dời trục cánh cửa về bản lề.",
+    "Đặt key xoay từ 0 tới 85° trong 45 khung.",
+    "F-Curve: khởi động chậm, dừng hẳn êm.",
+    "Thêm một nhịp dội nhỏ 2° ở cuối."
+   ],
+   "ok": "Trông như cửa gỗ nặng, không như tấm bìa."
+  },
+  "character": {
+   "t": "Quả bóng có tính cách",
+   "s": [
+    "Làm bóng nảy tiến tới, thấp dần qua ba nhịp.",
+    "Thêm bẹp lúc chạm đất, giãn lúc đang rơi.",
+    "Trước cú nảy đầu, cho bóng lún xuống lấy đà 6 khung.",
+    "Làm bản thứ hai: bóng mệt, chỉ nảy một lần rồi lăn."
+   ],
+   "ok": "Người khác phân biệt được bóng nào vui, bóng nào mệt."
+  },
+  "procedural": {
+   "t": "Một key, mười vật",
+   "s": [
+    "Đặt key xoay cho một bánh răng.",
+    "Dùng Set Driven Keys hoặc XPresso cho bánh thứ hai quay ngược, chậm bằng một nửa.",
+    "Chép thêm các bánh khác từ bánh thứ hai.",
+    "Đổi tốc độ ở bánh đầu tiên."
+   ],
+   "ok": "Sửa một chỗ, cả bộ máy đổi theo."
+  },
+  "vfx": {
+   "t": "Búa vung vào tường",
+   "s": [
+    "Dời trục búa về cuối cán.",
+    "Đặt key: lấy đà 12 khung, vung 4 khung, dừng khi chạm.",
+    "F-Curve: đoạn vung dốc nhất ngay trước lúc chạm.",
+    "Sau cú chạm, cho búa dội lại 5°."
+   ],
+   "ok": "Dừng ở khung chạm, đầu búa nằm sát mặt tường, không lún qua."
+  }
+ },
+ "L1.9": {
+  "motion": {
+   "t": "Máy đẩy vào logo",
+   "s": [
+    "Đặt máy 50 mm, logo ở giữa.",
+    "Đẩy máy vào 15% quãng đường trong 90 khung.",
+    "Cho logo xoay ngược 5° trong cùng thời gian.",
+    "Làm êm hai đầu."
+   ],
+   "ok": "Có chiều sâu mà người xem không để ý là máy đang chạy."
+  },
+  "product": {
+   "t": "Khung hình 85 mm có chỗ cho chữ",
+   "s": [
+    "Đặt máy 85 mm, ngang giữa thân sản phẩm.",
+    "Đưa sản phẩm lệch một phần ba khung hình.",
+    "Bật độ mờ phông, nét ở nhãn.",
+    "Làm thêm bản khung dọc 4:5."
+   ],
+   "ok": "Nhãn nét hết, chừa trống một bên để đặt chữ."
+  },
+  "interior": {
+   "t": "Góc máy căn phòng",
+   "s": [
+    "Đặt máy 24 mm, cao 140 cm, ở góc phòng.",
+    "Giữ máy cân bằng, không ngửa không cúi.",
+    "Kiểm tra các đường thẳng đứng có song song với mép khung không.",
+    "Đẩy một món đồ vào gần máy để có lớp trước."
+   ],
+   "ok": "Mọi cạnh tường thẳng đứng, thấy ba mặt của căn phòng."
+  },
+  "character": {
+   "t": "Ba cỡ cảnh cho nhân vật",
+   "s": [
+    "Đặt ba máy: toàn thân 35 mm, nửa người 50 mm, cận mặt 85 mm.",
+    "Ở cảnh cận, đưa mắt lên một phần ba phía trên khung.",
+    "Chừa khoảng trống ở phía nhân vật đang nhìn.",
+    "Dùng Stage để cắt giữa ba máy."
+   ],
+   "ok": "Cắt qua lại mà nhân vật không bị nhảy hướng nhìn."
+  },
+  "procedural": {
+   "t": "Máy tự nhìn theo",
+   "s": [
+    "Thêm Target Tag cho máy, trỏ tới một Null.",
+    "Cho máy chạy trên spline tròn bằng Align to Spline.",
+    "Đổi hình dạng spline thành bầu dục.",
+    "Dời Null để đổi điểm nhìn."
+   ],
+   "ok": "Cả đường máy sửa bằng một spline và một Null."
+  },
+  "vfx": {
+   "t": "Góc máy cho cú va chạm",
+   "s": [
+    "Đặt máy thấp 40 cm, 35 mm, cách điểm va 2 m.",
+    "Chừa nhiều khoảng trống ở hướng mảnh sẽ bay.",
+    "Thêm rung máy 8 khung từ lúc va, tắt dần.",
+    "Đặt thêm một máy cận 85 mm cho cùng khoảnh khắc."
+   ],
+   "ok": "Xem bản khối đã thấy lực, chưa cần mảnh vỡ."
+  }
+ },
+ "L2.1": {
+  "motion": {
+   "t": "Ba đèn cho chữ nổi",
+   "s": [
+    "Dùng chữ ở bài 1.3, nền tối.",
+    "Đèn chính bên trái, mạnh. Đèn viền phía sau, hẹp.",
+    "Đổi màu đèn viền sang màu thương hiệu.",
+    "Tắt từng đèn để biết đèn nào đang làm gì."
+   ],
+   "ok": "Đọc rõ chữ, và mép chữ có viền màu."
+  },
+  "product": {
+   "t": "Một đèn rồi mới thêm",
+   "s": [
+    "Dùng chai ở bài 1.3, chỉ một đèn chính lệch 45°.",
+    "Đổi cỡ đèn nhỏ rồi to, xem mép bóng.",
+    "Thêm tấm trắng bên kia thay cho đèn phụ.",
+    "Thêm đèn viền sau cùng."
+   ],
+   "ok": "Dáng chai rõ hai bên, bóng dưới chân mềm."
+  },
+  "interior": {
+   "t": "Đèn trần và đèn bàn",
+   "s": [
+    "Tắt mọi thứ, thêm một đèn tròn trên trần 3000 K.",
+    "Thêm đèn bàn thấp, yếu hơn 1 EV.",
+    "Xem góc phòng có tối quá không, thêm đèn hắt tường.",
+    "Chỉnh phơi sáng ở máy quay, đừng tăng đều mọi đèn."
+   ],
+   "ok": "Có chỗ sáng chỗ tối, không sáng đều như siêu thị."
+  },
+  "lookdev": {
+   "t": "Đọc cỡ đèn qua bóng",
+   "s": [
+    "Đặt quả cầu xám và quả cầu gương cạnh nhau.",
+    "Giữ công suất, đổi cỡ đèn ba lần: 10, 50, 200 cm.",
+    "Chụp ba ảnh xếp thành hàng.",
+    "Ghi dưới mỗi ảnh: bóng cứng hay mềm, vệt sáng to hay nhỏ."
+   ],
+   "ok": "Nhìn một ảnh lạ, bạn đoán được đèn to hay nhỏ."
+  },
+  "character": {
+   "t": "Đèn cho khuôn mặt",
+   "s": [
+    "Đặt đèn chính cao hơn mắt, lệch 45°.",
+    "Chỉnh tới khi có vệt sáng hình tam giác ở má bên tối.",
+    "Thêm đèn phụ yếu hơn 2 EV.",
+    "Thêm đèn viền cho tóc và vai."
+   ],
+   "ok": "Hai mắt đều có đốm sáng, mặt không phẳng."
+  },
+  "procedural": {
+   "t": "Dàn đèn bằng Cloner",
+   "s": [
+    "Tạo một Area Light nhỏ, nhân lên thành hàng 8 đèn bằng Cloner.",
+    "Kiểm tra renderer có hiểu đèn trong Cloner, nếu không thì dùng Instance.",
+    "Uốn hàng đèn theo một spline.",
+    "Đổi số đèn từ 8 thành 14."
+   ],
+   "ok": "Đổi số lượng mà không phải chỉnh lại từng đèn."
+  },
+  "vfx": {
+   "t": "Đèn theo lửa",
+   "s": [
+    "Đặt một đèn cam nhỏ ở chỗ sẽ có lửa.",
+    "Thêm rung nhẹ cho độ sáng bằng Vibrate hoặc noise.",
+    "Thêm đèn xanh rất yếu làm ánh trời đêm.",
+    "So bản có rung và không rung."
+   ],
+   "ok": "Tắt hình ngọn lửa đi vẫn cảm thấy có lửa ở đó."
+  }
+ },
+ "L2.2": {
+  "motion": {
+   "t": "Hai chất liệu đối nhau cho logo",
+   "s": [
+    "Mặt trước nhựa bóng, viền kim loại xước.",
+    "Gán bằng selection C1, R1 có sẵn của Extrude.",
+    "Đổi roughness hai bên cho khác nhau rõ.",
+    "Xem trên nền sáng và nền tối."
+   ],
+   "ok": "Nhìn thoáng cũng biết hai phần làm từ thứ khác nhau."
+  },
+  "product": {
+   "t": "Ba lớp của một chai mỹ phẩm",
+   "s": [
+    "Thân: nhựa bóng roughness 0,1. Nắp: kim loại roughness 0,3.",
+    "Nhãn: giấy mờ roughness 0,7.",
+    "Tìm ảnh thật và đặt cạnh khung render.",
+    "Chỉnh từng phần, mỗi lần một thông số."
+   ],
+   "ok": "Ba phần phản chiếu ba kiểu khác nhau dưới cùng một đèn."
+  },
+  "interior": {
+   "t": "Bốn vật liệu nền của căn phòng",
+   "s": [
+    "Làm tường sơn, sàn gỗ, vải, kim loại đen.",
+    "Gán lên bốn quả cầu xếp hàng trong phòng.",
+    "Đi quanh, xem vệt sáng cửa sổ trên từng quả.",
+    "Chỉnh roughness trước, màu sau."
+   ],
+   "ok": "Đổi ảnh sang đen trắng vẫn phân biệt được bốn thứ."
+  },
+  "lookdev": {
+   "t": "Bảng thử roughness",
+   "s": [
+    "Tạo hàng 6 quả cầu, roughness từ 0 đến 1, cách đều 0,2.",
+    "Làm hai hàng: phi kim và kim loại.",
+    "Đặt dưới cùng một HDRI.",
+    "Tìm sáu đồ vật trong nhà ứng với sáu mức."
+   ],
+   "ok": "Nhìn một đồ vật, bạn đoán roughness lệch không quá 0,1."
+  },
+  "character": {
+   "t": "Da, mắt và áo",
+   "s": [
+    "Da: roughness 0,45, màu ấm. Áo: roughness 0,8.",
+    "Mắt: roughness gần 0, để có đốm sáng.",
+    "Gán lên đầu nhân vật ở bài 1.4.",
+    "Xem ở khoảng cách máy cận mặt."
+   ],
+   "ok": "Mắt là chỗ bóng nhất trên khuôn mặt."
+  },
+  "procedural": {
+   "t": "Một vật liệu, hai mươi biến thể",
+   "s": [
+    "Tạo Cloner 20 khối, gán chung một vật liệu.",
+    "Cho Random Effector đổi màu clone.",
+    "Đọc màu clone trong vật liệu để đổi Base Color.",
+    "Dùng cùng giá trị đó đổi nhẹ roughness."
+   ],
+   "ok": "Hai mươi khối khác nhau mà chỉ có một vật liệu."
+  },
+  "vfx": {
+   "t": "Mặt trong khác mặt ngoài",
+   "s": [
+    "Làm hai vật liệu: men sứ bóng và gốm thô nhám.",
+    "Gán gốm thô cho mặt cắt bên trong của khối vỡ.",
+    "Bump mạnh hơn ở mặt cắt.",
+    "Tách các mảnh ra để xem."
+   ],
+   "ok": "Nhìn mảnh vỡ biết đâu là mặt ngoài cũ."
+  }
+ }
+}
