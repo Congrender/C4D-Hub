@@ -1,10 +1,11 @@
 // Gộp Danh mục thành tệp nhẹ cho trình duyệt. Tự chạy trước khi build; chạy tay: node scripts/build-view.mjs
-// public/data/view.json: [mã, nguồn, loại, tên, nhóm, đường dẫn, tên Việt, câu tóm tắt, từ khóa, mức 0 đến 3]
+// public/data/view.json: [mã, nguồn, loại, tên, nhóm, đường dẫn, tên Việt, câu tóm tắt, từ khóa, mức 0 đến 3, đường menu nếu có]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const rd = (p) => JSON.parse(readFileSync(p, "utf8")), wr = (p, o) => writeFileSync(p, JSON.stringify(o));
 const cat = rd("public/data/catalog.json"), exp = rd("content/explained.json"), sum = rd("content/summary.json"), names = rd("content/names.json"), deep = new Set(rd("content/deep-ids.json"));
+const where = rd("content/where.json");
 const by = new Map(exp.map((e) => [e.id, e]));
-const rows = cat.map(([id, src, ty, name, crumb, path]) => { const e = by.get(id), n = names[id] ?? ["", ""]; return [id, src, ty, name, crumb, path, n[0], e?.what ?? sum[id] ?? "", n[1], deep.has(id) ? 3 : e ? 2 : sum[id] ? 1 : 0]; });
+const rows = cat.map(([id, src, ty, name, crumb, path]) => { const e = by.get(id), n = names[id] ?? ["", ""]; return [id, src, ty, name, crumb, path, n[0], e?.what ?? sum[id] ?? "", n[1], deep.has(id) ? 3 : e ? 2 : sum[id] ? 1 : 0, ...(where[id]?.m ? [(where[id].m[0] ? where[id].m[0] + ": " : "") + where[id].m.slice(1).join(" › ")] : [])]; });
 wr("public/data/view.json", rows);
 wr("public/data/pitfalls.json", exp.flatMap((e) => e.pitfalls.map(([a, b]) => [e.id, e.name, a, b])));
 mkdirSync("content/gen", { recursive: true });

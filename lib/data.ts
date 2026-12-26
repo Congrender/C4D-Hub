@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { fold, type Src } from "./app";
-/** [id, nguồn, loại, tên, nhóm, đường dẫn, tên Việt, câu tóm tắt, từ khóa, mức]. Mức: 0 chưa có tiếng Việt, 1 tóm tắt, 2 giải thích, 3 đào sâu. Sinh bởi scripts/build-view.mjs. */
-export type CatRow = [string, Src, string, string, string, string, string, string, string, number];
+/** [id, nguồn, loại, tên, nhóm, đường dẫn, tên Việt, câu tóm tắt, từ khóa, mức, đường menu trong Cinema 4D nếu có]. Mức: 0 chưa có tiếng Việt, 1 tóm tắt, 2 giải thích, 3 đào sâu. Sinh bởi scripts/build-view.mjs. */
+export type CatRow = [string, Src, string, string, string, string, string, string, string, number, string?];
 /** [tiêu đề, cấp, đường dẫn] */
 export type ManRow = [string, number, string];
 const cache: Record<string, Promise<unknown>> = {};

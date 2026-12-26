@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DocLink, SrcTag, Verified } from "@/components/bits";
 import DeepView, { deepOf, deepSlug } from "@/components/DeepView";
 import ItemIcon, { ItemTile } from "@/components/ItemIcon";
+import WhereBox from "@/components/WhereBox";
 import AskMore from "@/components/AskMore";
 import groupsJson from "@/content/catalog-groups.json";
 import { catalogRows, catTypes, explained, getLessons, summary, viName, type Explained } from "@/lib/content";
@@ -33,6 +34,7 @@ export default async function Page({ params }: PageProps<"/[lang]/catalog/[id]">
             <div className="min-w-0"><h1 className="text-[28px] font-extrabold leading-9 tracking-tight sm:text-[32px]">{name}</h1>{viName(id) && <p className="text-lg font-semibold text-accent-ink">{viName(id)}</p>}<p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1"><SrcTag src={src} /><span className="text-[13px] text-muted">{group ?? crumb}</span></p></div></div>
           <p className="mt-5 max-w-[65ch] text-lg leading-8">{e.what}</p>
           <p className="mt-3"><Verified status="docs" /></p>
+          <WhereBox id={id} />
         </header>
         {e.when.length > 0 && <section><h2 className={h2}>Dùng khi nào</h2><ul className="mt-2 list-disc space-y-1.5 pl-5">{e.when.map((x) => <li key={x}>{x}</li>)}</ul></section>}
         {!full && <section className="rounded-lg border border-line bg-raised p-4"><p>Mục này mới có tóm tắt. Thông số đầy đủ nằm ở trang gốc, bằng tiếng Anh.</p><AskMore id={id} name={name} /></section>}
