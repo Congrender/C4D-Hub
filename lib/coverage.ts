@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import conf from "@/content/coverage.json";
+import where from "@/content/where.json";
+import tried from "@/content/where-tested.json";
 import deepJson from "@/content/deep.json";
 import { SOURCES, splitKey, type Src } from "./app";
 import { catalogRows, explained, getLessons, readLesson, summary } from "./content";
@@ -37,6 +39,7 @@ export function coverage() {
     { id: "summary", label: "Mục có tiếng Việt", done: explained.length + Object.keys(summary).length, total: conf.targets.summary },
     { id: "explained", label: "Mục có giải thích riêng", done: explained.length, total: conf.targets.explained },
     { id: "deep", label: "Mục đào sâu từng tham số", done: deep, total: conf.targets.deep },
+    { id: "where", label: "Mục có chỉ chỗ trong phần mềm", done: Object.keys(where).length, total: catalogRows().filter((r) => r[2] !== "read").length, note: `Ngày ${tried.date} đã thử ${tried.ids.length} mục chọn ngẫu nhiên trong ${tried.app}: cả ${tried.ids.length} đều tìm thấy, ${tried.fixed} mục phải sửa tên bảng. Các mục Octane chưa đối chiếu.` },
     { id: "tested", label: "Bài đã thử trong phần mềm", done: tested.size, total: lessons.length },
   ];
   const stages: Bar[] = [

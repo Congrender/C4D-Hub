@@ -37,6 +37,10 @@ RS_NOTE = {"physical-light": "Gồm Area, Point, Spot và Infinite Light.", "red
            "redshift-camera-tag": "Không hiện trong menu của Cinema 4D 2027. Dùng camera Redshift thay cho tag này.", "color-management-ocio-aces": "Redshift lấy cài đặt màu ở Project Settings.", "visibility": "", "subdivision-and-displacement": "", "matte-options": "", "boolean-clipper": "Gắn tag lên vật dùng để cắt, rồi bật Clipper."}
 OPEN = {"scene": "Window › Node Editor", "mat": "Bấm đúp vật liệu node trong Material Manager", "rs": "Bấm đúp vật liệu Redshift trong Material Manager", "x": "Bấm đúp tag XPresso của vật", "o": "Live Viewer: Materials › Octane Node Editor"}
 MATCAT = {"Material Generator", "Context", "2D", "Surface", "Material"}
+# Các node của MATCAT cũng có trong Node Editor của cảnh. Danh sách đọc trên màn hình ngày 26/12/2026.
+INSCENE = set("""Basic Gradient,Basic Noise,Blackbody,Checkerboard,Circle,Complex Noise,Gradient,Grid,Hash,Image,Line,N-Gon,Noise,Patterns Generator,Spiral,Star,Veins,Voronoi Noise,Wood
+Get Shading Context,Override Shading Context,Projection,Scatter,Set Shading Context,UV Distorter,UV Reprojection,UV Transform,UVW Transform,Area Average,Blur,Cache,Kernel""".replace("\n", ",").split(","))
+STD = "Dùng cho vật liệu node chuẩn, tức renderer Standard hoặc Physical. Không có trong Node Editor của cảnh hay của vật liệu Redshift."
 DOC = "Tên theo tài liệu Octane, chưa đối chiếu trong phần mềm. Không thấy thì gõ một phần tên."
 OC_NAME = {"image-tiles-udims": "Image Tiles", "compare-node": "Compare", "osl-vertex-displacement": "Vertex Displacement"}
 OC_SKIP = set("custom-texture channel-utility-nodes texture-compression cinema-4d-surfaces octane-material redshift-standard-material-support nested-dielectrics using-mediums-with-materials volume-mediums".split())
@@ -66,14 +70,17 @@ def build(cat_rows, nodes_file, menu_rows, out, none, errs):
             x = node("c4d", NODE.get(i, name), {"nodes-distribution": "Asset Construction"}.get(i, g))
             # Trùng tên nhưng khác hẳn nhóm thì không nhận bừa.
             if not x: none.append(full); continue
-            put(full, x, OPEN["mat" if (x[1][-1] if x[1] else g) in MATCAT else "scene"])
+            std = (x[1][-1] if x[1] else g) in MATCAT and x[0] not in INSCENE
+            put(full, x, OPEN["mat" if std else "scene"])
+            if std: out[full]["n"] = STD
         elif src == "c4d" and (ty == "xpresso" or i in MG):
             base = re.sub(r"-operator\b|^node-", "", i); want = MG.get(i) or XP.get(base) or re.sub(r" [Oo]perator.*", "", name)
             grp = next((k for k, v in POOL.items() if want in v and (k == "Motion Graphics") == (i in MG)), None)
-            if i == "xpresso-pool": out[full] = {"q": "XPresso Pool", "n": "Bảng này nằm sẵn trong XPresso Editor."}
+            if i == "xpresso-pool": out[full] = {"q": "XPresso Pool", "n": "Cũng là tab X-Pool trong XPresso Editor."}
+            elif i == "xpresso-manager": out[full] = {"n": "Là tab X-Manager trong XPresso Editor. Bấm đúp tag XPresso của vật để mở cửa sổ này."}
             elif i in ("xpresso-editor", "xpresso-editor-menu", "xpresso-context-menus"): out[full] = {"n": "Bấm đúp tag XPresso của vật để mở XPresso Editor." + (" Bấm chuột phải trong cửa sổ đó." if "context" in i else "")}
             elif i == "set-driven-keys": out[full] = {"n": "Bấm chuột phải lên tên thông số trong Attribute Manager."}
-            elif grp: out[full] = {"m": ["XPresso Pool", "System Operators", *([] if i in MG else ["XPresso"]), grp, want], "q": want.split(":")[0], "e": "x", "o": OPEN["x"]}
+            elif grp: out[full] = {"m": ["X-Pool", "System Operators", *([] if i in MG else ["XPresso"]), grp, want], "q": want.split(":")[0], "e": "x", "o": OPEN["x"]}
             elif full not in out and full not in none: none.append(full)
             if full in out and full in none: none.remove(full)
         elif src == "rs":

@@ -44,6 +44,7 @@ for (const id of lessons) if (body(id).includes("<Practice />") && !practice[id]
 const ic = json("icons"), shared = new Map(Object.entries(ic.share).flatMap(([k, v]) => v.split(" ").map((x) => [x, k]))), sprite = existsSync(`public/fig/icons-${ic.v}.svg`) ? readFileSync(`public/fig/icons-${ic.v}.svg`, "utf8") : "";
 if (!sprite) bad("icons", "thiếu tệp icon, chạy python3 scripts/build-icons.py");
 else for (const r of JSON.parse(readFileSync("public/data/catalog.json", "utf8"))) if (!ic.group[r[2]] || !sprite.includes(`id="${shared.get(r[0]) ?? r[0]}"`)) bad(r[0], "thiếu icon, chạy python3 scripts/build-icons.py");
+for (const id of json("where-tested").ids) if (!json("where")[id]) bad(id, "đã thử nhưng không còn đường tới lệnh");
 for (const [id, w] of Object.entries(json("where"))) { if (!JSON.parse(readFileSync("public/data/catalog.json", "utf8")).some((r) => r[0] === id)) bad(id, "có đường tới lệnh nhưng không có trong Danh mục"); if (!w.m && !w.n && !w.q) bad(id, "đường tới lệnh trống"); }
 const inTopic = new Set(topics.flatMap((t) => t.tools));
 for (const id of deepIds) if (!inTopic.has(id)) bad(id, "có đào sâu nhưng chưa thuộc chủ đề nào");
