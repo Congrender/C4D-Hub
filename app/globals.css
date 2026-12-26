@@ -120,6 +120,7 @@ body { overflow-x: clip; transition: background-color .2s, color .2s; }
 /* Bộ icon riêng (components/ItemIcon.tsx): --c màu nhóm, --t và --u là sắc độ nhạt hơn của chính màu đó. */
 .ic { --t: color-mix(in srgb, var(--c) 50%, var(--surface-raised)); --u: color-mix(in srgb, var(--c) 30%, var(--surface-raised)); flex-shrink: 0; --n: #8d8e98; } .dark .ic { --n: #fff; }
 .ic-tile { background: color-mix(in srgb, var(--c) 11%, transparent); } .dark .ic-tile { background: color-mix(in srgb, var(--c) 17%, transparent); }
+.ic-red { --c: #d23c3c; } .dark .ic-red { --c: #f47c74; }
 .ic-blue { --c: #1f94cc; } .dark .ic-blue { --c: #62c3ee; }
 .ic-green { --c: #2a9d4e; } .dark .ic-green { --c: #63d681; }
 .ic-purple { --c: #625bd6; } .dark .ic-purple { --c: #9a96f5; }

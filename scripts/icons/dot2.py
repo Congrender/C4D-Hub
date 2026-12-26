@@ -246,5 +246,5 @@ TYPE={'sim':c+'rigid-body','tag':c+'material-tag','env':c+'physical-sky','light'
 COLOR={c+k:g for g,ks in {
 'green':'basic-emitter particle-emitter mesh-emitter reproduce spline-emitter liquid-fill-emitter liquid-flow-emitter liquid-fx-emitter particle-groups pyro-output liquid-mesh volume-set volume-object hair',
 'yellow':'camera-crane camera-morph look-at-camera-expression motion-camera sun-expression camera-calibrator',
-'gray':'particle-property-manager ai-model-generator ai-texture-generator xref reference-manager bake-as-alembic',
+'gray':'display-tag motion-blur sketch-render-tag sketch-style-tag particle-property-manager ai-model-generator ai-texture-generator xref reference-manager bake-as-alembic',
 'orange':'mograph-selection-tool mograph-weight-paintbrush linear-clone-tool radial-clone-tool grid-clone-tool cloth-cache-tool'}.items() for k in ks.split()}

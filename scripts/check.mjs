@@ -41,9 +41,9 @@ for (const id of lessons) if (!tracks.some((t) => main.get(t.id).includes(id) ||
 const practice = json("practice"), body = (id) => has(id) ? readFileSync(`content/lessons/${id}.vi.mdx`, "utf8") : "";
 for (const [id, set] of Object.entries(practice)) { if (!body(id).includes("<Practice />")) bad(id, "có bài tập riêng nhưng trong bài chưa đặt <Practice />"); for (const t of tracks) { const use = main.get(t.id).includes(id); if (use && !set[t.id]) bad(id, `thiếu bài tập cho lộ trình ${t.id}`); } for (const t of Object.keys(set)) if (!main.has(t)) bad(id, `bài tập cho lộ trình không có: ${t}`); }
 for (const id of lessons) if (body(id).includes("<Practice />") && !practice[id]) bad(id, "đặt <Practice /> nhưng chưa có bài tập trong practice.json");
-const ic = json("icons"), sprite = existsSync(`public/fig/icons-${ic.v}.svg`) ? readFileSync(`public/fig/icons-${ic.v}.svg`, "utf8") : "";
+const ic = json("icons"), shared = new Map(Object.entries(ic.share).flatMap(([k, v]) => v.split(" ").map((x) => [x, k]))), sprite = existsSync(`public/fig/icons-${ic.v}.svg`) ? readFileSync(`public/fig/icons-${ic.v}.svg`, "utf8") : "";
 if (!sprite) bad("icons", "thiếu tệp icon, chạy python3 scripts/build-icons.py");
-else for (const r of JSON.parse(readFileSync("public/data/catalog.json", "utf8"))) if (ic.group[r[2]] && !sprite.includes(`id="${r[0]}"`)) bad(r[0], "thiếu icon riêng");
+else for (const r of JSON.parse(readFileSync("public/data/catalog.json", "utf8"))) if (!ic.group[r[2]] || !sprite.includes(`id="${shared.get(r[0]) ?? r[0]}"`)) bad(r[0], "thiếu icon, chạy python3 scripts/build-icons.py");
 const inTopic = new Set(topics.flatMap((t) => t.tools));
 for (const id of deepIds) if (!inTopic.has(id)) bad(id, "có đào sâu nhưng chưa thuộc chủ đề nào");
 // Danh mục: mọi mục có tiếng Việt phải có tên Việt; mục đã giải thích phải đủ phần; câu tóm tắt ngắn gọn.

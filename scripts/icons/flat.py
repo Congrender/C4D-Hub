@@ -63,7 +63,7 @@ ICONS={ # khóa: (tên, nghĩa, nhóm, hình)
 GRP=[('blue','Khối cơ bản','Solid, xanh lơ'),('sp','Spline','Line, xanh lơ'),('green','Generator, Cloner, nguồn phát hạt','Solid, xanh lá'),('purple1','Deformer, Effector','Line, tím xanh'),('purple2','Tag mô phỏng, lực','Line, tím xanh'),('pink','Field','Line, tím hồng'),('yellow','Đèn, camera, môi trường','Line, vàng'),('orange','Công cụ dựng hình','Solid và Line, cam'),('gray','Cửa sổ, lệnh chung','Line, xám')]
 SIM={'rigid','cloth','gravity'}
 def members(g): return [k for k,v in ICONS.items() if (v[2]=='purple' and (k in SIM)==(g=='purple2')) ] if g.startswith('purple') else [k for k,v in ICONS.items() if v[2]==g]
-PAL={'blue':('#1f94cc','#62c3ee'),'sp':('#1f94cc','#62c3ee'),'green':('#2a9d4e','#63d681'),'purple':('#625bd6','#9a96f5'),'pink':('#b552c2','#dc97e4'),'yellow':('#b88400','#f2c744'),'orange':('#d86f16','#f59f52'),'gray':('#6c6d77','#b4b5be')}
+PAL={'red':('#d23c3c','#f47c74'),'blue':('#1f94cc','#62c3ee'),'sp':('#1f94cc','#62c3ee'),'green':('#2a9d4e','#63d681'),'purple':('#625bd6','#9a96f5'),'pink':('#b552c2','#dc97e4'),'yellow':('#b88400','#f2c744'),'orange':('#d86f16','#f59f52'),'gray':('#6c6d77','#b4b5be')}
 NEU=('#8d8e98','#ffffff'); CARD=('#ffffff','#1d1d21')
 mx=lambda a,b,t:'#'+''.join('%02x'%round(int(a[i:i+2],16)*t+int(b[i:i+2],16)*(1-t)) for i in(1,3,5))
 def tint(k,d): return mx(PAL[ICONS[k][2]][d],CARD[d],.11 if not d else .17)

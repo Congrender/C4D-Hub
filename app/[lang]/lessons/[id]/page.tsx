@@ -116,7 +116,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
   });
   // Công cụ được gọi tên trong bài và có trang riêng, mục có icon riêng đứng trước.
   const typeOf = new Map(catalogRows().map((r) => [r[0], r[2]]));
-  const tools = explained.filter((e) => e.lessons.includes(id) && body.includes(e.name.replace(/ Object$/, ""))).map((e) => ({ id: e.id, name: e.name, type: typeOf.get(e.id)! })).sort((a, b) => Number(hasOwnIcon(b.type)) - Number(hasOwnIcon(a.type))).slice(0, 9);
+  const tools = explained.filter((e) => e.lessons.includes(id) && body.includes(e.name.replace(/ Object$/, ""))).map((e) => ({ id: e.id, name: e.name, type: typeOf.get(e.id)! })).sort((a, b) => Number(hasOwnIcon(b.id)) - Number(hasOwnIcon(a.id))).slice(0, 9);
   return (
     <article className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
       <div className="min-w-0">
