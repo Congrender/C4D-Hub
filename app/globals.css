@@ -117,6 +117,13 @@ body { overflow-x: clip; transition: background-color .2s, color .2s; }
   /* Grid children may shrink below their content, so truncated text never spills into the next column. */
   .grid > * { min-width: 0; }
 }
+/* Bộ icon riêng (components/ItemIcon.tsx): --c màu nhóm, --t và --u là sắc độ nhạt hơn của chính màu đó. */
+.ic { --t: color-mix(in srgb, var(--c) 50%, var(--surface-raised)); --u: color-mix(in srgb, var(--c) 30%, var(--surface-raised)); flex-shrink: 0; }
+.ic-tile { background: color-mix(in srgb, var(--c) 11%, transparent); } .dark .ic-tile { background: color-mix(in srgb, var(--c) 17%, transparent); }
+.ic-blue { --c: #1f94cc; } .dark .ic-blue { --c: #62c3ee; }
+.ic-green { --c: #2a9d4e; } .dark .ic-green { --c: #63d681; }
+.ic-purple { --c: #625bd6; } .dark .ic-purple { --c: #9a96f5; }
+.ic-pink { --c: #b552c2; } .dark .ic-pink { --c: #dc97e4; }
 .fade-in { animation: fadein .25s ease-out; }
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .thin::-webkit-scrollbar { width: 8px; height: 8px; } .thin::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }

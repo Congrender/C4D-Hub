@@ -3,6 +3,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CornerDownLeft, ExternalLink, Search } from "lucide-react";
 import Icon from "./Icon";
+import ItemIcon from "./ItemIcon";
 import diagnose from "@/content/diagnose.json";
 import news from "@/content/news.json";
 import topics from "@/content/topics.json";
@@ -15,7 +16,7 @@ import { t } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 
 export const openSearch = "c4dhub:search";
-type Hit = { group: string; id: string; title: string; sub: string; href: string; score: number };
+type Hit = { group: string; id: string; title: string; sub: string; href: string; score: number; type?: string };
 const GROUP: Record<string, { icon: string; label: string; limit: number }> = {
   lesson: { icon: "BookOpen", label: "Bài học", limit: 5 },
   topic: { icon: "GraduationCap", label: "Kiến thức", limit: 3 },
@@ -53,10 +54,10 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
     const out: Hit[] = [];
     for (const d of docs) { const s = pts(d.title, d.sub); if (s) out.push({ group: "lesson", id: d.id, title: d.title, sub: d.sub, href: d.href, score: s }); }
     for (const r of (cat ?? []) as CatRow[]) {
-      const [id, src, , name, crumb, path, vi, what, , level] = r;
+      const [id, src, type, name, crumb, path, vi, what, , level] = r;
       if (!srcs.includes(src)) continue;
       const s = Math.max(pts(name, ""), rankItem(r, q.trim()));
-      if (s) out.push({ group: "catalog", id, title: name, sub: [SOURCES[src].name, vi, what || crumb].filter(Boolean).join(" · "), href: level ? `/${lang}/catalog/${id}/` : docUrl(src, path), score: s + (level > 1 ? 12 : level * 6) });
+      if (s) out.push({ group: "catalog", id, type, title: name, sub: [SOURCES[src].name, vi, what || crumb].filter(Boolean).join(" · "), href: level ? `/${lang}/catalog/${id}/` : docUrl(src, path), score: s + (level > 1 ? 12 : level * 6) });
     }
     for (const d of diagnose) { const s = Math.max(score(d.name, `${d.kw} ${d.sub}`, words, k), d.kw.includes(k) ? 45 : 0); if (s) out.push({ group: "help", id: d.id, title: d.name, sub: d.sub, href: `/${lang}/help/#${d.id}`, score: s }); }
     for (const x of topics.topics) { const s = score(x.name, `${x.sub} ${x.pick.map((p) => `${p.when} ${p.use}`).join(" ")}`, words, k); if (s) out.push({ group: "topic", id: x.id, title: x.name, sub: x.sub, href: `/${lang}/topics/${x.id}/`, score: s }); }
@@ -103,7 +104,7 @@ export default function SearchDialog({ lang, docs, onClose }: { lang: Lang; docs
                 <a id={`sr-${i}`} role="option" aria-selected={i === sel} href={ext(h) ? h.href : (process.env.NEXT_PUBLIC_BASE_PATH || "") + h.href} {...(ext(h) ? { target: "_blank", rel: "noopener" } : {})} onMouseEnter={() => setSel(i)}
                   onClick={(e) => { if (!ext(h)) { e.preventDefault(); router.push(h.href); } onClose(); }}
                   className={`flex items-center justify-between gap-3 rounded-md px-3 py-2.5 ${i === sel ? "bg-accent-soft text-ink" : "text-ink/85"}`}>
-                  <span className="min-w-0"><span className="block truncate text-sm">{h.title}</span><span className="block truncate text-[12px] text-muted">{h.sub}</span></span>
+                  {h.type && <ItemIcon id={h.id} type={h.type} size={22} className="shrink-0" />}<span className="min-w-0 flex-1"><span className="block truncate text-sm">{h.title}</span><span className="block truncate text-[12px] text-muted">{h.sub}</span></span>
                   {ext(h) ? <ExternalLink size={14} className="shrink-0 text-muted" aria-hidden /> : i === sel && <CornerDownLeft size={16} className="shrink-0 text-accent-ink" aria-hidden />}
                 </a>
               </Fragment>

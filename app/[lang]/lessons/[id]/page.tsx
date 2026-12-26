@@ -90,7 +90,8 @@ import Rubric from "@/components/Rubric";
 import Practice, { type PracticeSet } from "@/components/Practice";
 import practice from "@/content/practice.json";
 import rubrics from "@/content/rubrics.json";
-import { getLessons, modules, readLesson, tracks } from "@/lib/content";
+import ItemIcon, { hasOwnIcon } from "@/components/ItemIcon";
+import { catalogRows, explained, getLessons, modules, readLesson, tracks, viName } from "@/lib/content";
 import { SOURCES, fold, splitKey } from "@/lib/app";
 import { sectionOf } from "@/lib/lesson-sections";
 import type { Lang } from "@/lib/types";
@@ -113,6 +114,9 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
       OpenPbr, Callout, Engine, Kbd, ReelSandbox, FarmSandbox, GradeSandbox, BoardSandbox, MoodSandbox, ComposeSandbox, ArchMatSandbox, LayerMatSandbox, DayNightSandbox, ProductLightSandbox, ShotSandbox, RoomSandbox, HardEdgeSandbox, SoundSandbox, PlateSandbox, TrackSandbox, ParticleRuleSandbox, PySandbox, PackSandbox, FaceNodeSandbox, LoopNodeSandbox, NodeWireSandbox, CapsuleSandbox, FieldMixSandbox, ClipSandbox, WalkSandbox, BounceSandbox, MorphSandbox, ControlSandbox, RigFitSandbox, WeightSandbox, TopoSandbox, XpressoSandbox, IKSandbox, HairSandbox, ToonSandbox, VolBuildSandbox, ScatterSandbox, SculptSandbox, TakeSandbox, ExportSandbox, RigidSandbox, ClothSandbox, FractureSandbox, GrowSandbox, LiquidSandbox, CompSandbox, SimSandbox, TypeSandbox, PortalSandbox, StudioSandbox, LoopSandbox, VramSandbox, AovSandbox, VolumeSandbox, GlassSandbox, NodeSandbox, MatchSandbox, HdriSandbox, RenderViewSandbox, CameraSandbox, ColorSandbox, CurveSandbox, EffectorSandbox, LightSandbox, UVSandbox, ClonerSandbox, LatheSandbox, NavSandbox, SubdivSandbox, TreeSandbox, MaterialSandbox, NoiseSandbox, Practice: () => <Practice id={id} data={(practice as Record<string, PracticeSet>)[id]} tracks={tracks.map((t) => ({ id: t.id, title: t.title.vi, icon: t.icon }))} />, Question, Option, Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
     },
   });
+  // Công cụ được gọi tên trong bài và có trang riêng, mục có icon riêng đứng trước.
+  const typeOf = new Map(catalogRows().map((r) => [r[0], r[2]]));
+  const tools = explained.filter((e) => e.lessons.includes(id) && body.includes(e.name.replace(/ Object$/, ""))).map((e) => ({ id: e.id, name: e.name, type: typeOf.get(e.id)! })).sort((a, b) => Number(hasOwnIcon(b.type)) - Number(hasOwnIcon(a.type))).slice(0, 9);
   return (
     <article className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
       <div className="min-w-0">
@@ -124,6 +128,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
         <ul className="mt-2 grid gap-2 sm:grid-cols-2">
           {lesson.sources.map((s) => { const { src, path } = splitKey(s.path); return <li key={s.path} className="rounded-md border border-line bg-raised p-3"><SrcTag src={src} /><DocLink src={src} path={path} className="block font-medium hover:text-accent-ink">{s.title}</DocLink></li>; })}
         </ul>
+        {tools.length > 0 && <section className="mt-8"><h2 className="font-semibold">Tra công cụ trong bài</h2><ul className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{tools.map((x) => <li key={x.id}><Link href={`/${lang}/catalog/${x.id}/`} className="flex h-full min-h-12 items-center gap-3 rounded-md border border-line bg-raised px-3 py-2 hover:border-accent"><ItemIcon id={x.id} type={x.type} size={24} /><span className="min-w-0"><span className="block truncate text-sm font-medium leading-5">{x.name}</span><span className="block truncate text-[13px] leading-5 text-muted">{viName(x.id)}</span></span></Link></li>)}</ul></section>}
         <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6"><LessonActions id={id} lang={lang} /><LessonNav id={id} lang={lang} tracks={tracks} lessons={all.filter((x) => x.hasContent).map((x) => ({ id: x.id, title: x.title[lang] }))} /></div>
       </div>
       <aside className="hidden lg:sticky lg:top-20 lg:block lg:self-start"><nav aria-label="Trong bài này"><p className="mb-2 text-sm font-semibold">Trong bài này</p><ul className="border-l border-line text-sm">{toc.map((x) => <li key={x.id}><a href={`#${x.id}`} className="-ml-px flex min-h-9 items-center gap-2 border-l-2 border-transparent pl-3 text-muted hover:border-accent hover:text-ink">{sectionOf(x.id) && <Icon name={sectionOf(x.id)!.icon} size={14} />}{x.label}</a></li>)}</ul></nav></aside>

@@ -11,6 +11,7 @@ import { nextLesson, trackLessons } from "@/lib/path";
 import Onboarding from "./Onboarding";
 import ProgressBar from "./ProgressBar";
 import Icon from "./Icon";
+import ItemIcon from "./ItemIcon";
 import { SrcTag } from "./bits";
 import { Ring, SectionTitle } from "./ui";
 import { openSearch } from "./SearchDialog";
@@ -64,7 +65,7 @@ export default function Dashboard({ lang, lessons, modules, tracks }: { lang: La
           <Search size={20} className="shrink-0 text-accent-ink" aria-hidden /><span className="flex-1 truncate">Gõ “Cloner”, “đèn trời” hoặc “khói lửa”…</span><span className="hidden sm:inline-flex"><span className="kbd !text-[12px]">Ctrl K</span></span>
         </button>
         <div className="mt-3 flex flex-wrap gap-2">
-          {typesJson.map((c) => <Link key={c.id} href={`/${lang}/catalog/#${c.id}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-line bg-raised px-3 text-sm hover:border-accent"><Icon name={c.icon} size={15} className="text-accent-ink" />{c.title[lang]}</Link>)}
+          {typesJson.map((c) => <Link key={c.id} href={`/${lang}/catalog/#${c.id}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-line bg-raised px-3 text-sm hover:border-accent"><ItemIcon type={c.id} size={18} />{c.title[lang]}</Link>)}
         </div>
       </section>
 

@@ -9,6 +9,7 @@ import { rankItem, useCatalog, type CatRow } from "@/lib/data";
 import { useHydrated, useStore } from "@/lib/store";
 import type { Lang } from "@/lib/types";
 import Icon from "./Icon";
+import ItemIcon, { ItemTile } from "./ItemIcon";
 import { DocLink, PageHead, SrcTag } from "./bits";
 
 const GROUPS = groupsJson as Record<string, string>;
@@ -36,9 +37,9 @@ export default function CatalogView({ lang }: { lang: Lang }) {
     return pool.filter((r) => (type === "all" || r[2] === type) && r[9] >= level && (!grp || sub(r[4]) === grp)).map((r) => [r, hit(r)] as const).filter((x) => x[1]).sort((a, b) => b[1] - a[1] || b[0][9] - a[0][9]).map((x) => x[0]);
   }, [pool, type, q, level, grp]);
   const pick = (id: string) => { setType(id); setGrp(""); history.replaceState(null, "", id === "all" ? location.pathname : `#${id}`); };
-  const btn = (id: string, icon: string, label: string, n: number) => (
+  const btn = (id: string, label: string, n: number) => (
     <button key={id} type="button" aria-pressed={type === id} onClick={() => pick(id)} className={`flex min-h-10 w-full items-center gap-2 rounded-md px-3 text-left text-sm ${type === id ? "bg-accent-soft font-semibold text-ink" : "text-muted hover:bg-hover hover:text-ink"}`}>
-      <Icon name={icon} size={16} className="shrink-0 text-accent-ink" /><span className="min-w-0 flex-1 truncate">{label}</span><span className="font-mono text-[12px]">{nf(n)}</span>
+      {id === "all" ? <Icon name="Boxes" size={18} className="shrink-0 text-accent-ink" /> : <ItemIcon type={id} size={18} className="shrink-0" />}<span className="min-w-0 flex-1 truncate">{label}</span><span className="font-mono text-[12px]">{nf(n)}</span>
     </button>
   );
   const eng = ENGINES.find((e) => e.id === engine)!;
@@ -49,11 +50,11 @@ export default function CatalogView({ lang }: { lang: Lang }) {
       </PageHead>
       <div className="mt-6 grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
         <nav aria-label="Loại mục" className="hidden self-start rounded-lg border border-line bg-raised p-2 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
-          {btn("all", "Boxes", "Tất cả", pool.length)}
+          {btn("all", "Tất cả", pool.length)}
           {(["c4d", "render"] as const).map((s) => (
             <div key={s}>
               <p className="px-3 pb-1 pt-3 text-[12px] font-semibold text-muted">{s === "c4d" ? "Cinema 4D" : engine === "both" ? "Redshift và Octane" : eng.label}</p>
-              {typesJson.filter((x) => x.scope === s).map((x) => btn(x.id, x.icon, x.title.vi, count[x.id] ?? 0))}
+              {typesJson.filter((x) => x.scope === s).map((x) => btn(x.id, x.title.vi, count[x.id] ?? 0))}
             </div>
           ))}
         </nav>
@@ -70,7 +71,7 @@ export default function CatalogView({ lang }: { lang: Lang }) {
           <ul className="grid gap-2 sm:grid-cols-2">
             {list.slice(0, limit).map(([id, src, ty, name, crumb, path, vi, what, , lv]) => {
               const tt = typesJson.find((x) => x.id === ty)!;
-              const body = (ext: boolean) => (<><span className="flex items-start gap-3"><span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${ext ? "bg-sunken" : "bg-accent-soft"}`}><Icon name={tt.icon} size={18} className={ext ? "text-muted" : "text-accent-ink"} /></span>
+              const body = (ext: boolean) => (<><span className="flex items-start gap-3"><ItemTile id={id} type={ty} size={24} className="h-10 w-10 rounded-md" />
                 <span className="min-w-0 flex-1"><span className="block font-semibold leading-6">{name}</span>{vi && <span className="block text-sm font-medium leading-5 text-accent-ink">{vi}</span>}<span className="mt-0.5 block text-[13px] leading-5 text-muted">{what || crumb}</span><span className="mt-1.5 flex flex-wrap gap-x-3"><SrcTag src={src as Src} /><span className="text-[12px] leading-[18px] text-muted">{tt.title.vi}</span>{lv === 3 && <span className="rounded-sm bg-accent-soft px-1.5 text-[12px] font-semibold leading-[18px] text-accent-ink">Đào sâu</span>}</span></span></span></>);
               return (
                 <li key={id}>

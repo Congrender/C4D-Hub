@@ -1,0 +1,19 @@
+{
+ "v": "e6ff8c67",
+ "group": {
+  "primitive": "blue",
+  "spline": "blue",
+  "generator": "green",
+  "deformer": "purple",
+  "effector": "purple",
+  "field": "pink"
+ },
+ "type": {
+  "primitive": "c4d-cube-object",
+  "spline": "c4d-spline",
+  "generator": "c4d-cloner-object",
+  "deformer": "c4d-bend-object",
+  "effector": "c4d-plain",
+  "field": "c4d-spherical-field"
+ }
+}
