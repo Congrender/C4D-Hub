@@ -30939,5 +30939,1444 @@
   "lessons": [
    "L3.7"
   ]
+ },
+ {
+  "id": "c4d-bool-operator",
+  "name": "Bool Operator",
+  "what": "Ghép nhiều điều kiện đúng sai thành một.",
+  "when": [
+   "Đèn chỉ bật khi cửa mở và trời tối.",
+   "Gộp nhiều cảm biến va chạm."
+  ],
+  "params": [
+   [
+    "AND",
+    "Đúng khi mọi đầu vào đều đúng."
+   ],
+   [
+    "OR",
+    "Đúng khi có ít nhất một đầu vào đúng."
+   ],
+   [
+    "XOR",
+    "Đúng khi số đầu vào đúng là số lẻ. Với hai đầu vào: đúng khi chúng khác nhau."
+   ],
+   [
+    "NAND",
+    "Ngược lại với AND."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn đảo kết quả",
+    "Nối thêm Negate Operator ở nhóm Bool, trong X-Pool tên là NOT."
+   ]
+  ],
+  "related": [
+   "c4d-compare-operator",
+   "c4d-condition-operator",
+   "c4d-switch-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-switch-operator",
+  "name": "Switch Operator",
+  "what": "Đưa ra đúng hoặc sai cố định, bật tắt bằng một ô trong Attribute Manager.",
+  "when": [
+   "Công tắc thử nhanh khi dựng mạch."
+  ],
+  "params": [
+   [
+    "Value",
+    "Bật là đúng (1), tắt là sai (0)."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Muốn chọn giữa hai giá trị",
+    "Node này chỉ cho ra đúng sai. Nối nó vào Condition Operator."
+   ],
+   [
+    "Cần công tắc cho người khác dùng",
+    "Tạo User Data kiểu bật tắt trên vật, dễ thấy hơn."
+   ]
+  ],
+  "related": [
+   "c4d-condition-operator",
+   "c4d-bool-operator",
+   "c4d-freeze-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-clamp-operator",
+  "name": "Clamp Operator",
+  "what": "Giữ giá trị trong khoảng từ mức dưới tới mức trên.",
+  "when": [
+   "Cửa không mở quá 90°.",
+   "Bánh răng, piston không vượt hành trình."
+  ],
+  "params": [
+   [
+    "Min, Max",
+    "Hai mức giới hạn."
+   ],
+   [
+    "Value",
+    "Giá trị vào."
+   ],
+   [
+    "Data Type",
+    "Kiểu dữ liệu, đổi sang Vector khi cần chặn cả vị trí."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Góc bị chặn sai",
+    "XPresso tính góc bằng radian. Đổi bằng Degree Operator trước."
+   ],
+   [
+    "Dừng quá đột ngột",
+    "Dùng Range Mapper với đường cong mềm."
+   ]
+  ],
+  "related": [
+   "c4d-rangemapper-operator",
+   "c4d-degree-operator",
+   "c4d-mix-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-mix-operator",
+  "name": "Mix Operator",
+  "what": "Trộn hai giá trị theo phần trăm.",
+  "when": [
+   "Chuyển dần giữa hai vị trí, hai màu.",
+   "Một thanh trượt điều khiển hai trạng thái."
+  ],
+  "params": [
+   [
+    "Mixing Factor",
+    "0% là giá trị 1, 100% là giá trị 2."
+   ],
+   [
+    "Input 1, Input 2",
+    "Hai giá trị cần trộn."
+   ],
+   [
+    "Data Type",
+    "Real cho số, Vector cho vị trí hoặc màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Kết quả vượt ra ngoài",
+    "Mixing Factor quá 100% hoặc âm. Thêm Clamp."
+   ],
+   [
+    "Vector mà chỉ ra một số",
+    "Đổi Data Type."
+   ]
+  ],
+  "related": [
+   "c4d-clamp-operator",
+   "c4d-condition-operator",
+   "c4d-rangemapper-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-trigonometric-operator",
+  "name": "Trigonometric Operator",
+  "what": "Tính sin, cos, tan và các hàm ngược.",
+  "when": [
+   "Lắc qua lại, nhấp nhô đều.",
+   "Đi vòng tròn: X dùng cos, Z dùng sin."
+  ],
+  "params": [
+   [
+    "Function",
+    "Sin là mặc định, chọn hàm khác ở đây."
+   ],
+   [
+    "Value",
+    "Góc vào, tính bằng radian."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chuyển động loạn",
+    "Đang đưa độ vào. Nối Degree Operator phía trước."
+   ],
+   [
+    "Biên độ quá nhỏ",
+    "Sin chỉ chạy từ -1 đến 1. Nhân thêm bằng Math Operator."
+   ]
+  ],
+  "related": [
+   "c4d-degree-operator",
+   "c4d-time-operator",
+   "c4d-math-operator",
+   "c4d-formula-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-degree-operator",
+  "name": "Degree Operator",
+  "what": "Đổi qua lại giữa độ và radian.",
+  "when": [
+   "Gõ góc bằng độ mà mạch vẫn tính đúng."
+  ],
+  "params": [
+   [
+    "Function",
+    "Chọn chiều đổi: độ sang radian hoặc ngược lại."
+   ],
+   [
+    "Input",
+    "Góc cần đổi. 360° bằng 2 Pi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật xoay tít",
+    "Đưa thẳng số độ vào cổng Rotation. Cổng này nhận radian."
+   ],
+   [
+    "Kết quả rất nhỏ hoặc rất lớn",
+    "Chọn ngược chiều đổi."
+   ]
+  ],
+  "related": [
+   "c4d-trigonometric-operator",
+   "c4d-rangemapper-operator",
+   "c4d-object-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-floatmath-operator",
+  "name": "FloatMath Operator",
+  "what": "Tính giữa hai cổng khác kiểu dữ liệu, luôn tính bằng số thực.",
+  "when": [
+   "Lấy độ dài của một vector rồi nhân, chia với một số."
+  ],
+  "params": [
+   [
+    "Function",
+    "Phép tính: cộng, trừ, nhân, chia."
+   ],
+   [
+    "Input",
+    "Cổng thứ nhất. Nếu là vector thì node lấy độ dài của nó."
+   ],
+   [
+    "Float Value",
+    "Cổng thứ hai, là một số."
+   ],
+   [
+    "Data Type",
+    "Kiểu dữ liệu trả ra."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nhân vector với số mà mất hướng",
+    "Node đã đổi vector thành độ dài. Muốn giữ hướng thì dùng Math Operator với Data Type là Vector."
+   ],
+   [
+    "Cần hơn hai đầu vào",
+    "Dùng Math Operator."
+   ]
+  ],
+  "related": [
+   "c4d-math-operator",
+   "c4d-real2vector-operator",
+   "c4d-vector2real-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-real2vector-operator",
+  "name": "Real2Vector Operator",
+  "what": "Gộp ba số X, Y, Z thành một vector.",
+  "when": [
+   "Chỉ điều khiển một trục rồi gộp lại thành vị trí."
+  ],
+  "params": [
+   [
+    "X, Y, Z",
+    "Ba số vào. Cổng bỏ trống lấy số ghi trong Attribute Manager."
+   ],
+   [
+    "Output",
+    "Vector ra."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hai trục kia nhảy về 0",
+    "Tách vị trí cũ bằng Vector2Real rồi nối lại hai trục không đổi."
+   ]
+  ],
+  "related": [
+   "c4d-vector2real-operator",
+   "c4d-object-operator",
+   "c4d-math-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-vector2real-operator",
+  "name": "Vector2Real Operator",
+  "what": "Tách vector thành ba số X, Y, Z.",
+  "when": [
+   "Chỉ lấy chiều cao của vật.",
+   "Lấy riêng góc H của phép xoay."
+  ],
+  "params": [
+   [
+    "Input",
+    "Vị trí, tỉ lệ, góc xoay hoặc màu."
+   ],
+   [
+    "X, Y, Z",
+    "Ba số ra. Với góc xoay thì là H, P, B."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Góc ra số lạ",
+    "Góc tính bằng radian. Nối thêm Degree Operator."
+   ]
+  ],
+  "related": [
+   "c4d-real2vector-operator",
+   "c4d-degree-operator",
+   "c4d-object-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-freeze-operator",
+  "name": "Freeze Operator",
+  "what": "Công tắc giữ nguyên giá trị: bật thì giữ giá trị cũ, tắt thì cho giá trị mới đi qua.",
+  "when": [
+   "Vật ngừng bám theo khi có điều kiện.",
+   "Ghi lại vị trí lúc va chạm."
+  ],
+  "params": [
+   [
+    "Switch",
+    "1 là giữ, 0 là cho đi qua."
+   ],
+   [
+    "Value",
+    "Giá trị vào."
+   ],
+   [
+    "Data Type",
+    "Kiểu dữ liệu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tua lại thì giữ sai chỗ",
+    "Giá trị phụ thuộc các frame đã chạy. Chạy lại từ đầu."
+   ],
+   [
+    "Hoạt động ngược",
+    "Đảo tín hiệu vào Switch bằng NOT."
+   ]
+  ],
+  "related": [
+   "c4d-memory-operator",
+   "c4d-switch-operator",
+   "c4d-collision-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-noise-operator",
+  "name": "Noise Operator",
+  "what": "Tạo số ngẫu nhiên thay đổi mềm theo thời gian và vị trí.",
+  "when": [
+   "Máy quay rung tay, đèn nhấp nháy, cây lay."
+  ],
+  "params": [
+   [
+    "Frequency",
+    "Thay đổi nhanh hay chậm."
+   ],
+   [
+    "Amplitude",
+    "Độ lớn. 1 thì kết quả nằm từ -1 đến 1."
+   ],
+   [
+    "Seed",
+    "Mỗi node một số để không giống nhau."
+   ],
+   [
+    "Octaves",
+    "Thêm rung nhỏ chồng lên."
+   ],
+   [
+    "Positive Only",
+    "Chỉ lấy số dương."
+   ],
+   [
+    "Vector",
+    "Nối vị trí vào để mỗi chỗ một giá trị khác nhau."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "X, Y, Z rung giống hệt nhau",
+    "Ba node đang cùng Seed."
+   ],
+   [
+    "Không thấy rung",
+    "Amplitude quá nhỏ so với đơn vị của cổng nhận."
+   ]
+  ],
+  "related": [
+   "c4d-random-operator",
+   "c4d-time-operator",
+   "c4d-math-operator",
+   "c4d-vibrate-expression"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-random-operator",
+  "name": "Random Operator",
+  "what": "Tạo số ngẫu nhiên, mỗi lần một số không liên quan nhau.",
+  "when": [
+   "Chọn ngẫu nhiên khi có sự kiện.",
+   "Nhấp nháy giật cục."
+  ],
+  "params": [
+   [
+    "Random Mode",
+    "Free thì mỗi lần tính ra số mới. Time thì theo thời gian, xem lại vẫn như cũ."
+   ],
+   [
+    "Random Seed",
+    "Mỗi node một số khác nhau."
+   ],
+   [
+    "Positive Only",
+    "Chỉ lấy số dương. Mặc định từ -1 đến 1."
+   ],
+   [
+    "Cổng ra",
+    "Chọn kiểu Bool, Integer, Real hoặc Vector."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render mỗi lần một khác",
+    "Đổi Random Mode sang Time."
+   ],
+   [
+    "Chuyển động giật",
+    "Cần chuyển mềm thì dùng Noise Operator."
+   ]
+  ],
+  "related": [
+   "c4d-noise-operator",
+   "c4d-time-operator",
+   "c4d-memory-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-sound-operator",
+  "name": "Sound operator",
+  "what": "Đọc file âm thanh: phát khi được kích, và cho ra độ lớn từng thời điểm.",
+  "when": [
+   "Phát tiếng khi hai vật chạm để canh thời gian.",
+   "Dùng độ lớn tiếng trống để điều khiển vật."
+  ],
+  "params": [
+   [
+    "Filename",
+    "File âm thanh."
+   ],
+   [
+    "Play",
+    "Nhận tín hiệu đúng thì phát."
+   ],
+   [
+    "Left, Right",
+    "Độ lớn hiện tại của hai kênh."
+   ],
+   [
+    "Bands",
+    "Chia âm thanh thành nhiều dải tần, càng nhiều càng chi tiết."
+   ],
+   [
+    "Probe",
+    "Số mẫu gộp lại. Tăng thì số ra êm hơn và nhỏ hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Render không có tiếng",
+    "Node chỉ phát trong phần mềm. Ghép âm thanh lúc dựng phim."
+   ],
+   [
+    "Muốn cả đám bản sao nhảy theo nhạc",
+    "Dùng Sound Effector hoặc Sound Field, dễ hơn nhiều."
+   ]
+  ],
+  "related": [
+   "c4d-sound",
+   "c4d-collision-operator",
+   "c4d-rangemapper-operator"
+  ],
+  "lessons": [
+   "L5.11",
+   "MG2"
+  ]
+ },
+ {
+  "id": "c4d-spline-operator",
+  "name": "Spline Operator",
+  "what": "Cho vị trí và hướng tại phần trăm bất kỳ của spline.",
+  "when": [
+   "Đặt vật chạy theo đường do mạch điều khiển.",
+   "Đo chiều dài đường."
+  ],
+  "params": [
+   [
+    "Object",
+    "Spline cần đọc."
+   ],
+   [
+    "Offset",
+    "0% là đầu, 100% là cuối."
+   ],
+   [
+    "Position, Tangent",
+    "Vị trí và hướng của đường tại chỗ đó."
+   ],
+   [
+    "Use Uniform Distribution",
+    "Bật để chạy đều tốc độ."
+   ],
+   [
+    "Matrix Mode",
+    "Tọa độ theo thế giới hay theo spline."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chạy nhanh chậm thất thường",
+    "Bật Use Uniform Distribution."
+   ],
+   [
+    "Vật nằm lệch khỏi đường",
+    "Matrix Mode phải khớp với kiểu tọa độ của cổng nhận."
+   ],
+   [
+    "Chỉ chạy trên chữ cái đầu",
+    "Spline có nhiều đoạn. Đổi Segment hoặc bật Use All Segments."
+   ]
+  ],
+  "related": [
+   "c4d-get-nearest-point-on-spline-operator",
+   "c4d-align-to-spline-expression",
+   "c4d-object-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-get-nearest-point-on-spline-operator",
+  "name": "Get Nearest Point on Spline Operator",
+  "what": "Tìm điểm trên spline gần một vị trí nhất.",
+  "when": [
+   "Vật trượt trên ray theo vị trí của tay nắm.",
+   "Dây nối luôn bám vào chỗ gần nhất."
+  ],
+  "params": [
+   [
+    "Spline Object",
+    "Đường cần tìm."
+   ],
+   [
+    "Global Position",
+    "Vị trí đang xét, theo tọa độ thế giới."
+   ],
+   [
+    "Precision",
+    "Số điểm dò trên đường. Đường dài thì tăng lên."
+   ],
+   [
+    "Nearest Point",
+    "Vị trí tìm được."
+   ],
+   [
+    "Spline Position",
+    "Vị trí đó tính từ 0 đến 1."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật trượt giật từng nấc",
+    "Tăng Precision."
+   ],
+   [
+    "Bỏ qua các đoạn khác của spline",
+    "Bật All Segments."
+   ]
+  ],
+  "related": [
+   "c4d-spline-operator",
+   "c4d-distance-operator",
+   "c4d-object-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-collision-operator",
+  "name": "Collision Operator",
+  "what": "Báo khi hai vật chạm nhau.",
+  "when": [
+   "Đổi màu, phát tiếng, kích hoạt chuyển động lúc va."
+  ],
+  "params": [
+   [
+    "Object 1, Object 2",
+    "Hai vật cần xét, phải là lưới polygon."
+   ],
+   [
+    "Collision Type",
+    "Bounding Box thì nhanh, chỉ xét khung bao. Object thì chính xác hơn. Distance cho cả khoảng cách."
+   ],
+   [
+    "Tolerance",
+    "Báo sớm khi còn cách nhau chừng này."
+   ],
+   [
+    "Use Deformed Points",
+    "Tính theo hình đã bị deformer làm biến dạng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không bao giờ báo chạm",
+    "Vật còn là khối cơ bản. Bấm C để đổi thành lưới."
+   ],
+   [
+    "Vật bị uốn mà tính theo hình cũ",
+    "Bật Use Deformed Points và đặt priority của tag XPresso là Generators 1."
+   ],
+   [
+    "Node này không làm vật bật ra",
+    "Nó chỉ báo tin. Cần va chạm thật thì dùng Rigid Body."
+   ]
+  ],
+  "related": [
+   "c4d-distance-operator",
+   "c4d-freeze-operator",
+   "c4d-sound-operator",
+   "c4d-ray-operator"
+  ],
+  "lessons": [
+   "L5.11"
+  ]
+ },
+ {
+  "id": "c4d-grow-selection",
+  "name": "Grow Selection",
+  "what": "Mở vùng chọn thêm một vòng ra xung quanh.",
+  "when": [
+   "Chọn một mặt rồi nới dần cho đủ vùng.",
+   "Nới vùng trước khi làm mượt."
+  ],
+  "params": [
+   [
+    "Phím tắt",
+    "U rồi Y. Bấm lại nhiều lần để nới tiếp."
+   ],
+   [
+    "Grow Using Edges Only",
+    "Bật thì chỉ lấy mặt chung cạnh. Tắt thì lấy cả mặt chỉ chạm góc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vùng chọn nới ra hình răng cưa",
+    "Đổi lựa chọn Grow Using Edges Only."
+   ],
+   [
+    "Nới quá tay",
+    "Dùng Shrink Selection, phím U rồi K."
+   ]
+  ],
+  "related": [
+   "c4d-shrink-selection",
+   "c4d-select-connected",
+   "c4d-loop-selection"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-select-connected",
+  "name": "Select Connected",
+  "what": "Từ một điểm, cạnh hoặc mặt, chọn hết phần dính liền với nó.",
+  "when": [
+   "Tách từng chữ, từng ốc vít trong một lưới gộp."
+  ],
+  "params": [
+   [
+    "Phím tắt",
+    "U rồi W."
+   ],
+   [
+    "Chế độ đang dùng",
+    "Ở chế độ mặt thì chọn mặt, chế độ điểm thì chọn điểm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chọn luôn cả vật",
+    "Các phần đang dính điểm với nhau."
+   ],
+   [
+    "Chỉ chọn được một mảng nhỏ",
+    "Điểm ở mép chưa hàn. Dùng Optimize để hàn lại."
+   ]
+  ],
+  "related": [
+   "c4d-grow-selection",
+   "c4d-polygon-groups-to-objects",
+   "c4d-hide-unselected"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-hide-unselected",
+  "name": "Hide Unselected",
+  "what": "Chỉ để lại phần đang chọn, ẩn phần còn lại của lưới.",
+  "when": [
+   "Sửa bên trong vật, chỗ bị khuất."
+  ],
+  "params": [
+   [
+    "Theo chế độ",
+    "Ở chế độ mặt thì ẩn mặt cùng điểm của nó. Ở chế độ điểm thì chỉ ẩn điểm."
+   ],
+   [
+    "Hiện lại",
+    "Dùng Show All trong cùng menu Select."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tưởng mất một phần vật",
+    "Mặt chỉ bị ẩn. Bấm Show All."
+   ],
+   [
+    "Muốn ẩn cả vật khác",
+    "Dùng Viewport Solo."
+   ]
+  ],
+  "related": [
+   "c4d-show-all",
+   "c4d-hide-selected",
+   "c4d-viewport-solo-mode"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-replace-with",
+  "name": "Replace With",
+  "what": "Thay vật đang chọn bằng vật bấm tiếp theo, giữ nguyên chỗ trong cây.",
+  "when": [
+   "Đổi hàng loạt vật tạm thành vật hoàn chỉnh.",
+   "Chỉ chép riêng tag, tên hoặc thông số."
+  ],
+  "params": [
+   [
+    "Object",
+    "Thay cả vật."
+   ],
+   [
+    "Tags, Name, Transform, Animation, User Data",
+    "Chỉ thay phần được bật."
+   ],
+   [
+    "Children",
+    "Thay luôn các vật con có tên khớp."
+   ],
+   [
+    "Remove",
+    "Xóa vật mẫu sau khi thay."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật mới nhảy sang chỗ khác",
+    "Tắt Transform để giữ vị trí cũ."
+   ],
+   [
+    "Không chép được thông số",
+    "Lưới đã đổi bằng phím C thì không còn thông số."
+   ]
+  ],
+  "related": [
+   "c4d-transfer",
+   "c4d-instance-object",
+   "c4d-randomize-tools-menu"
+  ],
+  "lessons": [
+   "L1.2",
+   "L5.9"
+  ]
+ },
+ {
+  "id": "c4d-randomize-tools-menu",
+  "name": "Randomize",
+  "what": "Dời, xoay, phóng ngẫu nhiên các vật đang chọn.",
+  "when": [
+   "Bày đá, sách, đồ vật cho tự nhiên mà không cần Cloner."
+  ],
+  "params": [
+   [
+    "Move",
+    "Dời tối đa bao nhiêu theo X, Y, Z."
+   ],
+   [
+    "Scale",
+    "Phóng tối đa."
+   ],
+   [
+    "Rotate",
+    "Xoay tối đa."
+   ],
+   [
+    "Seed",
+    "Đổi số để ra kiểu xáo khác."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật đè lên nhau",
+    "Giảm Move, hoặc chỉnh tay lại sau khi xáo."
+   ],
+   [
+    "Cần đổi ý về sau",
+    "Lệnh này sửa thẳng vào vật. Dùng Cloner với Random Effector nếu muốn chỉnh lại được."
+   ]
+  ],
+  "related": [
+   "c4d-arrange",
+   "c4d-center",
+   "c4d-randomize"
+  ],
+  "lessons": [
+   "L1.2"
+  ]
+ },
+ {
+  "id": "c4d-center",
+  "name": "Center",
+  "what": "Căn các vật đang chọn vào giữa hoặc về một cạnh của khung chung.",
+  "when": [
+   "Canh hàng đồ vật, chữ, biểu tượng."
+  ],
+  "params": [
+   [
+    "X, Y, Z Axis",
+    "Chọn riêng từng trục. Negative và Positive là hai đầu, Middle là giữa."
+   ],
+   [
+    "Dấu gạch",
+    "Không căn theo trục đó."
+   ],
+   [
+    "Realtime Update",
+    "Xem kết quả ngay khi đổi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Các vật dồn hết vào một chỗ",
+    "Đang căn cả ba trục. Để dấu gạch cho trục cần giữ."
+   ],
+   [
+    "Trục của vật không vào giữa vật",
+    "Đó là việc của Axis Center."
+   ]
+  ],
+  "related": [
+   "c4d-arrange",
+   "c4d-axis-center",
+   "c4d-transfer"
+  ],
+  "lessons": [
+   "L1.2"
+  ]
+ },
+ {
+  "id": "c4d-connect-objects",
+  "name": "Connect Objects",
+  "what": "Gộp các vật đang chọn thành một vật mới, bản gốc vẫn còn.",
+  "when": [
+   "Gộp hàng trăm chi tiết cho nhẹ cảnh.",
+   "Làm bản xuất mà vẫn giữ bản gốc để sửa."
+  ],
+  "params": [
+   [
+    "Kết quả",
+    "Một lưới duy nhất, giữ vật liệu nhờ các Polygon Selection tag."
+   ],
+   [
+    "Connect Objects + Delete",
+    "Cũng gộp nhưng xóa bản gốc."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Thấy hai vật chồng nhau",
+    "Bản gốc còn đó. Ẩn hoặc xóa đi."
+   ],
+   [
+    "Các mảnh chưa dính liền",
+    "Lệnh chỉ gộp, không hàn điểm. Dùng Optimize."
+   ],
+   [
+    "Muốn gộp mà vẫn sửa được",
+    "Dùng Connect Object, là một generator."
+   ]
+  ],
+  "related": [
+   "c4d-connect-and-delete-objects",
+   "c4d-connect-object",
+   "c4d-optimize",
+   "c4d-current-state-to-object"
+  ],
+  "lessons": [
+   "L1.4"
+  ]
+ },
+ {
+  "id": "c4d-merge-objects",
+  "name": "Merge Objects",
+  "what": "Đưa vật và vật liệu của file khác vào cảnh đang mở.",
+  "when": [
+   "Lấy mô hình từ cảnh cũ.",
+   "Nhập DXF, đường vẽ Illustrator vào cảnh."
+  ],
+  "params": [
+   [
+    "Chọn file",
+    "Mọi vật và vật liệu trong file được chép vào."
+   ],
+   [
+    "Khác với Open",
+    "Open mở thành cảnh riêng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vật quá to hoặc quá nhỏ",
+    "Hai cảnh khác đơn vị. Kiểm tra Project Scale."
+   ],
+   [
+    "Muốn cập nhật theo file gốc",
+    "Merge chỉ chép một lần. Dùng XRef."
+   ],
+   [
+    "Vật liệu bị trùng",
+    "Dọn bằng Material Manager sau khi nhập."
+   ]
+  ],
+  "related": [
+   "c4d-xref",
+   "c4d-export",
+   "c4d-save-selected-objects-as",
+   "c4d-project-asset-inspector"
+  ],
+  "lessons": [
+   "L5.9",
+   "L5.10"
+  ]
+ },
+ {
+  "id": "c4d-sculpt-brush-wax",
+  "name": "Sculpt Brush Wax",
+  "what": "Đắp thêm như trát đất sét, vừa đắp vừa làm phẳng nhẹ.",
+  "when": [
+   "Dựng khối cơ, má, nếp da dày."
+  ],
+  "params": [
+   [
+    "Size",
+    "Cỡ cọ. Giữ Shift và Ctrl rồi kéo ngang để đổi nhanh."
+   ],
+   [
+    "Strength",
+    "Lực. Giữ Shift và Ctrl rồi kéo dọc."
+   ],
+   [
+    "Steady Stroke, Length",
+    "Kéo cọ như qua sợi dây để nét thẳng hơn."
+   ],
+   [
+    "Falloff",
+    "Độ mềm ở mép cọ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tăng lực quá 100% không khác",
+    "Cọ này không mạnh thêm khi vượt 100%. Quét thêm lượt."
+   ],
+   [
+    "Bề mặt gợn từng nấc",
+    "Lưới chưa đủ mịn. Tăng một mức Subdivide."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-brush-draw",
+   "c4d-sculpt-brush-flatten",
+   "c4d-sculpt-brush-smooth"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-sculpt-brush-pinch",
+  "name": "Sculpt Brush Pinch",
+  "what": "Chụm bề mặt lại theo hướng vuông góc với nét cọ, làm gờ sắc.",
+  "when": [
+   "Mép môi, nếp gấp vải, cạnh đá."
+  ],
+  "params": [
+   [
+    "Size",
+    "Cỡ cọ. Giữ Shift và Ctrl rồi kéo ngang để đổi nhanh."
+   ],
+   [
+    "Strength",
+    "Lực. Giữ Shift và Ctrl rồi kéo dọc."
+   ],
+   [
+    "Falloff",
+    "Độ mềm ở mép cọ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lưới bị dồn, nhăn",
+    "Lực quá mạnh hoặc quét quá nhiều lượt. Giảm Strength."
+   ],
+   [
+    "Gờ không sắc",
+    "Đắp gờ bằng cọ khác trước, rồi mới chụm."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-brush-draw",
+   "c4d-sculpt-brush-wax",
+   "c4d-sculpt-brush-smooth"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-sculpt-brush-flatten",
+  "name": "Sculpt Brush Flatten",
+  "what": "Ép vùng dưới cọ về mặt phẳng trung bình.",
+  "when": [
+   "Tạo mảng khối cứng, đá đẽo, gỗ bào."
+  ],
+  "params": [
+   [
+    "Size",
+    "Cỡ cọ. Giữ Shift và Ctrl rồi kéo ngang để đổi nhanh."
+   ],
+   [
+    "Strength",
+    "Lực. Giữ Shift và Ctrl rồi kéo dọc."
+   ],
+   [
+    "Fixed Plane",
+    "Giữ một mặt phẳng cố định trong suốt nét cọ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Phẳng nhưng vẫn cong theo vật",
+    "Bật Fixed Plane, hoặc tăng Strength và quét nhiều lượt."
+   ],
+   [
+    "Mất chi tiết nhỏ",
+    "Làm phẳng ở mức chia thấp trước, chi tiết để sau."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-brush-wax",
+   "c4d-sculpt-brush-smooth"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-sculpt-brush-mask",
+  "name": "Sculpt Brush Mask",
+  "what": "Tô vùng cần giữ yên. Các cọ khác không đụng tới vùng đó.",
+  "when": [
+   "Khắc sát mép mà không lem sang bên cạnh.",
+   "Che rồi đảo ngược để chỉ sửa một vùng."
+  ],
+  "params": [
+   [
+    "Size",
+    "Cỡ cọ. Giữ Shift và Ctrl rồi kéo ngang để đổi nhanh."
+   ],
+   [
+    "Strength",
+    "Lực. Giữ Shift và Ctrl rồi kéo dọc."
+   ],
+   [
+    "Stamp",
+    "Dùng ảnh làm khuôn che."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cọ khác không ăn",
+    "Vùng đó còn đang bị che. Xóa mask."
+   ],
+   [
+    "Mép vùng che bị gắt",
+    "Chỉnh Falloff mềm hơn, hoặc làm mờ mask."
+   ]
+  ],
+  "related": [
+   "c4d-sculpt-brush-draw",
+   "c4d-sculpt-brush-inflate",
+   "c4d-sculpting-layer-manager"
+  ],
+  "lessons": [
+   "L5.8"
+  ]
+ },
+ {
+  "id": "c4d-uvw-from-projection",
+  "name": "UVW From Projection",
+  "what": "Tạo UV cho nhiều vật cùng lúc theo một kiểu chiếu.",
+  "when": [
+   "Hàng loạt vật chưa có UV cần gán texture nhanh.",
+   "Tạo bộ UV thứ hai."
+  ],
+  "params": [
+   [
+    "Projection Type",
+    "Kiểu chiếu: Cubic, Flat, Frontal, Automatic Packed UVs."
+   ],
+   [
+    "Per Object, Use all Objects",
+    "Mỗi vật một ô UV riêng, hoặc tất cả chung một ô."
+   ],
+   [
+    "Use Polygon Selection",
+    "Chỉ làm lại các mặt đang chọn."
+   ],
+   [
+    "Lock UVW",
+    "Khóa để không bị sửa nhầm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lệnh bị mờ",
+    "Vật phải là lưới polygon. Bấm C trước."
+   ],
+   [
+    "UV cũ bị ghi đè",
+    "Đang chọn UVW tag. Bỏ chọn tag thì lệnh sẽ tạo tag mới."
+   ]
+  ],
+  "related": [
+   "c4d-get-texel-density",
+   "c4d-set-texel-density-all"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "c4d-set-texel-density-all",
+  "name": "Set Texel Density (All)",
+  "what": "Đưa mọi mặt UV về cùng một mật độ điểm ảnh.",
+  "when": [
+   "Để texture nét đều trên cả vật hoặc nhiều vật."
+  ],
+  "params": [
+   [
+    "Ô TD",
+    "Mật độ cần đặt, nằm phía trên UV Editor."
+   ],
+   [
+    "Get Texel Density",
+    "Lấy số từ phần đang đẹp trước, rồi áp cho tất cả."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Các mảng UV chồng nhau hoặc tràn ra ngoài",
+    "Cỡ mảng đã đổi. Sắp lại bằng UV Packing."
+   ],
+   [
+    "Có chỗ cần nét hơn",
+    "Chỉ áp cho phần đang chọn bằng Set Texel Density (Selected)."
+   ]
+  ],
+  "related": [
+   "c4d-get-texel-density",
+   "c4d-set-texel-density-selected",
+   "c4d-uv-packing"
+  ],
+  "lessons": [
+   "L1.10"
+  ]
+ },
+ {
+  "id": "c4d-delta-mush-tag",
+  "name": "Delta Mush Tag",
+  "what": "Đè thông số của Delta Mush Deformer cho riêng một vật.",
+  "when": [
+   "Một deformer cho cả nhân vật, nhưng tay và áo cần mượt khác nhau."
+  ],
+  "params": [
+   [
+    "Iterations",
+    "Số lượt làm mượt. 0 là không có tác dụng."
+   ],
+   [
+    "Strength",
+    "Độ mạnh chung."
+   ],
+   [
+    "Smooth Type",
+    "Proportional thường giữ dáng tốt hơn, Fixed thì nhanh hơn."
+   ],
+   [
+    "Strength Map",
+    "Vertex Map để chỗ mượt nhiều, chỗ mượt ít."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Gắn tag mà không thấy gì",
+    "Tag chỉ có tác dụng khi vật đang chịu một Delta Mush Deformer."
+   ],
+   [
+    "Tangent Mode theo UV bị méo",
+    "UV đang chồng nhau."
+   ]
+  ],
+  "related": [
+   "c4d-delta-mush",
+   "c4d-weight",
+   "c4d-skin"
+  ],
+  "lessons": [
+   "NV2"
+  ]
+ },
+ {
+  "id": "c4d-record-animated",
+  "name": "Record Animated",
+  "what": "Đặt key cho những thông số đã có diễn hoạt của vật đang chọn.",
+  "when": [
+   "Chỉ ghi trục Y mà không sinh key thừa ở X, Z."
+  ],
+  "params": [
+   [
+    "Cần có sẵn",
+    "Một track cho thông số đó. Tạo key đầu tiên bằng tay."
+   ],
+   [
+    "Phạm vi",
+    "Mọi vật đang chọn trong Object Manager."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Bấm mà không có key nào",
+    "Vật chưa có track. Đặt key đầu bằng nút tròn cạnh thông số."
+   ]
+  ],
+  "related": [
+   "c4d-record-active-objects",
+   "c4d-autokeying",
+   "c4d-keyframe-selection"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
+ },
+ {
+  "id": "c4d-pivot",
+  "name": "Pivot",
+  "what": "Vật dùng để dời, xoay cả một đoạn chuyển động đã đóng gói thành Motion Clip.",
+  "when": [
+   "Nối bước đi và chạy mà nhân vật không bị giật về gốc."
+  ],
+  "params": [
+   [
+    "Cách gắn",
+    "Chọn Motion Clip trong Timeline ở chế độ Motion, kéo Pivot vào ô Pivot ở tab Advanced."
+   ],
+   [
+    "Position, Rotation",
+    "Dời, xoay cả đoạn trong khung nhìn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Dời Pivot mà nhân vật đứng yên",
+    "Chưa kéo vào ô Pivot của đúng clip."
+   ],
+   [
+    "Chân trượt lúc chuyển đoạn",
+    "Đặt Pivot ngay tại bàn chân đang trụ ở cuối đoạn trước."
+   ]
+  ],
+  "related": [
+   "c4d-motion-system",
+   "c4d-add-motion-clip",
+   "c4d-cmotion"
+  ],
+  "lessons": [
+   "NV6",
+   "NV7"
+  ]
+ },
+ {
+  "id": "c4d-render-region",
+  "name": "Render Region",
+  "what": "Kéo khung để render thử một vùng của khung nhìn.",
+  "when": [
+   "Kiểm tra nhanh một góc, không cần render cả hình."
+  ],
+  "params": [
+   [
+    "Cách dùng",
+    "Gọi lệnh rồi kéo khung trong khung nhìn."
+   ],
+   [
+    "Dừng",
+    "Bấm Esc hoặc bấm chuột."
+   ],
+   [
+    "Cài đặt",
+    "Theo Render Settings hiện tại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không lưu được ảnh",
+    "Lệnh chỉ để xem. Muốn lưu thì render vào Picture Viewer."
+   ],
+   [
+    "Ảnh biến mất khi xoay máy",
+    "Bình thường. Muốn xem liên tục thì dùng cửa sổ xem trước của Redshift hoặc Octane."
+   ]
+  ],
+  "related": [
+   "c4d-render-view-viewport",
+   "c4d-interactive-render-region",
+   "c4d-render-to-picture-viewer"
+  ],
+  "lessons": [
+   "L3.1"
+  ]
+ },
+ {
+  "id": "c4d-keyframe-selection",
+  "name": "Keyframe Selection",
+  "what": "Chọn vật nào được ghi key khi bấm Record hoặc bật Autokey.",
+  "when": [
+   "Cảnh nhiều vật, tránh ghi nhầm."
+  ],
+  "params": [
+   [
+    "Active Objects",
+    "Chỉ ghi vật đang chọn."
+   ],
+   [
+    "Tên Selection Object",
+    "Chỉ ghi các vật trong nhóm đó."
+   ],
+   [
+    "Restrict Editor Selection",
+    "Trong khung nhìn chỉ chọn được các vật của nhóm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không chọn được vật nào khác",
+    "Restrict Editor Selection đang bật."
+   ],
+   [
+    "Ghi key mà vật không nhận",
+    "Vật không nằm trong nhóm đang chọn. Đổi về Active Objects."
+   ]
+  ],
+  "related": [
+   "c4d-selection-object",
+   "c4d-autokeying",
+   "c4d-record-animated"
+  ],
+  "lessons": [
+   "L1.8"
+  ]
  }
 ]
