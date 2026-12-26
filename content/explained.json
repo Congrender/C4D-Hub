@@ -29443,5 +29443,1501 @@
   "lessons": [
    "SN3"
   ]
+ },
+ {
+  "id": "rs-camera-map",
+  "name": "Camera Map",
+  "what": "Chiếu một ảnh lên vật theo góc nhìn của máy quay.",
+  "when": [
+   "Ghép vật 3D vào ảnh thật: mặt đất giả nhận đúng ảnh nền.",
+   "Dựng cảnh từ một tấm ảnh."
+  ],
+  "params": [
+   [
+    "Image Name",
+    "Ảnh cần chiếu."
+   ],
+   [
+    "Camera",
+    "Máy dùng để chiếu. Bỏ trống thì theo máy đang render."
+   ],
+   [
+    "Match Render Size",
+    "Khớp từng điểm ảnh, khi ảnh và khung render cùng kích thước."
+   ],
+   [
+    "Aspect Ratio",
+    "Texture thì giữ tỉ lệ ảnh. Render thì kéo theo khung."
+   ],
+   [
+    "Apply Camera Exposure Compensation",
+    "Để phơi sáng của camera không làm đổi màu ảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Máy đi thì ảnh trượt trên vật",
+    "Chọn một máy riêng đứng yên ở ô Camera, rồi di chuyển máy khác."
+   ],
+   [
+    "Ảnh bị sáng tối khác bản gốc",
+    "Bật Apply Camera Exposure Compensation."
+   ]
+  ],
+  "related": [
+   "rs-matte-options",
+   "rs-environment",
+   "rs-photographic-exposure"
+  ],
+  "lessons": [
+   "VX2"
+  ]
+ },
+ {
+  "id": "rs-scalar-ramp",
+  "name": "Scalar Ramp",
+  "what": "Đổi giá trị vào thành một con số theo đường cong tự vẽ.",
+  "when": [
+   "Biến ảnh xám thành độ nhám đúng khoảng mong muốn.",
+   "Siết hoặc nới tương phản của mặt nạ."
+  ],
+  "params": [
+   [
+    "Alt Input",
+    "Nối noise, ảnh xám, AO vào đây."
+   ],
+   [
+    "Source",
+    "UV Map thì theo UV, Alt thì theo Alt Input. Auto tự chọn."
+   ],
+   [
+    "Ramp",
+    "Ngang là giá trị vào, dọc là giá trị ra. Giữ Ctrl rồi bấm để thêm chốt."
+   ],
+   [
+    "Old Range, New Range",
+    "Khoảng vào và khoảng ra."
+   ],
+   [
+    "Invert",
+    "Đảo giá trị vào."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ra dải sọc theo UV",
+    "Alt Input chưa được nối, hoặc Source đang là UV Map."
+   ],
+   [
+    "Cần màu chứ không cần số",
+    "Dùng Ramp."
+   ]
+  ],
+  "related": [
+   "rs-ramp",
+   "rs-math-float-shaders",
+   "rs-ambient-occlusion"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-tonemap-pattern",
+  "name": "Tonemap Pattern",
+  "what": "Tạo chấm tròn, gạch chéo, sóng cho Toon Material. Cỡ hoa văn thay đổi theo sáng tối.",
+  "when": [
+   "Kiểu truyện tranh, tranh in, vẽ bút chì."
+  ],
+  "params": [
+   [
+    "Pattern",
+    "Halftone là chấm, Cross Hatch là nét gạch, Sine Wave, Grid, hoặc Custom."
+   ],
+   [
+    "Pattern Color",
+    "Màu phần tối."
+   ],
+   [
+    "Background Color",
+    "Màu phần sáng."
+   ],
+   [
+    "Intensity Override",
+    "Nối ramp vào để tự điều khiển cỡ hoa văn."
+   ],
+   [
+    "Seed và các ô Variation",
+    "Ngẫu nhiên từng ô, chỉ có ở kiểu Custom."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy hoa văn",
+    "Hai màu đang giống nhau, hoặc node chưa nối vào ô Tonemap của Toon Material."
+   ],
+   [
+    "Hoa văn đứng yên khi vật chạy",
+    "Hoa văn bám theo khung hình. Thêm Jitter để mỗi frame một khác."
+   ]
+  ],
+  "related": [
+   "rs-toon-material",
+   "rs-contour",
+   "rs-jitter"
+  ],
+  "lessons": [
+   "L5.14"
+  ]
+ },
+ {
+  "id": "rs-displacement-blender",
+  "name": "Displacement Blender",
+  "what": "Trộn tối đa bốn lớp displacement.",
+  "when": [
+   "Khối lớn từ một ảnh, chi tiết nhỏ từ ảnh khác.",
+   "Trộn vector displacement với height."
+  ],
+  "params": [
+   [
+    "Base Input",
+    "Lớp nền."
+   ],
+   [
+    "Layer 0, 1, 2 Input",
+    "Các lớp chồng lên."
+   ],
+   [
+    "Blend Weight",
+    "Mức ảnh hưởng của từng lớp."
+   ],
+   [
+    "Additive Mode",
+    "Bật thì cộng thêm. Tắt thì lớp trên thay dần lớp dưới."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Lớp nền biến mất",
+    "Blend Weight bằng 1 khi Additive đang tắt. Giảm số hoặc bật Additive."
+   ],
+   [
+    "Trộn hai ảnh cùng kiểu mà nặng",
+    "Trộn bằng Color Layer trước, rồi dùng một node Displacement."
+   ]
+  ],
+  "related": [
+   "rs-displacement",
+   "rs-bump-blender",
+   "rs-color-layer"
+  ],
+  "lessons": [
+   "L3.4",
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-distorter",
+  "name": "Distorter",
+  "what": "Bẻ cong một texture theo độ sáng của texture khác.",
+  "when": [
+   "Vân gỗ lượn, sọc rung như nước.",
+   "Phá vẻ thẳng tắp của gạch, sọc."
+  ],
+  "params": [
+   [
+    "Texture",
+    "Ảnh cần làm méo."
+   ],
+   [
+    "Distorter",
+    "Ảnh điều khiển, thường là noise."
+   ],
+   [
+    "Type: Directional",
+    "Đen thì đứng yên, trắng thì lệch hết."
+   ],
+   [
+    "Type: Bidirectional",
+    "Xám giữa thì đứng yên, đen và trắng lệch về hai phía."
+   ],
+   [
+    "Type: Flow Field",
+    "Lệch theo chỗ đổi sáng tối, cho dáng cuộn."
+   ],
+   [
+    "Wrap",
+    "Xử lý phần tràn ra ngoài ảnh."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cả ảnh bị trượt đi một phía",
+    "Đổi sang Bidirectional."
+   ],
+   [
+    "Mép ảnh bị kéo sọc",
+    "Đổi Wrap sang Cycle hoặc Seamless."
+   ]
+  ],
+  "related": [
+   "rs-maxon-noise",
+   "rs-texture-sampler",
+   "rs-uv-context-projection"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-ior-to-metal-tints",
+  "name": "IOR To Metal Tints",
+  "what": "Đổi chỉ số quang học đo thật của kim loại thành hai màu cho Standard Material.",
+  "when": [
+   "Vàng, đồng, nhôm đúng màu vật lý mà không phải đoán."
+  ],
+  "params": [
+   [
+    "IOR",
+    "Ba số cho đỏ, xanh lá, xanh dương. Vàng: 0,183, 0,422, 1,432."
+   ],
+   [
+    "IOR k",
+    "Độ hấp thụ. Vàng: 3,424, 2,346, 1,791. Chất không phải kim loại thì để 0."
+   ],
+   [
+    "Facing",
+    "Nối vào Base Color."
+   ],
+   [
+    "Edge Tint",
+    "Nối vào Reflection Color."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Viền không đổi màu",
+    "Metalness của Standard Material phải là 1."
+   ],
+   [
+    "Màu vẫn nhạt",
+    "Kiểm tra đã nối đúng Facing vào Base Color, không nối ngược."
+   ]
+  ],
+  "related": [
+   "rs-standard-material",
+   "rs-fresnel"
+  ],
+  "lessons": [
+   "L2.2",
+   "L3.3"
+  ]
+ },
+ {
+  "id": "rs-hair-position",
+  "name": "Hair Position",
+  "what": "Cho biết đang ở gốc hay ngọn sợi tóc.",
+  "when": [
+   "Tóc gốc đậm ngọn sáng.",
+   "Cỏ xanh gốc, vàng ngọn."
+  ],
+  "params": [
+   [
+    "Output to v",
+    "Mặc định. Đưa vị trí vào chiều dọc của texture."
+   ],
+   [
+    "Output to u, w",
+    "Đổi sang chiều khác khi node nhận cần."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tô ngang chứ không theo dọc sợi",
+    "Đổi Mapping của Ramp cho khớp với thành phần u hoặc v."
+   ],
+   [
+    "Nối vào mà không đổi gì",
+    "Vài texture đã tự dùng vị trí sợi. Node này chỉ cần khi texture có ô tọa độ riêng."
+   ]
+  ],
+  "related": [
+   "rs-principled-hair",
+   "rs-ramp",
+   "rs-hair-random-color"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "rs-hair-random-color",
+  "name": "Hair Random Color",
+  "what": "Làm lệch nhẹ màu của từng sợi tóc.",
+  "when": [
+   "Mái tóc, đám cỏ bớt đồng màu."
+  ],
+  "params": [
+   [
+    "Color",
+    "Màu gốc trước khi lệch."
+   ],
+   [
+    "Hue Amount",
+    "Lệch sắc độ. 0 là không, 1 là ngẫu nhiên hoàn toàn."
+   ],
+   [
+    "Saturation Amount",
+    "Lệch độ đậm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Tóc đủ màu cầu vồng",
+    "Hue Amount quá cao. Tóc thật chỉ cần số rất nhỏ."
+   ],
+   [
+    "Có sợi xám lạ",
+    "Giảm Saturation Amount."
+   ]
+  ],
+  "related": [
+   "rs-hair-position",
+   "rs-principled-hair",
+   "rs-cinema-4d-hair"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "rs-c4d-hair-attributes",
+  "name": "C4D Hair Attributes",
+  "what": "Đọc màu và thông số từ Hair Material của Cinema 4D để dùng trong Redshift.",
+  "when": [
+   "Giữ màu tóc đã chỉnh trong Hair Material khi render Redshift."
+  ],
+  "params": [
+   [
+    "Out Color",
+    "Màu tóc ở tab Color."
+   ],
+   [
+    "Out Transparency Weight",
+    "Độ trong, lấy từ dải xám Transparency."
+   ],
+   [
+    "Out Prefl Color",
+    "Màu vệt sáng chính."
+   ],
+   [
+    "Out UV",
+    "Tọa độ dọc sợi."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đổi Hair Material mà render không đổi",
+    "Phải nối cổng ra tương ứng vào vật liệu Redshift."
+   ]
+  ],
+  "related": [
+   "rs-principled-hair",
+   "rs-hair-position",
+   "c4d-hair"
+  ],
+  "lessons": [
+   "L5.13"
+  ]
+ },
+ {
+  "id": "rs-shader-switch",
+  "name": "Shader Switch",
+  "what": "Chọn một trong mười đầu vào theo con số gắn trên vật.",
+  "when": [
+   "Một vật liệu cho nhiều vật, mỗi vật một ảnh khác nhau."
+  ],
+  "params": [
+   [
+    "Shader Selector",
+    "Con số quyết định. Thường nối từ Integer User Data."
+   ],
+   [
+    "Shader 0 đến 9",
+    "Các màu, ảnh hoặc vật liệu để chọn."
+   ],
+   [
+    "Offset",
+    "Dời số bắt đầu, khi nối nhiều switch để có hơn mười lựa chọn."
+   ],
+   [
+    "Default Shader",
+    "Dùng khi con số nằm ngoài khoảng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nối ảnh vào Shader Selector không chạy",
+    "Ô này chỉ nhận dữ liệu gắn theo vật hoặc theo đỉnh."
+   ],
+   [
+    "Chỉ cần ngẫu nhiên",
+    "Dùng Random Color Switch hoặc Random Material Switch cho nhanh."
+   ]
+  ],
+  "related": [
+   "rs-random-color-switch",
+   "rs-random-material-switch",
+   "rs-ray-switch"
+  ],
+  "lessons": [
+   "L3.4",
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-surface-tangent",
+  "name": "Surface Tangent",
+  "what": "Điều khiển hướng vệt phản chiếu kéo dài của kim loại chải, dùng với OpenPBR.",
+  "when": [
+   "Đáy nồi, mặt đồng hồ, inox chải."
+  ],
+  "params": [
+   [
+    "Tangent Source",
+    "From Mesh thì theo UV của vật. User Tangent thì tự đặt hướng."
+   ],
+   [
+    "Mesh UV Channel",
+    "Chọn bộ UV quyết định hướng."
+   ],
+   [
+    "Rotation",
+    "Xoay vệt sáng. 0 đến 1 tương ứng 0° đến 360°. Nối texture vào được."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy khác biệt",
+    "Vật liệu phải có Anisotropy, và node nối vào ô Anisotropy Tangent."
+   ],
+   [
+    "Vệt gãy ở mép UV",
+    "Xoay các mảng UV về cùng một hướng, hoặc dùng bộ UV riêng."
+   ]
+  ],
+  "related": [
+   "rs-openpbr-material",
+   "rs-standard-material"
+  ],
+  "lessons": [
+   "L3.3",
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-color-composite",
+  "name": "Color Composite",
+  "what": "Trộn hai màu theo các kiểu quen của Photoshop.",
+  "when": [
+   "Nhân bụi lên màu nền, cộng thêm vệt sáng."
+  ],
+  "params": [
+   [
+    "Base Color",
+    "Màu nền."
+   ],
+   [
+    "Blend Color",
+    "Màu trộn lên."
+   ],
+   [
+    "Composite Mode",
+    "Kiểu trộn, ví dụ nhân hoặc cộng."
+   ],
+   [
+    "Alpha Source",
+    "Lấy kênh alpha từ đâu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cần mặt nạ hoặc nhiều lớp",
+    "Dùng Color Layer. Color Composite chỉ có hai màu."
+   ]
+  ],
+  "related": [
+   "rs-color-layer",
+   "rs-color-correct",
+   "rs-general-color-math-shaders"
+  ],
+  "pair": "oc-multiply",
+  "lessons": [
+   "L3.4",
+   "RD3"
+  ]
+ },
+ {
+  "id": "rs-general-color-math-shaders",
+  "name": "General Color Math Shaders",
+  "what": "Nhóm node làm phép tính trên màu.",
+  "when": [
+   "Đổi khoảng sáng của ảnh, đảo màu, chặn màu trong khoảng 0 đến 1."
+  ],
+  "params": [
+   [
+    "Color Change Range",
+    "Đổi khoảng cũ sang khoảng mới."
+   ],
+   [
+    "Color Invert",
+    "Lấy 1 trừ màu vào."
+   ],
+   [
+    "Color Mix",
+    "Pha hai màu theo Mix."
+   ],
+   [
+    "Color Gain, Color Bias",
+    "Chỉnh tương phản, chỉnh sáng vùng giữa."
+   ],
+   [
+    "Color Saturate",
+    "Chặn trong khoảng 0 đến 1. Không phải tăng độ rực."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Color Saturate không làm màu rực hơn",
+    "Đúng vậy. Muốn rực hơn thì dùng Color Correct."
+   ],
+   [
+    "Muốn cộng, nhân hai màu",
+    "Dùng Color Composite hoặc Color Layer."
+   ]
+  ],
+  "related": [
+   "rs-color-correct",
+   "rs-color-composite",
+   "rs-math-float-shaders"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-math-float-shaders",
+  "name": "Math Float Shaders",
+  "what": "Nhóm node tính trên số đơn: cộng, nhân, đổi khoảng, sin, làm tròn.",
+  "when": [
+   "Ghép hai mặt nạ, tăng giảm độ nhám theo công thức."
+  ],
+  "params": [
+   [
+    "Change Range",
+    "Đổi khoảng cũ sang khoảng mới. Hay dùng nhất."
+   ],
+   [
+    "Mul, Add, Max, Min",
+    "Nhân, cộng, lấy số lớn hơn, lấy số nhỏ hơn."
+   ],
+   [
+    "Mix",
+    "Pha hai số theo tỉ lệ."
+   ],
+   [
+    "Mod, Frac",
+    "Tạo nhịp lặp."
+   ],
+   [
+    "Saturate",
+    "Chặn trong khoảng 0 đến 1."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Sin, cos ra số lạ",
+    "Xem lựa chọn Radians. Tắt thì góc tính bằng độ."
+   ],
+   [
+    "Độ nhám vượt quá 1",
+    "Thêm Saturate phía sau."
+   ]
+  ],
+  "related": [
+   "rs-math-vector-shaders",
+   "rs-scalar-ramp",
+   "rs-state"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-math-vector-shaders",
+  "name": "Math Vector Shaders",
+  "what": "Nhóm node tính trên vector: cộng, nhân, chuẩn hóa, tích vô hướng.",
+  "when": [
+   "Dời UV, đổi khoảng displacement, so hướng mặt."
+  ],
+  "params": [
+   [
+    "Vector Change Range",
+    "Đổi khoảng riêng cho X, Y, Z."
+   ],
+   [
+    "Dot Product",
+    "So hướng. Kết quả là một số."
+   ],
+   [
+    "Cross Product",
+    "Hướng vuông góc với hai hướng vào."
+   ],
+   [
+    "Normalize",
+    "Đưa độ dài về 1."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Noise chỉ đẩy về một phía",
+    "Noise chạy từ 0 đến 1. Dùng Vector Change Range đổi thành -1 đến 1."
+   ]
+  ],
+  "related": [
+   "rs-math-float-shaders",
+   "rs-state",
+   "rs-volume-color-attribute"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "rs-volume-color-attribute",
+  "name": "Volume Color Attribute",
+  "what": "Đọc kênh màu trong file VDB cho Standard Volume, và cho phép xê dịch bằng noise.",
+  "when": [
+   "Khói nhiều màu.",
+   "Thêm chi tiết màu cho volume thưa."
+  ],
+  "params": [
+   [
+    "Channel",
+    "Tên kênh, ví dụ color. Phân biệt chữ hoa, chữ thường."
+   ],
+   [
+    "Position Offset",
+    "Đẩy khói theo X, Y, Z. Nối noise vào để có chi tiết."
+   ],
+   [
+    "Default Color",
+    "Màu của chỗ trống. Nên để đen."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không ra màu",
+    "Gõ đúng tên kênh, đúng cả chữ hoa chữ thường."
+   ],
+   [
+    "Màu lệch khỏi khói",
+    "Dùng cùng một Position Offset cho cả màu và density."
+   ],
+   [
+    "Khói chỉ trôi về một phía",
+    "Noise chạy từ 0. Đổi khoảng thành -1 đến 1."
+   ]
+  ],
+  "related": [
+   "rs-standard-volume",
+   "rs-volume-scalar-attribute",
+   "rs-volume-object"
+  ],
+  "lessons": [
+   "L3.6"
+  ]
+ },
+ {
+  "id": "rs-standard-volume",
+  "name": "Standard Volume",
+  "what": "Vật liệu cho khói, mây, lửa. Đọc các kênh trong file VDB hoặc Pyro.",
+  "when": [
+   "Mây, khói, cháy nổ, sương theo khối."
+  ],
+  "params": [
+   [
+    "Volume Channel",
+    "Kênh tạo khói, thường là density. Phân biệt chữ hoa, chữ thường."
+   ],
+   [
+    "Density",
+    "Hệ số nhân, quyết định dáng dày mỏng."
+   ],
+   [
+    "Scatter Color, Scale",
+    "Màu và độ sáng khói."
+   ],
+   [
+    "Transparency Color, Depth",
+    "Khói nhìn dày hay mỏng. Màu ở đây nhuộm cả bóng đổ."
+   ],
+   [
+    "Anisotropy",
+    "Dương thì ánh sáng đi xuyên tới trước, hợp với mây."
+   ],
+   [
+    "Emission Channel",
+    "Kênh phát sáng cho lửa."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy khói",
+    "Tên kênh sai, hoặc Density quá nhỏ."
+   ],
+   [
+    "Đã nối node vào Density mà khói bị cắt",
+    "Để trống Volume Channel, vì hai thứ nhân với nhau."
+   ],
+   [
+    "Mây tối, đục",
+    "Tăng Scatter Scale và số lần tán xạ."
+   ]
+  ],
+  "related": [
+   "rs-volume-object",
+   "rs-volume-scalar-attribute",
+   "rs-volume-color-attribute",
+   "c4d-pyro-output"
+  ],
+  "pair": "oc-standard-volume-medium",
+  "lessons": [
+   "L3.6",
+   "L4.5"
+  ]
+ },
+ {
+  "id": "rs-texture-options",
+  "name": "Texture Options",
+  "what": "Chỉnh cách làm mượt từng ảnh khi nhìn gần và nhìn xa.",
+  "when": [
+   "Gạch nhỏ ở xa bị vằn sóng.",
+   "Ảnh pixel cần giữ ô vuông sắc."
+  ],
+  "params": [
+   [
+    "Filter Enable",
+    "Nên để mặc định Magnification/Minification."
+   ],
+   [
+    "Prefer Sharp Filtering",
+    "Tắt khi ảnh nhiều hạt bị vằn."
+   ],
+   [
+    "Mip Bias",
+    "Dưới 0 thì nét hơn mà chậm. Trên 0 thì mờ hơn mà nhanh."
+   ],
+   [
+    "Bicubic Filtering",
+    "Mềm hơn khi phóng to, render chậm hơn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không tìm thấy chỗ chỉnh",
+    "Nằm ở tab Advanced của node Texture."
+   ],
+   [
+    "Render chậm, đầy bộ nhớ",
+    "Trả về mặc định. Chỉ đổi khi có lỗi nhìn thấy được."
+   ]
+  ],
+  "related": [
+   "rs-texture-sampler",
+   "rs-texture-processor-tool"
+  ],
+  "lessons": [
+   "L3.4",
+   "L3.8"
+  ]
+ },
+ {
+  "id": "oc-diffuse-material",
+  "name": "Diffuse Material",
+  "what": "Bề mặt mờ hoàn toàn, không phản chiếu.",
+  "when": [
+   "Phấn, tường vôi, giấy, vật ở xa cần nhẹ."
+  ],
+  "params": [
+   [
+    "Diffuse",
+    "Màu bề mặt. Nối texture vào thì màu và số bên cạnh không còn tác dụng."
+   ],
+   [
+    "Mix",
+    "0 là chỉ màu, 1 là chỉ texture."
+   ],
+   [
+    "Float",
+    "Màu xám từ 0 đến 1, dùng khi không cần màu."
+   ],
+   [
+    "Roughness",
+    "Làm bề mặt phẳng, bột hơn."
+   ],
+   [
+    "Transmission",
+    "Cho ánh sáng xuyên qua, như giấy, lá."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Trông giả, như nhựa mờ",
+    "Vật thật hầu như luôn có chút phản chiếu. Dùng Glossy hoặc Universal."
+   ],
+   [
+    "Nối ảnh mà vẫn lẫn màu cũ",
+    "Đặt Mix về 1."
+   ]
+  ],
+  "related": [
+   "oc-glossy-material",
+   "oc-universal-material",
+   "oc-rgb-spectrum"
+  ],
+  "lessons": [
+   "L3.3"
+  ]
+ },
+ {
+  "id": "oc-depth-of-field",
+  "name": "Depth of Field",
+  "what": "Vùng nét trước và sau điểm lấy nét. Ngoài vùng đó thì mờ.",
+  "when": [
+   "Tách sản phẩm khỏi hậu cảnh.",
+   "Tạo cảm giác vật rất nhỏ hoặc rất gần."
+  ],
+  "params": [
+   [
+    "Aperture",
+    "Khẩu độ. Mở càng lớn thì vùng nét càng hẹp."
+   ],
+   [
+    "Số f/",
+    "Đọc ngược: f/1.8 mờ nhiều, f/16 nét gần hết."
+   ],
+   [
+    "Điểm lấy nét",
+    "Đặt trên camera, ở đúng vật chính."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Mọi thứ đều mờ",
+    "Điểm lấy nét sai chỗ."
+   ],
+   [
+    "Không thấy mờ",
+    "Aperture quá nhỏ, hoặc cảnh dựng sai kích thước thật."
+   ],
+   [
+    "Hậu cảnh lấm tấm",
+    "Tăng số samples."
+   ]
+  ],
+  "related": [
+   "oc-thinlens",
+   "oc-universal-camera",
+   "oc-camera-imager"
+  ],
+  "pair": "rs-bokeh",
+  "lessons": [
+   "L1.9",
+   "RD1"
+  ]
+ },
+ {
+  "id": "oc-rgb-spectrum",
+  "name": "RGB Spectrum",
+  "what": "Đưa một màu RGB vào ô texture bất kỳ.",
+  "when": [
+   "Làm một đầu vào cho node trộn.",
+   "Dùng chung một màu cho nhiều ô."
+  ],
+  "params": [
+   [
+    "Color",
+    "Màu cần dùng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Đèn rất mạnh mà màu thiếu dải",
+    "RGB bị giới hạn. Dùng Gaussian Spectrum."
+   ]
+  ],
+  "related": [
+   "oc-gaussian-spectrum",
+   "oc-float",
+   "oc-mix"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-float",
+  "name": "Float",
+  "what": "Đưa một con số từ 0 đến 1 vào ô texture. 0 là đen, 1 là trắng.",
+  "when": [
+   "Đặt Roughness, Opacity bằng số.",
+   "Điều khiển lượng trộn của Mix."
+  ],
+  "params": [
+   [
+    "Value",
+    "Con số cần dùng."
+   ],
+   [
+    "Nối vào Amount của Mix",
+    "Làm cần gạt giữa hai texture."
+   ],
+   [
+    "Nối vào Gradient",
+    "Chọn một màu trên dải màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nối vào Diffuse mà màu không đổi",
+    "Tăng Mix của ô Diffuse lên 1."
+   ]
+  ],
+  "related": [
+   "oc-rgb-spectrum",
+   "oc-mix",
+   "oc-octane-gradient-map"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-gradient",
+  "name": "Gradient",
+  "what": "Dùng shader Gradient của Cinema 4D trong Octane.",
+  "when": [
+   "Cần đúng kiểu gradient của Cinema 4D, hoặc mở lại cảnh cũ."
+  ],
+  "params": [
+   [
+    "Gradient",
+    "Các chốt màu."
+   ],
+   [
+    "Type",
+    "Kiểu chuyển, như ngang, dọc, tròn."
+   ],
+   [
+    "Độ phân giải khi nướng",
+    "Cao thì nét hơn mà tốn bộ nhớ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Nặng, chậm mỗi frame",
+    "Octane phải nướng thành ảnh ở từng frame. Đổi sang Octane Gradient Map khi được."
+   ],
+   [
+    "Dải màu bị bậc",
+    "Tăng độ phân giải khi nướng."
+   ]
+  ],
+  "related": [
+   "oc-octane-gradient-map",
+   "oc-noise-4d"
+  ],
+  "pair": "rs-ramp",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-multiply",
+  "name": "Multiply",
+  "what": "Nhân hai texture. Chỗ nào có đen thì kết quả đen.",
+  "when": [
+   "Phủ bẩn, AO lên màu nền.",
+   "Giao hai mặt nạ."
+  ],
+  "params": [
+   [
+    "Texture 1, Texture 2",
+    "Phải nối cả hai mới thấy tác dụng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ra tối hơn mong muốn",
+    "Nhân luôn làm tối. Nâng sáng một bên trước."
+   ],
+   [
+    "Muốn chỉnh mức",
+    "Dùng Mix hoặc Composite Texture."
+   ]
+  ],
+  "related": [
+   "oc-add-texture",
+   "oc-mix",
+   "oc-composite-texture"
+  ],
+  "pair": "rs-color-composite",
+  "lessons": [
+   "L3.4",
+   "RD3"
+  ]
+ },
+ {
+  "id": "oc-add-texture",
+  "name": "Add Texture",
+  "what": "Cộng hai texture. Kết quả sáng hơn cả hai.",
+  "when": [
+   "Gộp hai mặt nạ.",
+   "Thêm vệt sáng, đốm lên hoa văn."
+  ],
+  "params": [
+   [
+    "Texture 1, Texture 2",
+    "Hai đầu vào được cộng lại."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Cháy trắng",
+    "Tổng vượt quá 1. Thêm Clamp Texture, hoặc giảm sáng một bên."
+   ]
+  ],
+  "related": [
+   "oc-multiply",
+   "oc-clamp-texture",
+   "oc-mix"
+  ],
+  "pair": "rs-color-composite",
+  "lessons": [
+   "L3.4",
+   "RD3"
+  ]
+ },
+ {
+  "id": "oc-cosine-mix",
+  "name": "Cosine Mix",
+  "what": "Trộn hai texture như Mix, nhưng chuyển mềm hơn ở hai đầu.",
+  "when": [
+   "Chuyển dần giữa hai chất liệu theo mặt nạ."
+  ],
+  "params": [
+   [
+    "Texture 1, Texture 2",
+    "Hai đầu vào."
+   ],
+   [
+    "Amount",
+    "Lượng trộn. Nhận số, ảnh hoặc hoa văn."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Không thấy khác Mix",
+    "Chỉ khác rõ khi Amount gần 0 hoặc gần 1."
+   ],
+   [
+    "Ảnh có alpha trộn khác ý",
+    "Khi nối ảnh kiểu Alpha, chỉ kênh alpha được dùng."
+   ]
+  ],
+  "related": [
+   "oc-mix",
+   "oc-multiply",
+   "oc-composite-texture"
+  ],
+  "pair": "rs-color-layer",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-uvw-transform",
+  "name": "UVW Transform",
+  "what": "Dời, xoay, phóng cả một nhánh texture, cộng thêm vào phần chỉnh có sẵn của nó.",
+  "when": [
+   "Lặp lại cùng ảnh ở cỡ khác để thêm chi tiết.",
+   "Phá vẻ lặp của ảnh lát."
+  ],
+  "params": [
+   [
+    "Input",
+    "Nhánh texture cần chỉnh."
+   ],
+   [
+    "Transform",
+    "Dời, xoay, phóng."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Vẫn thấy lặp",
+    "Trộn hai bản có cỡ và góc xoay khác nhau bằng Mix, hoặc dùng Chaos Texture."
+   ]
+  ],
+  "related": [
+   "oc-triplanar",
+   "oc-chaos-texture",
+   "oc-mix"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-color-key",
+  "name": "Color Key",
+  "what": "Bỏ một màu trong ảnh và thay bằng màu hoặc texture khác.",
+  "when": [
+   "Tách phông xanh ngay trong vật liệu.",
+   "Đổi một màu trong hoa văn có sẵn."
+  ],
+  "params": [
+   [
+    "Input Image",
+    "Ảnh cần tách."
+   ],
+   [
+    "Key Color",
+    "Màu cần bỏ."
+   ],
+   [
+    "Low, High Cutoff",
+    "Khoảng sai lệch cho phép."
+   ],
+   [
+    "Fill Color",
+    "Màu hoặc texture thay vào."
+   ],
+   [
+    "Mask",
+    "Vùng loại bỏ thêm."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Còn viền màu",
+    "Nới High Cutoff từ từ."
+   ],
+   [
+    "Mất cả phần cần giữ",
+    "Màu quá giống màu bị bỏ. Thu hẹp khoảng Cutoff."
+   ]
+  ],
+  "related": [
+   "oc-image-texture",
+   "oc-color-correction",
+   "oc-mix"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-side",
+  "name": "Side",
+  "what": "Cho đen hoặc trắng tùy mặt trước hay mặt sau của polygon.",
+  "when": [
+   "Lá, giấy, áo có hai mặt khác màu."
+  ],
+  "params": [
+   [
+    "Invert",
+    "Đổi chỗ mặt trước và mặt sau."
+   ],
+   [
+    "Nối vào Amount của Mix",
+    "Mỗi mặt lấy một texture."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Hai mặt bị ngược",
+    "Bật Invert, hoặc lật Normal của vật."
+   ],
+   [
+    "Loang lổ",
+    "Normal các mặt không cùng hướng. Dùng Align Normals."
+   ]
+  ],
+  "related": [
+   "oc-mix",
+   "oc-rgb-spectrum",
+   "c4d-align-normals"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-toon-ramp",
+  "name": "Toon Ramp",
+  "what": "Dải màu quyết định các nấc sáng tối của Toon Material.",
+  "when": [
+   "Chỉnh số nấc bóng, màu vùng tối kiểu hoạt hình."
+  ],
+  "params": [
+   [
+    "Interpolation",
+    "Constant cho mảng phẳng. Linear, Cubic cho chuyển mềm."
+   ],
+   [
+    "Gradient",
+    "Các chốt màu từ tối tới sáng."
+   ],
+   [
+    "Nối vào",
+    "Ô Diffuse Ramp hoặc Specular Ramp của Toon Material."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Màu không đúng như trên dải",
+    "Diffuse của Toon Material nhân vào. Đặt Diffuse là trắng."
+   ],
+   [
+    "Mép mảng bị nhòe",
+    "Đổi sang Constant."
+   ]
+  ],
+  "related": [
+   "oc-toon-material",
+   "oc-toon-light"
+  ],
+  "lessons": [
+   "L5.14"
+  ]
+ },
+ {
+  "id": "oc-marble",
+  "name": "Marble",
+  "what": "Tạo vân kiểu đá cẩm thạch bằng công thức.",
+  "when": [
+   "Đá nền, vân mềm làm mặt nạ."
+  ],
+  "params": [
+   [
+    "Power",
+    "Độ sáng chung."
+   ],
+   [
+    "Omega",
+    "Lượng chi tiết nhỏ."
+   ],
+   [
+    "Variance",
+    "Độ ngẫu nhiên của vân."
+   ],
+   [
+    "Offset",
+    "Dời hoa văn."
+   ],
+   [
+    "Projection, UVW Transform",
+    "Cách chiếu và cỡ vân."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Chỉ có đen trắng",
+    "Bình thường. Nối qua Octane Gradient Map để có màu."
+   ],
+   [
+    "Chưa giống đá thật",
+    "Trộn hai lớp khác cỡ, hoặc dùng ảnh chụp cho cảnh cận."
+   ]
+  ],
+  "related": [
+   "oc-octane-gradient-map",
+   "oc-turbulence",
+   "oc-octane-noise"
+  ],
+  "lessons": [
+   "L3.4",
+   "RD4"
+  ]
+ },
+ {
+  "id": "oc-ridged-fractal",
+  "name": "Ridged Fractal",
+  "what": "Tạo hoa văn xám có gờ sắc như dãy núi, tia sét.",
+  "when": [
+   "Vết nứt, sườn đá, mạch năng lượng."
+  ],
+  "params": [
+   [
+    "Power",
+    "Độ sáng chung."
+   ],
+   [
+    "Octaves",
+    "Lượng chi tiết."
+   ],
+   [
+    "Lacunarity",
+    "Cỡ khoảng trống trong hoa văn."
+   ],
+   [
+    "Offset",
+    "Đổi khoảng giá trị."
+   ],
+   [
+    "Projection, UVW Transform",
+    "Cách chiếu và cỡ."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Ảnh xám, không màu",
+    "Nối qua Octane Gradient Map."
+   ],
+   [
+    "Dùng làm displacement bị gai",
+    "Giảm Octaves."
+   ]
+  ],
+  "related": [
+   "oc-octane-noise",
+   "oc-marble",
+   "oc-octane-gradient-map"
+  ],
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-object-layer-color",
+  "name": "Object Layer Color",
+  "what": "Lấy màu đặt trong Octane Object Tag của từng vật.",
+  "when": [
+   "Một vật liệu cho nhiều vật, mỗi vật một màu."
+  ],
+  "params": [
+   [
+    "Object Color",
+    "Đặt trên Octane Object Tag, mục Object Layer. Node này không có thông số."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Khung nhìn và ảnh nhỏ đều đen",
+    "Bình thường, chỉ thấy màu khi render."
+   ],
+   [
+    "Render cũng đen",
+    "Vật chưa có Octane Object Tag, hoặc chưa đặt Object Color."
+   ]
+  ],
+  "related": [
+   "oc-octane-object-tag",
+   "oc-random-color",
+   "oc-instance-color"
+  ],
+  "pair": "rs-color-user-data",
+  "lessons": [
+   "L3.4"
+  ]
+ },
+ {
+  "id": "oc-composite-texture-layer",
+  "name": "Composite Texture Layer",
+  "what": "Một lớp chỉnh màu hoặc trộn bên trong Composite Texture.",
+  "when": [
+   "Chồng nhiều ảnh, chỉnh màu ở giữa chồng lớp."
+  ],
+  "params": [
+   [
+    "Lớp trong chồng",
+    "Xử lý kết quả của mọi lớp bên dưới."
+   ],
+   [
+    "Gắn vào một lớp",
+    "Chỉ chỉnh riêng lớp đó."
+   ],
+   [
+    "Nhóm lớp",
+    "Nhóm tách biệt trộn riêng rồi mới ghép. Nhóm xuyên qua thì trộn tiếp với nền phía dưới."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Node đứng riêng không có tác dụng",
+    "Nó chỉ chạy khi nối vào Composite Texture. Thêm bằng nút Add trên node đó."
+   ]
+  ],
+  "related": [
+   "oc-composite-texture",
+   "oc-mix",
+   "oc-color-correction"
+  ],
+  "pair": "rs-color-layer",
+  "lessons": [
+   "L3.4",
+   "RD3"
+  ]
+ },
+ {
+  "id": "oc-info-channels",
+  "name": "Info Channels",
+  "what": "Kernel chỉ xuất dữ liệu: hướng mặt, vị trí, chiều sâu, ID.",
+  "when": [
+   "Kiểm tra lỗi Normal, UV.",
+   "Xuất lớp dữ liệu cho hậu kỳ."
+  ],
+  "params": [
+   [
+    "Type",
+    "Loại dữ liệu cần xem."
+   ],
+   [
+    "Geometric, Shading Normals",
+    "Hướng mặt thật, và hướng sau khi làm mượt."
+   ],
+   [
+    "Z-Depth",
+    "Gần thì đen, xa thì trắng."
+   ],
+   [
+    "Position",
+    "Tọa độ điểm nhìn thấy, đổi thành màu."
+   ]
+  ],
+  "pitfalls": [
+   [
+    "Z-Depth trắng xóa trong Picture Viewer",
+    "Dữ liệu vẫn có. Bật Filter và chỉnh để nhìn thấy."
+   ],
+   [
+    "Chiều sâu bị bậc",
+    "Lưu ở định dạng 32 bit."
+   ],
+   [
+    "File có hai lớp Z-depth",
+    "Dùng Z-depth.Y. Lớp .A là độ đục."
+   ]
+  ],
+  "related": [
+   "oc-render-aovs",
+   "oc-path-tracing",
+   "oc-direct-lighting"
+  ],
+  "lessons": [
+   "L3.7"
+  ]
  }
 ]
