@@ -1,9 +1,12 @@
 """Đường tới lệnh: ghép mục Danh mục với cây menu thật của Cinema 4D 2027.
-Nguồn: menus.json do scripts/c4d/read_menus.py ghi ra. Chạy: python3 scripts/build-where.py <menus.json>
-Ghi content/where.json: {mã: {m: [cửa sổ hoặc "", bước, bước…], q: tên để gõ trong Commander, k: phím, n: ghi chú}}"""
+Nguồn: menus.json do scripts/c4d/read_menus.py ghi ra. Chạy: python3 scripts/build-where.py <menus.json> <nodes.json>
+Ghi content/where.json: {mã: {m: [cửa sổ hoặc "", bước, bước…], q: tên để gõ trong Commander, k: phím, n: ghi chú, e: nơi gõ tên, o: cách mở cửa sổ}}"""
 import collections, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import where_nodes
+ARGS = [os.path.abspath(x) for x in sys.argv[1:3]]
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SRC = json.load(open(sys.argv[1], encoding="utf-8")); CAT = json.load(open("public/data/catalog.json"))
+SRC = json.load(open(ARGS[0], encoding="utf-8")); CAT = json.load(open("public/data/catalog.json"))
 # Tên hiển thị của các nhánh menu, đọc trên màn hình Cinema 4D 2027.1.1 ngày 26/12/2026.
 L = dict(x.split("=") for x in """EDITOR_FILE=File;EDITOR_EDIT=Edit;MENU_CREATE=Create;SUBMENU_SPLINE=Spline;MENU_OBJECT=Mesh;EDITOR_NURBS=Generator;EDITOR_DEFORMATION=Deformer;MENU_FIELD=Field;EDITOR_SCENE=Environment;MENU_CAMERA=Camera;MENU_LIGHT=Light;MENU_MATERIAL=Material;MENU_XREF=XRef;MENU_TAG=Tag;ANIMATIONTAGS=Animation Tags;SIMULATIONTAGS=Bullet Tags;CAMERATAGS=Camera Tags;HAIRTAGS=Hair Tags;TEXTURINGTAGS=Material Tags;MODELINGTAGS=Modeling Tags;MOGRAPHTAGS=MoGraph Tags;GENERALTAGS=Other Tags;SCRIPTTAG=Programming Tags;RENDERTAGS=Render Tags;RIGGINGTAGS=Rigging Tags;XPBDSIMULATIONTAGS=Simulation Tags;PHOENIXTAGS=Tracker Tags;MENU_MODES=Modes;MENU_EXECUTION=Execution;MENU_COORDINATES=Coordinates;EDITOR_SNAPPING=Snap;MENU_WORKPLANE=Workplane;EDITOR_SELECTION_TOOLS=Select;SELECTIONFILTER=Selection Filter;EDITOR_TOOLS=Tools;CENTERAXIS=Axis;SUBMENU_GUIDE=Guide;MENU_DOODLE=Doodle;MENU_CONVERSION=Convert;MENU_SPLINE=Spline;MENU_MESH=Mesh;SUBMENU_ADD=Add;SUBMENU_REMOVE=Remove;SUBMENU_CLONE=Clone;SUBMENU_CUT=Cut;SUBMENU_MOVE=Move;SUBMENU_TANGENTS=Tangents;SUBMENU_SEGMENTS=Segments;SUBMENU_POINT_ORDER=Point Order;SUBMENU_BOOLE_COMMANDS=Boole Commands;MENU_NGON=N-Gons;MENU_NORMALS=Normals;MENU_SCULPTING=Sculpt;MENU_BRUSHES=Brushes;SUBMENU_UV=UV;MENU_VOLUME=Volume;MENU_VOLUME_FILTER_SDF=Signed Distance Field Filters;MENU_VOLUME_FILTER_FOG=Fog Filters;MENU_VOLUME_FILTER_VECTOR=Vector Filters;MENU_MOGRAPH=MoGraph;MENU_EFFECTOR=Effector;EDITOR_CA=Character;EDITOR_CA_MANAGER=Manager;CONSTRAINTS=Constraints;CA_BUILDER=Character Builder;EDITOR_CA_COMMANDS=Commands;MOCCACONVERSION=Convert;TIMELINE_NAVIGATION=Animate;TIMELINE_PLAY_MODE=Play Mode;SUBMENU_PLAYBACK=Playback;TIMELINE_RECORD=Record;TIMELINE_KEYFRAME=Keyframe;TIMELINE_FRAME_RATE=Frame Rate;SUBMENU_PREVIEWRANGE=Preview Range;SUBMENU_SHOWTRACKS=Show Tracks;EDITOR_SIMULATION=Simulate;SUBMENU_FORCES=Forces;EDITOR_SIMULATION_CONNECTOR=Connectors;FP_EMITTER_SUBMENU=Emitters;FP_GROUP_SUBMENU=Groups;FP_CONDITION_SUBMENU=Conditions;FP_MODIFIER_SUBMENU=Modifiers;SUBMENU_HAIROBJECTS=Hair Objects;EDITOR_PHOENIX=Tracker;SUBMENU_PHOENIX_CONSTRAINTS=Constraints;EDITOR_RENDER=Render;MENU_NODE_SPACES=Node Spaces;EDITOR_PIPELINE=Extensions;SUBSTANCE_ENGINE=Substance Engine;GOZ_BRIDGE=Go ZBrush;EDITOR_WINDOW=Window;LAYOUT=Customization;SB_TAGS=Tags;SB_FILE=File;SB_OBJECTS=Object;EDITOR_EXPORT_CMD=Export""".split(";"))
 # Lệnh gốc chỉ có mã, không trả về tên qua Python.
@@ -101,8 +104,9 @@ for r in CAT:
     if ty not in ("tool", "common", "manage", "anim") or i == "show-all": out[full].pop("k", None)
     bad = [p for p in out[full].get("m", []) if re.match(r"^[A-Z_]{4,}$", p) and p not in ("LOD", "RS", "FFD")]
     if bad: errs.append(f"{i}: chưa có tên hiển thị cho {bad}")
+where_nodes.build(CAT, ARGS[1], ROWS, out, none, errs)
 if __name__ == "__main__":
     print("có đường:", sum("m" in v for v in out.values()), "| chỉ ghi chú:", sum("m" not in v for v in out.values()), "| có phím:", sum("k" in v for v in out.values()), "| chưa ghép:", len(none))
-    print("chưa ghép:", " ".join(x[4:] for x in none))
+    print("chưa ghép:", " ".join(none))
     if errs: print("\n".join(errs)); sys.exit(1)
     json.dump(out, open("content/where.json", "w"), ensure_ascii=False, separators=(",", ":"))
