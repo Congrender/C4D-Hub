@@ -1,12 +1,18 @@
 {
- "v": "e6ff8c67",
+ "v": "5d2758c3",
  "group": {
   "primitive": "blue",
   "spline": "blue",
   "generator": "green",
   "deformer": "purple",
   "effector": "purple",
-  "field": "pink"
+  "field": "pink",
+  "sim": "purple",
+  "tag": "purple",
+  "env": "yellow",
+  "light": "yellow",
+  "camera": "yellow",
+  "mograph": "green"
  },
  "type": {
   "primitive": "c4d-cube-object",
@@ -14,6 +20,46 @@
   "generator": "c4d-cloner-object",
   "deformer": "c4d-bend-object",
   "effector": "c4d-plain",
-  "field": "c4d-spherical-field"
+  "field": "c4d-spherical-field",
+  "sim": "c4d-rigid-body",
+  "tag": "c4d-material-tag",
+  "env": "c4d-physical-sky",
+  "light": "rs-physical-light",
+  "camera": "rs-redshift-camera",
+  "mograph": "c4d-mograph-color-shader"
+ },
+ "color": {
+  "c4d-ai-model-generator": "gray",
+  "c4d-ai-texture-generator": "gray",
+  "c4d-bake-as-alembic": "gray",
+  "c4d-basic-emitter": "green",
+  "c4d-camera-calibrator": "yellow",
+  "c4d-camera-crane": "yellow",
+  "c4d-camera-morph": "yellow",
+  "c4d-cloth-cache-tool": "orange",
+  "c4d-grid-clone-tool": "orange",
+  "c4d-hair": "green",
+  "c4d-linear-clone-tool": "orange",
+  "c4d-liquid-fill-emitter": "green",
+  "c4d-liquid-flow-emitter": "green",
+  "c4d-liquid-fx-emitter": "green",
+  "c4d-liquid-mesh": "green",
+  "c4d-look-at-camera-expression": "yellow",
+  "c4d-mesh-emitter": "green",
+  "c4d-mograph-selection-tool": "orange",
+  "c4d-mograph-weight-paintbrush": "orange",
+  "c4d-motion-camera": "yellow",
+  "c4d-particle-emitter": "green",
+  "c4d-particle-groups": "green",
+  "c4d-particle-property-manager": "gray",
+  "c4d-pyro-output": "green",
+  "c4d-radial-clone-tool": "orange",
+  "c4d-reference-manager": "gray",
+  "c4d-reproduce": "green",
+  "c4d-spline-emitter": "green",
+  "c4d-sun-expression": "yellow",
+  "c4d-volume-object": "green",
+  "c4d-volume-set": "green",
+  "c4d-xref": "gray"
  }
 }
