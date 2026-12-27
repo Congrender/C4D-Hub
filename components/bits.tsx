@@ -6,12 +6,12 @@ export function SrcTag({ src }: { src: Src }) {
   return <span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] font-semibold leading-[18px] text-muted"><span className={`h-2 w-2 rounded-full ${DOT[src]}`} aria-hidden />{SOURCES[src].name}</span>;
 }
 /** Trạng thái kiểm chứng: "docs" = mới đối chiếu tài liệu, "app" = đã làm lại trong phần mềm. */
-export function Verified({ status, checked }: { status: "docs" | "app"; checked?: string }) {
+export function Verified({ status, checked, part }: { status: "docs" | "app"; checked?: string; part?: string }) {
   const app = status === "app";
   const I = app ? ShieldCheck : FlaskConical;
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-[12px] font-semibold leading-[18px] text-ink ${app ? "bg-success-soft" : "bg-warning-soft"}`} title={checked ? `Kiểm tra ngày ${checked}` : undefined}>
-      <I size={13} aria-hidden className={app ? "text-success" : "text-warning"} />{app ? "Đã thử trong phần mềm" : "Theo tài liệu, chưa thử trong phần mềm"}
+      <I size={13} aria-hidden className={app ? "text-success" : "text-warning"} />{part ? `${part}: ${app ? "đã thử" : "chưa thử"}` : app ? "Đã thử trong phần mềm" : "Theo tài liệu, chưa thử trong phần mềm"}
     </span>
   );
 }

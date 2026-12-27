@@ -91,7 +91,7 @@ import Practice, { type PracticeSet } from "@/components/Practice";
 import practice from "@/content/practice.json";
 import rubrics from "@/content/rubrics.json";
 import ItemIcon, { hasOwnIcon } from "@/components/ItemIcon";
-import { catalogRows, explained, getLessons, modules, readLesson, tracks, viName } from "@/lib/content";
+import { catalogRows, explained, getLessons, modules, readLesson, testParts, tracks, viName } from "@/lib/content";
 import { SOURCES, fold, splitKey } from "@/lib/app";
 import { sectionOf } from "@/lib/lesson-sections";
 import type { Lang } from "@/lib/types";
@@ -104,7 +104,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/lessons/[i
 export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/[id]">) {
   const { lang: l, id } = await params; const lang = l as Lang;
   const all = getLessons(lang); const lesson = all.find((x) => x.id === id)!;
-  const mod = modules.find((m) => m.id === lesson.module)!; const { fm, body } = readLesson(id, lang)!;
+  const mod = modules.find((m) => m.id === lesson.module)!; const { fm, body } = readLesson(id, lang)!, parts = testParts(fm, body);
   const toc = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => ({ id: slug(m[1]), label: m[1].trim() })); if (id in rubrics) toc.push({ id: "tu-cham", label: "Tự chấm" });
   const { content } = await compileMDX({
     source: body, options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
@@ -122,7 +122,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
       <div className="min-w-0">
         <nav aria-label="Đường dẫn" className="text-sm text-muted"><Link className="hover:text-ink" href={`/${lang}/path/#${mod.id}`}>{mod.title[lang]}</Link><TrackSpot id={id} tracks={tracks} ready={all.filter((x) => x.hasContent).map((x) => x.id)} /></nav>
         <h1 className="mt-2 max-w-[24ch] text-[30px] font-extrabold leading-[1.15] tracking-tight sm:text-[36px]">{fm.title}</h1>
-        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted"><span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden />{lesson.minutes} phút</span><span>{lesson.sources.every((x) => splitKey(x.path).src === "c4d") ? `Cinema 4D ${SOURCES.c4d.version}` : `Redshift ${SOURCES.rs.version}, Octane ${SOURCES.oc.version}`}</span><Verified status={fm.verified} checked={fm.checked} /></p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted"><span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden />{lesson.minutes} phút</span><span>{lesson.sources.every((x) => splitKey(x.path).src === "c4d") ? `Cinema 4D ${SOURCES.c4d.version}` : `Redshift ${SOURCES.rs.version}, Octane ${SOURCES.oc.version}`}</span>{parts.length ? parts.map((p) => <Verified key={p.id} status={p.ok ? "app" : "docs"} checked={fm.checked} part={p.label} />) : <Verified status={fm.verified} checked={fm.checked} />}</p>
         <div className="prose-tt mt-4">{content}</div>
         {id in rubrics && <Rubric id={id} data={rubrics[id as keyof typeof rubrics]} />}
         <ul className="mt-2 grid gap-2 sm:grid-cols-2">

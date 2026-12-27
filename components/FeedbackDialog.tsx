@@ -12,7 +12,7 @@ export default function FeedbackDialog() {
   const here = useRef(pathname); here.current = pathname; const eng = useRef(engine); eng.current = engine;
   useEffect(() => { const f = (e: Event) => { const p = (e as CustomEvent<Prefill>).detail ?? {}, own = !p.path || p.path === here.current, main = document.getElementById("main");
       setParts(own && !p.note ? [...new Set([...(main?.querySelectorAll("h2") ?? [])].map((h) => h.textContent?.trim() ?? "").filter(Boolean))] : []); setErr(""); setDone(null);
-      setN(p.note ?? { id: newId(), at: new Date().toISOString(), kind: p.kind ?? "wrong", text: "", path: p.path ?? here.current, title: p.title ?? main?.querySelector("h1")?.textContent?.trim() ?? document.title, engine: eng.current, build: BUILD }); dlg.current?.showModal(); };
+      setN(p.note ?? { id: newId(), at: new Date().toISOString(), kind: p.kind ?? "wrong", text: "", path: p.path ?? here.current, title: p.title ?? main?.querySelector("h1")?.textContent?.trim() ?? document.title, engine: p.engine ?? eng.current, build: BUILD }); dlg.current?.showModal(); };
     addEventListener(openFeedback, f); return () => removeEventListener(openFeedback, f); }, []);
   const set = (x: Partial<Note>) => { setErr(""); setN((o) => o && { ...o, ...x }); };
   const store = () => { if (!n) return null; if (!n.text.trim() && n.kind !== "ok") { setErr("Hãy ghi vài chữ để biết cần sửa gì."); return null; } const x = { ...n, text: n.text.trim(), soft: n.soft?.trim() || undefined }; save(x); return x; };

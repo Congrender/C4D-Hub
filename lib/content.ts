@@ -20,7 +20,15 @@ export const summary = summaryJson as Record<string, string>;
 export const viName = (id: string) => (namesJson as unknown as Record<string, [string, string]>)[id]?.[0] ?? "";
 const file = (id: string, lang: Lang) => path.join(process.cwd(), "content", "lessons", `${id}.${lang}.mdx`);
 export const getLessons = (lang: Lang): LessonMeta[] => (lessonsJson as LessonMeta[]).map((l) => ({ ...l, hasContent: fs.existsSync(file(l.id, lang)) }));
-export interface Frontmatter { title: string; verified: "docs" | "app"; checked: string; prerequisites?: string[] }
+export interface Frontmatter { title: string; verified: "docs" | "app"; checked: string; prerequisites?: string[]; tested?: ("redshift" | "octane")[] }
+/** Bài có cả hai renderer thì mỗi bên một tình trạng thử. Bài chung trả về mảng rỗng. */
+export interface TestPart { id: "redshift" | "octane"; label: string; ok: boolean }
+export function testParts(fm: Frontmatter, body: string): TestPart[] {
+  const both = body.includes('<Engine name="redshift">') && body.includes('<Engine name="octane">');
+  return both ? (["redshift", "octane"] as const).map((id) => ({ id, label: id === "redshift" ? "Redshift" : "Octane", ok: fm.verified === "app" || !!fm.tested?.includes(id) })) : [];
+}
+/** Cả bài đã được người dùng xác nhận chưa. */
+export const isTested = (fm: Frontmatter, body: string) => { const p = testParts(fm, body); return p.length ? p.every((x) => x.ok) : fm.verified === "app"; };
 export function readLesson(id: string, lang: Lang) {
   if (!fs.existsSync(file(id, lang))) return null;
   const { data, content } = matter(fs.readFileSync(file(id, lang), "utf8"));

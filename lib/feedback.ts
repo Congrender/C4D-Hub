@@ -54,5 +54,5 @@ export function useTickets() {
   return d;
 }
 export const openFeedback = "hub:feedback";
-export interface Prefill { note?: Note; kind?: Kind; path?: string; title?: string }
+export interface Prefill { note?: Note; kind?: Kind; path?: string; title?: string; engine?: string }
 export const askFeedback = (p: Prefill = {}) => window.dispatchEvent(new CustomEvent(openFeedback, { detail: p }));
