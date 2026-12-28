@@ -56,7 +56,7 @@ Ngọn nến cháy êm, đống lửa trại thì cuộn, đám cháy nhà lại
 
 **Chặng C. Tia lửa**
 
-1. Trong menu **Simulate**, tạo **Basic Emitter**. Cinema 4D tự tạo luôn **Particle Group**.
+1. Từ menu **Simulate › Emitters**, tạo **Basic Emitter**. Cinema 4D tự tạo luôn **Particle Group**.
 2. Đặt nguồn phát trùng với gốc lửa, chế độ **Continuous**, **Rate** thấp và tính **Per Second**. Vài chục hạt mỗi giây là đủ, nhiều quá thành pháo hoa.
 3. Bật **Limited** ở Lifetime và đặt khoảng 30 đến 45 khung, kèm một ít **Variance** để hạt tắt không cùng lúc.
 4. Đặt **Speed** gần 0. Thêm **Pyro Advect** vào trong Particle Group, chọn **Set Absolute Velocity** để hạt đi hoàn toàn theo luồng khí.
@@ -69,7 +69,7 @@ Ngọn nến cháy êm, đống lửa trại thì cuộn, đám cháy nhà lại
 
 1. Tạo **Standard Volume**, dùng nút **Presets** để điền sẵn tên kênh của Pyro. Gán thẳng vào Pyro Output.
 2. Gán **Redshift Object Tag** cho Particle Group. Ở phần **Particles**, chọn **Optimized Spheres** và giảm **Scale Multiplier** tới khi hạt chỉ còn là chấm nhỏ.
-3. Tạo **Standard Material** cho hạt, bật **Emission** màu cam và tăng mạnh. Optimized Spheres không hỗ trợ GI, nên hạt không tự chiếu sáng ra xung quanh.
+3. Tạo vật liệu **OpenPBR** cho hạt, chọn **Emission** màu cam và tăng mạnh **Luminance**. Optimized Spheres không hỗ trợ GI, nên hạt không tự chiếu sáng ra xung quanh.
 4. Cảnh cần ánh lửa lên củi và mặt đất? Đặt thêm một đèn Area nhỏ màu cam ở gốc lửa.
 
 </Engine>

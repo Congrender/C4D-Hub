@@ -39,13 +39,13 @@ Tải một bộ texture gạch miễn phí từ một thư viện như Poly Hav
 
 <OpenPbr />
 
-1. Tạo **Standard Material** và mở **Node Editor**.
-2. Kéo cả bộ ảnh vào. Mỗi ảnh nằm trong một node **Texture Sampler**.
-3. Nối ảnh màu vào **Base Color**, để Color Space là sRGB.
-4. Nối ảnh roughness vào **Reflection Roughness**, đổi Color Space sang **Raw**.
-5. Ảnh normal: đặt Raw, nối vào node **Bump Map**, chọn Input Map Type là **Tangent-Space Normal**, rồi nối Bump Map vào cổng Bump của vật liệu.
-6. Chỗ lõm trông thành lồi? Bật **Flip Normal Y**. Redshift dùng normal kiểu OpenGL, còn nhiều bộ ảnh theo kiểu DirectX.
-7. Nối một node **UV Context Projection** vào vật liệu để phóng to, xoay hoặc đổi sang Tri-Planar cho cả bộ ảnh cùng lúc.
+1. Bấm đúp vào chỗ trống trong Material Manager để tạo vật liệu **OpenPBR**. Bấm đúp vào vật liệu để mở **Node Editor**.
+2. Thêm một node **Texture** cho mỗi ảnh: bấm phím `C` trong Node Editor, gõ “texture”, rồi chọn file ở ô **Path**.
+3. Nối ảnh màu vào **Base › Color**. Color Space để **Auto** là được.
+4. Nối ảnh roughness vào **Specular › Roughness**. Nhìn ô Color Space: phải hiện **Auto (Raw)**. Nếu không thì tự chọn Raw.
+5. Nối ảnh normal vào node **Bump Map**, chọn Input Map Type là **Tangent-Space Normal**, rồi nối vào cổng **Geometry › Bump Map**. Ảnh này cũng phải là Raw.
+6. Chỗ lõm trông thành lồi? Bật **Flip Normal Y**. Redshift dùng normal kiểu OpenGL, còn nhiều bộ ảnh theo kiểu DirectX. Ô này chỉ bấm được sau khi đã chọn Tangent-Space Normal.
+7. Nối một node **UV Context Projection** vào cổng **UV Context** của node **Output** để phóng to, xoay hoặc đổi sang Tri-Planar cho cả bộ ảnh cùng lúc. Khung nhìn chưa đổi theo, nên xem kết quả trong **RS RenderView**.
 
 </Engine>
 

@@ -55,11 +55,11 @@ Khói chiếu thẳng từ phía máy ảnh trông như bông gòn phẳng. Dờ
 
 <Engine name="octane">
 
-3. Dùng node **Standard Volume Medium**. Nó đọc được cả dữ liệu Pyro lẫn VDB. Chọn kênh `density` cho khói và `temperature` cho lửa.
+3. Chọn **Pyro Output**, rồi trong Object Manager mở **Tags › Extensions › OctaneRenderStudio+ Tags › Octane Object**. Khói hiện ngay trong Live Viewer. Nếu ảnh đen thì thêm đèn. Kênh `density`, `temperature` và chất liệu **Standard Volume Medium** đã điền sẵn ở thẻ **Particle Rendering**.
 4. Khói từ file ngoài: trong Live Viewer, mở **Objects** và thêm **Octane VDB Volume**. Nạp file ở thẻ **Vdb**, kiểm tra **Import Unit** nếu khói quá to hoặc quá nhỏ. Chỉnh chất liệu ở thẻ **Medium**.
 5. Bắt đầu với Density thấp và **Volume Step** dài, rồi chỉnh dần. Hai số này ảnh hưởng thời gian render nhiều nhất.
-6. Lửa không ra màu thật? Tắt **Normalize** trong node Blackbody Emission.
-7. Sương trong một vùng: thêm **Octane Fog Volume**. Sương nhanh cho cả cảnh: dùng **Analytic Fog**, nhưng nó không hiện khi nhìn qua kính và không có motion blur.
+6. Với Pyro, chỉnh màu lửa bằng **Black body kelvin** và **Black body intensity** trong thẻ Octane Object. Dùng node Black body emission mà lửa không ra màu thật thì tắt **Normalize**.
+7. Sương trong một vùng: thêm **Octane Fog Volume**. Sương nhanh cho cả cảnh: dùng Analytic Fog, là ô **Fog** ở **Octane Settings › Post Processing › Volume Effects**. Nó không hiện khi nhìn qua kính và không có motion blur.
 
 </Engine>
 
