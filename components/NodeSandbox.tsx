@@ -22,7 +22,7 @@ void main(){vec2 q=(gl_FragCoord.xy-.5*R)/min(R.x,R.y)*2.25;float rn=fract(h1(ve
 const TEX: Record<"col" | "rgh" | "hgt", [string, string]> = { col: ["gach_color.jpg", "ảnh màu"], rgh: ["gach_roughness.png", "độ ráp"], hgt: ["gach_height.png", "độ cao"] };
 const ID = { col: 1, rgh: 2, hgt: 3, bmp: 0 };
 const W: Record<string, { mat: string; ports: [string, string, string]; node: string; raw: string; uv: string }> = {
-  redshift: { mat: "Standard Material", ports: ["Base Color", "Reflection Roughness", "Bump Input"], node: "Texture Sampler", raw: "Raw", uv: "UV Context Projection" },
+  redshift: { mat: "OpenPBR Material", ports: ["Base Color", "Specular Roughness", "Bump Map"], node: "Texture", raw: "Raw", uv: "UV Context Projection" },
   octane: { mat: "Universal Material", ports: ["Albedo", "Roughness", "Bump"], node: "Image Texture", raw: "Non-Color Data", uv: "Transform" },
 };
 export default function NodeSandbox() {

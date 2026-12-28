@@ -43,25 +43,25 @@ Ngọn nến cháy êm, đống lửa trại thì cuộn, đám cháy nhà lại
 
 1. Dựng vài khúc củi, tổng bề ngang khoảng 40 cm. Đặt một vật đơn giản ở giữa làm nguồn cháy, ví dụ **Disc** hoặc **Sphere** dẹt.
 2. Gán tag **Pyro Emitter** cho vật đó, trong nhóm **Simulation Tags**. Cinema 4D tự tạo **Pyro Output**. Bật cả **Density** (khói) và **Temperature** (lửa).
-3. Chọn **Pyro Output**, mở tab **Pyro Scene**. Đặt **Voxel Size** khoảng 2 cm để thử.
+3. Chọn **Pyro Output**, mở tab **Pyro Scene**. Mở mũi tên cạnh **Scene** rồi vào thẻ con **Pyro**. Đặt **Voxel Size** khoảng 2 cm để thử.
 4. Bấm Play từ khung 0. Lửa lên quá chậm thì tăng **Temperature Buoyancy**. Lửa quá thẳng thì tăng **Turbulence** hoặc **Vorticity Strength**.
 5. Cho khói né củi: gán tag **Collider** cho củi và chọn dạng Triangle Mesh hoặc Convex Hull. Dạng Box và Sphere hiện chưa dùng được với Pyro.
 6. Hài lòng với dáng lửa thì mới hạ Voxel Size, từng nấc một.
 
 **Chặng B. Cache lửa**
 
-1. Ở tab **Object** của Pyro Output, đặt **Density**, **Temperature** và **Velocity** thành **On Export**. Cần Velocity vì tia lửa sẽ đi theo nó.
-2. Mở tab **Cache** và bấm **Cache**. Mỗi khung là một file VDB, nên đặt đúng độ dài clip trước khi bấm.
+1. Ở tab **Object** của Pyro Output, kiểm tra **Density**, **Temperature** và **Velocity** đang là **On Export**, thường đã bật sẵn. Cần Velocity vì tia lửa sẽ đi theo nó.
+2. Lưu cảnh trước. Mở tab **Cache**, bấm **Cache** và chọn Yes khi được hỏi lưu cạnh file cảnh. Mỗi khung là một file VDB, nên đặt đúng độ dài clip trước khi bấm.
 3. Lửa đúng dáng nhưng thiếu chi tiết? Dùng **Upres** trên bản đã cache. Nó thêm chi tiết nhỏ mà giữ nguyên dáng.
 
 **Chặng C. Tia lửa**
 
 1. Từ menu **Simulate › Emitters**, tạo **Basic Emitter**. Cinema 4D tự tạo luôn **Particle Group**.
-2. Đặt nguồn phát trùng với gốc lửa, chế độ **Continuous**, **Rate** thấp và tính **Per Second**. Vài chục hạt mỗi giây là đủ, nhiều quá thành pháo hoa.
-3. Bật **Limited** ở Lifetime và đặt khoảng 30 đến 45 khung, kèm một ít **Variance** để hạt tắt không cùng lúc.
+2. Đặt nguồn phát trùng với gốc lửa, thu **Size** cho vừa gốc lửa. Để **Emission Mode** là **Constant**, **Rate** thấp và tính **Per Second**. Vài chục hạt mỗi giây là đủ, nhiều quá thành pháo hoa.
+3. Bật **Limited** ở Lifetime và nhập khoảng 30 đến 45 khung ở **Expectation**. Mở mũi tên của ô đó, thêm một ít **Variance** để hạt tắt không cùng lúc.
 4. Đặt **Speed** gần 0. Thêm **Pyro Advect** vào trong Particle Group, chọn **Set Absolute Velocity** để hạt đi hoàn toàn theo luồng khí.
 5. Hạt bay quá đều thì giảm Velocity Strength và thêm một chút lực Turbulence.
-6. Ở Particle Group, mở tab **Cache** và bấm **Cache Object**. Không có cache này thì render sẽ không có motion blur cho hạt.
+6. Ở Particle Group, mở tab **Cache** và bấm **Cache Object**, rồi đặt tên cho file Alembic. Không có cache này thì render sẽ không có motion blur cho hạt.
 
 **Chặng D. Render**
 
@@ -69,15 +69,15 @@ Ngọn nến cháy êm, đống lửa trại thì cuộn, đám cháy nhà lại
 
 1. Tạo **Standard Volume**, dùng nút **Presets** để điền sẵn tên kênh của Pyro. Gán thẳng vào Pyro Output.
 2. Gán **Redshift Object Tag** cho Particle Group. Ở phần **Particles**, chọn **Optimized Spheres** và giảm **Scale Multiplier** tới khi hạt chỉ còn là chấm nhỏ.
-3. Tạo vật liệu **OpenPBR** cho hạt, chọn **Emission** màu cam và tăng mạnh **Luminance**. Optimized Spheres không hỗ trợ GI, nên hạt không tự chiếu sáng ra xung quanh.
+3. Tạo vật liệu **OpenPBR** cho hạt, chọn **Emission** màu cam và đặt **Luminance** từ khoảng 1000 trở lên. Optimized Spheres không hỗ trợ GI, nên hạt không tự chiếu sáng ra xung quanh.
 4. Cảnh cần ánh lửa lên củi và mặt đất? Đặt thêm một đèn Area nhỏ màu cam ở gốc lửa.
 
 </Engine>
 
 <Engine name="octane">
 
-1. Gán **Octane Object Tag** cho Pyro Output. Ở thẻ **Particle Rendering**, đặt Enable là **Voxel**, rồi tạo **Standard Volume Medium** trong ô Medium. Chọn kênh `density` và `temperature`.
-2. Gán **Octane Object Tag** cho Particle Group, đặt Enable là **Geometry** và đưa vào một quả cầu ít mặt. Hạt không hiện thì dùng **Cloner** ở chế độ Object, trỏ vào Particle Group.
+1. Gán **Octane Object Tag** cho Pyro Output. Thẻ **Particle Rendering** tự điền **Voxel**, **Standard volume medium** và hai kênh `density`, `temperature`, bạn chỉ cần kiểm tra. Hạ **Power** của môi trường để nền tối, lửa mới nổi.
+2. Gán **Octane Object Tag** cho Particle Group, đặt Enable là **Geometry**. Bấm ống hút cạnh ô bên dưới rồi chọn một quả cầu ít mặt. Hạt không hiện thì dùng **Cloner** ở chế độ Object, trỏ vào Particle Group.
 3. Vật liệu của hạt: Diffuse với **Blackbody Emission**, nhiệt độ khoảng 1500 đến 2000.
 4. Cảnh cần ánh lửa lên củi và mặt đất? Đặt thêm một đèn Area nhỏ màu cam ở gốc lửa.
 

@@ -17,9 +17,9 @@ const Q: { n: string; m: M; why: string }[] = [
 const uni = (m: M) => ({ C: lin(m.color), me: m.metal, ro: m.rough, io: m.ior, co: m.coat });
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export default function MatchSandbox() {
-  const h = useHydrated(), engine = useStore((s) => s.engine), e = h ? engine : "both", L = NAMES[e], base = (oc: boolean): M => ({ color: "#808080", metal: oc ? 1 : 0, rough: 0.2, ior: 1.5, coat: 0 });
-  const [i, setI] = useState(0), [m, setM] = useState<M>(base(false)), [won, setWon] = useState(Q.map(() => false)), [tip, setTip] = useState(false), t = Q[i].m, A = useShade(MAT_FS, uni(t), 24), B = useShade(MAT_FS, uni(m), 24);
-  useEffect(() => { setM(base(e === "octane")); setTip(false); }, [e, i]);
+  const h = useHydrated(), engine = useStore((s) => s.engine), e = h ? engine : "both", L = NAMES[e], base = (): M => ({ color: "#808080", metal: 0, rough: 0.2, ior: 1.5, coat: 0 });
+  const [i, setI] = useState(0), [m, setM] = useState<M>(base()), [won, setWon] = useState(Q.map(() => false)), [tip, setTip] = useState(false), t = Q[i].m, A = useShade(MAT_FS, uni(t), 24), B = useShade(MAT_FS, uni(m), 24);
+  useEffect(() => { setM(base()); setTip(false); }, [e, i]);
   const set = (x: Partial<M>) => setM((o) => ({ ...o, ...x })), a = rgb(t.color), b = rgb(m.color), sum = (c: number[]) => c[0] + c[1] + c[2], dc = Math.hypot(...a.map((v, k) => v - b[k])) / 255;
   const err: [number, string][] = [
     [Math.abs(m.metal - t.metal) / 0.12, m.metal < t.metal ? `Vệt sáng ở mẫu có màu của vật, còn của bạn thì trắng. Tăng ${L.metal}.` : `Mẫu có thân màu rõ và vệt đèn trắng. Hạ ${L.metal}.`],
@@ -40,7 +40,7 @@ export default function MatchSandbox() {
         <Range id="mc-m" label={L.metal} hint="" value={m.metal} min={0} max={1} step={0.05} onChange={(metal) => set({ metal })} /><Range id="mc-r" label={L.rough} hint="" value={m.rough} min={0} max={1} step={0.01} onChange={(rough) => set({ rough })} /><Range id="mc-i" label={L.ior} hint="" value={m.ior} min={1} max={2.5} step={0.05} onChange={(ior) => set({ ior })} /><Range id="mc-k" label={L.coat} hint="lớp phủ bóng" value={m.coat} min={0} max={1} step={0.05} onChange={(coat) => set({ coat })} />
       </div>
       <div role="status" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-accent-soft px-4 py-3 text-sm"><b className={`font-mono ${ok ? "text-success" : ""}`}>{ok ? "Khớp" : `${score}%`}</b><span className="min-w-0 flex-1">{ok ? Q[i].why : tip ? err.reduce((x, y) => (y[0] > x[0] ? y : x))[1] : "So hình đèn trên hai quả cầu trước, rồi mới chỉnh màu."}</span>{!ok && <button type="button" onClick={() => setTip(!tip)} className="h-9 rounded-md border border-line bg-raised px-3 text-[13px]">{tip ? "Ẩn gợi ý" : "Gợi ý"}</button>}{ok && i < Q.length - 1 && <button type="button" onClick={() => setI(i + 1)} className="h-9 rounded-md bg-[#6ea0ff] px-3 text-[13px] font-semibold text-[#0d1220]">Mẫu tiếp theo</button>}</div>
-      <Foot onReset={() => setM(base(e === "octane"))}>{e === "octane" ? "Bắt đầu với Metallic bằng 1, giống mặc định của Universal Material. " : ""}Mô phỏng khái niệm, không phải ảnh render của Redshift hay Octane.</Foot>
+      <Foot onReset={() => setM(base())}>Mô phỏng khái niệm, không phải ảnh render của Redshift hay Octane.</Foot>
     </figure>
   );
 }

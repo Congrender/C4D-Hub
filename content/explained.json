@@ -248,7 +248,7 @@
    ],
    [
     "Metallic",
-    "Mặc định 1.0, tức là kim loại. Đưa về 0.0 cho nhựa, kính, gốm."
+    "0 cho nhựa, kính, gốm. 1 cho kim loại. Trong Octane 2027.1, vật liệu mới tạo là 0."
    ],
    [
     "Coating",
@@ -257,8 +257,8 @@
   ],
   "pitfalls": [
    [
-    "Vật liệu mới tạo trông như kim loại",
-    "Metallic mặc định là 1.0. Hạ về 0.0."
+    "Vật liệu từ cảnh cũ trông như kim loại",
+    "Kiểm tra ô Metallic, bản cũ có thể để là 1. Hạ về 0."
    ]
   ],
   "related": [
@@ -1463,7 +1463,7 @@
   "params": [
    [
     "Absorption",
-    "Màu bị hút đi, nên kết quả ra màu ngược lại."
+    "Chọn màu bạn muốn thấy, vì ô Invert absorption bật sẵn. Bỏ ô đó thì đây là màu bị hút đi."
    ],
    [
     "Density",
@@ -1473,7 +1473,7 @@
   "pitfalls": [
    [
     "Ra màu ngược với màu đã chọn",
-    "Đúng nguyên lý. Chọn màu bù, hoặc bật tùy chọn đảo nếu có."
+    "Ô Invert absorption đang tắt. Bật lại, hoặc chọn màu bù."
    ]
   ],
   "related": [

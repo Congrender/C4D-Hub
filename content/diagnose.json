@@ -431,8 +431,8 @@
   "kw": "bong kim loai roughness normal bump nguoc",
   "checks": [
    {
-    "q": "Vật liệu Octane mới tạo trông như kim loại?",
-    "why": "Universal Material mới có Metallic bằng 1.",
+    "q": "Vật liệu Octane từ cảnh cũ trông như kim loại?",
+    "why": "Universal Material ở bản cũ có thể đang để Metallic bằng 1.",
     "fix": "Hạ Metallic về 0.",
     "only": "octane",
     "link": "oc-universal-material"

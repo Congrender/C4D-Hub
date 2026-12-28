@@ -27,7 +27,7 @@ Ba quả cầu dùng chung một vật liệu. Bấm **Mật ong**, rồi kéo t
 
 **Độ sâu tính bằng cm thật.** Một ly nước trà nhìn từ mép thì nhạt, nhìn xuyên giữa ly thì đậm. Vì vậy vật phải dựng đúng kích thước. Chai cao 2 mét sẽ có màu đậm gần như đen, dù thông số giống hệt chai thật.
 
-**Da đỏ ở vùng tối vì màu đỏ đi xa nhất.** Tham số **Radius** cho từng màu một quãng đường riêng. Đặt đỏ cao, lục và lam thấp là ra cảm giác da thịt. **Scale** nhân cả ba lên.
+**Da đỏ ở vùng tối vì màu đỏ đi xa nhất.** Mỗi màu có một quãng đường riêng. Đặt đỏ cao, lục và lam thấp là ra cảm giác da thịt. Redshift gọi bộ ba này là **Radius Scale**, còn **Radius** nhân cả ba lên.
 
 <Callout type="warning" title="Kính cần bề dày thật">
 Dựng ly bằng một lớp mặt mỏng thì ánh sáng vào mà không bao giờ ra đúng cách. Hãy dùng **Thicken** hoặc dựng cả mặt trong lẫn mặt ngoài. Riêng bong bóng xà phòng hay cửa kính mỏng thì bật **Thin Walled** (Redshift) hoặc **Thin Wall** (Octane).
@@ -44,8 +44,8 @@ Dựng ly bằng một lớp mặt mỏng thì ánh sáng vào mà không bao gi
 1. Tạo vật liệu **OpenPBR**. Đặt **Transmission Weight** là 1, Metalness 0, Specular Roughness 0, IOR 1.5. Đây là kính trong.
 2. Cho nước, tạo vật liệu thứ hai với IOR 1.33. Đặt **Transmission Color** màu hổ phách.
 3. Tăng **Depth** từ 0 lên khoảng 4 cm. Bằng 0 thì mọi chỗ cùng một màu; lớn hơn 0 thì chỗ dày mới đậm.
-4. Muốn nước cam hay sữa loãng, tăng **Scatter Color** từ đen lên xám. Phần này chỉ chạy khi Depth lớn hơn 0.
-5. Đốm sáng xuyên qua ly xuống bàn gọi là **caustics**, bật ở **Global Caustics**. Ảnh sẽ lâu và nhiều hạt hơn, nên chỉ bật khi cần.
+4. Muốn nước cam hay sữa loãng, tăng **Scatter** từ đen lên xám. Phần này chỉ chạy khi Depth lớn hơn 0.
+5. Đốm sáng xuyên qua ly xuống bàn gọi là **caustics**, bật bằng ô **Caustics** trong **Render Settings › Redshift**. Ảnh sẽ lâu và nhiều hạt hơn, nên chỉ bật khi cần.
 
 **Nến hoặc da**
 
@@ -58,15 +58,15 @@ Dựng ly bằng một lớp mặt mỏng thì ánh sáng vào mà không bao gi
 <Engine name="octane">
 
 1. Tạo **Specular Material** với Index 1.5. Đây là kính trong và là cách nhanh nhất.
-2. Cho nước, tạo Specular thứ hai với Index 1.33. Bật **Medium** ở thẻ Basic, chọn **Absorption**.
-3. Màu trong Absorption là màu **bị hút đi**, nên kết quả ra màu ngược lại. Chỉnh **Density** để đổi độ đậm.
+2. Cho nước, tạo Specular thứ hai với Index 1.33. Mở thẻ **Medium** và bấm **Absorption**.
+3. Bấm vào node Absorption và chọn màu bạn muốn thấy. Ô **Invert absorption** bật sẵn nên màu không bị ngược. Kính đen kịt thì hạ **Density**.
 4. Ly chứa nước là hai lớp chồng nhau. Đặt **Priority** khác nhau cho từng vật liệu để chỗ tiếp giáp tính đúng.
-5. Bóng của kính quá đen? Bật **Fake Shadows** ở thẻ Common. Muốn caustics thật thì tắt nó, bật Allow Caustics và dùng kernel **Photon Tracing**.
+5. Bóng của kính quá đen? Bật **Fake Shadows** ở thẻ Common. Muốn caustics thật thì tắt nó, bật **Allow caustics** ở thẻ Index và dùng kernel **Photon Tracing**, trong Live Viewer tên là **Photons**.
 
 **Nến hoặc da**
 
-6. Tạo **Universal Material**, hạ Metallic về 0, đặt Transmission là trắng và kiểu **Diffuse**.
-7. Bật Medium và chọn **Random Walk**. Đặt màu ở **Albedo**, quãng đường ở **Radius**.
+6. Tạo **Universal Material**, đặt Transmission là trắng và kiểu **Diffuse**. Đặt **Albedo** của vật liệu là đen, nếu không nó che hết màu tán xạ.
+7. Mở thẻ Medium, bấm **Randomwalk**, rồi bấm vào node đó. Đặt màu ở **Albedo** của node, quãng đường ở **Radius**. Chưa thấy ánh sáng xuyên qua thì hạ **Density**.
 8. Dùng kernel **Path Tracing**. Vật phải kín, không có lỗ hở. Đặt một đèn phía sau.
 
 </Engine>

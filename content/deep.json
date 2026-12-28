@@ -1078,7 +1078,7 @@
   ]
  },
  "oc-universal-material": {
-  "start": "Việc đầu tiên với vật liệu mới tạo: kéo Metallic về 0 nếu vật không phải kim loại. Mặc định của nó là 1.",
+  "start": "Việc đầu tiên: chọn Metallic là 0 hoặc 1. Trong Octane 2027.1, vật liệu mới tạo là 0. Vật liệu từ cảnh cũ thì kiểm tra lại.",
   "groups": [
    {
     "t": "Nền",

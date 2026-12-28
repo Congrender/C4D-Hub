@@ -15,7 +15,7 @@ const PRE: [string, string, M][] = [
 ];
 /** Tên tham số theo từng renderer */
 export const NAMES = {
-  redshift: { color: "Base Color", metal: "Metalness", rough: "Reflection Roughness", ior: "IOR", coat: "Coat Weight" },
+  redshift: { color: "Base Color", metal: "Metalness", rough: "Specular Roughness", ior: "IOR", coat: "Coat Weight" },
   octane: { color: "Albedo", metal: "Metallic", rough: "Roughness", ior: "IOR", coat: "Coating" },
   both: { color: "Base Color / Albedo", metal: "Metalness / Metallic", rough: "Roughness", ior: "IOR", coat: "Coat / Coating" },
 };

@@ -31,8 +31,8 @@ Cả hai vật liệu đều là **vật liệu tất cả trong một**: một 
 
 **Thứ tự chỉnh nên theo:** kim loại hay không, rồi độ ráp, rồi màu, cuối cùng mới tới các lớp phụ. Làm ngược lại, mỗi bước sau sẽ phá bước trước.
 
-<Callout type="warning" title="Universal Material mới tạo trông như kim loại">
-Mặc định **Metallic** của nó là 1. Làm nhựa, gỗ, vải hay kính thì việc đầu tiên là hạ Metallic về 0.
+<Callout type="warning" title="Universal Material trong cảnh cũ trông như kim loại">
+Trong Octane 2027.1, Universal Material mới tạo có **Metallic** là 0. Tài liệu và video cũ hơn ghi mặc định là 1, nên mở cảnh cũ thì kiểm tra lại ô này. Nhựa, gỗ, vải hay kính đều cần Metallic là 0.
 </Callout>
 
 **Mỗi renderer có hơn một vật liệu chính:**
@@ -41,7 +41,7 @@ Mặc định **Metallic** của nó là 1. Làm nhựa, gỗ, vải hay kính t
 
 - **OpenPBR Material** là mặc định từ bản 2026.2, theo chuẩn mở dùng chung được với nhiều phần mềm.
 - **Standard Material** là loại trước đó, có trong hầu hết video hướng dẫn. Cách dùng hai loại rất giống nhau. OpenPBR khác nhiều nhất ở lớp **Fuzz** (thay cho Sheen) và ở chỗ lớp phủ làm phần dưới tối đi.
-- Mở cảnh cũ thì có thể chuyển hết sang OpenPBR bằng lệnh **Convert and Replace RS Standard Materials To OpenPBR Materials**.
+- Mở cảnh cũ thì có thể chuyển hết sang OpenPBR bằng lệnh **Redshift › Materials › Tools › Convert Materials**. Bấm bánh răng cạnh lệnh để chọn **Nodes - OpenPBR**.
 
 </Engine>
 
@@ -71,8 +71,8 @@ Dựng một chiếc tai nghe: vỏ nhựa mờ, vòng kim loại, đệm vải.
 <Engine name="octane">
 
 1. Trong Live Viewer, mở menu **Materials**, tạo ba vật liệu và gán vào vật.
-2. **Vỏ nhựa mờ:** dùng **Glossy** cho nhanh. Roughness 0.45. Với Universal thì nhớ hạ Metallic về 0.
-3. **Vòng kim loại:** Universal, Metallic 1, Albedo xám sáng, Roughness 0.25. Muốn đúng kim loại thật, đổi Metallic Reflection Mode sang **RGB IOR** và chọn trong **IOR Presets**.
+2. **Vỏ nhựa mờ:** dùng **Glossy** cho nhanh. Roughness 0.45.
+3. **Vòng kim loại:** Universal, Metallic 1, Albedo xám sáng, Roughness 0.25. Muốn đúng kim loại thật, đổi Metallic Reflection Mode sang **RGB IOR** và chọn kim loại trong **IOR presets** rồi bấm **Apply**.
 4. **Đệm vải:** Universal, Metallic 0, Roughness 0.8, bật **Sheen Layer**.
 
 </Engine>
@@ -87,7 +87,7 @@ Một quả cầu có vệt đèn rất sắc nằm trên một mảng sáng loa
 <Option id="c">Transmission</Option>
 </Question>
 <Question kind="choice" answer="a">
-Bạn tạo Universal Material, đặt Albedo màu gỗ, nhưng trông như đồng. Sửa gì?
+Bạn nhận một vật liệu Universal từ cảnh cũ, đặt Albedo màu gỗ, nhưng trông như đồng. Sửa gì?
 <Option id="a">Hạ Metallic về 0</Option>
 <Option id="b">Tăng IOR</Option>
 <Option id="c">Bật Coating Layer</Option>

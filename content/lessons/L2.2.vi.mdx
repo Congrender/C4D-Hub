@@ -54,10 +54,10 @@ Tạo một quả cầu, một đèn môi trường có ảnh HDR, rồi dựng 
 <Engine name="octane">
 
 1. Tạo **Universal Material** và gán cho quả cầu.
-2. **Nhựa bóng:** hạ **Metallic** về 0, vì mặc định là 1. Roughness khoảng 0.15, Albedo tùy ý.
+2. **Nhựa bóng:** để **Metallic** là 0. Roughness khoảng 0.15, Albedo tùy ý.
 3. **Thép xước:** Metallic 1, Albedo xám sáng, Roughness khoảng 0.45.
 4. **Sơn xe:** Roughness lớp dưới khoảng 0.5, rồi bật **Coating** với roughness thấp.
-5. Kiểm tra **BRDF Model**. Beckmann, GGX và Ward theo đúng vật lý; kiểu Octane cũ thì không, chỉ dùng khi cố ý phá luật.
+5. Ở thẻ Basic, xem ô **BSDF model**. Beckmann và GGX theo đúng vật lý hơn kiểu Octane cũ. Kiểu cũ chỉ nên dùng khi cố ý phá luật.
 
 </Engine>
 

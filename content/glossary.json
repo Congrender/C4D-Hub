@@ -686,7 +686,7 @@
     "oc-universal-material"
    ],
    "same": 1,
-   "note": "Video cũ dùng Standard Material, OpenPBR thay từ bản 2026.2. Universal mới tạo có Metallic bằng 1. Nhớ hạ về 0."
+   "note": "Video cũ dùng Standard Material, OpenPBR thay từ bản 2026.2. Universal mới tạo có Metallic bằng 0, cảnh cũ có thể là 1."
   },
   {
    "group": "Vật liệu",
