@@ -23,7 +23,7 @@ Sàn gỗ này đang sai cỡ. Nhìn đôi giày để chỉnh, rồi cho các t
 | --- | --- | --- | --- |
 | Sàn gỗ | Thanh 10 đến 20 cm | 0,3 đến 0,5 | Mỗi thanh lệch vân, khe rất mảnh |
 | Tường sơn | Không thấy hoa văn | 0,6 đến 0,8 | Bump vân cọ lăn rất nhẹ |
-| Vải bọc | Sợi 1 đến 3 mm | 0,8 trở lên | Ánh xơ ở mép: **Sheen** |
+| Vải bọc | Sợi 1 đến 3 mm | 0,8 trở lên | Ánh xơ ở mép: **Fuzz** (Redshift), **Sheen** (Octane) |
 | Đá, gạch bóng | Viên 60 đến 120 cm | 0,05 đến 0,2 | Vân nối liền giữa các viên, ron 2 mm |
 | Rèm mỏng | Sợi mảnh | 0,8 | Cho sáng xuyên qua, dùng **thin walled** |
 
@@ -39,21 +39,21 @@ Sàn gỗ này đang sai cỡ. Nhìn đôi giày để chỉnh, rồi cho các t
 
 **Sàn gỗ**
 
-1. Dựng từng thanh thật: **Cloner** với khối 14 × 120 × 1,5 cm, bo cạnh 0,1 cm. Thanh thật cho khe hở và phản chiếu đẹp hơn ảnh phẳng.
+1. Dựng từng thanh thật: **Cloner** với khối 14 × 120 × 1,5 cm, bo cạnh 0,1 cm. Đặt **Instance Mode** của Cloner là **Multi-Instance** để nhiều thanh vẫn nhẹ. Thanh thật cho khe hở và phản chiếu đẹp hơn ảnh phẳng.
 2. Trải UV cho một thanh theo cỡ thật.
 
 <Engine name="redshift">
 
-3. Dùng **Color User Data** hoặc node Jitter để mỗi clone lệch màu và độ sáng một chút.
-4. Lệch vân: cộng số ngẫu nhiên của clone vào **Offset** của UV Projection.
+3. Nối ảnh gỗ qua node **Jitter** rồi vào Base Color. Đặt **Input ID Mode** là **UserData ID**, và nối cổng **ID** của node **MoGraph Data** vào ô User Data. Để Value từ -0,08 đến 0,08, Hue từ -3 đến 3, Saturation Max bằng 0.
+4. Lệch vân: thêm một Jitter thứ hai, cũng nối ID như trên, đặt **Float Max** là 1. Nối **outFloat** vào ô **Offset** của node Texture.
 5. Vải: vật liệu OpenPBR, tăng **Fuzz**, roughness cao. Bump bằng ảnh dệt.
 
 </Engine>
 
 <Engine name="octane">
 
-3. Dùng **Random Color** hoặc **Instance Color** qua Gradient để mỗi clone lệch màu và độ sáng.
-4. Lệch vân: dùng UV transform với giá trị ngẫu nhiên theo instance.
+3. Cho **Random color** đi qua **Gradient map** xám nhạt, rồi nhân với ảnh gỗ bằng **Multiply**. Mỗi clone sẽ lệch độ sáng một chút.
+4. Lệch vân: ở ô Projection của Image Texture, thêm node **Projection** kiểu **Distorted mesh UV**. Nối một Random color vào ô **Translation** và đặt khoảng từ 0 đến 1.
 5. Vải: Universal Material, bật **Sheen**, roughness cao. Bump bằng ảnh dệt.
 
 </Engine>

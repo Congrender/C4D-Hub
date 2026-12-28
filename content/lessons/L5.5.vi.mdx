@@ -47,7 +47,7 @@ Nhìn sai thì hỏi ngay: chuyển động sai, hay bề mặt sai? Chuyển đ
 1. Dựng cái ly có bề dày bằng **Lathe**. Dựng to gấp đôi cỡ thật cũng được, để bớt phải dùng hạt quá nhỏ.
 2. Gắn **Collider** cho ly và chọn dạng va chạm theo lưới, giống bài Rigid Body.
 3. Từ menu **Simulate › Emitters**, tạo **Liquid Flow Emitter**, đặt phía trên miệng ly, hướng xuống.
-4. Để **Default Radius** lớn, bấm Phát. Nước lọt qua thành ly thì tăng **Substeps** trong Project Settings › Simulation, hoặc dựng thành ly dày hơn.
+4. Mở **Scene Settings › Simulation**, đặt **Default Radius** (nhóm Liquids) khoảng 1 cm cho ly có lòng rộng chừng 18 cm. Ly nhỏ hơn thì giảm theo. Mặc định 3 cm quá to, nước hầu như không vào được ly. Bấm Phát. Nước lọt qua thành ly thì tăng **Substeps** cũng ở đó, hoặc dựng thành ly dày hơn.
 5. Đúng dáng rồi mới giảm bán kính, mỗi lần một ít.
 
 **Tạo bề mặt**
@@ -55,7 +55,7 @@ Nhìn sai thì hỏi ngay: chuyển động sai, hay bề mặt sai? Chuyển đ
 6. Tạo **Liquid Mesh**. Mặc định nó bọc mọi Particle Group trong cảnh. Cảnh có cả bụi hay tia lửa thì đổi sang **Include** và kéo riêng nhóm nước vào.
 7. Bắt đầu với **Influence Scale** bằng 2 tới 3 lần bán kính hạt, **Surface Offset** bằng 0.5.
 8. Còn thấy từng viên thì tăng Influence Scale. Giọt bắn thành cục to thì giảm.
-9. Trong phần **Export**, bật **Geometry**. Không bật thì khung nhìn có nước mà ảnh render trống.
+9. Trong phần **Export**, bật **Geometry**. Không bật thì ảnh render chỉ có từng viên hạt, chưa có mặt nước.
 
 **Render**
 

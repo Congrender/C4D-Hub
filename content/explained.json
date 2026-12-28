@@ -879,7 +879,7 @@
    ],
    [
     "Cảnh cũ dùng Redshift Camera Tag",
-    "Tag này đã được thay thế. Dùng nút chuyển đổi trong Project Settings, đừng trộn hai loại trong một cảnh."
+    "Tag này đã được thay thế. Dùng nút chuyển đổi trong Scene Settings, đừng trộn hai loại trong một cảnh."
    ]
   ],
   "related": [
@@ -2054,12 +2054,16 @@
    [
     "Mode: Explode Segments",
     "Tách tiếp các phần rời nhau bên trong cùng một vật."
+   ],
+   [
+    "Mode: Explode Segments & Connect",
+    "Như trên, nhưng gộp mặt trước, thân và mặt sau thành một mảnh có tâm riêng. Hợp với logo nằm trong nhiều lớp Null."
    ]
   ],
   "pitfalls": [
    [
     "Effector tác động cả logo một lúc",
-    "Các mảnh đang nằm chung một Extrude. Đổi Mode sang Explode Segments."
+    "Các mảnh nằm chung một Extrude, hoặc chung một tâm trục. Đổi Mode sang Explode Segments & Connect."
    ]
   ],
   "related": [
@@ -22825,7 +22829,7 @@
    ],
    [
     "Mode",
-    "Mở Project Settings, thiết lập khung nhìn, thiết lập dựng hình."
+    "Mở Scene Settings, thiết lập khung nhìn, thiết lập dựng hình."
    ],
    [
     "Chuột phải lên mũi tên",

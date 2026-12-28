@@ -32,13 +32,13 @@ Linear Field chia không gian làm hai phía. Khi nó quét qua, phía sau vẫn
 **Chặng A. Dựng logo**
 
 1. Mở file mới. Trong **Scene Settings**, đặt **FPS** là 30. Kéo thanh thời gian tới khung 150.
-2. Đưa file `.ai`, `.svg` hoặc `.pdf` của logo vào bằng **File › Merge Objects**. Bật **Create Vector object on import** để được một đối tượng Vector Import.
+2. Đưa file `.ai`, `.svg` hoặc `.pdf` của logo vào bằng **File › Merge Objects**. Bật **Create Vector Object** để được một đối tượng Vector Import. Logo quá nhỏ thì tăng **Height** của nó.
 3. Chỉnh **Extrude Depth** cho logo có độ dày. Chưa có logo? Dùng spline **Text** trong **Extrude** như ở bài 1.3.
-4. Cần bo cạnh thì bấm `C` để biến Vector Import thành các Extrude rời. Trong tab **Caps** của từng Extrude, tăng nhẹ **Size** và để **Subdivision** từ 3 trở lên. Cạnh bo nhỏ là chỗ bắt sáng, thiếu nó logo trông như nhựa cắt.
+4. Bấm `C` để biến Vector Import thành các Extrude rời. Bước này cần cho chặng B. Trong tab **Caps** của từng Extrude, tăng nhẹ **Size** và để **Subdivision** từ 3 trở lên. Cạnh bo nhỏ là chỗ bắt sáng, thiếu nó logo trông như nhựa cắt.
 
 **Chặng B. Cho chuyển động**
 
-1. Tạo **Fracture**, đặt logo vào làm con. Để **Mode** là **Straight** nếu mỗi mảnh là một vật riêng, hoặc **Explode Segments** nếu mọi mảnh nằm chung một Extrude.
+1. Tạo **Fracture**, đặt cả nhóm logo vào làm con. Đổi **Mode** sang **Explode Segments & Connect** để mỗi mảnh có tâm riêng. Để Straight thì cả logo chỉ tính là một mảnh.
 2. Chọn Fracture rồi tạo **Plain**. Chỉnh Position Z và Rotation để các mảnh nhô ra và lật.
 3. Trong tab **Fields** của Plain, thêm **Spherical Field**. Cho bán kính đủ trùm khoảng một phần ba logo.
 4. Khung 0: kéo Field ra hẳn bên trái logo, đặt khóa vị trí. Khung 150: kéo ra hẳn bên phải, đặt khóa.
