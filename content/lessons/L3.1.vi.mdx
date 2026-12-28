@@ -23,7 +23,7 @@ Redshift gọi cửa sổ này là **Render View**, chế độ chạy liên t�
 
 | Việc cần làm | Redshift | Octane |
 | --- | --- | --- |
-| Bật xem liên tục | Start IPR | Send Scene and Start New Render |
+| Bật xem liên tục | Start IPR | Send your scene and Restart new render |
 | Chỉ tính một vùng | Region Render | Render Region |
 | Bỏ màu, chỉ xem ánh sáng | Render Mode › Clay | Clay Mode |
 | Giữ lại ảnh để so | Snapshot | Compare › Store Render Buffer |
@@ -42,7 +42,7 @@ Redshift gọi cửa sổ này là **Render View**, chế độ chạy liên t�
 <Engine name="redshift">
 
 1. Trong Render Settings, chọn renderer là **Redshift**. Chưa chọn thì các menu của Redshift chưa hiện ra.
-2. Từ menu Render, mở **Render View**, rồi bấm **Start IPR**.
+2. Từ menu **Redshift**, mở **RS RenderView**, rồi bấm **Start IPR**.
 3. Trong cửa sổ này, giữ <Kbd>Shift</Kbd> và kéo để khoanh vùng nhanh. Phím <Kbd>R</Kbd> bật tắt chế độ vùng.
 4. Mở thanh Snapshots, bấm **Take Snapshot**. Đổi một đèn, chụp thêm bản nữa. Bấm chuột phải vào từng ảnh để đặt làm **A** và **B**.
 5. Chọn camera ở ô **Camera Select**. Khung render được khóa vào camera đó, và bạn xoay khung làm việc thoải mái.
@@ -51,16 +51,16 @@ Redshift gọi cửa sổ này là **Render View**, chế độ chạy liên t�
 
 <Engine name="octane">
 
-1. Trong Render Settings, chọn renderer là **Octane Renderer**.
-2. Mở **Live Viewer** từ menu Octane, rồi bấm biểu tượng đầu tiên, **Send Scene and Start New Render**.
+1. Trong Render Settings, chọn renderer là **OctaneRender**.
+2. Mở **Live Viewer Window** từ menu Octane, rồi bấm biểu tượng đầu tiên, **Send your scene and Restart new render**.
 3. Bấm **Render Region** và kéo một khung quanh vật.
-4. Vào menu **Compare**, chọn **Store Render Buffer**. Đổi một đèn, rồi chọn **Enable A/B comparison** và kéo vạch chia.
-5. Live Viewer đi theo khung nhìn của Cinema 4D. Muốn tách ra, tắt **Options › Check Camera**.
+4. Vào menu **Compare**, chọn **Store Render Buffer**. Vạch so sánh hiện ra ngay. Đổi một đèn, rồi kéo vạch để so.
+5. Live Viewer đi theo khung nhìn của Cinema 4D. Muốn tách ra, bỏ dấu ở **Options › Update › Camera**.
 
 </Engine>
 
 <Callout type="warning" title="Đừng tin hoàn toàn vào cửa sổ xem trước">
-Trước khi render cả đoạn phim, hãy render thử một khung hình thật. Với Octane, tài liệu nói rõ Live Viewer có thể cho kết quả khác ở motion blur, chuyển động và mô phỏng. Nó cũng có bộ thiết lập chất lượng riêng: dùng **Copy to Video Post** để chép sang thiết lập render chính.
+Trước khi render cả đoạn phim, hãy render thử một khung hình thật. Với Octane, tài liệu nói rõ Live Viewer có thể cho kết quả khác ở motion blur, chuyển động và mô phỏng. Nó cũng có bộ thiết lập chất lượng riêng: trong Octane Settings, dùng **Settings › Copy to Render Settings** để chép sang thiết lập render chính.
 </Callout>
 
 ## Kiểm tra

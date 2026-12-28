@@ -41,22 +41,22 @@ Dựng một vật nhỏ trên mặt sàn, rồi chiếu sáng bằng ba đèn. 
 <Engine name="redshift">
 
 1. Tạo một **Area Light** của Redshift, đặt chếch 45° phía trước bên trái và cao hơn vật. Đây là đèn chính.
-2. Ở **Units**, chọn **Lumens** để đổi cỡ đèn mà không đổi độ sáng. Nếu giữ đơn vị **Image**, bật **Normalize Intensity** để có cùng tác dụng.
+2. Ở **Units**, chọn **Lumens** để đổi cỡ đèn mà không đổi độ sáng. Vừa đổi xong thì ảnh tối đen, vì 100 lumen rất yếu. Tăng **Exposure (EV)** của đèn lên khoảng 12. Nếu giữ đơn vị **Image**, bật **Normalize Intensity** ở nhóm Shape để có cùng tác dụng.
 3. Chỉnh độ mạnh bằng **Exposure (EV)** của đèn, từng nấc 1.0. Dễ đoán hơn gõ số vào Intensity.
 4. Thêm đèn thứ hai bên phải, to hơn, yếu hơn đèn chính khoảng 2 EV, để đỡ vùng tối.
 5. Thêm đèn thứ ba phía sau để tách viền vật khỏi nền.
-6. Cuối cùng, chỉnh **Exposure (EV)** của Redshift Camera ở tab Optical.
+6. Tạo **Redshift Camera** và bấm biểu tượng cạnh tên nó trong Object Manager để nhìn qua nó. Cuối cùng, chỉnh **Exposure (EV)** ở tab Optical.
 
 </Engine>
 
 <Engine name="octane">
 
-1. Mặc định Octane có sẵn môi trường trắng chiếu cả cảnh. Đổi màu **Default Environment** thành đen trong Octane Settings, thẻ Environment.
-2. Trong Live Viewer, mở menu Objects và tạo **Octane Area Light**, đặt chếch 45° phía trước bên trái. Đây là đèn chính.
+1. Mặc định Octane có sẵn môi trường trắng chiếu cả cảnh. Mở **Octane Settings › Scene Settings › Environment**, đổi ô **Color** thành đen.
+2. Trong Live Viewer, mở menu Objects và tạo **Octane Arealight**, đặt chếch 45° phía trước bên trái. Đây là đèn chính.
 3. Trong **Octane Light Tag**, tắt **Surface Brightness** để đổi cỡ đèn mà không đổi độ sáng.
-4. Chỉnh **Power**, tính bằng watt. Mỗi lần nhân đôi là tăng 1 EV.
+4. Chỉnh **Power**, tính bằng watt. Mặc định 100 thường quá sáng, hãy bắt đầu từ 5. Mỗi lần nhân đôi là tăng 1 EV.
 5. Thêm đèn thứ hai bên phải, to hơn, Power bằng khoảng một phần tư đèn chính. Thêm đèn thứ ba phía sau để tách viền.
-6. Cuối cùng, chỉnh **Exposure** ở phần **Camera Imager**.
+6. Cuối cùng, chỉnh **Exposure** ở **Octane Settings › Imager**.
 
 </Engine>
 

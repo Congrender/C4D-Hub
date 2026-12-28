@@ -39,24 +39,24 @@ Khói chiếu thẳng từ phía máy ảnh trông như bông gòn phẳng. Dờ
 
 **Khói từ Pyro của Cinema 4D**
 
-1. Chọn một vật và gán tag **Pyro Emitter** từ menu Simulate. Cinema 4D tự tạo đối tượng **Pyro Output**.
+1. Chọn một vật, rồi trong Object Manager mở **Tags › Simulation Tags › Pyro Emitter**. Cinema 4D tự tạo đối tượng **Pyro Output**.
 2. Bấm Play để mô phỏng chạy từ khung đầu.
 
 <Engine name="redshift">
 
-3. Tạo vật liệu **Standard Volume** và gán thẳng vào **Pyro Output**. Không cần xuất VDB.
+3. Tạo vật liệu **Standard Volume**. Chọn **Pyro Output**, bấm chuột phải vào vật liệu và chọn **Apply**. Không cần xuất VDB.
 4. Kiểm tra tên kênh: `density` ở Volume Channel, `temperature` ở Emission Channel.
 5. Muốn mỏng hoặc dày hơn, chỉnh **Transparency** trước khi đụng tới Density. Transparency chỉ đổi độ dày nhìn thấy, còn Density kéo theo mọi thứ khác.
-6. Mây tối và xám xịt? Tăng **Volume Trace Depth** trong Render Settings. Thông số này cần GI kiểu **Brute Force**.
-7. Khói từ file ngoài: tạo **Redshift Volume Object** và nạp VDB. Tên các kênh có trong mục Information.
-8. Sương phủ cả cảnh: tạo **Redshift Environment**. Bắt đầu với **Scattering** rất nhỏ, vì cả khung hình dễ trắng xóa.
+6. Mây tối và xám xịt? Tăng **Combined Depth › Volume** trong Render Settings. Thông số này cần GI kiểu **Brute Force**.
+7. Khói từ file ngoài: tạo **RS Volume** và nạp VDB. Thêm ít nhất một đèn, nếu không ảnh sẽ đen. Tên các kênh có trong mục Information.
+8. Sương phủ cả cảnh: tạo **RS Environment**. Bắt đầu với **Scattering** rất nhỏ, vì cả khung hình dễ trắng xóa.
 
 </Engine>
 
 <Engine name="octane">
 
 3. Dùng node **Standard Volume Medium**. Nó đọc được cả dữ liệu Pyro lẫn VDB. Chọn kênh `density` cho khói và `temperature` cho lửa.
-4. Khói từ file ngoài: trong Live Viewer, mở **Objects** và thêm **Octane VDB Volume**. Thông số nằm ở thẻ **Medium**.
+4. Khói từ file ngoài: trong Live Viewer, mở **Objects** và thêm **Octane VDB Volume**. Nạp file ở thẻ **Vdb**, kiểm tra **Import Unit** nếu khói quá to hoặc quá nhỏ. Chỉnh chất liệu ở thẻ **Medium**.
 5. Bắt đầu với Density thấp và **Volume Step** dài, rồi chỉnh dần. Hai số này ảnh hưởng thời gian render nhiều nhất.
 6. Lửa không ra màu thật? Tắt **Normalize** trong node Blackbody Emission.
 7. Sương trong một vùng: thêm **Octane Fog Volume**. Sương nhanh cho cả cảnh: dùng **Analytic Fog**, nhưng nó không hiện khi nhìn qua kính và không có motion blur.
