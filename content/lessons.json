@@ -1491,8 +1491,8 @@
   "id": "L3.3",
   "module": "vat-lieu",
   "title": {
-   "vi": "Vật liệu chính: Standard Material và Universal Material",
-   "en": "Vật liệu chính: Standard Material và Universal Material"
+   "vi": "Vật liệu chính: OpenPBR và Universal Material",
+   "en": "Vật liệu chính: OpenPBR và Universal Material"
   },
   "minutes": 25,
   "tags": [],
