@@ -39,8 +39,8 @@ Trồng lông lên một vật, chỉnh cho ra lông thú hoặc tóc, rồi ren
 **Lông thú bông**
 
 1. Chọn vật, vào menu **Hair › Add Hair**. Chỉ cần mọc ở một vùng thì chọn các mặt đó trước.
-2. Ở Hair Object, tab **Guides**, đặt **Length** khoảng 3 cm.
-3. Tab **Hairs**, đặt **Count** vài nghìn khi thử, tăng dần khi render.
+2. Ở Hair Object, tab **Guides**, đặt **Length** khoảng 3 cm. Mặc định là 100 cm, nên lúc đầu tóc dài lê thê.
+3. Tab **Hairs**, hạ **Count** từ 50.000 xuống vài nghìn khi thử, tăng lại khi render.
 4. Mở **Hair Material** vừa tự tạo. Bật **Frizz**, **Clump**, **Length** với một ít **Variation**.
 5. Ở kênh **Thickness**, để ngọn nhỏ hơn gốc. Sợi to đều nhìn như bàn chải nhựa.
 6. Chải bằng **Hair › Brush**. Cắt ngắn bằng **Cut**.
@@ -51,7 +51,7 @@ Trồng lông lên một vật, chỉnh cho ra lông thú hoặc tóc, rồi ren
 
 1. Kiểm tra **Hair Render** có trong danh sách hiệu ứng của Render Settings. Mục này phải có thì Redshift mới nhận được tóc. Các ô bên trong nó không có tác dụng với Redshift.
 2. Gán thêm **Principled Hair**. Chỉnh **Melanin** cho màu đậm nhạt, **Melanin Redness** cho màu hung.
-3. Chỉ dùng Hair Material thôi thì hạ độ mạnh của kênh **Highlight** xuống 1 đến 2%, nếu không tóc sáng lóa.
+3. Chỉ dùng Hair Material thì Redshift lấy màu và hình sợi, nhưng bỏ qua kênh **Specular**: hạ xuống hay tắt đi ảnh vẫn y nguyên. Tóc sáng bệch thì phải gán Principled Hair như bước 2.
 4. Tóc vàng, tóc bạch kim trông xỉn: tăng **Trace Depth** trong vật liệu.
 5. Sợi mảnh bị răng cưa, nhấp nháy: bật **Min Pixel Width** trong nhóm **Hair** của Render Settings.
 
