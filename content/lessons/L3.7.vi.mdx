@@ -57,8 +57,9 @@ Dùng cảnh sản phẩm có hai đèn ở bài 2.1.
 2. Bấm đúp vào AOV để đưa sang cột **Active**. Lớp không nằm trong cột này sẽ không được xuất.
 3. Thêm **Cryptomatte** với kiểu Material Node Name hoặc Object Node. Các vật cần tách nên có **Octane Object Tag**.
 4. Thêm **Light AOV** cho từng đèn, và gán Light Pass ID tương ứng cho đèn.
-5. Đặt định dạng là **EXR** và lưu bằng đường dẫn trong Render AOV Manager, không lưu bằng phần Save của Cinema 4D.
-6. Octane còn có **Output AOV**: ghép và chỉnh màu ngay trong Live Viewer như các layer của Photoshop.
+5. Trong nhóm **Save** của Render AOV Manager: bật **Enable**, đặt đường dẫn, để **Format** là **EXR** và đổi **Depth** sang **32 Bit**. Cryptomatte cần 32 bit, mà mặc định là 16. Không lưu bằng phần Save của Cinema 4D.
+6. Đổi **Color Space** của Octane Renderer từ sRGB sang **Linear sRGB** hoặc **ACEScg**. Để sRGB thì Beauty đã bị xử lý màu còn các lớp thì chưa, cộng lại không bao giờ khớp.
+7. Octane còn có **Output AOV**: ghép và chỉnh màu ngay trong Live Viewer như các layer của Photoshop.
 
 </Engine>
 

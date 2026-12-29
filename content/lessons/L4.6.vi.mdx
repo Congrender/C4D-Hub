@@ -51,7 +51,7 @@ Không có sương hay khói thì chỉ cần bước 1.
 
 1. Gán **Light pass ID** 1, 2, 3 cho ba đèn của bài 4.2. Đèn mới nào cũng mặc định là 1, nên quên đổi là ba đèn dồn vào một lớp.
 2. Mở Render Settings › **Octane Renderer › Render AOV Manager**. Đưa sang cột **Active**: **Light AOV** cho từng ID và **Cryptomatte**. Có môi trường chiếu sáng thì thêm cả lớp của môi trường.
-3. Bật **Save Beauty**, chọn **EXR** và đặt đường dẫn ngay trong Render AOV Manager. Không lưu bằng phần Save của Cinema 4D.
+3. Trong nhóm **Save** của Render AOV Manager, bật **Enable** và **Save Beauty**, chọn **EXR**, **Depth** 32 Bit và đặt đường dẫn. Không lưu bằng phần Save của Cinema 4D. Đổi **Color Space** của Octane Renderer sang **Linear sRGB** hoặc **ACEScg**, vì để sRGB thì chặng B sẽ không khớp.
 4. Bật **Multilayer File** để mọi lớp nằm trong một file.
 
 </Engine>

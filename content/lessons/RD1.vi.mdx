@@ -51,7 +51,7 @@ Một cái chai trụ tròn, ba chất liệu. Mỗi chất liệu cần một c
 <Engine name="octane">
 
 3. Làm mép đèn mờ dần: gắn **Gradient** vào ô **Texture** hoặc **Distribution** của Area Light.
-4. Muốn đèn chỉ tác động lên một vật: dùng **Light Linking** với Light Pass ID.
+4. Muốn đèn chỉ tác động lên một vật: đặt cho mỗi đèn một **Light pass ID** riêng. Gắn **Octane Object Tag** cho vật, mở nhóm **Light pass mask** và bỏ dấu ở số của đèn không được chiếu vào vật đó.
 5. Bật **Sampling Rate** cao hơn cho đèn nhỏ mà quan trọng.
 
 </Engine>

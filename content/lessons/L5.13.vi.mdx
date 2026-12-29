@@ -59,10 +59,10 @@ Trồng lông lên một vật, chỉnh cho ra lông thú hoặc tóc, rồi ren
 
 <Engine name="octane">
 
-1. Gắn **Octane Object Tag** cho Hair Object. Tag này bật phần render tóc và đặt độ dày sợi.
-2. Gán thêm **Octane Hair Material**. Chọn **Melanin** cho tóc tự nhiên, **Albedo** cho tóc nhuộm hoặc sợi vải.
+1. Tóc hiện ngay trong Octane, chưa cần gắn tag. Độ dày sợi chỉnh ở kênh **Thickness** của Hair Material, ô Thickness trong Octane Object Tag không đổi được.
+2. Gán thêm **Octane Hair Material**. Chọn **Melanin + Pheomelanin** cho tóc tự nhiên, **Albedo** cho tóc nhuộm hoặc sợi vải.
 3. Muốn gốc đậm ngọn nhạt, dùng node **W Coordinate** nối qua Gradient.
-4. Cần motion blur cho tóc thì đặt Object Motion Blur là **Transform/Vertex**.
+4. Cần motion blur cho tóc thì gắn **Octane Object Tag** và đặt **Enable motion data** là **Transform/vertex**.
 5. Đừng đặt Hair Object làm con của vật đang chuyển động, nếu không tóc bị dời hai lần.
 
 </Engine>

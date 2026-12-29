@@ -49,8 +49,8 @@ Thùng sắt mới sơn. Thêm mòn, bẩn và đề can. Bật xem mask để h
 <Engine name="octane">
 
 1. Tạo ba vật liệu: `son`, `kimloai`, `ban`.
-2. Dùng **Composite Material** hoặc Mix Material để chồng lên nhau, mỗi lớp một mask.
-3. Mask cạnh: node **Curvature**. Mask khe: node **Dirt**. Siết bằng **Gradient**, nhân với **Octane Noise**.
+2. Dùng **Composite Material** hoặc Mix Material để chồng lên nhau, mỗi lớp một mask. Ở Mix Material, chỗ mask trắng hiện Material1, chỗ đen hiện Material2.
+3. Mask cạnh: node **Curvature**. Hạ **Radius** từ 100 xuống vài cm, nếu không nó loang cả mặt. Mask khe: node **Dirt**, tăng **Radius** từ 1 lên khoảng 30 mới thấy. Dirt cho khe màu **đen**, nên đảo đầu đen trắng của Gradient để thành mask bẩn. Đừng dùng Invert normal, ô đó tìm cạnh chứ không đảo màu. Siết bằng **Gradient**, nhân với **Octane Noise**.
 4. Đề can: dùng **Decal Texture**, đặt vị trí bằng projection mà không cần trải lại UV.
 5. Xem riêng từng mask bằng cách nối tạm nó vào Emission hoặc dùng chế độ xem node.
 

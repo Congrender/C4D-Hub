@@ -456,6 +456,10 @@
   ],
   "pitfalls": [
    [
+    "Ảnh render cuối vẫn đầy hạt",
+    "Bật Enable Imager ở Octane Camera Tag và Use Denoised Beauty Pass trong Render Settings."
+   ],
+   [
     "Khử nhiễu làm mất chi tiết khói, sương",
     "AI Denoiser có khử volume nhưng nên render ít nhất 1000 mẫu. Open Image Denoiser không khử volume."
    ],
@@ -1924,6 +1928,10 @@
    ]
   ],
   "pitfalls": [
+   [
+    "Cộng các lớp đèn không ra Beauty",
+    "Đổi Color Space của Octane Renderer từ sRGB sang Linear sRGB hoặc ACEScg."
+   ],
    [
     "Thiếu lớp trong file",
     "Lớp phải nằm trong danh sách Active."
@@ -4574,6 +4582,10 @@
    ]
   ],
   "pitfalls": [
+   [
+    "Bẩn hiện ở chỗ thoáng, khe lại sạch",
+    "Dirt cho khe màu đen. Đảo màu bằng Gradient, đừng dùng Invert normal."
+   ],
    [
     "Thấy rõ đường polygon",
     "Tăng Tolerance."
@@ -9223,6 +9235,10 @@
   ],
   "pitfalls": [
    [
+    "Mask loang cả mặt",
+    "Radius mặc định 100 quá lớn. Hạ xuống vài cm."
+   ],
+   [
     "Vệt đều tăm tắp",
     "Gắn noise vào Radius Map."
    ],
@@ -9636,7 +9652,7 @@
    ],
    [
     "Object tag",
-    "Mọi vật chuyển động đều cần Octane Object Tag."
+    "Mọi vật chuyển động đều cần Octane Object Tag. Thiếu thì vật không nhòe."
    ],
    [
     "Object Motion Blur",
@@ -9645,8 +9661,8 @@
   ],
   "pitfalls": [
    [
-    "Vật đứng yên bị kéo vệt lạ",
-    "Vật đó thiếu Octane Object Tag. Gắn cho mọi vật."
+    "Vật chạy bị nhòe sai hướng khi máy quay cũng chạy",
+    "Vật đó thiếu Octane Object Tag."
    ],
    [
     "Clone không nhòe",

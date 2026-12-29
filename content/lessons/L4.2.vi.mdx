@@ -62,7 +62,7 @@ Chai cao 15 cm thì dựng 15 cm. Độ mờ hậu cảnh, bán kính bo cạnh 
 
 1. Đổi màu **Default Environment** thành đen trong Octane Settings, thẻ Environment. Cảnh phải đen hoàn toàn.
 2. Chọn chai, rồi tạo **Octane Targetted Arealight** (tên trong phần mềm viết hai chữ t). Đèn này tự nhìn vào vật đang chọn. Cho cao gấp rưỡi chai, đặt chếch 45° bên trái.
-3. Trong **Octane Light Tag**, tắt **Surface brightness** (mặc định bật) để kéo to nhỏ mà không đổi độ sáng.
+3. Trong **Octane Light Tag**, tắt **Surface brightness** (mặc định bật) để kéo to nhỏ mà không đổi độ sáng. Vừa tắt thì đèn nhỏ sẽ sáng vọt lên, hạ **Power** lại.
 4. Nạp một ảnh chuyển sắc (trắng ở giữa, tối dần ra mép) vào ô **Texture** của đèn. Ô này làm mặt đèn hiện ra ảnh đó, nên vệt sáng trên chai mềm ngay. Đừng nhầm với **Distribution**, ô đó chiếu hoa văn ra cảnh.
 5. Thêm **Octane Arealight** thứ hai phía sau bên phải, hẹp và cao. Chỉnh cho tới khi cạnh phải chai có một đường viền mảnh.
 6. Đèn lọt vào khung hình? Ở thẻ **Visibility** của Light Tag, tắt **Camera visibility**. Đèn vẫn chiếu bình thường.
@@ -82,7 +82,7 @@ Chai cao 15 cm thì dựng 15 cm. Độ mờ hậu cảnh, bán kính bo cạnh 
 
 <Engine name="octane">
 
-1. Cạnh nào còn sắc như dao thì dùng ô **Rounded edges** trong Material Editor và tăng **Radius** từng chút. Cần bo to thì phải bo thật bằng Bevel.
+1. Cạnh nào còn sắc như dao thì trong Material Editor, tìm nhóm **Rounded edges**, bấm **Create round edges**, rồi tăng **Radius** trong node vừa tạo từng chút. Ô số Rounded edges cạnh đó không có tác dụng. Cần bo to thì phải bo thật bằng Bevel.
 2. Trong **Octane Camera Tag**, tăng **Aperture** từ từ để mờ hậu cảnh. Tắt **Auto focus** nếu muốn tự chọn điểm nét. Nhãn chai phải đọc được hết.
 3. Ở thẻ **Imager** của Octane Camera Tag, bật **Enable Imager**, chỉnh **Exposure** lần cuối, rồi render ra **EXR**.
 
