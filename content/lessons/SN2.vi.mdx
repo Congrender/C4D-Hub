@@ -38,8 +38,8 @@ Kéo dây từ chấm bên phải sang chấm bên trái. Mục tiêu là hình 
 1. Đổi bố cục sang **Nodes** ở góc trên. Hoặc mở **Window › Node Editor**.
 2. Từ Asset Browser, nhóm **Geo Spline**, kéo **Rectangle** vào giữa.
 3. Nhấn **C** để mở ô tìm nhanh, thêm **Spline Chamfer**. Nối Geometry sang Geometry.
-4. Thêm **Geometry Op**, nối vào. Nối cổng **Op** của nó vào node **Scene** có sẵn. Đường spline hiện ra.
-5. Thêm **Extrude Line**. Nối nó vào giữa Spline Chamfer và Geometry Op. Dây cũ tự gỡ, vì mỗi cổng vào chỉ nhận một dây.
+4. Thêm **Geometry Op**, nối vào. Nối cổng **Op** của nó vào node **Scene Root** có sẵn. Đường spline hiện ra. Geometry Op nằm cuối kết quả tìm, trong nhóm **Geo Utility**. Bấm Enter thì máy lấy dòng đầu tiên, nên hãy nhấn đúp đúng tên.
+5. Thêm **Extrude Line**. Nối nó vào giữa Spline Chamfer và Geometry Op. Dây cũ tự gỡ, vì mỗi cổng vào chỉ nhận một dây. Máy tự chèn thêm node **Tesselate Spline** ở giữa, cứ để nguyên.
 6. Chọn Spline Chamfer, gõ `0,2` vào **Selection String**. Chỉ hai góc đối nhau được bo.
 7. Muốn dời hình: bấm chuột phải lên Rectangle, chọn **Toggle Node Type**. Node có thêm phần tọa độ. Nối cổng Op của nó vào cổng Op của Geometry Op.
 

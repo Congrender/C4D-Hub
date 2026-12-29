@@ -6743,6 +6743,10 @@
    [
     "Gần như không nhúc nhích",
     "Kéo thấp cạnh trên của khung Probe cho sát đỉnh sóng."
+   ],
+   [
+    "Các cột đứng yên",
+    "Khung Probe có sẵn nằm ở 10 đến 20 Hz. Kéo sang phải tới chỗ có tiếng trống."
    ]
   ],
   "related": [
@@ -18685,6 +18689,10 @@
    [
     "Sửa key mà không thấy đổi",
     "Đang chọn sai lớp chuyển động."
+   ],
+   [
+    "Hai clip gối nhau mà không chuyển tiếp",
+    "Chúng nằm ở hai lớp nên bị cộng. Đặt cả hai vào cùng một lớp."
    ]
   ],
   "related": [

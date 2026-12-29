@@ -43,7 +43,9 @@ Clip đi bộ nối thẳng vào clip vẫy tay nên bị giật. Tìm đoạn c
 5. Thêm **Character Solver** cho nhân vật nhận. Kéo tag “Nguồn” vào **Source Character**, tag “Nhận” vào **Target Character**. Bấm Phát.
 6. Phần **Result** cho biết có bao nhiêu bộ phận khớp. Con số thấp nghĩa là khai thiếu. Nhân vật nhận bước tại chỗ, không tiến lên? Với động tác Loop của Asset Browser, quãng đường nằm ở Null **motion_offset** bên ngoài bộ xương. Chép key vị trí của Null đó sang Null chứa nhân vật nhận.
 7. Chọn cây khớp đã có động tác, vào **Animate › Add Motion Clip**. Bật **Bake Expressions** để ghi lại kết quả, ô này mặc định tắt. Xong thì tắt Character Solver, động tác vẫn còn nguyên.
-8. Làm tương tự với động tác thứ hai. Mở Timeline ở **Motion Mode**, xếp hai clip gối nhau khoảng 10 đến 20 khung.
+8. Mở Timeline ở **Motion Mode**. Bật **Mute** cho lớp vừa tạo **trước khi** ghi động tác thứ hai. Quên bước này thì Bake Expressions ghi lại chính động tác thứ nhất.
+9. Đổi sang động tác thứ hai và làm lại bước 7. Clip mới nằm ở một **lớp riêng**. Hai lớp thì **cộng** vào nhau chứ không chuyển tiếp.
+10. Muốn chuyển tiếp mượt: xóa lớp thứ hai và tắt Mute của lớp đầu. Kéo động tác thứ hai từ danh sách bên trái vào **cùng lớp** với clip đầu, rồi đẩy hai clip gối nhau khoảng 10 đến 20 khung. Đoạn gối hiện sọc chéo là đang trộn.
 
 <Callout type="tip" title="Chọn chỗ cắt trước, chỉnh độ trộn sau">
 Tìm khung mà dáng cuối của clip một và dáng đầu của clip hai gần giống nhau, tốt nhất là lúc cả hai chân chạm đất. Chỗ cắt đúng thì chỉ cần trộn ngắn.
