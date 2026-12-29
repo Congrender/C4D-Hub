@@ -28,7 +28,7 @@ Chọn mặt theo luật, thu nhỏ, rồi thụt vào hoặc nhô ra. Sau cùng
 | **Newly Created** | Chỉ những mặt vừa được bước trước tạo ra |
 | **Select** với Selection String | Theo số thứ tự, dùng khi lưới không đổi |
 
-**Một bước dựng gồm hai node.** Node chọn trả ra vùng chọn, node sửa nhận nó ở cổng **Selection**. Bỏ trống cổng này thì sửa tất cả.
+**Một bước dựng gồm hai node.** Node chọn đánh dấu các mặt ngay trong hình rồi chuyển hình đi tiếp. Node sửa đứng sau tự hiểu và chỉ sửa phần được đánh dấu. Vì vậy chỉ cần nối một dây Geometry. Không có node chọn phía trước thì sửa tất cả.
 
 **Chọn lại sau khi sửa.** Inset xong có thêm mặt mới, số thứ tự cũ không còn đáng tin. **Newly Created** giúp bắt đúng phần vừa sinh ra để làm bước tiếp theo.
 
@@ -38,10 +38,10 @@ Chọn mặt theo luật, thu nhỏ, rồi thụt vào hoặc nhô ra. Sau cùng
 
 1. Tạo **Cube** 1000 × 1800 × 800 cm, phân đoạn 5 × 6 × 4.
 2. Trong Asset Browser, vào **Nodes › Asset Construction**, kéo **Nodes Modifier** vào trong Cube. Nhấn đúp biểu tượng để mở.
-3. Thêm **Select Facing**, chọn các hướng ngang. Có thể dùng hướng lên rồi đảo lại bằng **Invert Selection**.
-4. Thêm **Inset**. Nối hình đi qua, nối vùng chọn vào Selection. Đặt khoảng thụt 30 cm, tắt giữ nhóm để mỗi mặt tách riêng.
-5. Thêm **Extrude**, giá trị âm 20 cm, cùng vùng chọn. Cửa sổ thụt vào.
-6. Lưu vùng này bằng **Save Selection** để gán vật liệu kính.
+3. Thêm **Select Facing**, mỗi node chỉ chọn được một hướng. Đặt hướng **+Y**, bật **And Opposite** để lấy cả mặt đáy, rồi nối qua **Invert Selection**. Còn lại đúng bốn mặt đứng.
+4. Thêm **Inset**. Nối dây Geometry đi qua. Đặt **Inset** 30 cm, tắt **Use Islands** để mỗi mặt tách riêng.
+5. Thêm **Extrude** phía sau, **Offset** âm 20 cm. Vùng chọn vẫn còn nên chỉ cửa sổ thụt vào.
+6. Thêm **Store Selection** và đặt tên, ví dụ `Kinh`. Cube có thêm một vùng chọn để gán vật liệu kính.
 7. Nối ra cổng Geometry bên phải. Đổi phân đoạn dọc của Cube từ 6 thành 14.
 
 <Callout type="tip" title="Tìm node nào làm hỏng">

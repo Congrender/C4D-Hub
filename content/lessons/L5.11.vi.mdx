@@ -46,7 +46,7 @@ Vật này bám theo vật kia thì dùng tag **Constraint**, nhanh và dễ hơ
 4. Ở node thân xe, bấm ô đỏ góc phải, chọn **Coordinates › Position › Position . X**.
 5. Ở node bánh, bấm ô xanh góc trái, chọn **Coordinates › Rotation** và góc mà bánh dùng để lăn.
 6. Bấm phải vào nền, tạo node **Range Mapper** trong nhóm **Calculate**. Nối thân xe → Range Mapper → bánh.
-7. Đặt Input Range là **User Defined** từ 0 tới 188.5, Output Range là **Radians**. Tắt cả hai ô **Clamp**. Bên trong XPresso, góc xoay tính bằng radian: một vòng là 6.283, không phải 360.
+7. Đặt Input Range là **User Defined** từ 0 tới 188.5, Output Range là **Radians**. Hai ô **Clamp Lower** và **Clamp Upper** phải tắt. Bên trong XPresso, góc xoay tính bằng radian: một vòng là 6.283, không phải 360.
 8. Kéo thân xe. Bánh lăn theo. Quay ngược chiều thì bật **Reverse**, hoặc đổi dấu Output Upper.
 
 **Cho người khác dùng dễ hơn**
