@@ -703,7 +703,7 @@
   ]
  },
  "c4d-extrude-object": {
-  "start": "Hai phần cần chỉnh: chiều dày ở tab Object, và viền bo ở tab Caps. Viền bo mới là thứ làm chữ trông đắt tiền.",
+  "start": "Hai phần cần chỉnh: chiều dày ở tab Object, và viền bo ở tab Caps and Bevels. Viền bo mới là thứ làm chữ trông đắt tiền.",
   "groups": [
    {
     "t": "Chiều dày",
