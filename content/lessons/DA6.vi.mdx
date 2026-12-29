@@ -36,18 +36,20 @@ Dự án có bốn lớp chồng lên nhau. Làm xong lớp nào chốt lớp đ
 
 4. Dựng vật. Đưa vào **Voronoi Fracture**, dồn nhiều mảnh nhỏ quanh chỗ sẽ bị đập, mảnh to ở xa.
 5. Thêm **Rigid Body** và liên kết giữa các mảnh như bài L5.3. Mặt bàn dựng bằng Plane có tag **Collider**.
-6. Cho quả bóng bay bằng keyframe tới khi chạm, sau đó để mô phỏng lo.
+6. Cho quả bóng bay bằng keyframe. Đừng gắn thẳng **Rigid Body** cho bóng, vì khi đó nó bỏ qua keyframe và rơi ngay xuống bàn. Có hai cách:
+   - Dễ canh nhịp: gắn **Collider** cho bóng, để đường bay đi xuyên qua vật một đoạn. Bóng không nảy lại.
+   - Muốn bóng nảy lại: gắn **Rigid Body**, đặt key ô **Enable** tắt ở khung 0 và bật ngay trước lúc chạm. Từ đó mô phỏng lo.
 7. Chỉnh lực và độ bền liên kết tới khi vật vỡ ở đúng khung bạn muốn. **Cache.**
 
 **Chặng C. Bụi**
 
-8. Thêm **Mesh Emitter** phát hạt từ mặt cắt, chỉ trong 5 đến 8 khung sau va chạm.
+8. Thêm **Mesh Emitter**, kéo Voronoi Fracture vào ô **Geometry**. Đặt **Start Frame** là khung va chạm, bật **Range** và để **Duration** 5 đến 8 khung.
 9. Dùng Condition: hạt chậm lại thì giảm cỡ và biến mất. Thêm Turbulence nhẹ.
 10. Muốn có làn bụi mờ thì phát **Pyro** từ các hạt đó, mật độ thấp, không lửa. Cache.
 
 **Chặng D. Render và ghép**
 
-11. Bật bắt bóng trên mặt bàn. Đặt đèn theo cảnh quay. Bật motion blur, vì mảnh vỡ bay rất nhanh.
+11. Bật bắt bóng trên mặt bàn, nhớ ô **Affects Alpha** như bài VX2. Đặt đèn theo cảnh quay. Bật motion blur, vì mảnh vỡ bay rất nhanh.
 12. Xuất ba nhóm riêng: vật và mảnh, bụi, bóng. Kèm Cryptomatte.
 13. Ghép theo thứ tự: nền, bóng, vật, bụi. Cân màu, thêm hạt nhiễu, thêm rung máy một hai khung đúng lúc va chạm.
 14. Thêm tiếng vỡ. Âm thanh làm hiệu ứng thuyết phục hơn mọi chỉnh sửa hình ảnh.

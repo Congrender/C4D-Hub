@@ -47,12 +47,12 @@ Loại cuối cùng dễ lừa nhất. Trên ảnh nó là một góc sắc, nh�
 3. Đổi bố cục sang **Motion Tracker**. Chọn **Tracker › Full Solve** và chọn đoạn phim.
 4. Chờ máy chạy xong. Có một Motion Tracker, một máy quay và nhiều điểm trong Object Manager là được.
 5. Kết quả rung hoặc báo lỗi: mở phần 2D Tracks, tìm đường đi giật cục hoặc khác hẳn các đường bên cạnh, xóa đi. Bấm **Run 3D Solver** lại.
-6. Biết ống kính thì nhập **Focal Length** và **Sensor Size**. Kết quả sẽ chắc hơn nhiều.
+6. Biết ống kính thì đổi ô **Focal Length** từ Unknown but Constant sang **Known and Constant**, rồi nhập tiêu cự và **Sensor Size**. Chạy lại Run 3D Solver. Kết quả sẽ chắc hơn: trong một lần thử, sai số góc máy giảm khoảng một nửa.
 
 **Căn chỉnh**
 
-7. Thêm **Planar Constraint** lên Motion Tracker, chọn ba điểm trên mặt bàn, đặt trục Y. Mặt bàn thành mặt phẳng ngang.
-8. Thêm **Vector Constraint** dọc theo một cạnh bàn, nhập chiều dài thật.
+7. Thêm **Planar Constraint** lên Motion Tracker, chọn ba điểm nằm xa nhau trên mặt bàn, để **Axis** là Y. Mặt bàn thành mặt phẳng ngang. Các điểm nằm trong Null **Auto Features**.
+8. Thêm **Vector Constraint** dọc theo một cạnh bàn: kéo hai điểm vào hai ô **Target**, đặt **Axis** là X, đổi **Length** từ Unknown sang **Known** rồi nhập chiều dài thật. Bỏ bước này thì cảnh sai cỡ.
 9. Thêm **Position Constraint** cho điểm muốn làm gốc tọa độ.
 10. Đặt một **Cube** nhỏ lên mặt bàn, phát phim. Khối đứng yên không trượt là thành công.
 

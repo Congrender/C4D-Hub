@@ -43,9 +43,10 @@ Thùng bên trái là thật. Chỉnh thùng bên phải cho giống nó. Sửa 
 
 <Engine name="redshift">
 
-3. Thêm tag **Redshift Object** cho Plane, vào tab **Matte**. Bật **Override** và **Enable**, rồi bật phần bắt bóng.
-4. Mặt đất bóng, có ảnh phản chiếu: cho Plane một vật liệu có phản xạ giống thật. Matte dùng chính vật liệu này để biết phản xạ ra sao.
-5. Vật chỉ để che khuất: bật Matte, tắt phần bóng.
+3. Thêm tag **Redshift Object** cho Plane, vào tab **Matte**. Bật **Override** và **Enabled**. Ở nhóm **Shadow** ngay dưới, bật tiếp **Enabled** và **Affects Alpha**. Ô Affects Alpha mặc định tắt, và khi tắt thì mặt bàn thành một tấm đen đặc che mất nền lúc ghép.
+4. Mặt đất bóng, có ảnh phản chiếu: cho Plane một vật liệu có phản xạ giống thật. Matte dùng chính vật liệu này để biết phản xạ ra sao. Tăng **Reflection Scale**, vì mặc định là 0.
+5. Vật chỉ để che khuất: bật Matte, tắt phần bóng, đặt **Alpha** về 0. Để Alpha là 1 thì vật hiện thành mảng đen.
+6. Bóng của một đèn không hiện trên Plane? Xem phần **Contribution** của đèn đó, ô **Matte Shadow Illuminator** phải tắt. Tên nghe ngược, nhưng bật nó lên là mất bóng.
 
 </Engine>
 
@@ -54,20 +55,21 @@ Thùng bên trái là thật. Chỉnh thùng bên phải cho giống nó. Sửa 
 3. Gán **Shadow Catcher Material** cho Plane.
 4. Bật **Alpha Channel** ở phần Kernel để nền trong suốt. Bóng được ghi vào kênh alpha.
 5. Vật chỉ để che khuất: dùng Object Tag với **Render Layer** riêng.
+6. Render thử một khung, mở kênh alpha xem bóng có trong đó chưa.
 
 </Engine>
 
 **Ánh sáng**
 
-6. Đặt HDRI làm sáng nền, thêm một đèn mặt trời đúng hướng bóng trong cảnh.
-7. Đổi cỡ nguồn sáng tới khi mép bóng giống bóng thật.
-8. Bật motion blur nếu máy quay hoặc vật chạy nhanh.
+7. Đặt HDRI làm sáng nền (Dome Light của Redshift: bật **Replace Alpha Channel** và để **Alpha** 0 cho nền trời trong suốt), thêm một đèn mặt trời đúng hướng bóng trong cảnh.
+8. Đổi cỡ nguồn sáng tới khi mép bóng giống bóng thật.
+9. Bật motion blur nếu máy quay hoặc vật chạy nhanh.
 
 **Ghép**
 
-9. Xuất EXR có alpha. Thêm **Cryptomatte** để chỉnh riêng từng vật.
-10. Trong Nuke, Fusion hoặc After Effects: đặt nền ở dưới, lớp 3D lên trên. Cân vùng tối, rồi vùng sáng, rồi màu.
-11. Thêm hạt nhiễu **sau cùng**, chỉ lên phần 3D. Soi từng kênh đỏ, lục, lam: kênh lam thường nhiều hạt nhất.
+10. Xuất EXR có alpha. Thêm **Cryptomatte** để chỉnh riêng từng vật.
+11. Trong Nuke, Fusion hoặc After Effects: đặt nền ở dưới, lớp 3D lên trên. Cân vùng tối, rồi vùng sáng, rồi màu.
+12. Thêm hạt nhiễu **sau cùng**, chỉ lên phần 3D. Soi từng kênh đỏ, lục, lam: kênh lam thường nhiều hạt nhất.
 
 <Callout type="tip" title="Mẹo kiểm tra">
 Lật ngang khung hình, hoặc xem đen trắng. Mắt mất thói quen nên lỗi độ sáng lộ ra ngay.

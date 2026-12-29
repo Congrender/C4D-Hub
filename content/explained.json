@@ -20759,15 +20759,27 @@
     "Hiện bóng trên vật."
    ],
    [
+    "Affects Alpha",
+    "Ghi bóng vào kênh alpha. Mặc định tắt, cần bật khi ghép."
+   ],
+   [
     "Affected by Matte Lights",
-    "Chọn đèn có tác dụng."
+    "Cho đèn matte chiếu sáng lên vật này."
    ],
    [
     "Alpha",
-    "Cách ghi vào kênh trong suốt."
+    "Để 0 thì vật khoét lỗ trong suốt, dùng làm vật che khuất."
    ]
   ],
   "pitfalls": [
+   [
+    "Mặt đất thành mảng đen khi ghép",
+    "Bật Affects Alpha ở nhóm Shadow."
+   ],
+   [
+    "Bóng của một đèn không hiện",
+    "Tắt Matte Shadow Illuminator ở phần Contribution của đèn đó."
+   ],
    [
     "Bóng không khớp cảnh quay",
     "Kiểm tra hướng, độ mềm đèn trước, rồi mới chỉnh matte."
