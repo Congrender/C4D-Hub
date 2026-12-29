@@ -57,7 +57,7 @@ export default function EffectorSandbox() {
           </ol>
           <div className="pt-3"><Range id="ef-a" label="Random" hint="độ xê dịch" value={amt} min={0} max={120} step={5} unit=" cm" onChange={setAmt} /></div>
         </div>
-        <div className="relative -order-1 min-h-[280px] bg-[#12151c] md:order-none md:min-h-[330px]"><div ref={box} role="img" aria-label="Hàng khối nhân bản và đường cong" className="absolute inset-0 cursor-grab overflow-hidden" /><NoGL show={fail} /><p className="pointer-events-none absolute left-3 top-3 !m-0 rounded-md bg-black/55 px-3 py-1.5 text-[12px] text-white/90">Trọng số: <span className="text-[#ff7468]">đỏ 0%</span> đến <span className="text-[#ffd257]">vàng 100%</span></p></div>
+        <div className="relative -order-1 min-h-[280px] bg-[#12151c] md:order-none md:min-h-[330px]"><div ref={box} role="img" aria-label="Hàng khối nhân bản và đường cong" className="absolute inset-0 cursor-grab overflow-hidden" /><NoGL show={fail} /><p className="pointer-events-none absolute left-3 top-3 !m-0 rounded-md bg-black/55 px-3 py-1.5 text-[12px] text-white/90">Trọng số: <span className="text-[#ff7468]">đỏ 0%</span> đến <span className="text-[#ffd257]">vàng 100%</span>. Giả định Spline và Random đã có Cloner trong tab Fields.</p></div>
       </div>
       <p role="status" className="!m-0 border-t border-line bg-accent-soft px-4 py-3 text-sm">{note}</p>
       <Tasks title="Thử làm hai việc này" items={[{ t: "Đưa mọi khối về đúng đường cong mà không tắt Random", done: won[0] }, { t: "Làm hàng khối gọn ở đầu và loạn dần về cuối", done: won[1] }]} />

@@ -733,13 +733,13 @@
    ],
    [
     "Weight Transform",
-    "Đặt trọng số cho các Effector nằm dưới."
+    "Đặt trọng số cho các Effector nằm dưới. Effector đó phải có Cloner trong tab Fields mới đọc được."
    ]
   ],
   "pitfalls": [
    [
     "Trọng số không có tác dụng",
-    "Step phải nằm trên Effector cần dùng trọng số đó."
+    "Step phải nằm trên Effector cần dùng trọng số, và Effector đó phải có Cloner trong tab Fields."
    ]
   ],
   "related": [
@@ -4473,7 +4473,7 @@
   "params": [
    [
     "Lighting Mode",
-    "Toon lights dùng đèn riêng. Camera lights chiếu theo góc máy."
+    "Toon lights dùng đèn riêng. Camera light chiếu theo góc máy."
    ],
    [
     "Add Diffuse Toon Ramp",
@@ -4487,7 +4487,7 @@
   "pitfalls": [
    [
     "Vật không ăn đèn thường",
-    "Loại này cần Toon Light, hoặc đổi sang Camera lights."
+    "Loại này cần Toon Light, hoặc đổi sang Camera light."
    ]
   ],
   "related": [

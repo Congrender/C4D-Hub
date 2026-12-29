@@ -50,13 +50,15 @@ Substeps và Iterations cao cho kết quả chính xác hơn, nên vải bớt n
 **Cờ bay**
 
 7. Dựng Plane đứng, gắn Cloth. Chọn hàng điểm sát cán cờ, vào tab **Dresser**, phần **Fix Points**, bấm **Set**.
-8. Thêm lực **Wind**. Ở tab **Forces** của Cloth, tăng **Drag** và **Lift** để vải bắt gió.
+8. Thêm lực **Wind** và xoay cho trục Z chỉ về phía cờ bay. **Wind Speed** mặc định là 5, quá yếu để nâng cờ. Thử khoảng 300.
+9. Ở tab **Forces** của Cloth, **Drag** và **Lift** mặc định là 0%. Tăng cả hai lên khoảng 10% đến 50% để vải bắt gió.
+10. Cờ căng phẳng như tấm ván? Ở Wind, tăng **Turbulence** lên 100% và **Turbulence Frequency** lên 1 để có gợn sóng.
 
 **Dây treo**
 
-9. Vẽ một **Spline** thẳng hai điểm. Để **Intermediate Points** là Uniform với số điểm đủ dày, vì mô phỏng tính trên các điểm trung gian đó.
-10. Gắn tag **Rope** cho spline. Muốn buộc đầu dây vào vật đang chạy thì chọn điểm đầu dây, thêm tag **Rope Belt**, kéo vật vào ô Object rồi bấm **Set**.
-11. Đặt spline trong **Sweep** cùng một **Circle** để dây có bề dày.
+11. Vẽ một **Spline** thẳng hai điểm. Để **Intermediate Points** là Uniform với số điểm đủ dày, vì mô phỏng tính trên các điểm trung gian đó.
+12. Gắn tag **Rope** cho spline. Muốn buộc đầu dây vào vật đang chạy thì chọn điểm đầu dây, thêm tag **Rope Belt**, kéo vật vào ô Object rồi bấm **Set**.
+13. Đặt spline trong **Sweep** cùng một **Circle** để dây có bề dày.
 
 <Callout type="tip" title="Gối phồng, bóng bay">
 Tag **Balloon** chính là Cloth có bật thổi khí. Dùng trên vật kín, tăng **Overpressure** từ từ. Mức 1 là giữ nguyên thể tích, mức 2 là phồng gấp đôi.

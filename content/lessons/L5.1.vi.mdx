@@ -44,7 +44,7 @@ Mô phỏng tính theo kích thước thật. Viên bi to 2 mét sẽ rơi nặn
 
 1. Tạo **Plane** làm sàn. Vẽ nửa mặt cắt của cái bát bằng spline, đưa vào **Lathe** để có bát dày.
 2. Gắn **Collider** cho sàn và bát: chuột phải trong Object Manager, chọn **Simulation Tags › Collider**.
-3. Ở tag Collider của bát, đổi **Collision Shape** sang **Triangle Mesh**.
+3. Ở tag Collider của bát, xem **Collision Shape** là **Triangle Mesh**. Đây là mặc định. Kiểu Box hoặc Sphere sẽ bịt miệng bát.
 4. Tạo **Sphere** bán kính 3 cm, đưa vào **Cloner** kiểu Grid 5 × 5 × 5, đặt phía trên miệng bát. Để các bi cách nhau một chút, vì vật chồng lên nhau lúc đầu sẽ nổ tung.
 5. Ở Cloner, đặt **Instance Mode** là **Instance**. Gắn **Rigid Body** cho Cloner, mỗi bi tự nhận một bản.
 6. Về khung 0 rồi bấm Phát.

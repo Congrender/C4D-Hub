@@ -23,10 +23,12 @@ Ba Effector cùng tác động lên một hàng khối. Bấm mũi tên để đ
 | --- | --- | --- |
 | **Cộng thêm** | Plain nâng lên, Random xê dịch | Gần như không |
 | **Đặt lại** | Spline đưa khối lên đường cong | Có, nó ghi đè những gì phía trên |
-| **Đổi trọng số** | Step với Weight Transform | Có, chỉ ảnh hưởng Effector phía dưới |
+| **Đổi trọng số** | Step với Weight Transform | Có, chỉ ảnh hưởng Effector phía dưới, và Effector đó phải được bảo đọc trọng số |
 | **Làm mượt theo thời gian** | Delay | Có, phải nằm dưới Effector cần làm mượt |
 
 **Trọng số là gì?** Mỗi bản sao mang một con số cho biết nó nghe lời Effector tới đâu. Trọng số 0% thì đứng yên, 100% thì làm theo hoàn toàn. Một Effector có thể không di chuyển gì cả, chỉ đặt trọng số cho Effector sau dùng.
+
+**Effector sau không tự đọc trọng số.** Trong Cinema 4D 2027, bạn phải đưa **Cloner** vào danh sách ở tab **Fields** của Effector đó. Thiếu bước này thì trọng số có đặt cũng như không.
 
 **Trọng số hay Field?** Cả hai đều trả lời câu hỏi “mạnh ở đâu”. Tài liệu của Maxon khuyên dùng **Field** trước, vì nhìn thấy được trong khung nhìn và dễ kết hợp. Trọng số vẫn tiện khi muốn tô tay từng bản sao bằng **MoGraph Weightmap**.
 
@@ -41,16 +43,17 @@ Thêm **Delay** Effector vào cuối danh sách và chọn kiểu **Spring**. M�
 1. Tạo **Cloner** kiểu Linear với 30 bản sao của một **Cube** nhỏ, xếp thành hàng ngang.
 2. Đang chọn Cloner, tạo **Random** Effector. Ở tab Parameter, đặt Position khoảng 80 cm mỗi trục.
 3. Đang chọn Cloner, tạo **Step** Effector. Ở tab Parameter, **tắt Scale** và mọi biến đổi khác, chỉ đặt **Weight Transform** là 100%.
-4. Mở tab **Effectors** của Cloner. Kéo Step lên **trên** Random. Đầu hàng gọn lại, cuối hàng vẫn loạn.
-5. Muốn nhìn thấy trọng số, vào tab **Transform** của Cloner, đổi **Display** sang **Weight**. Đỏ là 0%, vàng là 100%.
+4. Mở tab **Effectors** của Cloner. Kéo Step lên **trên** Random. Lúc này hàng khối chưa đổi gì.
+5. Chọn Random, mở tab **Fields**, kéo **Cloner** vào danh sách. Đầu hàng gọn lại, cuối hàng vẫn loạn.
+6. Muốn nhìn thấy trọng số, vào tab **Transform** của Cloner, đổi **Display** sang **Weight**. Đỏ là 0%, vàng là 100%.
 
 **Cho mềm chuyển động**
 
-6. Đặt keyframe cho **Strength** của Random từ 0% lên 100% trong 20 khung hình.
-7. Thêm **Delay** xuống cuối danh sách, thử **Spring** và phát lại.
+7. Đặt keyframe cho **Strength** của Random từ 0% lên 100% trong 20 khung hình.
+8. Thêm **Delay** xuống cuối danh sách, thử **Spring** và phát lại.
 
 <Callout type="warning" title="Không thấy khác gì?">
-Xem lại danh sách Effectors của Cloner. Effector đặt trọng số phải nằm trên Effector dùng trọng số. Mỗi Effector còn có một thanh trượt riêng ngay dưới danh sách, và giá trị này nhân với Strength của nó.
+Xem Effector dùng trọng số đã có Cloner trong tab Fields chưa. Rồi xem lại danh sách Effectors của Cloner: Effector đặt trọng số phải nằm trên Effector dùng trọng số. Mỗi Effector còn có một thanh trượt riêng ngay dưới danh sách, và giá trị này nhân với Strength của nó.
 </Callout>
 
 ## Kiểm tra
@@ -69,7 +72,7 @@ Delay Effector nên nằm ở đâu?
 <Option id="c">Ở đâu cũng được</Option>
 </Question>
 <Question kind="choice" answer="b">
-Một bản sao có trọng số 0%. Effector phía dưới dời các khối lên 100 cm. Bản sao này sẽ ra sao?
+Một bản sao có trọng số 0%. Effector phía dưới đã có Cloner trong tab Fields, và dời các khối lên 100 cm. Bản sao này sẽ ra sao?
 <Option id="a">Lên đủ 100 cm</Option>
 <Option id="b">Đứng yên</Option>
 <Option id="c">Biến mất</Option>

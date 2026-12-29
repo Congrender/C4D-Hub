@@ -31,27 +31,27 @@ Làm hạt có “hành vi”: đổi màu khi già, biến mất khi ra khỏi 
 
 **Age Percentage cần có tuổi thọ.** Nó so tuổi hiện tại với **Lifetime**. Hạt sống mãi thì phần trăm này không có nghĩa. Đặt Lifetime ở emitter trước.
 
-**Data Mapper là bộ đổi tỉ lệ của hạt.** Lấy một thuộc tính để điều khiển thuộc tính khác, ví dụ hạt càng nhanh càng to. Nó giống Range Mapper trong XPresso.
+**Data Mapper là bộ đổi tỉ lệ của hạt.** Lấy một thuộc tính để điều khiển thuộc tính khác, ví dụ hạt càng nhanh càng to. Nó giống Range Mapper trong XPresso. Data Mapper chỉ xuất một kênh, nên muốn đổi màu theo dải thì dùng **Color Mapper**.
 
 ## Làm thử
 
 **Tia lửa nguội dần**
 
-1. Tạo **Basic Emitter**. Đặt **Lifetime** 90 khung, có biến thiên. Một Particle Group được tạo kèm theo.
+1. Tạo **Basic Emitter**. Ở phần **Lifetime**, bật **Limited**, đặt **Expectation** 90 khung và **Variance** khoảng 20. Chưa bật Limited thì hạt sống mãi. Một Particle Group được tạo kèm theo.
 2. Kéo **Gravity** vào trong nhóm. Tia lửa rơi xuống.
-3. Thêm **Data Mapper** trong nhóm: lấy tuổi phần trăm, đưa ra màu, từ vàng trắng sang đỏ sẫm.
-4. Thêm một Data Mapper nữa: tuổi phần trăm ra bán kính, nhỏ dần về 0.
+3. Thêm **Color Mapper** trong nhóm. Đặt **Property** là **Age Percentage**, **Upper** là 100%, rồi chỉnh **Gradient** từ vàng trắng sang đỏ sẫm.
+4. Thêm **Data Mapper**. **Property** cũng là **Age Percentage**, **Upper In** 100%, **Property Out** là **Radius**, **Upper Out** là 0. Hạt nhỏ dần rồi mất.
 
 **Tuyết chạm đất**
 
 5. Tạo emitter dạng mặt phẳng ở trên cao. Đổi tên nhóm thành `Roi`. Tạo nhóm thứ hai tên `NamYen`.
-6. Trong `Roi`, thêm **Turbulence** nhẹ và một **Condition**. Chọn **Position**, trục Y, nhỏ hơn 1 cm.
+6. Trong `Roi`, thêm **Gravity** với **Acceleration** khoảng 100 để tuyết rơi chậm, thêm **Turbulence** nhẹ và một **Condition**. Chọn **Position**, trục Y, nhỏ hơn 1 cm.
 7. Trong Condition đó, thêm **Switch Group** trỏ tới `NamYen`.
-8. Trong `NamYen`, đặt tốc độ về 0, rồi thêm Condition theo tuổi và **Kill** để tuyết tan.
+8. Trong `NamYen`, thêm **Data Mapper** với **Property Out** là **Velocity Speed**, **Lower Out** và **Upper Out** đều bằng 0. Hạt sẽ đứng yên. Rồi thêm Condition theo tuổi và **Kill** để tuyết tan.
 
 **Render**
 
-9. Thêm **Redshift Object** tag vào từng nhóm để chọn dạng vẽ, hoặc kéo nhóm vào Cloner để thay hạt bằng vật thật.
+9. Thêm **Redshift Object** tag vào từng nhóm, đổi **Mode** sang **Sphere Instances** hoặc dạng khác. Mode mặc định của tag là **Disabled**, để nguyên thì hạt không hiện khi render. Cách khác là kéo nhóm vào Cloner để thay hạt bằng vật thật.
 10. Cache trước khi render.
 
 <Callout type="tip" title="Tách màu từng nhóm khi đang làm">

@@ -39,7 +39,7 @@ Vật hở, như Plane hoặc cái cốc chỉ có một lớp, sẽ vỡ sai. C
 **Dựng khối vỡ**
 
 1. Tạo **Cube** 200 × 200 × 20 cm làm tường. Tạo **Voronoi Fracture** trong menu **MoGraph** và kéo Cube vào làm con.
-2. Ở tab **Object**, bật **Colorize Fragments** để dễ nhìn các mảnh.
+2. Các mảnh có màu khác nhau để dễ nhìn. Màu này do **Colorize Fragments** ở tab **Object**, đã bật sẵn.
 3. Mở tab **Sources**, chọn **Point Generator - Distribution**. Đặt **Point Amount** khoảng 40, **Distribution Type** là **Normal**, rồi dời nó tới điểm va.
 4. Thêm một Distribution nữa kiểu **Uniform** với 15 điểm để vùng xa vẫn có vài mảnh to.
 
@@ -48,7 +48,7 @@ Vật hở, như Plane hoặc cái cốc chỉ có một lớp, sẽ vỡ sai. C
 5. Gắn **Rigid Body** cho Voronoi Fracture, gắn **Collider** cho sàn.
 6. Đặt **Offset Fragments** khoảng 0.1 cm. Khe nhỏ này giúp các mảnh không đẩy nhau ngay từ khung đầu.
 7. Đặt **Trigger** của Rigid Body là **On Collision**. Tường đứng yên tới khi quả cầu bay tới.
-8. Thêm **Sphere** có Rigid Body, bật **Custom Initial Velocity** để bắn về phía tường.
+8. Thêm **Sphere** có Rigid Body, bật **Custom Initial Velocity**. **Direction** mặc định là trục X, nên đổi sang hướng của tường, ví dụ `0 0 1`. **Speed** 1000 là đủ mạnh.
 
 **Cho ra dáng vật liệu**
 
