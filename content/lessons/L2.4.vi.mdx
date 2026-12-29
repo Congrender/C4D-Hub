@@ -47,7 +47,7 @@ Cách nhớ: ảnh **để ngắm** thì là màu, ảnh **để đo** thì là 
 
 <Engine name="redshift">
 
-1. Mở phần quản lý màu trong Render Settings. Mặc định đã là **ACEScg** để tính và **ACES 2.0 SDR-video** để hiển thị. Người mới giữ nguyên là tốt.
+1. Cài đặt màu nằm ở **Scene Settings**. Redshift dùng lại cài đặt này, nên không cần chỉnh trong Render Settings. Mặc định đã là **ACEScg** để tính và **ACES 2.0 SDR-video** để hiển thị. Người mới giữ nguyên là tốt.
 2. **Display** đặt theo màn hình của bạn, thường là sRGB.
 3. Chọn từng texture và xem ô **Color Space**. Redshift đoán theo tên file và có thể đoán sai, nhất là với roughness và normal.
 4. Xuất ảnh dùng ngay: chọn PNG hoặc JPG và **bật** Bake View Transform.
@@ -57,7 +57,7 @@ Cách nhớ: ảnh **để ngắm** thì là màu, ảnh **để đo** thì là 
 
 <Engine name="octane">
 
-1. Cách đơn giản nhất: trong **Octane Camera Tag**, mở **Camera Imager**, bật Camera Imager, rồi bật **ACES Tone Mapping**. Không cần file cấu hình nào.
+1. Cách đơn giản nhất: trong **Octane Camera Tag**, mở phần **Imager**, bật **Enable Imager**, rồi bật **ACES tone mapping**. Không cần file cấu hình nào.
 2. Xuất PNG 8 hoặc 16 bit. Màu đã được **ghi chết** vào ảnh: muốn đổi thì phải render lại.
 3. Đừng bật tùy chọn này nếu bạn đã cài ACES bằng file OCIO ở thẻ **Color Management** trong cài đặt Live Viewer. Hai cách không dùng chung.
 4. Phần tài liệu ACES và OCIO nâng cao của Octane đang được viết lại. Nếu cần EXR cho hậu kỳ, hãy thử với một khung hình trước khi render cả cảnh.

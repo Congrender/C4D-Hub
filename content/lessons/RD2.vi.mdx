@@ -38,16 +38,16 @@ Kéo giờ từ sáng tới tối. Mỗi thời điểm cần cân lại đèn, 
 
 <Engine name="redshift">
 
-2. Thêm **Sun & Sky**. Chỉnh độ cao mặt trời cho vệt nắng rơi đúng chỗ muốn khoe, ví dụ góc sàn cạnh ghế.
+2. Thêm **Sun & Sky**. Đổi **Position Mode** sang **Altitude and Azimuth** rồi chỉnh độ cao mặt trời cho vệt nắng rơi đúng chỗ muốn khoe, ví dụ góc sàn cạnh ghế.
 3. Đặt **Portal Light** ở mỗi ô cửa để phòng bớt hạt.
 4. Đèn trần: **IES Light**. Đèn bàn: Area Light hình cầu nằm trong chụp đèn.
-5. Bầu trời đêm: Sun & Sky có phần **Night Sky** với trăng và sao. Trăng rất tối so với nắng, phải tăng phơi sáng nhiều.
+5. Bầu trời đêm: Sun & Sky có phần **Night Sky** với trăng và sao. Đưa **Altitude** của mặt trời xuống dưới 0 thì trời thành đêm. Trăng rất tối so với nắng: ban ngày để **Exposure (EV)** khoảng −4.5, ban đêm phải lên khoảng +13 mới thấy cảnh.
 
 </Engine>
 
 <Engine name="octane">
 
-2. Thêm **Octane Daylight**. Chỉnh giờ hoặc xoay vật để vệt nắng rơi đúng chỗ.
+2. Thêm **Octane Daylight Environment**. Lúc mới tạo, mặt trời nằm sát chân trời nên chưa có vệt nắng. Xoay vật để nắng rơi đúng chỗ.
 3. Kernel **Path Tracing** hoặc **PMC**. Đặt vật liệu **Portal** ở ô cửa nếu nhiều hạt.
 4. Đèn trần: Octane **IES Light**. Đèn bàn: vật có vật liệu phát sáng, bật **Surface Brightness** nếu muốn cỡ bóng không đổi độ sáng.
 5. Chạng vạng: thay Daylight bằng HDRI lúc hoàng hôn, độ sáng thấp.

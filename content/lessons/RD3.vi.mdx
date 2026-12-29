@@ -41,7 +41,7 @@ Thùng sắt mới sơn. Thêm mòn, bẩn và đề can. Bật xem mask để h
 1. Tạo ba **OpenPBR** hoặc Standard Material: `son`, `kimloai`, `ban`.
 2. Thêm **Material Blender**. Nối `son` vào Base, `kimloai` vào Layer 1, `ban` vào Layer 2.
 3. Tạo **Curvature** kiểu Convex. **Radius** theo cỡ vật, thùng 60 cm thì thử 0,3 đến 1 cm. Qua **Ramp** để siết lại, nhân với **Maxon Noise**, rồi nối vào Blend Color 1.
-4. Tạo **Ambient Occlusion**, đảo ngược, nhân noise, nối vào Blend Color 2.
+4. Tạo node **AO**, đổi màu cho nhau: **Bright** thành đen, **Dark** thành trắng. Đừng dùng ô **Invert Normal**: ô này dò vào trong vật, nên bẩn hiện giữa mặt phẳng thay vì ở khe. Nhân noise, nối vào Blend Color 2.
 5. Đề can: dùng **Color Layer** chồng ảnh có alpha lên màu sơn, **trước khi** vào Material Blender.
 
 </Engine>

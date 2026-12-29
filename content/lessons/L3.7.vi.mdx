@@ -44,7 +44,7 @@ Dùng cảnh sản phẩm có hai đèn ở bài 2.1.
 1. Đặt tên nhóm cho từng đèn: chọn đèn, tìm **Light Group › AOV Light Group**, gõ `key` và `fill`.
 2. Mở **AOV Manager** trong phần AOV của Render Settings.
 3. Bấm đúp **Beauty** và **Cryptomatte** để thêm vào danh sách. Ở Beauty, bật xuất theo tất cả light group.
-4. Với Cryptomatte, dùng **Direct Output**. Kiểu Multi-Pass tạo ra ảnh trông đúng nhưng không dùng được.
+4. Với Cryptomatte, bật **Direct Output** và tắt Multi-Pass, vì mặc định thì ngược lại. Kiểu Multi-Pass tạo ra ảnh trông đúng nhưng không dùng được. Ô **Base Filename** chỉ ghi tên, còn thư mục lấy theo phần Save.
 5. Mở Redshift Render View và chọn từng AOV ở menu thả xuống để kiểm tra trước khi render.
 6. Muốn ghép từ các lớp ánh sáng, cộng: Diffuse Lighting, Global Illumination, Specular Lighting, Reflections, Refractions, Subsurface Scatter, Caustics và Emission.
 7. Cảnh có sương hoặc khói: **nhân** kết quả với Volume Fog Tint trước, rồi mới **cộng** Volume Lighting và Volume Fog Emission.

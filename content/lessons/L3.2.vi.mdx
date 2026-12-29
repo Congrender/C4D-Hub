@@ -41,7 +41,7 @@ Kéo ngang dải ảnh bên dưới để xoay bầu trời. Đổi giữa **N�
 3. Chỉnh **Exposure**: mỗi 1.0 là gấp đôi.
 4. Muốn giấu ảnh nền, mở phần **Contribution** của đèn và kéo **Camera** về 0. Vật vẫn được chiếu sáng và vẫn phản chiếu bầu trời.
 5. Bóng loang lổ hạt? Bật Global Illumination trước, rồi mới nghĩ tới tăng số mẫu của đèn.
-6. Cần trời ngoài trời nhanh gọn, dùng **Sun & Sky**. Độ sáng của nó theo thực tế nên ảnh sẽ cháy trắng. Hạ **Exposure (EV)** của camera xuống khoảng −4 hoặc −5.
+6. Cần trời ngoài trời nhanh gọn, dùng **Sun & Sky**. Độ sáng của nó theo thực tế nên ảnh sẽ cháy trắng. Hạ **Exposure (EV)** của camera xuống khoảng −4 hoặc −5. Muốn nhập độ cao mặt trời bằng số thì đổi **Position Mode** sang **Altitude and Azimuth**.
 
 </Engine>
 
@@ -49,10 +49,10 @@ Kéo ngang dải ảnh bên dưới để xoay bầu trời. Đổi giữa **N�
 
 1. Trong Live Viewer, mở menu **Objects** và chọn **Octane HDRI Environment**. Nạp file vào node **Image Texture**.
 2. Giữ **gamma là 1.0** cho ảnh HDR.
-3. Xoay bằng cách chọn đối tượng Sky và dùng công cụ Rotate, hoặc chỉnh **Rot.X**.
-4. Chỉnh **Power** để tăng giảm độ mạnh. Giữ **Importance Sample** bật để ảnh sạch nhanh hơn.
+3. Xoay bằng cách chọn đối tượng Sky và dùng công cụ Rotate, hoặc chỉnh **RotX**.
+4. Chỉnh **Power** để tăng giảm độ mạnh. Giữ **Imp. Samp.** bật để ảnh sạch nhanh hơn.
 5. Muốn nền khác với ánh sáng, thêm một môi trường thứ hai và đổi **Type** sang **Visible Environment**. Cái đầu vẫn chiếu sáng, cái sau lo phần nhìn thấy.
-6. Cần trời ngoài trời nhanh gọn, dùng **Octane Daylight**. **Sun Size** càng lớn, bóng càng mềm.
+6. Cần trời ngoài trời nhanh gọn, dùng **Octane Daylight Environment**. Lúc mới tạo, mặt trời nằm sát chân trời nên chưa có bóng. Xoay vật chúi xuống là nắng hiện ra. **Sun size** càng lớn, bóng càng mềm.
 
 </Engine>
 

@@ -44,7 +44,7 @@ Hai tới ba mảng là đủ. Nhiều hơn thì nhìn như lỗi nén ảnh.
 
 <Engine name="redshift">
 
-1. Trong Material Manager, vào **Create** và chọn mẫu Toon trong nhóm vật liệu của Redshift. Mẫu này có sẵn Ramp và Contour.
+1. Trong Material Manager, vào **Create › Redshift Material Presets** và chọn mẫu Toon. Mẫu này có sẵn Ramp và Contour.
 2. Mở Node Editor. Chọn Ramp nối vào **Tonemap**, đổi nội suy sang kiểu bậc thang, để hai hoặc ba chốt màu.
 3. Dùng **Infinite Light** hoặc **Point Light** để mảng rõ. Vật đen thui thì tăng đèn trước khi sửa Ramp.
 4. Node **Contour** phải nối thẳng vào cổng **Contour** của Output. Chỉnh **Thickness** cho nét viền.
@@ -55,7 +55,7 @@ Hai tới ba mảng là đủ. Nhiều hơn thì nhìn như lỗi nén ảnh.
 <Engine name="octane">
 
 1. Tạo **Toon Material**. Loại này không ăn đèn thường: thêm **Toon Directional Light**, hoặc đổi **Lighting Mode** sang **Camera light**.
-2. Bấm **Add Diffuse Toon Ramp**. Trong **Toon Ramp**, đặt Interpolation là **Constant** để ra mảng rõ.
+2. Bấm **Add Diffuse Toon Ramp**. Trong **Toon Ramp**, giữ Interpolation là **Constant** để ra mảng rõ, rồi thêm chốt màu.
 3. Đặt Diffuse là trắng, để màu lấy đúng từ dải.
 4. Chỉnh **Outline color** và **Outline thickness** ở tab Toon.
 
@@ -66,7 +66,7 @@ Hai tới ba mảng là đủ. Nhiều hơn thì nhìn như lỗi nén ảnh.
 <Engine name="redshift">
 
 1. Trong Render Settings › Redshift, mở **Motion Blur** và bật **Enabled**.
-2. Đặt **Shutter Type** là **Movie**, **Angle** 180°.
+2. Ở phần **Shutter**, đổi **Type** từ Still sang **Movie**, rồi hạ **Angle** từ 360° xuống 180°.
 3. Vật quay hoặc bay cong: tăng **Transformation Steps** lên 5 tới 10.
 4. Vật bị biến dạng, như nhân vật hay vải: bật thêm **Deformation Blur**.
 5. Clone và mô phỏng phải được cache trước, nếu không sẽ không nhòe.
@@ -75,7 +75,7 @@ Hai tới ba mảng là đủ. Nhiều hơn thì nhìn như lỗi nén ảnh.
 
 <Engine name="octane">
 
-1. Ở **Octane Camera Tag**, tab Motion Blur, bật lên và đặt góc 180°.
+1. Ở **Octane Camera Tag**, tab Motion Blur, bật **Enable**, đổi **Shutter type** sang **Angle** và đặt 180°.
 2. Gắn **Octane Object Tag** cho **mọi** vật, kể cả vật đứng yên. Thiếu tag thì vật đó dễ bị kéo vệt lạ.
 3. Trong tag, chọn **Transform** cho vật chỉ dời và xoay, **Transform/Vertex** cho vật bị biến dạng.
 
