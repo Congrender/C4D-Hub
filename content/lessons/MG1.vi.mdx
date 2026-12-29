@@ -28,7 +28,7 @@ Vùng xanh nằm dưới, vùng vàng nằm trên. Đổi cách trộn để t�
 
 **Có hai loại dòng trong danh sách.** Field là hình có vị trí trong cảnh, như cầu, hộp, đường thẳng. **Lớp sửa** không có vị trí, nó xử lý kết quả của các dòng bên dưới:
 
-- **Freeze**: giữ lại giá trị đã đạt được. Vật đi qua đâu, chỗ đó sáng luôn. Đặt kiểu Max hoặc Grow.
+- **Freeze**: giữ lại giá trị đã đạt được. Vật đi qua đâu, chỗ đó sáng luôn. Đặt kiểu Max hoặc Grow, và bật **Auto-Update**.
 - **Decay**: giữ lại nhưng tắt dần, ra vệt đuôi.
 - **Delay**: trễ và nảy như lò xo.
 - **Curve**: đổi dáng mép vùng.
@@ -47,7 +47,7 @@ Vùng xanh nằm dưới, vùng vàng nằm trên. Đổi cách trộn để t�
 **Vẽ bằng vật chuyển động**
 
 5. Tắt hai Field trên. Thêm một Spherical Field nhỏ, đặt key cho nó chạy ngang lưới.
-6. Trong danh sách Fields, thêm lớp **Freeze** ở trên. Đặt **Mode** là **Max**.
+6. Trong danh sách Fields, thêm lớp **Freeze** ở trên. Đặt **Mode** là **Max**, bật **Auto-Update**, rồi đổi **Blending** của chính lớp Freeze sang **Max**. Để nguyên Normal thì lớp này che Field bên dưới và vết không dài ra.
 7. Phát từ khung 0. Vết đi qua được giữ lại. Muốn vẽ lại thì về khung 0.
 
 **Ghi vùng lên bề mặt**
@@ -71,7 +71,7 @@ Thêm Field thứ hai thì Field thứ nhất như biến mất. Vì sao?
 </Question>
 <Question kind="choice" answer="a">
 Muốn vật quét tới đâu thì chỗ đó sáng và ở nguyên như vậy?
-<Option id="a">Thêm lớp Freeze kiểu Max</Option>
+<Option id="a">Thêm lớp Freeze kiểu Max, có bật Auto-Update</Option>
 <Option id="b">Thêm Random Field</Option>
 <Option id="c">Đổi Blending sang Min</Option>
 </Question>

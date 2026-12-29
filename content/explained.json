@@ -2275,7 +2275,7 @@
     "Tâm xoay và phóng của từng cấp."
    ],
    [
-    "Tracking, Kerning",
+    "Horizontal Spacing, Kerning",
     "Khoảng cách chữ, chỉnh ngay trong khung nhìn được."
    ]
   ],
@@ -3573,7 +3573,7 @@
    ],
    [
     "Auto-Update",
-    "Bật để cập nhật mỗi khung."
+    "Bật để cập nhật mỗi khung. Tắt thì lớp này đứng nguyên giá trị đầu."
    ],
    [
     "Clear",
@@ -3581,6 +3581,10 @@
    ]
   ],
   "pitfalls": [
+   [
+    "Vết đi qua không được giữ lại",
+    "Bật Auto-Update, và đổi Blending của lớp Freeze sang Max."
+   ],
    [
     "Không lan",
     "Radius nhỏ hơn khoảng cách giữa các điểm. Tăng Radius hoặc chia lưới dày hơn."

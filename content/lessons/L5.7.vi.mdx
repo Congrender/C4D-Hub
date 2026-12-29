@@ -36,17 +36,17 @@ Phủ một địa hình bằng hàng nghìn cây mà trông tự nhiên: không
 1. Tạo **Landscape** rộng 200 m, hoặc dùng địa hình có sẵn.
 2. Lấy hai, ba mẫu cây từ **Asset Browser**. Xếp chúng rời nhau, đừng gom vào Null.
 3. Tạo **Scatter** trong menu **MoGraph**. Kéo các cây vào làm con. Kéo Landscape vào ô **Object** ở tab **Distribution**.
-4. Để **Mode** là **Area Weighted**, **Max Count** khoảng 500.
-5. Tab **Filter**: bật **Altitude**, đặt To khoảng 60%. Bật **Slope**, giữ tới khoảng 30°. Tăng **Breakup** lên 20% để ranh giới không thành một đường kẻ.
+4. Đổi **Mode** từ Surface Grid sang **Area Weighted**, **Max Count** khoảng 500.
+5. Tab **Filter**: bật **Altitude**, đặt **Altitude Min** 0% và **Altitude Max** khoảng 60%. Min mặc định là 25%, để nguyên thì vùng thấp trống trơn. Bật **Slope**, đặt **Angle Max** khoảng 30°. Tăng **Breakup** lên 20% để ranh giới không thành một đường kẻ.
 6. Vẽ con đường bằng spline khép kín nhìn từ trên, kéo vào danh sách của **Proximity**, chọn **Mask** và **Mask Projection** là Along Y. Cây trong vùng đó biến mất.
 7. Bật **Cluster** với Count nhỏ, 2 hoặc 3, để có đám lớn.
-8. Tab **Variation**: xoay ngẫu nhiên 0° đến 360° quanh trục đứng, cỡ lệch 20% đến 30%.
-9. Để **Align to Normal** 0% cho cây, vì cây mọc thẳng lên trời. Đá và rêu thì để 100%.
+8. Tab **Variation**: bật **Rotation**, đặt 360° ở **ô thứ hai** của **Random Max**. Đó là xoay quanh trục đứng, hai ô còn lại làm cây đổ. Bật **Scale**, đặt **Global Random Min** 75% và **Global Random Max** 125%.
+9. Đổi **Align to Normal** từ 100% về 0% cho cây, vì cây mọc thẳng lên trời. Đá và rêu thì để 100%.
 
 **Nhiều lớp**
 
 10. Tạo Scatter thứ hai cho cỏ. Kéo Scatter của cây hoặc đá vào Proximity của nó, để cỏ chừa chỗ.
-11. Loại cây hiếm hơn thì gắn **Scatter Tag** cho riêng mẫu đó và giảm tỉ lệ.
+11. Loại cây hiếm hơn thì gắn **Scatter Tag** cho riêng mẫu đó và giảm **Probability**.
 
 <Callout type="tip" title="Khung nhìn chậm">
 Giữ Max Count thấp khi dựng, chỉ tăng khi render. Cây ở rất xa có thể thay bằng tấm ảnh phẳng, bật **Look At** để tấm luôn quay về máy quay.
