@@ -21779,7 +21779,7 @@
    ],
    [
     "Surface Brightness",
-    "Bật thì độ sáng không đổi theo kích thước vật."
+    "Bật: mặt đèn sáng như nhau, nên vật càng to càng tỏa nhiều sáng. Tắt: tổng ánh sáng giữ nguyên dù vật to hay nhỏ."
    ],
    [
     "Distribution",
@@ -21818,7 +21818,7 @@
    ],
    [
     "Surface Brightness",
-    "Giữ độ sáng đều khi vật to nhỏ khác nhau."
+    "Bật: mặt đèn sáng như nhau, vật to tỏa nhiều sáng hơn. Tắt: tổng ánh sáng giữ nguyên."
    ]
   ],
   "pitfalls": [

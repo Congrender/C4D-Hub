@@ -40,7 +40,7 @@ Không có sương hay khói thì chỉ cần bước 1.
 <Engine name="redshift">
 
 1. Đặt tên nhóm cho ba đèn của bài 4.2 ở **AOV Light Group**: `key`, `rim`, `fill`.
-2. Mở **AOV Manager**. Thêm **Beauty** và bật xuất theo tất cả light group. Thêm **Cryptomatte** với **Direct Output**.
+2. Mở **AOV Manager**. Thêm **Beauty** và bật xuất theo tất cả light group. Thêm **Cryptomatte**, tự bật **Direct Output** và tắt Multi-Pass cho lớp này, vì mặc định thì ngược lại.
 3. Muốn luyện công thức đầy đủ thì thêm Diffuse Lighting, Global Illumination, Specular Lighting, Reflections, Refractions, Emission và Background.
 4. Đặt định dạng **OpenEXR 16 bit**. Riêng Cryptomatte để 32 bit.
 5. Tăng **Samples Min** lên từ 32 nếu lớp nào bị răng cưa hoặc nhiều hạt. Redshift chia mẫu theo Beauty, nên một lớp tối có thể còn hạt dù Beauty đã sạch.
@@ -49,7 +49,7 @@ Không có sương hay khói thì chỉ cần bước 1.
 
 <Engine name="octane">
 
-1. Gán **Light Pass ID** 1, 2, 3 cho ba đèn của bài 4.2.
+1. Gán **Light pass ID** 1, 2, 3 cho ba đèn của bài 4.2. Đèn mới nào cũng mặc định là 1, nên quên đổi là ba đèn dồn vào một lớp.
 2. Mở Render Settings › **Octane Renderer › Render AOV Manager**. Đưa sang cột **Active**: **Light AOV** cho từng ID và **Cryptomatte**. Có môi trường chiếu sáng thì thêm cả lớp của môi trường.
 3. Bật **Save Beauty**, chọn **EXR** và đặt đường dẫn ngay trong Render AOV Manager. Không lưu bằng phần Save của Cinema 4D.
 4. Bật **Multilayer File** để mọi lớp nằm trong một file.

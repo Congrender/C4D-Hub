@@ -39,27 +39,27 @@ Ba con số quyết định phần lớn tấm hình:
 
 ## Làm thử
 
-1. Từ menu **Create**, tạo một camera thường (Standard).
+1. Từ menu **Create**, tạo một **Camera**. Cảnh dùng Redshift thì vật hiện ra tên là **RS Camera**.
 2. Ở menu **Cameras** của khung nhìn, mở **Use Camera** và chọn camera vừa tạo. Từ giờ, xoay khung nhìn là đang di chuyển camera.
 3. Chọn tiêu cự 85 mm, rồi lùi máy ra cho vật vừa khung.
 4. Lấy nét và làm mờ phông:
 
 <Engine name="redshift">
 
-- Ở tab **Optical**, bật **Bokeh**. Chưa bật thì khẩu độ không làm mờ gì cả.
+- Ở tab **Optical**, bật **Bokeh**. Mặc định ô này tắt, và khi tắt thì khẩu độ không làm mờ gì cả.
 - Bấm biểu tượng chọn điểm bên cạnh **Focus Distance**, rồi bấm vào vật cần nét trong khung nhìn.
 - Vật có di chuyển? Kéo nó vào ô **Object**, máy sẽ tự bám nét theo. Bản 2027 có thêm **Auto Focus Distance**, luôn lấy nét vào giữa khung hình.
-- Hạ **Aperture (f/#)** xuống khoảng 2.8.
-- **Exposure Type** quyết định khẩu độ có làm ảnh sáng lên không. **EV only** thì không, dễ dùng hơn cho người mới. **Filmic** thì có, giống máy ảnh thật.
+- Hạ **Aperture (f/#)** xuống khoảng 2.8. Máy đứng cách vật vài mét thì vẫn gần như chưa thấy mờ. Khi đó hạ tiếp tới 1, hoặc đưa máy lại gần.
+- **Exposure Type** quyết định khẩu độ có làm ảnh sáng lên không. **EV Only** (mặc định) thì không, dễ dùng hơn cho người mới. **Filmic** thì có, giống máy ảnh thật.
 
 </Engine>
 
 <Engine name="octane">
 
-- Trong **Octane Camera Tag**, chọn kiểu **Thin Lens** và mở phần Depth of Field.
-- Tắt **Auto Focus**, vì mặc định đang bật và luôn nét ở giữa hình.
+- Trong **Octane Camera Tag**, để **Camera type** là **Thinlens** và mở phần **Depth of field**.
+- Tắt **Auto focus**, vì mặc định đang bật và luôn nét ở giữa hình.
 - Trong Live Viewer, giữ <Kbd>Ctrl</Kbd> và bấm chuột giữa vào chỗ cần nét.
-- Tăng **Aperture** để mờ nhiều hơn. Ở Octane đây là bán kính lỗ mở tính bằng cm, nên số **lớn** thì mờ nhiều, **ngược** với F-Stop. Đặt bằng 0 thì cả cảnh đều nét.
+- Tăng **Aperture** để mờ nhiều hơn, mặc định là 0. Ở Octane đây là bán kính lỗ mở tính bằng cm, nên số **lớn** thì mờ nhiều, **ngược** với F-Stop. Đặt bằng 0 thì cả cảnh đều nét.
 
 </Engine>
 

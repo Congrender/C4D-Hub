@@ -35,10 +35,10 @@ Override màu ở take con thì từ đó nó không theo Main nữa, **chỉ ri
 
 1. Dựng xong cảnh, đèn, máy ảnh. Đây là Main.
 2. Mở **Take Manager**, nằm cạnh Object Manager. Bấm **New Take**, đặt tên theo màu.
-3. Chọn take đó. Chọn vật liệu, bấm phải vào **Color** và chọn **Override**. Đổi màu.
+3. Chọn take đó. Chọn vật liệu, bấm phải vào ô màu và chọn **Override**, rồi đổi màu. Ô màu nằm trong Node Editor nên không có lệnh này? Tạo sẵn mỗi màu một vật liệu, rồi Override ô **Material** ở tag vật liệu của chai.
 4. Lặp lại cho các màu khác. Muốn góc máy khác thì gán camera riêng ngay ở dòng của take.
 5. Trong Render Settings › **Save**, đặt tên file là `chai_$take`. Cinema 4D tự thay `$take` bằng tên từng take.
-6. Đánh dấu các take cần render, rồi chọn lệnh render các take đã đánh dấu.
+6. Đánh dấu các take cần render, rồi chọn lệnh **Render Marked Takes**.
 
 <Callout type="warning" title="Sửa mà không ăn, hoặc sửa nhầm chỗ">
 Luôn nhìn xem take nào đang mở trước khi sửa. Tắt **Auto Take** khi không cần, vì khi bật, mọi thay đổi tự thành Override.
@@ -46,7 +46,7 @@ Luôn nhìn xem take nào đang mở trước khi sửa. Tắt **Auto Take** khi
 
 **Bàn giao dự án**
 
-7. Mở **Project Asset Inspector**. Dòng nào thiếu file thì chọn **Edit › Select Missing Assets**, rồi **Assets › Relink Assets** và trỏ tới thư mục đúng.
+7. Mở **Project Asset Inspector**. Dòng nào thiếu file thì chọn **Edit › Select Missing Assets**, rồi **Assets › Relink Assets...** và trỏ tới thư mục đúng.
 8. Chọn **File › Save Project with Assets**. Bạn có một thư mục gồm file .c4d và mọi texture.
 
 **Asset Browser**

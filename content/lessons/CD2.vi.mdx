@@ -39,11 +39,11 @@ Máy đang quét quanh chai quá nhanh và dừng khựng. Sửa quãng đườn
 1. Mở cảnh sản phẩm có sẵn. Tạo bốn **Camera**, đặt tên `S01_can` tới `S04_ket`. Tiêu cự 70 đến 100 mm.
 2. Với mỗi máy, chỉ đặt **hai key**: vị trí đầu và cuối, cách nhau ngắn.
 3. Mở **F-Curve**, làm êm hai đầu. Với cảnh sẽ bị cắt giữa lúc đang chạy thì để thẳng.
-4. Muốn máy luôn nhìn vào nhãn: thêm **Target Tag** trỏ tới một Null đặt ở nhãn. Dời Null để chỉnh bố cục.
-5. Nối nhiều góc thành một đường bay: dùng **Camera Morph**, kéo các máy vào danh sách.
-6. Thêm **Stage Object**. Đặt key ở ô **Camera** để đổi máy theo thời gian. Phát là thấy cả phim.
+4. Muốn máy luôn nhìn vào nhãn: bấm phải vào camera, thêm tag **Target**, rồi kéo một Null đặt ở nhãn vào ô **Target Object**. Dời Null để chỉnh bố cục.
+5. Nối nhiều góc thành một đường bay: chọn các máy, rồi tạo **Camera Morph** từ menu Create. Cinema 4D dựng sẵn một camera mới có cả danh sách máy, nhưng thứ tự hay bị đảo ngược: kéo lại trong **Multi Morph: List** cho đúng đường bay. Đặt key ở ô **Blend** từ 0 tới 100% để bay. Tự gắn tag bằng tay thì phải đổi **Source Mode** sang **Multi Morph**, vì mặc định chỉ nhận hai máy.
+6. Thêm **Stage**. Đặt key ở ô **Camera** để đổi máy theo thời gian. Máy đổi đúng ngay khung có key, không trộn. Phát là thấy cả phim.
 7. Kiểm tra từng cảnh: khung giữa của cảnh có đứng riêng thành một tấm ảnh đẹp không. Không thì sửa bố cục trước khi sửa chuyển động.
-8. Bật **Depth of Field**, đặt điểm nét vào nhãn. Vật nhỏ thì khẩu độ khép vừa phải, để không mờ mất nửa sản phẩm.
+8. Bật độ mờ hậu cảnh, đặt điểm nét vào nhãn. Redshift: bật **Bokeh** ở tab Optical của camera. Octane: tăng **Aperture** trong Octane Camera Tag. Vật nhỏ thì khẩu độ khép vừa phải, để không mờ mất nửa sản phẩm.
 
 <Callout type="tip" title="Xuất từng cảnh riêng">
 Dùng **Takes**, mỗi cảnh một take có máy và khoảng khung riêng. Sửa cảnh 3 thì chỉ render lại cảnh 3.

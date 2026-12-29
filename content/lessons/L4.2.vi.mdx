@@ -40,7 +40,7 @@ Chai cao 15 cm thì dựng 15 cm. Độ mờ hậu cảnh, bán kính bo cạnh 
 **Chặng A. Sản phẩm và phông**
 
 1. Dựng chai bằng **Lathe** như ở bài 1.3, hoặc nhập model có sẵn. Kiểm tra chiều cao thật.
-2. Vẽ một spline hình chữ L: chạy ngang phía dưới, rồi đi lên phía sau. Chọn điểm góc và bo tròn bằng **Chamfer** với bán kính lớn hơn chiều cao chai.
+2. Vẽ một spline hình chữ L: chạy ngang phía dưới, rồi đi lên phía sau. Chọn điểm góc và bo tròn bằng **Chamfer** với bán kính lớn hơn chiều cao chai. Hai cạnh của chữ L phải dài hơn bán kính này.
 3. Đặt spline vào **Extrude** và kéo rộng ra hai bên cho tới khi không thấy mép phông trong khung hình.
 4. Đặt camera xa và dùng tiêu cự **85 đến 100 mm**, để chai không bị phình như khi chụp gần.
 
@@ -48,10 +48,10 @@ Chai cao 15 cm thì dựng 15 cm. Độ mờ hậu cảnh, bán kính bo cạnh 
 
 <Engine name="redshift">
 
-1. Tắt **Default Light** nếu còn. Cảnh phải đen hoàn toàn.
-2. Tạo **Area Light** làm đèn chính, cao gấp rưỡi chai, chếch 45° bên trái. Bấm **Add Target Tag** để đèn luôn nhìn vào chai.
-3. Chọn **Units** là **Lumens**, để kéo to nhỏ mà không đổi độ sáng.
-4. Nạp một ảnh chuyển sắc (trắng ở giữa, tối dần ra mép) vào ô **Color** của đèn. Vệt sáng trên chai mềm ngay.
+1. Tắt **Default Light** trong Render Settings › Redshift › **Globals › Options**, vì ô này mặc định bật. Cảnh phải đen hoàn toàn.
+2. Tạo **Area Light** làm đèn chính, cao gấp rưỡi chai, chếch 45° bên trái. Bấm phải vào đèn, thêm tag **Target**, rồi kéo chai vào ô **Target Object** để đèn luôn nhìn vào chai.
+3. Chọn **Units** là **Lumens**, để kéo to nhỏ mà không đổi độ sáng. Đổi xong ảnh sẽ đen kịt nếu Intensity còn là 1. Cách chai 5 mét thì thử từ **50 000** rồi chỉnh.
+4. Nạp một ảnh chuyển sắc (trắng ở giữa, tối dần ra mép) vào ô **Texture**, ngay dưới Color của đèn. Vệt sáng trên chai mềm ngay. Đèn tối đi vì mép ảnh tối, nên tăng lại Intensity.
 5. Thêm **Area Light** thứ hai phía sau bên phải, hẹp và cao. Nhìn cạnh phải chai và chỉnh cho tới khi có một đường viền mảnh.
 6. Đèn lọt vào khung hình? Mở **Contribution** của đèn và kéo **Camera** về 0. Đèn vẫn chiếu và vẫn soi lên chai.
 7. Tấm hắt: đặt một **Plane** trắng nhám bên phải, sát ngoài khung hình.
@@ -61,11 +61,11 @@ Chai cao 15 cm thì dựng 15 cm. Độ mờ hậu cảnh, bán kính bo cạnh 
 <Engine name="octane">
 
 1. Đổi màu **Default Environment** thành đen trong Octane Settings, thẻ Environment. Cảnh phải đen hoàn toàn.
-2. Chọn chai, rồi tạo **Octane Targeted Area Light**. Đèn này tự nhìn vào vật đang chọn. Cho cao gấp rưỡi chai, đặt chếch 45° bên trái.
-3. Trong **Octane Light Tag**, tắt **Surface Brightness** để kéo to nhỏ mà không đổi độ sáng.
+2. Chọn chai, rồi tạo **Octane Targetted Arealight** (tên trong phần mềm viết hai chữ t). Đèn này tự nhìn vào vật đang chọn. Cho cao gấp rưỡi chai, đặt chếch 45° bên trái.
+3. Trong **Octane Light Tag**, tắt **Surface brightness** (mặc định bật) để kéo to nhỏ mà không đổi độ sáng.
 4. Nạp một ảnh chuyển sắc (trắng ở giữa, tối dần ra mép) vào ô **Texture** của đèn. Ô này làm mặt đèn hiện ra ảnh đó, nên vệt sáng trên chai mềm ngay. Đừng nhầm với **Distribution**, ô đó chiếu hoa văn ra cảnh.
-5. Thêm **Octane Area Light** thứ hai phía sau bên phải, hẹp và cao. Chỉnh cho tới khi cạnh phải chai có một đường viền mảnh.
-6. Đèn lọt vào khung hình? Ở thẻ **Visibility** của Light Tag, tắt **Camera Visibility**. Đèn vẫn chiếu bình thường.
+5. Thêm **Octane Arealight** thứ hai phía sau bên phải, hẹp và cao. Chỉnh cho tới khi cạnh phải chai có một đường viền mảnh.
+6. Đèn lọt vào khung hình? Ở thẻ **Visibility** của Light Tag, tắt **Camera visibility**. Đèn vẫn chiếu bình thường.
 7. Tấm hắt: đặt một **Plane** trắng nhám bên phải, sát ngoài khung hình.
 
 </Engine>
@@ -75,16 +75,16 @@ Chai cao 15 cm thì dựng 15 cm. Độ mờ hậu cảnh, bán kính bo cạnh 
 <Engine name="redshift">
 
 1. Cạnh nào còn sắc như dao thì nối node **Round Corners** vào cổng bump của vật liệu. Giữ **Radius** thật nhỏ. Cần bo to thì phải bo thật bằng Bevel.
-2. Bật độ mờ hậu cảnh ở **Redshift Camera**, lấy nét vào nhãn chai. Mờ vừa đủ, nhãn phải đọc được hết.
+2. Bật **Bokeh** ở tab Optical của **RS Camera** để có độ mờ hậu cảnh, lấy nét vào nhãn chai. Mờ vừa đủ, nhãn phải đọc được hết.
 3. Chỉnh **Exposure** của camera lần cuối, rồi render ra **EXR**.
 
 </Engine>
 
 <Engine name="octane">
 
-1. Cạnh nào còn sắc như dao thì bật **Rounded Edges** trong Material Editor và tăng **Radius** từng chút. Cần bo to thì phải bo thật bằng Bevel.
-2. Trong **Octane Camera Tag**, tăng **Aperture** từ từ để mờ hậu cảnh. Tắt **Auto Focus** nếu muốn tự chọn điểm nét. Nhãn chai phải đọc được hết.
-3. Chỉnh **Exposure** của **Camera Imager** lần cuối, rồi render ra **EXR**.
+1. Cạnh nào còn sắc như dao thì dùng ô **Rounded edges** trong Material Editor và tăng **Radius** từng chút. Cần bo to thì phải bo thật bằng Bevel.
+2. Trong **Octane Camera Tag**, tăng **Aperture** từ từ để mờ hậu cảnh. Tắt **Auto focus** nếu muốn tự chọn điểm nét. Nhãn chai phải đọc được hết.
+3. Ở thẻ **Imager** của Octane Camera Tag, bật **Enable Imager**, chỉnh **Exposure** lần cuối, rồi render ra **EXR**.
 
 </Engine>
 

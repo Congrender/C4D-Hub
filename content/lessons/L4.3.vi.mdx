@@ -56,24 +56,24 @@ Hai nửa ảnh dùng cùng số mẫu. Nửa trái không có portal. Nửa ph�
 <Engine name="redshift">
 
 1. Tắt **Default Light**, cũng ở phần **Globals › Options** của Render Settings. Bật **Global Illumination** với **Brute Force**.
-2. Tạo **Redshift Environment Material** và nạp HDRI trời vào node Environment. Kéo vật liệu này vào **Render Settings › Redshift › Globals › Options › Default Environment**. Đừng để Dome Light nào trong cảnh.
+2. Tạo một vật liệu Redshift có node **Environment** nối vào cổng **Environment** của node Output, rồi nạp HDRI trời vào node đó. Kéo vật liệu này vào **Render Settings › Redshift › Globals › Options › Default Environment**. Đừng để Dome Light nào trong cảnh.
 3. Render thử. Phòng sẽ rất tối và nhiều hạt. Giữ lại ảnh này để so.
-4. Tạo **Portal Light**, đặt vừa khít ô cửa. Trục **Z** (mũi tên xanh dương) phải chỉ **vào phòng**. Làm cho từng ô mở.
-5. Không thấy thay đổi? Kéo vật liệu Environment vào thẳng ô **Custom Environment** của portal.
+4. Tạo **Portal Light**, đặt vừa khít ô cửa bằng **Size X** và **Size Y**. Trục **Z** (mũi tên xanh dương) phải chỉ **vào phòng**. Quay ngược thì phòng tối lại gần như chưa có portal. Làm cho từng ô mở.
+5. Không thấy thay đổi? Kéo vật liệu Environment vào thẳng ô **Custom Environment** của portal. Vẫn giữ Default Environment, vì thiếu nó thì ngoài cửa sổ đen thui.
 6. Chỉnh **Exposure** của các portal cho bằng nhau.
-7. Thêm nắng bằng **Physical Sun**, xoay cho nắng rọi chéo xuống sàn.
+7. Thêm nắng bằng **Physical Sun**, xoay cho nắng rọi chéo xuống sàn. Nắng mạnh hơn trời rất nhiều, nên phòng dễ cháy trắng: hạ Exposure của camera rồi mới chỉnh đèn khác.
 
 </Engine>
 
 <Engine name="octane">
 
 1. Đổi kernel sang **Path Tracing**.
-2. Tạo **Octane HDRI Environment** và nạp HDRI trời, hoặc dùng **Octane Daylight** nếu muốn có nắng.
+2. Tạo **Octane HDRI Environment** và nạp HDRI trời, hoặc dùng **Octane Daylight Environment** nếu muốn có nắng.
 3. Render thử. Giữ lại ảnh này để so.
 4. Đặt một **Plane** ít mặt vừa khít mỗi ô cửa. Kiểm tra **normal** hướng vào phòng, sai thì dùng Reverse Normals.
-5. Trong Live Viewer, mở menu **Materials**, tạo **Octane Portal Material** và gán cho các tấm đó. Chúng sẽ vô hình khi render.
+5. Trong Live Viewer, mở menu **Materials**, tạo **Octane Portal material** và gán cho các tấm đó. Chúng sẽ vô hình khi render.
 6. Đừng để kính cửa sổ che trước portal.
-7. Nắng quá gắt? Tăng **Sun Size** của Daylight để bóng mềm hơn.
+7. Nắng quá gắt? Tăng **Sun size** của Daylight để bóng mềm hơn.
 
 </Engine>
 
