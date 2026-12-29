@@ -37,12 +37,12 @@ Clip đi bộ nối thẳng vào clip vẫy tay nên bị giật. Tìm đoạn c
 ## Làm thử
 
 1. Lấy động tác: Asset Browser có mục chuyển động, hoặc tải FBX từ Mixamo. Mở bằng **File › Merge**.
-2. Đưa **cả hai** nhân vật về dáng tay dang, quay mặt cùng hướng.
-3. Bấm chuột phải khớp hông của từng nhân vật, thêm **Character Definition**. Đặt tên tag là “Nguồn” và “Nhận”.
+2. Đưa **cả hai** nhân vật về dáng tay dang, quay mặt cùng hướng. Bước này quyết định tất cả: khi dáng mẫu lệch nhau, tay có thể sai tới 90° dù mọi khớp đều nhận đủ.
+3. Bấm chuột phải khớp hông của từng nhân vật, thêm **Character Definition**. Đặt tên tag là “Nguồn” và “Nhận”. Động tác lấy từ Asset Browser, như **Walking - Loop**, đã có sẵn tag này, chỉ cần khai bên nhận.
 4. Ở mỗi tag bấm **Open Manager**, rồi **Extract Skeleton**. Máy đoán bộ phận theo tên xương. Nhìn lại danh sách, thiếu chỗ nào thì kéo khớp vào.
 5. Thêm **Character Solver** cho nhân vật nhận. Kéo tag “Nguồn” vào **Source Character**, tag “Nhận” vào **Target Character**. Bấm Phát.
-6. Phần **Result** cho biết có bao nhiêu bộ phận khớp. Con số thấp nghĩa là khai thiếu.
-7. Chọn cây khớp đã có động tác, vào **Animate › Add Motion Clip**. Bật **Bake Expressions** để ghi lại kết quả.
+6. Phần **Result** cho biết có bao nhiêu bộ phận khớp. Con số thấp nghĩa là khai thiếu. Nhân vật nhận bước tại chỗ, không tiến lên? Với động tác Loop của Asset Browser, quãng đường nằm ở Null **motion_offset** bên ngoài bộ xương. Chép key vị trí của Null đó sang Null chứa nhân vật nhận.
+7. Chọn cây khớp đã có động tác, vào **Animate › Add Motion Clip**. Bật **Bake Expressions** để ghi lại kết quả, ô này mặc định tắt. Xong thì tắt Character Solver, động tác vẫn còn nguyên.
 8. Làm tương tự với động tác thứ hai. Mở Timeline ở **Motion Mode**, xếp hai clip gối nhau khoảng 10 đến 20 khung.
 
 <Callout type="tip" title="Chọn chỗ cắt trước, chỉnh độ trộn sau">
